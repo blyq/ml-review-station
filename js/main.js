@@ -49,6 +49,7 @@ const QUESTIONS = [
 // ======== DOM 引用 ========
 const dom = {};
 document.addEventListener('DOMContentLoaded', () => {
+  dom.questionPanel = document.getElementById('question-panel');
   dom.questionText = document.getElementById('question-text');
   dom.optionsList = document.getElementById('options-list');
   dom.feedbackPanel = document.getElementById('feedback-panel');
