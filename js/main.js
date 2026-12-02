@@ -1,6 +1,6 @@
 // 主入口：把 quiz.js 的钩子和 DOM 接上
 import { initQuiz, setRenderer, getState, getCurrentQuestion, submitAnswer, nextQuestion, startAutoAdvance, stopAutoAdvance } from './quiz.js';
-import { getCurrentUser, signOut, onAuthStateChange } from './auth.js';
+import { signOut, onAuthStateChange } from './auth.js';
 
 // ======== 题库数据 ========
 const QUESTIONS = [
