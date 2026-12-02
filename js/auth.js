@@ -13,7 +13,11 @@ export function onAuthStateChange(callback) {
 export async function signUp(email, password) {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, message: 'Supabase 没连上，云注册暂不可用。请稍后再试。' };
-  const { data, error } = await supabase.auth.signUp({ email, password });
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: 'https://blyq.github.io/ml-review-station/' }
+  });
   if (error) {
     if (error.message?.includes('already') || error.code === '201') {
       return { ok: false, message: '这个邮箱已注册，请直接登录' };
