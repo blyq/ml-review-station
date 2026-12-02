@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>机器学习复习站</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<!-- Supabase 官方 JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <h1 class="logo">🧠 机器学习复习站</h1>
+  <div class="nav-right">
+    <!-- 登录前：显示登录/注册 -->
+    <span id="auth-guest" class="auth-hidden">
+      <a href="auth.html" class="btn btn-outline">登录 / 注册</a>
+    </span>
+    <!-- 登录后：显示用户名 + 退出 -->
+    <span id="auth-user" class="auth-hidden">
+      <span id="user-email" class="user-email"></span>
+      <button id="btn-logout" class="btn btn-sm btn-danger">退出</button>
+    </span>
+  </div>
+</header>
+
+<!-- 状态栏 -->
+<div class="statusbar">
+  <span>📚 <b id="progress-text">0 / 0</b></span>
+  <span>✅ 已做 <b id="done-count">0</b></span>
+  <span>🏆 得分 <b id="score">0</b></span>
+  <span id="sync-indicator" class="sync-local">💾 本地存储</span>
+</div>
+
+<!-- 登录遮罩（未登录时强制显示） -->
+<div id="login-overlay" class="overlay hidden">
+  <div class="overlay-content">
+    <h3>🔒 登录后进度跨设备同步</h3>
+    <p>登录后你的答题进度、分数和设置会自动同步到云端，换浏览器或换手机打开都能接着来。</p>
+    <a href="auth.html" class="btn btn-primary">去登录 / 注册</a>
+    <button id="btn-skip-login" class="btn btn-link">跳过，先用本地模式</button>
+  </div>
+</div>
+
+<!-- 答题主区 -->
+<main class="quiz-area">
+  <!-- 题目区域 -->
+  <section id="question-panel" class="question-panel">
+    <div id="question-text" class="question-text">加载题目中...</div>
+    <ul id="options-list" class="options-list"></ul>
+  </section>
+
+  <!-- 操作按钮 -->
+  <div class="actions">
+    <button id="btn-submit" class="btn btn-primary">提交答案</button>
+    <button id="btn-prev" class="btn btn-outline" disabled>← 上一题</button>
+    <button id="btn-next" class="btn btn-outline" disabled>下一题 →</button>
+  </div>
+
+  <!-- 反馈面板（提交后显示） -->
+  <section id="feedback-panel" class="feedback-panel hidden">
+    <div id="feedback-result" class="feedback-result"></div>
+    <div id="feedback-explanation" class="feedback-explanation"></div>
+    
+    <!-- 自动跳转进度条 -->
+    <div class="auto-advance">
+      <span id="auto-text">
+        <button id="btn-cancel-advance" class="btn btn-link btn-sm">暂停自动跳转</button>
+        <span id="auto-count">5</span> 秒后自动跳到下一题
+      </span>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <button id="btn-next-now" class="btn btn-sm btn-primary">立即下一题 →</button>
+    </div>
+  </section>
+
+  <!-- 全部做完的总结页 -->
+  <section id="finish-panel" class="finish-panel hidden">
+    <h2>🎉 全部做完了！</h2>
+    <p>总题数 <b id="finish-total">0</b>，答对 <b id="finish-correct">0</b>，得分 <b id="finish-score">0</b></p>
+    <div class="actions">
+      <button id="btn-restart" class="btn btn-primary">重新开始</button>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>登录 / 注册 · 机器学习复习站</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-body">
+
+<div class="auth-card">
+  <h1 class="logo">🧠 机器学习复习站</h1>
+  
+  <!-- Tab 切换 -->
+  <div class="auth-tabs">
+    <button class="tab-btn active" data-tab="login">登录</button>
+    <button class="tab-btn" data-tab="register">注册</button>
+  </div>
+
+  <!-- 登录表单 -->
+  <form id="login-form" class="auth-form">
+    <label>邮箱</label>
+    <input type="email" id="login-email" required placeholder="你的邮箱">
+    <label>密码</label>
+    <input type="password" id="login-password" required placeholder="密码">
+    <button type="submit" class="btn btn-primary btn-full">登录</button>
+    <div id="login-msg" class="form-msg"></div>
+  </form>
+
+  <!-- 注册表单 -->
+  <form id="register-form" class="auth-form hidden">
+    <label>邮箱</label>
+    <input type="email" id="reg-email" required placeholder="你的邮箱">
+    <label>密码（至少 8 位，含大小写+数字）</label>
+    <input type="password" id="reg-password" required minlength="8" placeholder="密码">
+    <label>确认密码</label>
+    <input type="password" id="reg-password2" required placeholder="再输一次密码">
+    <button type="submit" class="btn btn-primary btn-full">注册</button>
+    <div id="reg-msg" class="form-msg"></div>
+  </form>
+
+  <!-- 底部：返回首页 -->
+  <div class="auth-footer">
+    <a href="index.html">← 返回复习站</a>
+  </div>
+</div>
+
+<script type="module">
+  import { signUp, signIn } from './js/auth.js';
+
+  // Tab 切换
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+    };
+  });
+
+  // 登录
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('login-msg');
+    msg.textContent = '登录中...';
+    const result = await signIn(
+      document.getElementById('login-email').value,
+      document.getElementById('login-password').value
+    );
+    if (result.ok) {
+      msg.innerHTML = '<span class="ok">登录成功！</span>';
+      setTimeout(() => location.href = 'index.html', 500);
+    } else {
+      msg.innerHTML = `<span class="err">${result.message}</span>`;
+    }
+  });
+
+  // 注册
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('reg-msg');
+    const pwd = document.getElementById('reg-password').value;
+    const pwd2 = document.getElementById('reg-password2').value;
+    if (pwd !== pwd2) {
+      msg.innerHTML = '<span class="err">两次密码不一样</span>';
+      return;
+    }
+    msg.textContent = '注册中...';
+    const result = await signUp(
+      document.getElementById('reg-email').value,
+      pwd
+    );
+    if (result.ok) {
+      if (result.needsConfirm) {
+        msg.innerHTML = '<span class="ok">注册成功！请去邮箱点确认链接（10分钟有效），确认完再回来登录。</span>';
+      } else {
+        msg.innerHTML = '<span class="ok">注册成功！</span>';
+        setTimeout(() => location.href = 'index.html', 500);
+      }
+    } else {
+      msg.innerHTML = `<span class="err">${result.message}</span>`;
+    }
+  });
+</script>
+</body>
+</html>
