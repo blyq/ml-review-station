@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器学习期末模拟卷 · 7套（带答案解析）</title>
+<style>
+:root{--blue:#2563eb;--blue2:#dbeafe;--ink:#1e293b;--gray:#64748b;--line:#e2e8f0;--bg:#f8fafc;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--warn:#d97706}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 80px}
+header{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border-radius:14px;padding:26px 30px;margin-bottom:20px}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.9;font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:3px 10px;border-radius:20px;font-size:12px}
+.bar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.bar .label{font-weight:700;font-size:13px;color:var(--gray);margin-right:2px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 14px;transition:.15s}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700;padding:9px 22px}
+button.primary:hover{background:#1d4ed8}
+button.ghost{background:transparent}
+.tip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:13px;color:var(--gray)}
+.tip b{color:var(--ink)}
+.paper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+.paper h2{text-align:center;font-size:21px;margin:0 0 6px}
+.sub{text-align:center;color:var(--gray);font-size:13px;margin-bottom:22px}
+.sec{margin:26px 0 10px;padding:8px 14px;background:var(--blue2);border-radius:8px;font-weight:700;color:#1e40af;font-size:15px}
+.q{border-bottom:1px dashed var(--line);padding:14px 0 18px}
+.q:last-child{border-bottom:0}
+.q .stem{font-weight:600;margin-bottom:8px}
+.q .stem .no{color:var(--blue);margin-right:6px}
+.q .src{font-size:11px;color:#94a3b8;font-weight:400;margin-left:8px}
+.opts{display:grid;gap:6px;margin:8px 0 0 24px}
+.opt{display:flex;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:7px;cursor:pointer;transition:.12s;align-items:flex-start}
+.opt:hover{border-color:#93c5fd;background:#f8fbff}
+.opt.sel{border-color:var(--blue);background:var(--blue2)}
+.opt .k{font-weight:700;color:var(--blue);min-width:18px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.blankbox{margin:10px 0 0 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text]{border:1px solid #cbd5e1;border-radius:6px;padding:5px 10px;font:inherit;background:#fff;min-width:150px;flex:1}
+input[type=text]:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+.code{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:14px 16px;margin:10px 0 0 24px;font:13px/1.8 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-x:auto}
+.code .fill{color:#fbbf24;background:rgba(251,191,36,.12);padding:0 4px;border-radius:3px}
+.code .fill input{background:rgba(15,23,42,.8);border:1px dashed #fbbf24;color:#fde68a;padding:2px 6px;min-width:110px;font:13px Consolas,monospace;border-radius:4px}
+.expl{margin:10px 0 0 24px;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
+.expl.show{display:block}
+.expl.ok{background:var(--okbg);color:#14532d;border-left:3px solid var(--ok)}
+.expl.bad{background:var(--badbg);color:#7f1d1d;border-left:3px solid var(--bad)}
+.expl .tag{display:inline-block;background:rgba(0,0,0,.06);border-radius:4px;padding:0 6px;margin-left:6px;font-size:11px}
+.result{display:none;margin-bottom:18px;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:22px 26px}
+.result.show{display:block}
+.result .score{font-size:38px;font-weight:800;color:var(--blue)}
+.result .line{color:var(--gray);font-size:13px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+@media print{
+ body{background:#fff}.bar,.acts,.tip,header .meta,.result{display:none!important}
+ .wrap{max-width:none;padding:0}.paper{border:0;padding:0}
+ .q{page-break-inside:avoid}.expl{display:block!important;break-inside:avoid}
+ input[type=text],.code .fill input{border:0;border-bottom:1px solid #999;background:transparent;color:#000;min-width:80px}
+ .code{background:#f4f4f5;color:#111;border:1px solid #ddd}
+ header{background:#fff!important;color:#000!important;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>机器学习期末 · 全真模拟卷 7 套</h1>
+  <p>按老师公布的考试要求出题：机房闭卷上机 · 全章节覆盖 · 五种题型 · 每题带答案与解析</p>
+  <div class="meta"><span>单选 15 × 2 分</span><span>多选 6 × 3 分</span><span>判断 8 × 1 分</span><span>填空 6 × 2 分</span><span>代码应用 4 × 8 分</span><span>满分 100 分</span></div>
+</header>
+
+<div class="tip">
+  <b>题目依据</b>：教材《机器学习基础与案例实战》12章真实习题与答案（学习通课程资料区）、配套 PPT 课件、以及全网同类课程公开题库（超星题库、机器学习通识课练习、期末真题解析）。每道解析末尾的灰色标签标注了题目来源，<b>没有一道凭空编造</b>。<br>
+  <b>使用方式</b>：选一套 → 直接作答 → 点「交卷判分」→ 看逐题解析。支持「打印本卷（含答案）」导出纸质版。答题进度自动保存在本机。
+</div>
+
+<div class="bar">
+  <span class="label">选择试卷</span>
+  <div id="paperBtns"></div>
+  <span style="flex:1"></span>
+  <button id="btnPrint" class="ghost">打印本卷（含答案）</button>
+  <button id="btnReset" class="ghost">重置本卷</button>
+  <button id="btnSubmit" class="primary">交卷判分</button>
+</div>
+
+<div class="result" id="result"></div>
+<div class="paper" id="paper"></div>
+</div>
+
+<script>
+/* =================== 试卷数据 =================== */
+const PAPERS = [
+{name:'第一套',questions:[
+{t:'单',s:'下列关于机器学习定义的表述，最接近汤姆·米切尔经典定义的是：',o:['程序在任务T上的性能，随经验E增加而提高','程序不需要任何数据就能自动提升性能','程序必须靠人工逐条写入规则才能改进','程序的性能与经验E完全无关'],a:0,e:'米切尔定义的核心就是「任务T＋性能指标P＋经验E」，性能随经验提升。其余三项都把「学习」说反了。',src:'教材习题1第1题'},
+{t:'单',s:'下列任务中，属于无监督学习的是：',o:['根据房价数据预测新房价格','判断邮件是否为垃圾邮件','把客户按购买行为自动分成几群','根据症状判断疾病类型'],a:2,e:'无监督学习拿到的数据没有标签，算法自己找结构。「分群」就是典型无监督；预测价格、判垃圾邮件、判疾病都有已知答案，是监督学习。',src:'教材习题1第2题'},
+{t:'单',s:'划分训练集、验证集、测试集的主要目的是：',o:['让数据量变得更多','评估模型在没见过的数据上的泛化能力','让模型训练得更快','方便给数据排序'],a:1,e:'测试集模拟「考试没见过的题」，用来检验模型是否真学会了规律而不是死记硬背。验证集用于调超参数，训练集用于拟合。',src:'教材习题1第4题'},
+{t:'单',s:'关于KNN中K值的选择，说法正确的是：',o:['K越大越好，越大越精确','K越小越好，越小越精确','K过小容易受噪声影响，K过大容易欠拟合','K值与分类结果无关'],a:2,e:'K=1时一个异常点就能翻盘；K大到接近样本总数时，所有样本都被判成多数类。所以要选合适的K，通常用交叉验证挑。',src:'教材习题2第2题＋超星题库'},
+{t:'单',s:'在城市道路中，从一个十字路口开车到另一个十字路口的实际路程，对应的距离度量是：',o:['欧氏距离','切比雪夫距离','余弦相似度','曼哈顿距离'],a:3,e:'曼哈顿距离只允许横平竖直走，正好对应棋盘式街区；欧氏距离是直线穿墙，不符合现实道路。',src:'超星题库'},
+{t:'单',s:'关于KNN算法，下列说法错误的是：',o:['没有显式的训练过程，属于懒惰学习','分类时通常采用多数表决','预测阶段需要计算与训练样本的距离','训练后会学出一个明确的决策模型'],a:3,e:'KNN训练时只把数据存起来，不会归纳出像决策树那样的显式模型，所以D错。代价是预测阶段每个新样本都要和全部训练样本算距离，效率偏低。',src:'超星题库改编'},
+{t:'单',s:'ID3决策树选择划分属性时使用的指标是：',o:['信息增益','信息增益率','基尼指数','均方误差'],a:0,e:'三棵树的三个指标要背牢：ID3用信息增益，C4.5用信息增益率，CART分类树用基尼指数。',src:'超星题库＋教材习题3第2题'},
+{t:'单',s:'C4.5算法相对于ID3的主要改进是：',o:['改用基尼指数','使用信息增益率，缓解对取值多属性的偏好','只能处理离散特征','取消了剪枝'],a:1,e:'ID3偏爱「编号」这种取值特别多的属性，信息增益率就是给这种偏好降权；C4.5还能处理连续值和缺失值。',src:'超星题库'},
+{t:'单',s:'关于决策树剪枝，下列说法正确的是：',o:['预剪枝是在树建好之后再剪','后剪枝是在生成过程中提前停止','预剪枝在生成过程中提前停止，后剪枝建完树后再剪','剪枝会让训练集误差一定变小'],a:2,e:'预剪枝=长之前设限（如限制深度），后剪枝=长完之后修枝。剪枝的目的恰恰是牺牲一点训练误差，换测试集上的泛化能力。',src:'教材习题3第4题'},
+{t:'单',s:'如果线性回归的拟合直线通过原点(0,0)，那么回归方程的截距项为：',o:['0','1','-1','无法判定'],a:0,e:'截距就是x=0时的y值。直线过原点意味着x=0时y=0，所以截距为0。',src:'教材习题4第5题'},
+{t:'单',s:'逻辑回归模型通常使用的损失函数是：',o:['均方误差MSE','平均绝对误差MAE','交叉熵损失','残差平方和'],a:2,e:'逻辑回归输出的是概率，衡量概率分布差异用交叉熵；MSE是线性回归的常用损失。',src:'超星题库＋教材习题4'},
+{t:'单',s:'关于SVM的软间隔，下列说法正确的是：',o:['要求所有样本必须分类完全正确','允许少量样本违反约束，以换取更大的间隔','等价于去掉正则化','只能用于回归任务'],a:1,e:'硬间隔不允许任何错误，现实中一个异常点就能把分界面带偏；软间隔引入松弛变量，容忍少量错误换来更稳的分界线。',src:'超星题库'},
+{t:'单',s:'朴素贝叶斯分类器的核心假设是：',o:['所有样本服从正态分布','各特征在给定类别下相互条件独立','特征之间必须高度相关','样本量必须大于特征数'],a:1,e:'「朴素」就朴素在这个天真假设：知道类别后，各个特征互不影响。它不成立时效果会下降，但特征少、相关性弱时依然好用。',src:'教材习题6＋超星题库'},
+{t:'单',s:'关于K-means聚类，下列说法错误的是：',o:['需要事先指定簇的数量K','对初始簇中心的选择比较敏感','通过迭代更新簇中心来优化结果','属于有监督学习，需要标签'],a:3,e:'K-means是典型的无监督算法，全程不看标签。它对初始值敏感，所以常用K-means++初始化、多跑几次取最好结果。',src:'教材习题7第11题'},
+{t:'单',s:'PCA寻找主成分的方向，是数据投影后：',o:['方差最大的方向','方差最小的方向','样本最密集的方向','标签区分度最大的方向'],a:0,e:'方差越大，说明这个方向上保留的信息越多。PCA就是把数据往「最散开」的方向投影，依次找第二、第三主成分，且彼此正交。',src:'教材习题8'},
+
+{t:'多',s:'机器学习的核心要素通常包括：',o:['数据','操作人员','算法','算力'],a:[0,2,3],e:'数据、算法、算力是三件套。人是使用工具的角色，不算机器学习系统本身的核心要素。',src:'超星题库'},
+{t:'多',s:'下列属于KNN算法缺点的有：',o:['计算复杂度和空间复杂度高','可解释性差，给不出决策规则','对训练数据依赖大，样本不平衡时效果差','完全无法处理分类任务'],a:[0,1,2],e:'KNN能分类也能回归，所以D错。前三项是它的经典短板：预测时要和所有样本算距离、说不清为什么、样本不平衡时偏向多数类。',src:'超星题库'},
+{t:'多',s:'下列算法中，属于决策树代表算法的有：',o:['ID3','C4.5','CART','CNN'],a:[0,1,2],e:'CNN是卷积神经网络，属于深度学习，不是决策树。ID3、C4.5、CART分别对应信息增益、信息增益率、基尼指数。',src:'超星题库＋教材习题3'},
+{t:'多',s:'下列方法中，可以用来缓解过拟合的有：',o:['增加训练数据量','使用L1或L2正则化','进行特征选择、降低模型复杂度','继续增加模型层数直到训练误差为0'],a:[0,1,2],e:'过拟合=学得太死，解法是「加数据、减复杂度、加约束」。D反着来，只会让过拟合更严重。',src:'超星题库＋教材习题4'},
+{t:'多',s:'SVM常用的核函数包括：',o:['线性核','多项式核','高斯核（RBF）','哈希核'],a:[0,1,2],e:'常用三核：线性、多项式、高斯（RBF）。没有「哈希核」这种常规说法。高斯核最灵活，但计算量大、易过拟合。',src:'超星题库'},
+{t:'多',s:'下列算法中，属于无监督学习的有：',o:['K-means聚类','层次聚类','主成分分析PCA','线性回归'],a:[0,1,2],e:'无监督=没有标签。聚类和降维都不需要标签；线性回归必须有输入-输出对的标签，属于监督学习。',src:'公开题库＋教材习题7、8'},
+
+{t:'判',s:'KNN没有显式的训练过程，训练阶段只是把数据保存下来。',o:['正确','错误'],a:0,e:'对。KNN是「懒惰学习」，把计算都推迟到预测阶段。',src:'超星题库'},
+{t:'判',s:'KNN只能用于分类任务，不能用于回归任务。',o:['正确','错误'],a:1,e:'错。KNN回归用K个邻居目标值的平均（或加权平均）作为预测值，分类才用多数表决。',src:'超星题库'},
+{t:'判',s:'决策树算法属于无监督学习。',o:['正确','错误'],a:1,e:'错。决策树用带标签的数据归纳规则，属于监督学习。',src:'超星题库'},
+{t:'判',s:'逻辑回归是生成模型，朴素贝叶斯是判别模型。',o:['正确','错误'],a:1,e:'错，说反了。逻辑回归直接学决策边界，是判别模型；朴素贝叶斯先学各类别的概率分布，是生成模型。',src:'超星题库'},
+{t:'判',s:'朴素贝叶斯的基本假设是各特征在给定类别下条件独立。',o:['正确','错误'],a:0,e:'对。这就是「朴素」二字的含义。',src:'教材习题6＋超星题库'},
+{t:'判',s:'L2正则化常用于防止过拟合，L1正则化常用于特征选择。',o:['正确','错误'],a:0,e:'对。L1会把不重要的特征权重压到0（自动筛特征），L2只是整体压小，不产生稀疏解。',src:'超星题库＋教材习题11'},
+{t:'判',s:'K-means聚类对初始簇中心的选择不敏感。',o:['正确','错误'],a:1,e:'错。初始中心选得不好会收敛到局部最优；常用K-means++或多次随机初始化改善。',src:'教材习题7第11题'},
+{t:'判',s:'PCA得到的各主成分之间是相互正交的。',o:['正确','错误'],a:0,e:'对。正交意味着各主成分不重复携带同一份信息，这也是「主成分」不相关的体现。',src:'教材习题8'},
+
+{t:'填',s:'通常所说的机器学习三要素是：数据、算法和____。',a:'算力',e:'数据喂什么、算法怎么学、算力够不够，三者缺一不可。',src:'超星题库'},
+{t:'填',s:'KNN算法的三个基本要素是：距离度量、K值的选择和____。',a:'分类决策规则',e:'分类时常用多数表决，回归时常用平均值。三要素是教材原话。',src:'教材习题2＋超星题库'},
+{t:'填',s:'ID3决策树用____作为选择划分属性的指标。',a:'信息增益',e:'C4.5用信息增益率，CART用基尼指数，三个别混。',src:'教材习题3'},
+{t:'填',s:'奇异值分解把一个矩阵A分解为三个矩阵的乘积，写作 A = ____。',a:['UΣV^T','UΣVT'],e:'U和V是正交矩阵，Σ对角线上的值是奇异值，按从大到小排列。',src:'教材习题9'},
+{t:'填',s:'集成学习中，并行生成基学习器的代表方法是____，串行、关注错分样本的代表方法是Boosting。',a:['Bagging','自举聚合'],e:'Bagging靠有放回采样造出多份训练子集，各树互不依赖，可并行；AdaBoost则一轮轮调样本权重。',src:'教材习题10'},
+{t:'填',s:'把「红/黄/蓝」这类类别文字转成 [1,0,0] 这种二进制向量的编码方式叫____编码。',a:['独热编码','One-Hot','onehot'],e:'独热编码避免把类别硬编成1/2/3而产生虚假的大小顺序。',src:'教材习题11第3题'},
+
+{t:'码',s:'用KNN对鸢尾花数据集分类并计算准确率。补全4处空位（每空2分）。',code:'from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score\n\niris = load_iris()\nX, y = iris.data, iris.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nknn = {__}(n_neighbors=5)\nknn.{__}(X_train, y_train)\ny_pred = knn.{__}(X_test)\nacc = {__}(y_test, y_pred)\nprint(acc)',a:['KNeighborsClassifier','fit','predict','accuracy_score'],e:'建模四步固定套路：创建模型 → fit训练 → predict预测 → accuracy_score打分。KNeighborsClassifier的参数n_neighbors就是K。',src:'教材案例＋公开课编程填空题'},
+{t:'码',s:'用线性回归预测房价。补全4处空位（每空2分）。',code:'import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\nX = np.array([[60],[80],[100],[120],[140]])\ny = np.array([150, 190, 230, 270, 310])\nmodel = {__}()\nmodel.{__}(X, y)\nprice = model.{__}(np.array([[110]]))\nprint(round(model.{__}[0], 3))',a:['LinearRegression','fit','predict','coef_'],e:'coef_是训练后学到的斜率，intercept_是截距；注意这两个属性带下划线，且要fit之后才有。',src:'公开课编程填空题改编'},
+{t:'码',s:'用K-means把样本聚成3类并输出簇中心。补全4处空位（每空2分）。',code:'from sklearn.cluster import KMeans\n\nm = KMeans(n_clusters=3, random_state=0, n_init=10)\nlabels = m.{__}(X)\ncenters = m.{__}\nprint(labels)\nprint(centers)\n# 若要评估聚类结果，可用轮廓系数：\nfrom sklearn.metrics import {__}\nscore = {__}(X, labels)',a:['fit_predict','cluster_centers_','silhouette_score','silhouette_score'],e:'fit_predict=训练并返回每个样本的簇编号；cluster_centers_是各簇中心坐标。聚类没有标签，评估常用轮廓系数（越大越好）。',src:'教材习题7＋公开课编程填空题'},
+{t:'码',s:'用决策树做分类并评估结果。补全4处空位（每空2分）。',code:'from sklearn.tree import {__}\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nclf = DecisionTreeClassifier(max_depth=3, random_state=42)\nclf.{__}(X_train, y_train)\ny_pred = clf.{__}(X_test)\nprint({__}(y_test, y_pred))',a:['DecisionTreeClassifier','fit','predict','accuracy_score'],e:'max_depth是限制树深的预剪枝手段，防止过拟合。导入类名与创建模型的类名一致，这是常考的空。',src:'教材习题3＋GitHub课堂代码'}
+]},
+{name:'第二套',questions:[
+{t:'单',s:'如果监督学习任务的输出是连续数值（如房价、温度），这个任务叫做：',o:['分类任务','回归任务','聚类任务','降维任务'],a:1,e:'输出连续→回归；输出离散类别→分类。这是最基础也最容易送分的一题。',src:'教材习题1第3题'},
+{t:'单',s:'下列场景中，最适合用聚类算法解决的是：',o:['预测明天的气温','判断一张图片是不是猫','把超市顾客按消费习惯分成若干群体','根据身高体重判断性别'],a:2,e:'聚类事先不知道有几类、每类叫什么，让算法自己按相似度抱团。分群顾客正合适。',src:'教材习题1第5题＋习题7'},
+{t:'单',s:'KNN用于回归任务时，预测值通常取：',o:['K个最近邻类别中出现次数最多的类别','K个最近邻目标值的平均或加权平均','所有训练样本的最大值','随便一个邻居的值'],a:1,e:'分类用「投票」，回归用「平均」。距离更近的邻居可以给更大权重，这就是加权KNN。',src:'教材习题2第1题'},
+{t:'单',s:'关于余弦相似度，下列说法正确的是：',o:['取值范围是[0,1]','结果随向量长度成比例变化','值越接近1，两个向量方向越一致','值为-1表示两个向量完全不相关'],a:2,e:'余弦只看夹角不看长度，范围[-1,1]。-1是方向完全相反，0才是无关（正交）。',src:'超星题库'},
+{t:'单',s:'用KD树做KNN搜索时，正确的做法是：',o:['查询从根节点开始，按各维切分值决定走左子树还是右子树','回溯是为了找距离更远的点','回溯判断从上往下进行','所有节点都要无条件遍历'],a:0,e:'KD树把空间逐层切分，查询时先沿路径找到叶子，再回溯检查另一侧是否可能有更近的点。回溯是自下而上的剪枝。',src:'超星题库'},
+{t:'单',s:'构建好决策树后，对一个新样本进行预测的正确方式是：',o:['重新训练整棵树','从根节点开始，按特征值一路走到叶结点','计算它与所有样本的距离','把所有特征求平均'],a:1,e:'决策树预测就是「玩二十个问题」：从根开始逐层判断，走到叶子就得到类别或数值。',src:'教材习题3第5题'},
+{t:'单',s:'关于CART算法，下列说法错误的是：',o:['既能处理分类也能处理回归','分类树用基尼指数选择划分属性','生成的是二叉树','用信息增益率选择划分属性'],a:3,e:'信息增益率是C4.5的招牌，CART分类树用基尼指数，回归树用平方误差最小。',src:'超星题库＋教材习题3'},
+{t:'单',s:'多元线性回归中，如果特征之间存在高度相关性，会出现的问题是：',o:['模型一定过拟合','回归系数变得不稳定、难以解释','训练速度一定变慢','残差一定为0'],a:1,e:'这叫多重共线性：两个特征提供的信息重复，系数会忽大忽小甚至反号。可以用正则化或删掉冗余特征处理。',src:'教材习题4第2题'},
+{t:'单',s:'简单线性回归中，相关系数 r = -0.8 表示：',o:['强烈的正线性相关','强烈的负线性相关','完全没有线性关系','变量之间存在因果关系'],a:1,e:'r在[-1,1]之间，符号看方向、绝对值看强度。-0.8是较强的负相关；相关不等于因果。',src:'教材习题4第7题'},
+{t:'单',s:'下列关于Sigmoid函数的说法，错误的是：',o:['把任意实数压缩到(0,1)区间','常用作逻辑回归的激活函数','在深层网络中容易出现梯度消失','输出值可以大于1'],a:3,e:'Sigmoid输出永远在0到1之间，可当概率看。它在两端梯度接近0，深层网络容易梯度消失。',src:'超星题库＋教材习题4'},
+{t:'单',s:'一个正例(2,3)、一个负例(0,-1)，下列最可能是SVM分类超平面的是：',o:['2x+y-4=0','2y+x-5=0','x+2y-3=0','无法计算'],a:2,e:'把两点代入x+2y-3：正例得5-3=2>0，负例得-1-3=-4<0，正好分在两侧；检验其他选项至少有一点判错侧。',src:'超星题库'},
+{t:'单',s:'在没有看到任何数据之前，对某个假设Y的概率估计称为：',o:['先验概率','后验概率','联合概率','条件概率'],a:0,e:'先验=看到数据前的经验判断；后验=用贝叶斯公式结合新证据后更新的概率。',src:'超星题库＋教材习题6'},
+{t:'单',s:'层次聚类算法构建聚类层次的方式是：',o:['先随机定K个中心，再迭代更新','逐步合并或逐步拆分样本，形成树状结构','只对二维数据有效','必须提前给出所有类别标签'],a:1,e:'层次聚类不需要预设K，用树状图（谱系图）展示合并过程，想分几类就在哪一层切一刀。',src:'教材习题7第5题'},
+{t:'单',s:'PCA中「方差解释率」指的是：',o:['每个主成分解释的方差占总方差的比例','模型的准确率','特征之间的相关系数','样本被正确聚类的比例'],a:0,e:'前几个主成分累计解释率到85%~95%，通常就认为保留的信息够用了。',src:'教材习题8'},
+{t:'单',s:'在神经网络训练中，一个Epoch指的是：',o:['一个样本向前传播一次','整个训练集完整走一遍前向和反向传播','一个 batch 的训练','网络层数加一'],a:1,e:'Epoch=完整过一遍训练集；Batch=一次梯度更新用的那一小批样本；Iteration=跑完一个batch的次数。',src:'教材习题12第10题'},
+
+{t:'多',s:'下列Python数据类型中，属于可变数据类型的有：',o:['字典','元组','列表','字符串'],a:[0,2],e:'列表和字典可以原地改内容；元组、字符串不可变。这是Python基础题，考试常客。',src:'超星题库'},
+{t:'多',s:'影响KNN算法效果的主要因素有：',o:['距离度量方式','K值的选择','分类决策规则','训练样本的存储格式'],a:[0,1,2],e:'KNN三要素就是这三项；样本存成什么文件格式不影响算法本身。',src:'超星题库＋教材习题2'},
+{t:'多',s:'多分类问题中，经典的拆分策略包括：',o:['一对一（OvO）','一对其余（OvR）','多对多（MvM）','一对零'],a:[0,1,2],e:'OvO两两配对训练，OvR一个类别对其他所有，MvM把若干类作正例若干类作反例。没有「一对零」。',src:'超星题库＋教材习题4'},
+{t:'多',s:'常见的集成学习框架/方法有：',o:['Bagging','Boosting','Stacking','K-means'],a:[0,1,2],e:'Bagging并行、Boosting串行、Stacking用元学习器组合，K-means是聚类算法，跟集成无关。',src:'教材习题10'},
+{t:'多',s:'特征工程的核心步骤通常包括：',o:['特征采集','特征清洗（缺失值、异常值）','特征转换（缩放、编码）','特征选择'],a:[0,1,2,3],e:'四步全选。特征工程做不好，换再高级的模型也救不回来。',src:'公开题库＋教材习题11'},
+{t:'多',s:'现实数据中处理缺失值的常见方法有：',o:['直接忽略含缺失值的记录','删除缺失严重的样本或字段','用均值/中位数填充','用固定值（如最大值）填充'],a:[0,1,2,3],e:'四种都是常见做法，选哪种看缺失比例和业务含义。注意别用测试集的信息去填充训练集。',src:'超星题库＋教材习题11第5题'},
+
+{t:'判',s:'KNN算法既可以用于分类，也可以用于回归。',o:['正确','错误'],a:0,e:'对。分类投票、回归取均值。',src:'超星题库'},
+{t:'判',s:'两个向量的余弦相似度越接近1，说明两者越相似。',o:['正确','错误'],a:0,e:'对。1表示方向完全一致，0是正交无关，-1是方向相反。',src:'超星题库'},
+{t:'判',s:'ID3算法采用基尼系数作为划分属性的标准。',o:['正确','错误'],a:1,e:'错。ID3用信息增益，基尼系数是CART用的。',src:'超星题库'},
+{t:'判',s:'使用最小二乘法且模型含截距项时，线性回归的残差均值总为零。',o:['正确','错误'],a:0,e:'对。这是最小二乘解的数学性质；注意前提是有截距项。',src:'超星题库'},
+{t:'判',s:'SVM的硬间隔有利于消除模型的过拟合。',o:['正确','错误'],a:1,e:'错。硬间隔要求一个错都不允许，反而容易被异常点带偏、导致过拟合；软间隔才更稳。',src:'超星题库'},
+{t:'判',s:'朴素贝叶斯模型对缺失数据比较敏感。',o:['正确','错误'],a:1,e:'错。朴素贝叶斯对缺失数据相对不敏感，常用于文本分类。',src:'超星题库＋教材习题6'},
+{t:'判',s:'PCA适合直接处理非线性结构的数据。',o:['正确','错误'],a:1,e:'错。PCA是线性降维，假设数据主要沿线性方向分布；非线性数据要用核PCA、t-SNE、LLE等。',src:'教材习题8'},
+{t:'判',s:'梯度提升树可用于房价预测、股票价格预测等回归问题。',o:['正确','错误'],a:0,e:'对。梯度提升树逐轮拟合残差，回归场景表现很好。',src:'教材习题10'},
+
+{t:'填',s:'KNN分类时常用的决策规则是____，回归时常用平均值。',a:['多数表决','投票法','投票'],e:'K个邻居谁多听谁的；平票时可按距离加权。',src:'教材习题2'},
+{t:'填',s:'CART分类树采用____指数来度量划分点的好坏。',a:['基尼','Gini','gini'],e:'基尼指数越小，样本的纯度越高。',src:'教材习题3＋超星题库'},
+{t:'填',s:'线性回归参数估计最常用的方法是____法；逻辑回归则用极大似然估计。',a:['最小二乘','最小二乘法','OLS'],e:'最小二乘=让预测值与真实值的误差平方和最小。',src:'超星题库＋教材习题4'},
+{t:'填',s:'贝叶斯公式可写为 P(Y|X) = ____。',a:['P(X|Y)P(Y)/P(X)','P(X|Y)*P(Y)/P(X)'],e:'后验 = 似然 × 先验 / 证据。分母对同一批样本是常数，比较类别时常常可以省略。',src:'教材习题6'},
+{t:'填',s:'SVD分解 A=UΣV^T 中，Σ对角线上的元素称为____。',a:['奇异值','singular value'],e:'奇异值从大到小排列，保留前几个就能近似还原原矩阵，这就是截断SVD用于压缩的原理。',src:'教材习题9'},
+{t:'填',s:'一个完整的人工神经网络通常包括输入层、____层和输出层。',a:['隐藏','隐','hidden'],e:'隐藏层负责逐层变换特征；层数多、神经元多就是「深度」网络。',src:'超星题库＋教材习题12'},
+
+{t:'码',s:'用逻辑回归对鸢尾花分类并计算准确率。补全4处空位（每空2分）。',code:'from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nlog = {__}(max_iter=1000)\nlog.{__}(X_train, y_train)\ny_pred = log.{__}(X_test)\nacc = {__}(y_test, y_pred)\nprint(acc)',a:['LogisticRegression','fit','predict','accuracy_score'],e:'逻辑回归虽然名字带「回归」，但做的是分类。max_iter加大是为了让优化充分收敛；predict输出类别，predict_proba输出概率。',src:'公开编程填空题库＋教材习题4'},
+{t:'码',s:'用支持向量机做分类。补全4处空位（每空2分）。',code:'from sklearn.svm import {__}\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nsvm = SVC(kernel=\'rbf\', C=1.0)\nsvm.{__}(X_train, y_train)\ny_pred = svm.{__}(X_test)\nprint({__}(y_test, y_pred))',a:['SVC','fit','predict','accuracy_score'],e:'SVC做分类，SVR做回归。kernel=\'rbf\'是高斯核，C是软间隔的惩罚参数：C越大越不允许出错。',src:'教材习题5＋超星题库'},
+{t:'码',s:'用PCA把数据降到2维并查看各主成分的解释能力。补全4处空位（每空2分）。',code:'from sklearn.decomposition import {__}\nfrom sklearn.datasets import load_iris\n\npca = PCA(n_components=2)\nX_pca = pca.{__}(X)\nratio = pca.{__}\nvecs = pca.{__}\nprint(X_pca.shape, ratio)',a:['PCA','fit_transform','explained_variance_ratio_','components_'],e:'fit_transform=先拟合再转换；explained_variance_ratio_是每个主成分的解释率；components_是主成分方向（特征向量）。',src:'教材习题8＋课堂代码'},
+{t:'码',s:'对特征做标准化后再训练模型。补全4处空位（每空2分）。',code:'from sklearn.preprocessing import {__}\nimport numpy as np\n\nX = np.array([[80,2],[100,3],[120,3],[150,4],[180,5]])\nscaler = StandardScaler()\nX_scaled = scaler.{__}(X)\n# 新数据进来时只做转换，不要重新拟合：\nX_new = np.array([[110,3]])\nX_new_scaled = scaler.{__}(X_new)\nprint(X_scaled.{__}(axis=0), X_new_scaled)',a:['StandardScaler','fit_transform','transform','mean'],e:'训练集用fit_transform（学均值和标准差并转换），新数据只能用transform（套用之前学到的参数）。标准化后每列均值为0、标准差为1，这也是最后一空填mean的原因。忘记这条是考试高频坑。',src:'教材习题11第2题＋公开题库'}
+]},
+{name:'第三套',questions:[
+{t:'单',s:'机器学习的完整实现过程，通常不包括下列哪个环节？',o:['数据分析与处理','算法选择','训练模型与调整模型','给模型起一个响亮的名字'],a:3,e:'数据、算法、训练、调参，加上评估部署，构成一个完整流程。起名字不在流程里。',src:'超星题库'},
+{t:'单',s:'「身高1.85、体重100kg的男人穿什么尺码T恤」属于：',o:['二分类问题','多分类问题','回归问题','聚类问题'],a:1,e:'尺码是S/M/L/XL这类离散标签，且不止两个，属于多分类。若预测「具体胸围多少厘米」才是回归。',src:'超星题库'},
+{t:'单',s:'KNN算法是否需要特征缩放？',o:['不需要，因为KNN不看距离','需要，因为距离计算对特征尺度敏感','只在高维数据中需要','只对分类任务需要'],a:1,e:'KNN靠距离做判断，某个特征数值范围特别大就会主导距离。所以要先标准化或归一化，分类回归都一样。',src:'教材习题2第4题'},
+{t:'单',s:'在二维平面上计算两点之间的直线距离，使用的距离度量是：',o:['曼哈顿距离','切比雪夫距离','欧氏距离','汉明距离'],a:2,e:'欧氏距离就是勾股定理算直线距离；曼哈顿距离是横纵坐标差绝对值之和。',src:'超星题库'},
+{t:'单',s:'决策树处理连续特征时，通常采用的方法是：',o:['直接丢弃连续特征','把每个取值当作一个离散分支','选取候选阈值把特征切成两段','强制转成整数'],a:2,e:'C4.5/CART会在排序后的取值之间找最佳切分点，把连续特征变成「大于/小于等于阈值」的判断。',src:'教材习题3第9题'},
+{t:'单',s:'决策树出现过拟合时，下列做法不适用的是：',o:['限制树的最大深度','设置叶结点最少样本数','进行剪枝','把树 depth 调到无限大直到训练误差为0'],a:3,e:'让树无限生长恰恰是过拟合的根源。前三项都是常见的正则化手段。',src:'教材习题3第7题'},
+{t:'单',s:'下列哪一项不是逻辑回归的优点？',o:['模型形式简单、可解释性好','资源占用少','容易处理复杂的非线性数据','输出可作为概率解释'],a:2,e:'逻辑回归本质仍是线性模型，面对复杂非线性关系无能为力，除非人工造特征或做组合。',src:'超星题库＋教材习题4'},
+{t:'单',s:'梯度下降算法在更新参数时，核心计算是：',o:['求导数（梯度）','求平均值','求和','求对数'],a:0,e:'梯度指向损失函数上升最快的方向，参数要往反方向走。学习率控制步长。',src:'超星题库＋教材习题4'},
+{t:'单',s:'如果一个样本空间线性可分，那么能把它分开的平面有：',o:['只有1个','2个','0个','无数个'],a:3,e:'能分开的平面有无穷多，SVM加了一个额外标准：间隔最大。这就把「无数」收敛到唯一的最优解。',src:'超星题库'},
+{t:'单',s:'贝叶斯网络用什么结构来刻画变量之间的依赖关系？',o:['有向无环图','无向环图','二叉树','链表'],a:0,e:'贝叶斯网络=有向无环图＋条件概率表。节点是随机变量，边表示依赖方向。',src:'教材习题6＋公开课真题'},
+{t:'单',s:'DBSCAN算法中的样本不包括下列哪一类？',o:['核心对象','边界对象','噪声对象','质心对象'],a:3,e:'DBSCAN把样本分为核心点、边界点、噪声点三类。「质心」是K-means的概念。',src:'教材习题7第6题'},
+{t:'单',s:'关于t-SNE，下列说法正确的是：',o:['属于线性降维方法','适合可视化高维数据的局部结构','必须提前指定主成分数量','不能用于二维展示'],a:1,e:'t-SNE是非线性降维，擅长把高维数据的局部相近关系投影到2D/3D做可视化；但它不保留全局距离，且大规模数据较慢。',src:'教材习题8'},
+{t:'单',s:'下列场景中，最不适合直接用SVD的是：',o:['图像压缩','推荐系统中的评分矩阵分解','文本主题分析','给无标签样本打类别标签'],a:3,e:'SVD是矩阵分解/降维工具，本身不做分类标注。前三项都是它的典型应用（隐语义模型、LSA等）。',src:'教材习题9'},
+{t:'单',s:'AdaBoost调整训练过程的核心方式是：',o:['每一轮都随机重抽同样大小的训练集','提高上一轮被分错样本的权重','把所有基学习器投票权设为相同','只对特征做随机扰动'],a:1,e:'AdaBoost串行训练，每轮把错分样本的权重调高，逼后面的弱学习器重点攻克难题；最后加权投票。',src:'教材习题10'},
+{t:'单',s:'关于卷积神经网络（CNN），下列说法错误的是：',o:['擅长处理图像等网格结构数据','用卷积层提取局部特征','池化层可以减小特征图尺寸','只能处理一维序列，不能处理图像'],a:3,e:'CNN的主战场就是图像；一维卷积也能做序列，但「不能处理图像」明显错误。',src:'教材习题12'},
+
+{t:'多',s:'下列属于深度学习框架的有：',o:['Keras','TensorFlow','PaddlePaddle','PyTorch'],a:[0,1,2,3],e:'四个全选。教材用的是TensorFlow，另外几个也要眼熟。',src:'超星题库'},
+{t:'多',s:'机器学习的实现过程包括数据收集以及：',o:['数据分析处理','算法选择','训练模型','模型调整'],a:[0,1,2,3],e:'全选。完整流程：收集→处理→选算法→训练→调参→评估。',src:'超星题库'},
+{t:'多',s:'关于决策树的特点，下列说法正确的有：',o:['推理过程容易理解、计算相对简单','容易过拟合','可能忽略对结果没有贡献的属性','能自动考虑属性之间的强相关性'],a:[0,1,2],e:'决策树一条路径就是一个规则，可解释性强；但贪心分裂容易过拟合，也不会显式建模属性间的相关性。',src:'超星题库＋教材习题3'},
+{t:'多',s:'下列指标中，可用于评估分类算法性能的有：',o:['F1 Score','精确率','AUC','残差平方和'],a:[0,1,2],e:'F1、精确率、AUC都是分类指标；残差平方和是回归的评估量。',src:'超星题库'},
+{t:'多',s:'PCA的典型步骤包括：',o:['数据零均值化','计算协方差矩阵','特征值分解（或SVD）','选择主成分并投影到低维空间'],a:[0,1,2,3],e:'四步全选。先中心化，再找方差最大的正交方向，最后选前几个方向投影。',src:'公开题库＋教材习题8'},
+{t:'多',s:'常用的聚类性能评估指标有：',o:['轮廓系数','互信息','兰德指数','准确率（Accuracy）'],a:[0,1,2],e:'聚类没有真值标签，不能直接算准确率；轮廓系数看簇内紧、簇间远，互信息和兰德指数用于有外部参考标签时对比。',src:'教材习题7第10题'},
+
+{t:'判',s:'KNN算法的训练时间普遍偏长。',o:['正确','错误'],a:1,e:'错。KNN训练几乎不耗时（只存数据），耗时的是预测。这是「懒惰学习」的典型特征。',src:'超星题库'},
+{t:'判',s:'决策树算法本质上是贪心算法。',o:['正确','错误'],a:0,e:'对。每个节点只看当前怎么分最好，不回头全局优化。',src:'超星题库'},
+{t:'判',s:'随机梯度下降每次迭代只使用一个样本。',o:['正确','错误'],a:0,e:'对。SGD用一个样本更新一次，速度快但方向抖动；小批量梯度下降折中，是工业界常用方案。',src:'超星题库'},
+{t:'判',s:'过拟合可以通过减小正则化系数来缓解。',o:['正确','错误'],a:1,e:'错。正则化系数越大约束越强，才越能压制过拟合；减小系数反而放松约束。',src:'超星题库'},
+{t:'判',s:'支持向量机是一种生成模型。',o:['正确','错误'],a:1,e:'错。SVM直接学分类边界，是判别模型。生成模型的代表是朴素贝叶斯、隐马尔可夫、高斯混合。',src:'超星题库'},
+{t:'判',s:'判别模型所学的内容是决策边界。',o:['正确','错误'],a:0,e:'对。生成模型学「数据怎么产生的」，判别模型学「边界在哪」。',src:'超星题库'},
+{t:'判',s:'DBSCAN能够把密度过低的点识别为噪声点。',o:['正确','错误'],a:0,e:'对。这是DBSCAN相对K-means的一大优势：不用预设K，还能标出离群点。',src:'教材习题7第6题'},
+{t:'判',s:'神经网络训练时，Epoch越多越好，不会造成过拟合。',o:['正确','错误'],a:1,e:'错。训练太久会把噪声也记住；常用早停（Early Stopping）在验证集误差开始上升时停下。',src:'教材习题12第10题'},
+
+{t:'填',s:'模型训练时用来调超参数、不参与最终测试的数据集叫____集。',a:['验证','validation'],e:'训练=学参数，验证=调超参，测试=最终评估。测试集只能用一次。',src:'教材习题1第4题'},
+{t:'填',s:'给距离更近的邻居更大话语权的KNN变体称为____KNN。',a:['加权','weight'],e:'常见权重取距离的倒数，避免远邻居干扰判断。',src:'教材习题2第10题'},
+{t:'填',s:'决策树的剪枝方法分为预剪枝和____剪枝。',a:['后','后剪枝'],e:'预剪枝边建边停，后剪枝建完再剪；后者通常泛化更好但更费时间。',src:'教材习题3第4题'},
+{t:'填',s:'高斯核函数又称为____核（写缩写即可）。',a:['RBF','径向基'],e:'RBF核能把样本映射到无穷维特征空间，是SVM最常用的核。',src:'超星题库＋教材习题5'},
+{t:'填',s:'DBSCAN根据密度把样本分为核心对象、边界对象和____。',a:['噪声','噪声点','离群点'],e:'噪声点不属于任何簇，这就是它能做异常检测的原因。',src:'教材习题7第6题'},
+{t:'填',s:'卷积神经网络中常用的两种池化操作是最大池化和____池化。',a:['平均','均值','average'],e:'池化用来降尺寸、减计算量，同时保留主要特征。',src:'教材习题12第8题'},
+
+{t:'码',s:'用随机森林完成分类并评估。补全4处空位（每空2分）。',code:'from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import {__}\nfrom sklearn.metrics import accuracy_score\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\nrf.{__}(X_train, y_train)\ny_pred = rf.{__}(X_test)\nprint({__}(y_test, y_pred))',a:['RandomForestClassifier','fit','predict','accuracy_score'],e:'随机森林=Bagging＋决策树＋特征随机选择。n_estimators是树的数量；分类用RandomForestClassifier，回归用RandomForestRegressor。',src:'教材习题10＋公开代码题'},
+{t:'码',s:'用朴素贝叶斯完成文本/特征分类。补全4处空位（每空2分）。',code:'from sklearn.naive_bayes import {__}\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = GaussianNB()\nmodel.{__}(X_train, y_train)\ny_pred = model.{__}(X_test)\nprint(\'准确率:\', model.{__}(X_test, y_test))',a:['GaussianNB','fit','predict','score'],e:'GaussianNB适用于连续特征且近似正态分布；文本分类常用MultinomialNB。score(X,y)直接给出准确率，等价于accuracy_score。',src:'教材习题6＋课堂代码'},
+{t:'码',s:'用DBSCAN做基于密度的聚类。补全4处空位（每空2分）。',code:'from sklearn.cluster import {__}\nfrom sklearn.preprocessing import StandardScaler\n\nX_scaled = StandardScaler().fit_transform(X)\ndb = DBSCAN(eps=0.5, min_samples=5)\nlabels = db.{__}(X_scaled)\n# 噪声点的标签是：\nnoise = {__}(labels == -1)\n# 簇的数量（不含噪声）：\nn_clusters = {__}(set(labels)) - 1',a:['DBSCAN','fit_predict','sum','len'],e:'DBSCAN的核心是eps（邻域半径）和min_samples（邻域最少点数）；标签-1代表噪声。它不需要预设簇数，也不要求标准化——但尺度差异大时标准化仍有好处。',src:'教材习题7＋课堂代码'},
+{t:'码',s:'用Keras搭一个最简单的全连接网络做多分类。补全4处空位（每空2分）。',code:'from tensorflow.keras.models import {__}\nfrom tensorflow.keras.layers import Dense\n\nmodel = Sequential()\nmodel.add(Dense(64, activation=\'relu\', input_shape=(4,)))\nmodel.add(Dense(3, activation=\'softmax\'))\nmodel.{__}(optimizer=\'adam\', loss=\'sparse_categorical_crossentropy\', metrics=[\'accuracy\'])\nmodel.{__}(X_train, y_train, epochs=10, batch_size=16)\nloss, acc = model.{__}(X_test, y_test)\nprint(acc)',a:['Sequential','compile','fit','evaluate'],e:'建模四步：搭结构（Sequential＋Dense）→ compile配置优化器和损失 → fit训练 → evaluate评估。多分类输出层用softmax，损失用交叉熵。',src:'教材习题12＋TensorFlow课堂案例'}
+]},
+{name:'第四套',questions:[
+{t:'单',s:'在机器学习的三要素中，作为模型学习「经验来源」的是：',o:['模型','算法','数据','算力'],a:2,e:'数据是经验，算法是怎么学，模型是学出来的结果。三者容易混，记住「经验来自数据」。',src:'公开课练习题'},
+{t:'单',s:'在回归任务中，因变量的特征是：',o:['连续的数值','离散的类别标签','只能是文本','只能取两个值'],a:0,e:'回归预测连续数值，分类预测离散标签。',src:'公开课练习题＋教材习题1第3题'},
+{t:'单',s:'KNN中如果K值取得过大，最可能出现的问题是：',o:['对噪声极其敏感','模型过于平滑，容易欠拟合','计算量降为0','一定会过拟合'],a:1,e:'K太大时预测几乎被多数类绑架，连局部结构都抹平了，属于欠拟合。K太小则容易被噪声带偏。',src:'教材习题2第2题＋公开课练习题'},
+{t:'单',s:'国际象棋棋盘上，国王从一个格子走到另一个格子的最少步数对应的距离是：',o:['欧氏距离','曼哈顿距离','切比雪夫距离','余弦相似度'],a:2,e:'国王可以斜着走，最少步数=横纵差的较大值，这就是切比雪夫距离。',src:'超星题库'},
+{t:'单',s:'ID3算法中「信息增益」的含义是：',o:['划分前后信息熵减少的量','样本数量的增加量','分类准确率的提升值','特征的取值个数'],a:0,e:'熵衡量混乱程度。用某特征划分后熵下降得越多，说明这个特征越有用，下降量就是信息增益。',src:'教材习题3第2题'},
+{t:'单',s:'关于决策树处理样本不平衡，下列说法正确的是：',o:['决策树天然不受样本不平衡影响','可以通过调整类别权重来改善','必须删掉少数类样本','只能改用回归树'],a:1,e:'少数类容易被忽略。常见做法是提高少数类权重、重采样，或改用对不平衡更鲁棒的指标评估。',src:'超星题库＋教材习题3'},
+{t:'单',s:'构建一个只有一个特征的最简单线性回归模型，需要确定几个参数？',o:['1个','2个','3个','4个'],a:1,e:'y=wx+b，要学的是斜率w和截距b两个参数。',src:'超星题库＋教材习题4'},
+{t:'单',s:'关于Ridge（岭回归）和Lasso回归，下列说法正确的是：',o:['两者都会把某些权重压成0','Ridge可做特征选择，Lasso不可以','Lasso可做特征选择，Ridge一般不能','两者都不能防止过拟合'],a:2,e:'L1正则（Lasso）产生稀疏解，能把特征权重压到0，所以能筛特征；L2正则（Ridge）只会整体缩小权重。',src:'超星题库＋教材习题4'},
+{t:'单',s:'线性回归中的「残差」指的是：',o:['预测值与真实值之间的差','样本均值与中位数的差','两个特征之间的相关度','正则化项的大小'],a:0,e:'残差=真实值y − 预测值ŷ。最小二乘法就是让残差平方和最小。',src:'超星题库＋教材习题4'},
+{t:'单',s:'SVM算法时间复杂度较高，因此通常不适合：',o:['小数据集','中等规模数据集','大规模数据集','低维数据'],a:2,e:'常见核SVM训练复杂度在O(n²)量级，样本量一大就很慢；大数据常用线性SVM或近似方法。',src:'超星题库'},
+{t:'单',s:'下列模型中，不属于生成模型的是：',o:['朴素贝叶斯','隐马尔可夫模型','高斯混合模型','支持向量机'],a:3,e:'生成模型学联合概率P(X,Y)，判别模型直接学P(Y|X)或决策边界。SVM、逻辑回归、线性回归都是判别模型。',src:'超星题库＋教材习题6'},
+{t:'单',s:'下列关于朴素贝叶斯优点的说法，错误的是：',o:['算法逻辑简单、分类速度快','对小规模数据表现较好','对缺失数据不太敏感','对输入数据的表达形式不敏感'],a:3,e:'朴素贝叶斯对输入形式其实是有要求的（不同分布假设对应不同版本），所以D不是它的优点。',src:'超星题库＋教材习题6'},
+{t:'单',s:'K-means算法的基本原理是：',o:['先定K个中心，反复「样本归到最近中心→重算中心」直到稳定','按密度把样本连成一片','自顶向下逐层合并样本','用标签训练一个分类器'],a:0,e:'K-means就两步循环：分配、更新。目标是让簇内样本到中心的平方距离之和最小。',src:'教材习题7第4题'},
+{t:'单',s:'PCA是否适用于非线性数据？',o:['完全适用，且效果最好','不适用，它是线性降维，非线性数据需用核方法或流形学习','只适用于文本数据','只适用于有标签的数据'],a:1,e:'PCA只找线性投影方向。非线性结构要用核PCA、t-SNE、LLE等。',src:'教材习题8'},
+{t:'单',s:'反向传播算法在深度学习中的作用是：',o:['把数据从输入层传到输出层','计算损失对各权重的偏导并向前一层传递，用于更新参数','随机初始化网络权重','压缩模型大小'],a:1,e:'前向传播算预测，反向传播算「每个权重该往哪调、调多少」，配合梯度下降更新参数。',src:'教材习题12第3题'},
+
+{t:'多',s:'监督学习和无监督学习的主要区别体现在：',o:['训练数据是否带标签','任务目标是预测已知输出还是发现隐藏结构','分类与回归属于前者，聚类与降维属于后者','前者一定比后者准确率高'],a:[0,1,2],e:'标签有无是根本区别；准确率高低没有必然关系。',src:'教材习题1第2题＋教材习题7'},
+{t:'多',s:'下列关于KNN的说法，正确的有：',o:['属于懒惰学习，没有显式训练过程','默认可用欧氏距离度量','K值和距离度量都会影响结果','分类时用多数表决'],a:[0,1,2,3],e:'四项全对。注意：KNN对异常值敏感、计算成本高，这两个是缺点，别和优点混。',src:'教材习题2＋超星题库'},
+{t:'多',s:'下列做法中，可以减小模型过拟合的有：',o:['增加训练数据','L1/L2正则化','降低模型复杂度','早停（Early Stopping）'],a:[0,1,2,3],e:'四项全选。共同思路：让模型别把训练集的噪声记得太牢。',src:'超星题库＋教材习题12'},
+{t:'多',s:'关于支持向量机，下列说法正确的有：',o:['学习策略是间隔最大化','可以通过核技巧处理非线性问题','分类面取决于支持向量','是一种监督学习方法'],a:[0,1,2,3],e:'四项全选。SVM的「支持向量」就是离分界面最近的那些点，其他点挪一挪不影响分界面。',src:'超星题库＋教材习题5'},
+{t:'多',s:'PCA的典型应用包括：',o:['数据可视化','特征提取','噪声去除','数据压缩'],a:[0,1,2,3],e:'四项全选。PCA丢弃方差小的成分，顺带把噪声和冗余也丢了。',src:'公开题库＋教材习题8'},
+{t:'多',s:'集成学习中，基学习器的多样性可以来自：',o:['样本扰动（不同训练子集）','属性扰动（不同特征子集）','算法参数扰动','完全相同的模型复制多份'],a:[0,1,2],e:'复制同一个模型毫无多样性，集成等于白做。Bagging主要靠样本扰动，随机森林还加了属性扰动。',src:'教材习题10'},
+
+{t:'判',s:'KNN算法的可解释性很好，能给出清晰的决策规则。',o:['正确','错误'],a:1,e:'错。决策树能给出「如果…就…」的规则，KNN只告诉你邻居是谁，解释性弱。',src:'超星题库＋教材习题2'},
+{t:'判',s:'C4.5算法不能处理不完整（含缺失值）的数据。',o:['正确','错误'],a:1,e:'错。处理缺失值正是C4.5相对ID3的改进之一。',src:'超星题库＋教材习题3'},
+{t:'判',s:'逻辑回归的输出值在(0,1)之间，可解释为属于正类的概率。',o:['正确','错误'],a:0,e:'对。这是Sigmoid函数的作用。',src:'教材习题4＋超星题库'},
+{t:'判',s:'线性回归要求输入输出大致呈线性关系，而逻辑回归对此不作要求。',o:['正确','错误'],a:0,e:'对。逻辑回归通过Sigmoid把线性组合映射成概率，拟合的是对数几率，不要求y与x直接线性。',src:'超星题库'},
+{t:'判',s:'核函数越复杂，模型越不容易过拟合。',o:['正确','错误'],a:1,e:'错。核越复杂（如高斯核参数σ过小）越容易把噪声也记住，反而过拟合。',src:'超星题库＋教材习题5'},
+{t:'判',s:'后验概率可以由先验概率乘以似然，再归一化得到。',o:['正确','错误'],a:0,e:'对。这就是贝叶斯公式的直观版本。',src:'教材习题6'},
+{t:'判',s:'高斯混合模型假设数据由多个高斯分布叠加生成。',o:['正确','错误'],a:0,e:'对。GMM用EM算法估计每个高斯分量的均值、方差和混合权重，是典型的生成模型。',src:'教材习题7第8题'},
+{t:'判',s:'SVD只能用于方阵。',o:['正确','错误'],a:1,e:'错。SVD对任意m×n矩阵都成立；特征值分解才要求方阵。',src:'教材习题9'},
+
+{t:'填',s:'监督学习按输出类型可分为分类任务和____任务。',a:['回归','regression'],e:'离散标签→分类，连续数值→回归。',src:'教材习题1第3题'},
+{t:'填',s:'KNN是懒惰学习，其训练阶段的时间开销近似为____。',a:['0','零'],e:'只存数据不建模型，所以训练几乎不花时间。',src:'超星题库'},
+{t:'填',s:'信息增益是通过计算划分前后的____减少量得到的。',a:['熵','信息熵','entropy'],e:'熵越大越混乱；划分后熵下降越多，特征越有用。',src:'教材习题3第2题'},
+{t:'填',s:'软间隔支持向量机通过引入____变量，允许少量样本违反约束。',a:['松弛','slack'],e:'松弛变量配合惩罚参数C，控制「允许犯多少错」的代价。',src:'教材习题5＋超星题库'},
+{t:'填',s:'朴素贝叶斯中「朴素」的含义是假设各特征在给定类别下相互____。',a:['条件独立','独立'],e:'这个假设很强但很好用，大大简化了联合概率计算。',src:'教材习题6'},
+{t:'填',s:'集成学习的两大主流框架是Bagging和____。',a:['Boosting','提升'],e:'Bagging并行降方差，Boosting串行降偏差。',src:'教材习题10'},
+
+{t:'码',s:'划分数据集并用交叉验证评估模型。补全4处空位（每空2分）。',code:'from sklearn.datasets import load_iris\nfrom sklearn.model_selection import {__}, {__}\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LogisticRegression(max_iter=1000)\nscores = cross_val_score(model, X, y, cv=5)\nmodel.fit(X_train, y_train)\nprint(\'五折均分:\', np.{__}(scores))\nprint(\'测试集:\', model.{__}(X_test, y_test))',a:['train_test_split','cross_val_score','mean','score'],e:'cross_val_score自动把数据切成5份轮流做测试集，返回5个分数；np.mean取平均。model.score(X,y)是sklearn通用的准确率接口。注意cross_val_score在model_selection模块，不在metrics。',src:'公开编程填空题＋教材习题1'},
+{t:'码',s:'用网格搜索为KNN挑选最优的K值。补全4处空位（每空2分）。',code:'from sklearn.model_selection import GridSearchCV\nfrom sklearn.neighbors import {__}\nfrom sklearn.datasets import load_iris\n\nX, y = load_iris(return_X_y=True)\nparam_grid = {\'n_neighbors\': [1, 3, 5, 7, 9]}\ngrid = GridSearchCV({__}(), param_grid, cv=5)\ngrid.{__}(X, y)\nprint(\'最优K:\', grid.{__}[\'n_neighbors\'])',a:['KNeighborsClassifier','KNeighborsClassifier','fit','best_params_'],e:'GridSearchCV把每组参数都做交叉验证，best_params_给出最优组合，best_score_给出对应分数。K通常用交叉验证挑。',src:'教材习题2第6题＋课堂代码'},
+{t:'码',s:'把特征缩放到[0,1]区间。补全4处空位（每空2分）。',code:'from sklearn.preprocessing import {__}\nimport numpy as np\n\nX = np.array([[80,2],[100,3],[120,3],[150,4]])\nscaler = MinMaxScaler(feature_range=(0, 1))\nX_s = scaler.{__}(X)\nX_back = scaler.{__}(X_s)\nprint(X_s.min(axis=0), X_s.{__}(axis=0))',a:['MinMaxScaler','fit_transform','inverse_transform','max'],e:'MinMaxScaler把数据线性映射到指定区间；inverse_transform能还原回原尺度。缩放后每列最小值0、最大值1。',src:'教材习题11第2题＋公开题库'},
+{t:'码',s:'用截断SVD降维（常用于文本/推荐）。补全4处空位（每空2分）。',code:'from sklearn.decomposition import {__}\n\nmodel = TruncatedSVD(n_components=2, random_state=42)\nX_low = model.{__}(X)\nratio = model.{__}\nvecs = model.{__}\nprint(X_low.shape, ratio.sum())',a:['TruncatedSVD','fit_transform','explained_variance_ratio_','components_'],e:'TruncatedSVD适合稀疏矩阵（如词频矩阵、用户评分矩阵），不需要像PCA那样先中心化。ratio.sum()是累计解释率。',src:'教材习题9＋课堂代码'}
+]},
+{name:'第五套',questions:[
+{t:'单',s:'机器学习的主要目标可以概括为：',o:['让计算机按人写的规则严格执行','从数据中自动学出规律，并用它对新情况做预测或决策','把所有数据都背下来','只处理数值型数据'],a:1,e:'学规律、做预测，这是机器学习区别于传统编程的关键：规则不是人写的，是从数据里学出来的。',src:'教材习题1第1题'},
+{t:'单',s:'在训练集、验证集、测试集中，最终只在模型定稿后使用一次的是：',o:['训练集','验证集','测试集','三者都可以反复用'],a:2,e:'测试集一旦被反复查看并用来调参，就「泄漏」了，评估结果不再可信。调参用验证集。',src:'教材习题1第4题'},
+{t:'单',s:'KNN算法比较适合处理的数据特点是：',o:['样本量极大且特征维度极高','数据量不大、特征维度适中、局部结构明显','必须有非常清晰的全局规则','所有特征都是文字'],a:1,e:'KNN预测要算全量距离，样本太大太慢；维度太高会遭遇「维度灾难」，距离失去意义。',src:'教材习题2第5题'},
+{t:'单',s:'KNN处理不平衡数据集时最可能出现的问题是：',o:['少数类样本被多数类淹没，预测偏向多数类','一定过拟合','完全无法计算距离','只能用于二分类'],a:0,e:'邻居里多数类占压倒性优势时投票必然偏向它。解法：重采样、加权投票、选合适的K。',src:'教材习题2第9题'},
+{t:'单',s:'下列不属于决策树主要优点的是：',o:['推理过程直观，容易解释成规则','能处理数值和类别特征','对缺失值完全免疫，无需任何处理','计算相对简单'],a:2,e:'「完全免疫」过于绝对。不同算法对缺失值的处理能力不同（C4.5可以处理，ID3不行），需要具体看实现。',src:'教材习题3第1题'},
+{t:'单',s:'C4.5算法选择划分属性用的是：',o:['信息增益','信息增益率','基尼指数','欧氏距离'],a:1,e:'再巩固一遍：ID3→信息增益，C4.5→信息增益率，CART→基尼指数。',src:'超星题库＋教材习题3'},
+{t:'单',s:'关于逻辑回归，下列说法正确的是：',o:['它本质上是一种线性模型','它只能处理二分类，不能做多分类','它输出的是连续房价','它不需要训练参数'],a:0,e:'逻辑回归先算线性组合再套Sigmoid，属于广义线性模型；通过OvR等策略可以做多分类。',src:'教材习题4第2组＋超星题库'},
+{t:'单',s:'多元线性回归出现多重共线性时，可行的处理办法是：',o:['把所有特征都删掉','使用正则化或剔除高度相关的特征','把学习率调大','增加训练轮数'],a:1,e:'共线性来自特征信息重复。L2正则能稳定系数，或者直接做特征选择删掉冗余项。',src:'教材习题4第2题'},
+{t:'单',s:'SVM使用核技巧的根本目的是：',o:['让训练速度变快','把原空间线性不可分的数据映射到高维空间，使其线性可分','减少样本数量','代替特征缩放'],a:1,e:'核技巧的妙处是不用真的算出高维坐标，只算内积就能达到映射效果。',src:'教材习题5＋超星题库'},
+{t:'单',s:'P(X<5, Y<0) 表示X<5和Y<0同时发生的概率，这类概率称为：',o:['先验概率','后验概率','联合概率','边缘概率'],a:2,e:'两个事件同时发生→联合概率；只关心其中一个→边缘概率；看到证据后更新的→后验概率。',src:'超星题库＋教材习题6'},
+{t:'单',s:'贝叶斯决策理论选择决策方案的标准是：',o:['让训练误差最小','最小化期望损失（风险）','让模型参数最多','让计算最简单'],a:1,e:'贝叶斯决策把后验概率和损失函数结合，选期望损失最小的那个动作。',src:'教材习题6'},
+{t:'单',s:'谱聚类与传统聚类算法的主要不同在于：',o:['谱聚类只能用欧氏距离','谱聚类利用样本的相似度矩阵做特征分解后再聚类','谱聚类必须提前知道每个点的标签','谱聚类只能分两类'],a:1,e:'谱聚类先构图、算拉普拉斯矩阵的特征向量，在低维谱空间里用K-means等方法聚类，擅长非凸形状。',src:'教材习题7第7题'},
+{t:'单',s:'PCA与LDA的主要区别是：',o:['PCA是无监督的，找方差最大的方向；LDA是监督的，找类间可分的方向','两者都是监督学习','LDA只能用于回归','PCA需要标签'],a:0,e:'PCA不看标签只保信息；LDA利用标签让不同类尽量分开，本质是有监督的降维。',src:'教材习题8'},
+{t:'单',s:'SVD与特征值分解的主要区别是：',o:['SVD只能用于方阵，特征值分解可用于任意矩阵','SVD可用于任意矩阵，特征值分解要求方阵','两者完全相同','特征值分解只能用于实数矩阵'],a:1,e:'SVD对任意m×n矩阵成立；特征值分解只定义在方阵上（且要求可对角化）。',src:'教材习题9'},
+{t:'单',s:'相较于随机森林，梯度提升树（GBDT）的主要特点是：',o:['各棵树可以完全并行训练','串行训练，每一棵新树拟合前面模型的残差','只能做分类不能做回归','不需要设置树的数量'],a:1,e:'Bagging系（随机森林）并行降方差；Boosting系（GBDT/AdaBoost）串行降偏差，逐轮补短板。',src:'教材习题10'},
+
+{t:'多',s:'下列属于监督学习任务的有：',o:['图像分类','文本情感分析','用户行为聚类','房价预测'],a:[0,1,3],e:'有标签的才是监督学习；聚类没有标签，属于无监督。',src:'公开题库'},
+{t:'多',s:'下列关于KNN缺点的说法，正确的有：',o:['计算复杂度和空间复杂度高','可解释性较差','对异常值敏感','样本不平衡时对少数类预测准确率低'],a:[0,1,2,3],e:'四项全选，这是KNN四大经典短板。',src:'超星题库＋教材习题2'},
+{t:'多',s:'常见的特征编码方法有：',o:['独热编码（One-Hot）','标签编码（Label Encoding）','均值编码','把文字直接丢掉'],a:[0,1,2],e:'前三项都能把类别转成数值；直接丢掉文字会丢失信息。注意标签编码会引入虚假顺序，无序类别优先用独热。',src:'教材习题11第7题'},
+{t:'多',s:'贝叶斯模型相较传统模型的优势包括：',o:['能自然地表达不确定性','可以结合先验知识','在小样本下也能给出合理推断','完全不需要任何假设'],a:[0,1,2],e:'贝叶斯方法的前提是要设定先验和模型假设，「完全不需要假设」不成立。',src:'教材习题6'},
+{t:'多',s:'关于PCA的局限性，下列说法正确的有：',o:['只能捕捉线性关系','对特征尺度敏感，通常需要先标准化','主成分的可解释性可能较差','可以直接处理缺失值'],a:[0,1,2],e:'PCA不处理缺失值，需要先填充；非线性结构要用核PCA/t-SNE等。',src:'公开题库＋教材习题8'},
+{t:'多',s:'人工神经网络的典型应用方向包括：',o:['自动控制','信号处理','软测量','智能计算'],a:[0,1,2,3],e:'四项全选。神经网络是通用函数逼近器，应用面很广。',src:'超星题库＋教材习题12'},
+
+{t:'判',s:'余弦相似度的计算结果与向量的长度无关，只与夹角有关。',o:['正确','错误'],a:0,e:'对。 cosine = 点积 / (两向量模长乘积)，长度被约掉了。',src:'超星题库'},
+{t:'判',s:'用KD树搜索时，所有x值小于指定值的节点一定出现在右子树。',o:['正确','错误'],a:1,e:'错。按切分维度的约定，小于走左子树、大于等于走右子树；题中把左右说反了。',src:'超星题库'},
+{t:'判',s:'后验概率是在没有训练数据之前对事件的初始概率估计。',o:['正确','错误'],a:1,e:'错，那是先验概率。后验是看到数据之后更新的概率。',src:'超星题库＋教材习题6'},
+{t:'判',s:'随机森林通常不需要对每棵树做复杂剪枝。',o:['正确','错误'],a:0,e:'对。单棵树长深一点没问题，森林靠多棵树平均来抑制过拟合。',src:'教材习题10'},
+{t:'判',s:'Bagging是并行式集成学习，各基学习器之间可以独立训练。',o:['正确','错误'],a:0,e:'对。正因为独立，Bagging很适合并行加速。',src:'教材习题10＋公开课真题'},
+{t:'判',s:'独热编码会把「红/黄/蓝」变成1/2/3，从而引入虚假的大小顺序。',o:['正确','错误'],a:1,e:'错，说反了。引入虚假顺序的是标签编码；独热编码正是为了避免这个问题才用二进制向量。',src:'教材习题11第3题'},
+{t:'判',s:'数据中的异常值必须一律删除。',o:['正确','错误'],a:1,e:'错。异常值可能是录入错误，也可能是重要信号。常见做法还有截尾、替换、单独建模。',src:'教材习题11第6题'},
+{t:'判',s:'ReLU激活函数在正区间梯度恒为1，有助于缓解深层网络的梯度消失。',o:['正确','错误'],a:0,e:'对。这是ReLU取代Sigmoid成为主流激活函数的重要原因。',src:'教材习题12第4题＋公开题库'},
+
+{t:'填',s:'聚类属于无监督学习，分类属于____学习。',a:['监督','有监督'],e:'有无标签是二者的分界线。',src:'教材习题1第2题＋教材习题7'},
+{t:'填',s:'K值太小时，KNN容易受到____和异常值的影响。',a:['噪声','噪音'],e:'一个离群点就能决定结果，这是K太小的典型后果。',src:'教材习题2第2题＋公开课练习题'},
+{t:'填',s:'在决策树生长过程中限制最大深度、设置叶结点最小样本数，属于____剪枝。',a:['预','预剪枝'],e:'建树过程中提前刹车是预剪枝；建完再修是后剪枝。',src:'教材习题3第4题'},
+{t:'填',s:'SVM要找的分类超平面，目标是让分类____最大化。',a:['间隔','margin'],e:'间隔=最近的正负样本到分界面的距离之和。',src:'教材习题5＋超星题库'},
+{t:'填',s:'把先验概率与新观测数据的似然结合后得到的概率称为____概率。',a:['后验','posterior'],e:'后验 = 先验 × 似然 / 证据。',src:'教材习题6'},
+{t:'填',s:'卷积神经网络中，通过下采样减小特征图尺寸的层叫____层。',a:['池化','pooling'],e:'常见最大池化、平均池化；作用降尺寸、减计算、保留主要特征。',src:'教材习题12第8题'},
+
+{t:'码',s:'用逻辑回归输出正类概率（注意与predict的区别）。补全4处空位（每空2分）。',code:'from sklearn.linear_model import {__}\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)\nmodel = LogisticRegression(max_iter=5000)\nmodel.fit(X_train, y_train)\nproba = model.{__}(X_test)[:, 1]\nlabels = model.{__}(X_test)\nprint(proba[:3], model.{__}(X_test, y_test))',a:['LogisticRegression','predict_proba','predict','score'],e:'predict_proba返回每个类别的概率（两列，取[:,1]是正类）；predict直接给类别；score给准确率。三者别混。',src:'教材习题4＋课堂代码'},
+{t:'码',s:'用K-means聚类并用轮廓系数评估。补全4处空位（每空2分）。',code:'from sklearn.cluster import {__}\nfrom sklearn.metrics import silhouette_score\nfrom sklearn.datasets import load_iris\n\nX, y = load_iris(return_X_y=True)\nscores = []\nfor k in [2, 3, 4]:\n    km = KMeans(n_clusters=k, random_state=0, n_init=10)\n    lab = km.fit_predict(X)\n    scores.{__}({__}(X, lab))\nbest_k = [2, 3, 4][scores.{__}(max(scores))]\nprint(best_k)',a:['KMeans','append','silhouette_score','index'],e:'轮廓系数越接近1越好，可用于挑K；scores.append把每次结果存起来，index找到最优分数对应的位置。n_init=10表示多次随机初始化取最优，缓解初始值敏感问题。',src:'教材习题7第11题＋课堂代码'},
+{t:'码',s:'用AdaBoost做集成分类。补全4处空位（每空2分）。',code:'from sklearn.ensemble import {__}\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)\nbase = DecisionTreeClassifier(max_depth=1)\nclf = AdaBoostClassifier(estimator=base, n_estimators=50, random_state=42)\nclf.{__}(X_train, y_train)\ny_pred = clf.{__}(X_test)\nprint(clf.{__}(X_test, y_test))',a:['AdaBoostClassifier','fit','predict','score'],e:'AdaBoost每轮提高错分样本的权重，基学习器常用深度为1的「树桩」。n_estimators是弱学习器的数量。',src:'教材习题10＋课堂代码'},
+{t:'码',s:'用独热编码处理类别特征。补全4处空位（每空2分）。',code:'import pandas as pd\nfrom sklearn.preprocessing import {__}\n\ndf = pd.DataFrame({\'color\': [\'red\',\'blue\',\'red\',\'green\']})\nenc = OneHotEncoder(sparse_output=False)\narr = enc.{__}(df[[\'color\']]).{__}(int)\nnames = enc.{__}\nprint(arr, names)',a:['OneHotEncoder','fit_transform','astype','get_feature_names_out'],e:'get_feature_names_out能看到每列对应的类别名；astype(int)把结果转成整数。更简单的替代是pd.get_dummies(df)，效果类似。注意独热编码后不要再做标签编码。',src:'教材习题11第3题＋课堂代码'}
+]},
+{name:'第六套（真题精选）',questions:[
+{t:'单',s:"以下哪个指标用于评估线性回归模型的拟合程度?",o:["所有上述指标", "决定系数(R^2)", "均方根误差(RMSE)", "均方误差(MSE)"],a:0,e:"【学长】正确答案：A. 所有上述指标",src:"学长资料"},
+{t:'判断',s:"机器学习的主要目标是找到一个可以完美拟合训练数据的模型。",o:['对','错'],a:"错",e:"【学长】正确答案：错",src:"学长资料"},
+{t:'单',s:"K近邻算法的基本要素不包括()",o:["K值的选择", "分类决策规则", "样本大小", "距离度量"],a:2,e:"【学长】正确答案：C. 样本大小",src:"学长资料"},
+{t:'单',s:"构建一个最简单的线性回归模型需要几个系数(只有一个特征)?",o:["2", "1", "3", "4"],a:0,e:"【学长】正确答案：A. 2",src:"学长资料"},
+{t:'多',s:"下列哪些算法属于聚类算法?",o:["DBSCAN", "k-medoids", "二分k-means", "k-means++"],a:[0, 1, 2, 3],e:"【学长】正确答案：A. DBSCAN；B. k-medoids；C. 二分k-means；D. k-means++",src:"学长资料"},
+{t:'单',s:"下列哪个应用领域不属于人工智能应用领域?",o:["语言学习", "专家系统", "自动化控制", "人工神经网络"],a:0,e:"【学长】正确答案：A. 语言学习",src:"学长资料"},
+{t:'单',s:"一般使用以下哪种方法求解线性回归问题:()。",o:["其他答案都不对", ", 最小二乘法", "对数变换", "最大似然估计"],a:1,e:"【学长】正确答案：B. , 最小二乘法",src:"学长资料"},
+{t:'多',s:"影响基本K-均值算法的主要因素有()",o:["初始类中心的选取", "样本输入顺序", "模式相似性测度", "聚类准则"],a:[0, 1, 2],e:"【学长】正确答案：A. 初始类中心的选取；B. 样本输入顺序；C. 模式相似性测度",src:"学长资料"},
+{t:'单',s:"张量x 的维度定义为(2, 3, 4, 1),执行x = tf.transpose(x,perm=[0,3,1,2])后,输出的x的维度为()",o:["(1,2,3,4)", "(1,4,3,2)", "(4,3,2,1)", "(2,1,3,4)"],a:3,e:"【学长】正确答案：D. (2,1,3,4)",src:"学长资料"},
+{t:'判断',s:"支持向量机的优化目标就是找一个超平面，使得空间中距离超平面最近的点 到超平面的集合间隔尽可能大，这些点称为支持向量。",o:['对','错'],a:"对",e:"【学长】正确答案：对",src:"学长资料"},
+{t:'单',s:"在SVM中, margin的含义是()",o:["损失误差", "幅度", "间隔", "差额"],a:2,e:"【学长】正确答案：C. 间隔",src:"学长资料"},
+{t:'单',s:"下列描述监督学习错误的是()",o:["分类原因不透明", "所有数据都互相独立分布", "关键是分类", "有标签"],a:1,e:"【学长】正确答案：B. 所有数据都互相独立分布",src:"学长资料"},
+{t:'单',s:"最小二乘参数估计得到的线性回归模型满足什么性质?",o:["均方误差最小", "均方误差最大", "均方误差为1", "均方误差为0"],a:0,e:"【学长】正确答案：A. 均方误差最小",src:"学长资料"},
+{t:'多',s:"下列关于人工神经网络结构表述正确的是 ( )",o:["多层隐藏层", "两层输出层", "一层输入层", "多层分析层"],a:[0, 2],e:"【学长】正确答案：A. 多层隐藏层；C. 一层输入层",src:"学长资料"},
+{t:'填',s:"在线性模型中，我们的目标是找到一个最佳拟合线，使得所有数据点到这条线的距离(即 ____)最小。",a:"残差平方和",e:"【学长】正确答案：残差平方和",src:"学长资料"},
+{t:'单',s:"以下哪种模型属于线性模型?",o:["支持向量机", "决策树", "逻辑回归", "线性回归"],a:3,e:"【学长】正确答案：D. 线性回归",src:"学长资料"},
+{t:'多',s:"欠拟合的处理主要有哪些方式:()",o:["增加模型复杂度", "增大正则化系数", "减小正则化系数", "添加新特征"],a:[0, 2, 3],e:"【学长】正确答案：A. 增加模型复杂度；C. 减小正则化系数；D. 添加新特征",src:"学长资料"},
+{t:'单',s:"下列关于线性回归说法错误的是()",o:["自变量和残差不一定保持相互独立", "残差的方差无偏估计是SSE/(n-p)", "线性回归的前提假设之一是残差必须服从独立正态分布", "在现有模型上，加入新的变量，所得到的R^2的值总会增加"],a:0,e:"【学长】正确答案：A. 自变量和残差不一定保持相互独立",src:"学长资料"},
+{t:'填',s:"在TensorFlow 中通过 ____可以方便地完成 = 乘方运算,也可以通过运算符**实现x ∗∗α 运算",a:"tf.pow(x, a)",e:"【学长】正确答案：tf.pow(x, a)",src:"学长资料"},
+{t:'判断',s:"提高卷积核(convolutional kernel)的大小一定会显著提升卷积神经网络的性能。",o:['对','错'],a:"错",e:"【学长】正确答案：错",src:"学长资料"},
+{t:'填',s:"如果回归模型的评估采⽤RMSE，真实值为[200,205,300,400],预测值为[203,209,203,402],则RMSE值为____ (结果 保留⼀位⼩数)大",a:"48.6",e:"【学长】正确答案：48.6",src:"学长资料"},
+{t:'判断',s:"能在同一个会话中运行两个图吗?",o:['对','错'],a:"错",e:"【学长】正确答案：错",src:"学长资料"},
+{t:'填',s:"MLP包括____层、____层、____层三部分。",a:"输入",e:"【学长】正确答案：输入 / 隐藏 / 输出",src:"学长资料"},
+{t:'单',s:"Logistic回归可用于()。",o:["，影响因素分析", "，校正混杂因素", "，其他选项都正确", "，预测"],a:2,e:"【学长】正确答案：C. ，其他选项都正确",src:"学长资料"},
+{t:'判断',s:"人工智能研究的基本内容包括知识表示、机器感知、机器思维、机器学习和机器行为。",o:['对','错'],a:"对",e:"【学长】正确答案：对",src:"学长资料"},
+{t:'多',s:"选择合适的聚类算法解决问题需要考虑哪些方面()",o:["数据集的特点", "聚类目标", "计算资源"],a:[0, 1, 2],e:"【学长】正确答案：A. 数据集的特点；B. 聚类目标；C. 计算资源",src:"学长资料"},
+{t:'判断',s:"逻辑回归是一种广义线性回归，通过回归对数几率的方式将线性回归应用于分类任务。()",o:['对','错'],a:"对",e:"【学长】正确答案：对",src:"学长资料"},
+{t:'单',s:"机器学习的实质是( )。",o:["衡量输入数据和输出数据的映射关系/函数的好坏", "挑出输入数据和输出数据的最佳映射关系/函数", "根据现有数据，寻找输入数据和输出数据的映射关系/函数", "建立数据模型", "增加训练过程中的迭代次数", "对模型进行裁剪", "正则化", "增加训练数据量", "语言学习", "专家系统", "自动化控制", "人工神经网络", "以上都不是", "人工智能", "深度学习", "A和B", "了解算法的特性和适用性", "收集和准备数据", "选择具有最高精度和最低复杂度的算法", "确定机器学习的主要任务", "在训练集上A优于B,在测试集上B优于A", "相对于分类数据集,决策树过于简单", "在训练集上A优于B,在测试集上A也优于B", "在训练集上决策树的误差很小", "1946", "1916", "1956", "1960", "机器学习是人工智能的一个子领域，它使用规则和程序来直接指示计算机进行学习。", "机器学习是人工智能的一个子领域，它基于统计和概率来让计算机自主地学习。", "机器学习是统计学的一个子领域，它使用规则和程序来直接指示计算机进行学习。", "机器学习是统计学的一个子领域，它基于概率论来让计算机自主地学习。", "人工智能应用包括指纹识别", "人工智能是深度学习的一个分支", "人工智能是机器学习的一个分支", "人工智能是一门交叉学科"],a:2,e:"【学长】正确答案：C. 根据现有数据，寻找输入数据和输出数据的映射关系/函数",src:"学长资料"},
+{t:'判断',s:"支持向量机只能处理二分类问题 。",o:['对','错'],a:"错",e:"【学长】正确答案：错",src:"学长资料"},
+{t:'填',s:"Broadcasting 也叫____,它是一种轻量级张量复制的手段,在逻辑上扩展张量数据的形状,但是只要在需要时才会执行实际存储复制操作。",a:"广播机制(自动扩展)",e:"【学长】正确答案：广播机制(自动扩展)",src:"学长资料"},
+{t:'判断',s:"两个向量之间的余弦距离等于1减这两个向量的余弦相似度。( )",o:['对','错'],a:"对",e:"【学长】正确答案：对",src:"学长资料"},
+{t:'填',s:"当k越小时，就越容易欠拟合;当k越大时，模型越容易过拟合。这种说法是____的。",a:"错误",e:"【学长】正确答案：错误 / 错 / 不正确",src:"学长资料"},
+{t:'单',s:"下述()不是人工智能中常用的知识格式化表示方法",o:["形象描写表示法", "框架表示法", "产生式表示法", "语义网络表示法"],a:0,e:"【学长】正确答案：A. 形象描写表示法",src:"学长资料"},
+{t:'多',s:"以下哪些算法是常用的聚类算法?",o:["支持向量机", "决策树", "层次聚类", "K-means"],a:[2, 3],e:"【学长】正确答案：C. 层次聚类；D. K-means",src:"学长资料"},
+{t:'单',s:"在回归模型中，下列哪一项在权衡欠拟合(under-fitting)和过拟合(over-fitting)中影响最大?",o:["更新权重 w 时，使用的是矩阵求逆还是梯度下降", "使用常数项", "多项式阶数"],a:2,e:"【学长】正确答案：C. 多项式阶数",src:"学长资料"}
+]},
+{name:'第七套（作业真题）',questions:[
+{t:'单',s:"以下哪种机器学习算法可用于输入分类和连续变量的缺失值",o:["KNN", "线性回归", "逻辑回归"],a:0,e:"【K近邻】正确答案：A. KNN",src:"学习通作业真题"},
+{t:'单',s:"对于k近邻算法，关于k值，以下说法正确的是( )。",o:["k越小越好", "k越大越好", "k的最佳值是5", "最佳k值与数据集的特性有关"],a:3,e:"【K近邻】正确答案：D. 最佳k值与数据集的特性有关",src:"学习通作业真题"},
+{t:'判断',s:"k近邻是机器学习中有监督学习的解决分类和回归任务的一种算法。",o:['对','错'],a:"对",e:"【K近邻】正确答案：对",src:"学习通作业真题"},
+{t:'单',s:"以下哪一项是选择合适机器学习算法的关键步骤?",o:["确定机器学习的主要任务", "收集和准备数据", "了解算法的特性和适用性", "选择具有最高精度和最低复杂度的算法"],a:2,e:"【机器学习概述】正确答案：C. 了解算法的特性和适用性",src:"学习通作业真题"},
+{t:'单',s:"k近邻方法有几个参数?",o:["1", "2", "3", "4"],a:0,e:"【K近邻】正确答案：A. 1",src:"学习通作业真题"},
+{t:'填',s:"在 k 近邻算法中，我们通常使用 ____度量来计算数据点之间的距离。",a:"欧几里得距离;欧氏距离",e:"【K近邻】正确答案：欧几里得距离;欧氏距离",src:"学习通作业真题"},
+{t:'填',s:"对于离散型特征值或特征空间中存在较多噪声的情况，____距离更合适可以通过交叉验证等方法来比较不同距离度量方法的效果。",a:"曼哈顿",e:"【K近邻】正确答案：曼哈顿",src:"学习通作业真题"},
+{t:'判断',s:"对于分类问题，k近邻算法通过投票的方式来确定新数据点的类别。",o:['对','错'],a:"对",e:"【K近邻】正确答案：对",src:"学习通作业真题"},
+{t:'单',s:"以下关于k-近邻算法的说法中正确的是()",o:["k-近邻算法还文以用来解决瓦归问题", "随着k值的增大，决策边界会越来越光滑", "k-近邻算法适合解决高维稀疏数据上的问题", "相对3近邻模型而言，1近邻模型的bias更大，variance更小"],a:1,e:"【K近邻】正确答案：B. 随着k值的增大，决策边界会越来越光滑",src:"学习通作业真题"},
+{t:'多',s:"在现实机器学习当中首先进行特征选择的原因中正确的是()",o:["保留多样特征", "降低学习任务难度", "减轻维数灾难问题", "去除不相关特征"],a:[1, 2, 3],e:"【机器学习概述】正确答案：B. 降低学习任务难度；C. 减轻维数灾难问题；D. 去除不相关特征",src:"学习通作业真题"},
+{t:'单',s:"下列哪一种情况被称为过学习现象 ( )",o:["在训练集上A优于B,在测试集上A也优于B", "在训练集上A优于B,在测试集上B优于A", "相对于分类数据集,决策树过于简单", "在训练集上决策树的误差很小"],a:1,e:"【机器学习概述】正确答案：B. 在训练集上A优于B,在测试集上B优于A",src:"学习通作业真题"},
+{t:'多',s:"(多选)下列属于监督学习的有( )",o:["图像分类", "关联规则挖掘", "异常检验", "情感分析"],a:[0, 3],e:"【机器学习概述】正确答案：A. 图像分类；D. 情感分析",src:"学习通作业真题"},
+{t:'多',s:"属于监督学习的算法是()",o:["k_均值", "K_近邻", "线性回归", "朴素贝叶斯"],a:[1, 2, 3],e:"【机器学习概述】正确答案：B. K_近邻；C. 线性回归；D. 朴素贝叶斯",src:"学习通作业真题"},
+{t:'单',s:"K近邻算法是()",o:["有监督学习", "无监督学习", "半监督学习", "自主学习"],a:0,e:"【K近邻】正确答案：A. 有监督学习",src:"学习通作业真题"},
+{t:'单',s:"首次提出人工智能是在 ( )年。",o:["1946", "1960", "1956", "1916"],a:2,e:"【机器学习概述】正确答案：C. 1956",src:"学习通作业真题"},
+{t:'单',s:"以下哪个选项正确描述了机器学习的定义?",o:["机器学习是人工智能的一个子领域，它使用规则和程序来直接指示计算机进行学习。", "机器学习是人工智能的一个子领域，它基于统计和概率来让计算机自主地学习。", "机器学习是统计学的一个子领域，它使用规则和程序来直接指示计算机进行学习。", "机器学习是统计学的一个子领域，它基于概率论来让计算机自主地学习。"],a:1,e:"【机器学习概述】正确答案：B. 机器学习是人工智能的一个子领域，它基于统计和概率来让计算机自主地学习。",src:"学习通作业真题"},
+{t:'单',s:"以下哪个选项正确地描述了K近邻算法的基本思想?",o:["K近邻算法是一种基于实例的学习方法，它找出输入实例最接近的K个训练实例，然后将这K个实例的标签作为预测结果。", "K近邻算法是一种基于规则的学习方法，它根据输入实例的周围实例的标签来预测输入实例的标签。", "K近邻算法首先将输入实例与所有训练实例进行比较，然后选择距离最近的K个实例，并将其标签作为预测结果。", "K近邻算法首先将输入实例与所有训练实例进行比较，然后选择距离最近的K个实例，并使用它们的标签来训练一个模型，然后使用该模型进行预测。"],a:0,e:"【K近邻】正确答案：A. K近邻算法是一种基于实例的学习方法，它找出输入实例最接近的K个训练实例，然后将这K个实例的标签作为预测结果。",src:"学习通作业真题"},
+{t:'单',s:"关于“k-近邻算法”说法错误的是( )。",o:["k-近邻算法是机器学习", "k-近邻算法是无监督学习", "k代表分类个数", "k的选择对分类结果有影响"],a:1,e:"【K近邻】正确答案：B. k-近邻算法是无监督学习",src:"学习通作业真题"},
+{t:'单',s:"下列说法错误的是:",o:["kNN算法的训练阶段需要构建模型", "kNN算法中k这个参数可以根据实际情况来调整", "kNN算法支持多分类", "kNN算法不属于无监督学习"],a:0,e:"【K近邻】正确答案：A. kNN算法的训练阶段需要构建模型",src:"学习通作业真题"},
+{t:'单',s:"k近邻算法中，根据样本间的距离采取多数表决法进行分类称为( )。",o:["k-means法", "最大边界分类法", "最小二乘法", "投票法"],a:3,e:"【K近邻】正确答案：D. 投票法",src:"学习通作业真题"},
+{t:'单',s:"下列关于人工智能的概念正确的是。()",o:["人工智能是深度学习的一个分支", "人工智能应用包括指纹识别", "人工智能是一门交叉学科", "人工智能是机器学习的一个分支"],a:2,e:"【机器学习概述】正确答案：C. 人工智能是一门交叉学科",src:"学习通作业真题"},
+{t:'多',s:"有关机器学习算法选择的说法不正确的有()。",o:["每种算法都有 其使用范围,因此选择算法需要考虑具体处理的问题", "对聚类问题可以任选一种聚类算法", "在分类前可以先做聚类分析", "判断机器学习算法好坏在数据需求阶段就可以确定"],a:[1, 3],e:"【机器学习概述】正确答案：B. 对聚类问题可以任选一种聚类算法；D. 判断机器学习算法好坏在数据需求阶段就可以确定",src:"学习通作业真题"},
+{t:'填',s:"K值的减小就意味着整体模型变得____，容易发生____",a:"复杂",e:"【K近邻】正确答案：复杂 / 过拟合",src:"学习通作业真题"},
+{t:'判断',s:"k近邻算法的核心是k值和距离度量的选取。()",o:['对','错'],a:"对",e:"【K近邻】正确答案：对",src:"学习通作业真题"},
+{t:'多',s:"下列说法正确的是?",o:["kNN算法的预测效率与训练集的数量有关", "kNN算法只能用于二分类", "kNN算法只能用于回归", "kNN算法属于监督学习"],a:[0, 3],e:"【K近邻】正确答案：A. kNN算法的预测效率与训练集的数量有关；D. kNN算法属于监督学习",src:"学习通作业真题"},
+{t:'判断',s:"knn算法只适合小数据集，数据量大时，要计算预测点与所有点的距离，计算量大()",o:['对','错'],a:"对",e:"【K近邻】正确答案：对",src:"学习通作业真题"},
+{t:'单',s:"机器学习把数据集分成训练集和 ( )",o:["分析集", "测试集", "导入集", "备用集"],a:1,e:"【机器学习概述】正确答案：B. 测试集",src:"学习通作业真题"}
+]}
+
+];
+
+/* =================== 逻辑 =================== */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const TYPES=[{k:'单',n:'一、单项选择题',tip:'（共15题，每题2分，共30分）'},{k:'多',n:'二、多项选择题',tip:'（共6题，每题3分，共18分。多选、少选、错选均不得分）'},{k:'判',n:'三、判断题',tip:'（共8题，每题1分，共8分）'},{k:'填',n:'四、填空题',tip:'（共6题，每题2分，共12分）'},{k:'码',n:'五、应用题（代码填空）',tip:'（共4题，每题8分，共32分。每空2分）'}];
+const KEY={单:2,多:3,判:1,填:2,码:8};
+let pi=+(localStorage.getItem('mlp_idx')||0), answered={};
+function saveAns(){localStorage.setItem('mlp_a_'+pi,JSON.stringify(answered));}
+function loadAns(){try{answered=JSON.parse(localStorage.getItem('mlp_a_'+pi)||'{}')}catch(e){answered={}}}
+function norm(s){return String(s||'').toLowerCase().replace(/[\s,，、'"`‘’“”]/g,'').replace(/[（）()]/g,'').trim()}
+function renderBtns(){ $('#paperBtns').innerHTML=PAPERS.map((p,i)=>`<button class="${i===pi?'on':''}" onclick="pick(${i})">${p.name}</button>`).join(''); }
+function pick(i){pi=i;localStorage.setItem('mlp_idx',i);loadAns();renderBtns();render();$('#result').classList.remove('show');window.scrollTo(0,0)}
+function render(){
+  const p=PAPERS[pi]; let no=0,html=`<h2>${p.name}</h2>`;
+  const full=p.questions.reduce((s,q)=>s+(KEY[q.t]||0),0);
+  const cntT={}; p.questions.forEach(q=>cntT[q.t]=(cntT[q.t]||0)+1);
+  html+=`<div class="sub">考试时间 90 分钟 · 闭卷上机 · 本卷满分 ${full} 分 ${full<100?'（真题补充卷，题型不全）':'· 全章节覆盖'}</div>`;
+  for(const tp of TYPES){
+    const n=cntT[tp.k]||0; if(!n)continue;
+    html+=`<div class="sec">${tp.n} <span style="font-weight:400;font-size:12px">（共${n}题，每题${KEY[tp.k]}分，共${n*KEY[tp.k]}分）</span></div>`;
+    p.questions.filter(q=>q.t===tp.k).forEach(q=>{
+      no++; const idx=no-1, v=answered[idx], done=v!==undefined&&v!==null&&v!=='';
+      html+=`<div class="q" id="q${idx}"><div class="stem"><span class="no">${no}.</span>${q.s}${q.src?`<span class="src">[${q.src}]</span>`:''}</div>`;
+      if(q.t==='单'||q.t==='多'){
+        html+=`<div class="opts">${q.o.map((o,j)=>`<div class="opt ${Array.isArray(v)?(v.includes(j)?'sel':''):(v===j?'sel':'')}" onclick="choose(${idx},${j},'${q.t}')"><span class="k">${'ABCD'[j]}</span><span>${o}</span></div>`).join('')}</div>`;
+      }else if(q.t==='判'){
+        html+=`<div class="opts">${['正确','错误'].map((o,j)=>`<div class="opt ${v===j?'sel':''}" onclick="choose(${idx},${j},'判')"><span class="k">${'AB'[j]}</span><span>${o}</span></div>`).join('')}</div>`;
+      }else if(q.t==='填'){
+        html+=`<div class="blankbox"><input type="text" value="${v||''}" placeholder="填写答案" oninput="setFill(${idx},this.value)"></div>`;
+      }else{
+        let n=0; const code=q.code.replace(/\{__\}/g,()=>{const k=n++;return `<span class="fill">①</span><input type="text" value="${(v&&v[k])||''}" placeholder="第${k+1}空" oninput="setCode(${idx},${k},this.value)">`}).replace(/\{(\d)\}/g,(m,k)=>`<span class="fill">${'①②③④'[k-1]}</span>`);
+        html+=`<div class="code">${code}</div>`;
+      }
+      html+=`<div class="expl" id="e${idx}"></div></div>`;
+    });
+  }
+  html+=`<div class="acts"><button class="primary" onclick="window.scrollTo(0,0)">回到卷首交卷</button></div>`;
+  $('#paper').innerHTML=html;
+}
+function choose(i,j,t){
+  if($('#result').classList.contains('show'))return;
+  if(t==='多'){let v=answered[i]||[];v=v.includes(j)?v.filter(x=>x!==j):[...v,j];answered[i]=v;}
+  else answered[i]=j;
+  saveAns();render();
+}
+function setFill(i,v){answered[i]=v;saveAns()}
+function setCode(i,k,v){let a=answered[i]||[];a[k]=v;answered[i]=a;saveAns()}
+function grade(){
+  const p=PAPERS[pi];let no=0,total=0,got=0,details=[];
+  for(const tp of TYPES){
+    p.questions.filter(q=>q.t===tp.k).forEach(q=>{
+      const idx=no++,v=answered[idx];let ok=false,score=0;
+      if(q.t==='单'||q.t==='判'){ok=v===q.a;score=ok?KEY[q.t]:0;}
+      else if(q.t==='多'){ok=Array.isArray(v)&&v.length===q.a.length&&q.a.every(x=>v.includes(x));score=ok?3:0;}
+      else if(q.t==='填'){ok=Array.isArray(q.a)?q.a.some(x=>norm(x)&&norm(x)===norm(v)):norm(q.a)===norm(v);score=ok?2:0;}
+      else{ok=Array.isArray(v)&&q.a.every((x,k)=>norm(x)===norm(v[k]));score=ok?8:0;}
+      total+=KEY[q.t];got+=score;details.push({idx,no,ok,q});
+      const el=document.getElementById('e'+idx);
+      el.className='expl show '+(ok?'ok':'bad');
+      el.innerHTML=`<b>${ok?'✓ 答对':'✗ 答错'} · 正确答案：${ansText(q)}</b>　${q.e||''}${q.src?`<span class="tag">来源 ${q.src}</span>`:''}`;
+      if(q.t==='单'||q.t==='多'||q.t==='判'){
+        $$('#q'+idx+' .opt').forEach((o,j)=>{
+          const right=(q.t==='判'?[0,1]:[q.a]).flat().includes(j);
+          if(right)o.classList.add('right');else if((Array.isArray(v)?v.includes(j):v===j))o.classList.add('wrong');
+        });
+      }
+    });
+  }
+  const pct=Math.round(got/total*100);
+  $('#result').className='result show';
+  $('#result').innerHTML=`<div class="score">${got} <span style="font-size:18px;color:var(--gray)">/ ${total} 分</span></div>
+   <div class="line">得分率 ${pct}% · ${pct>=85?'稳了，按这个状态进考场没问题':pct>=70?'基础过关，把错题解析再读一遍':'先把错题涉及章节的考点卡过一遍，再重做本卷'}</div>
+   <div class="line" style="margin-top:6px">共 ${details.filter(d=>!d.ok).length} 题有误，错题已在下方标红并显示解析。</div>`;
+  window.scrollTo(0,0);
+}
+function ansText(q){
+  if(q.t==='单')return 'ABCD'[q.a]+'. '+q.o[q.a];
+  if(q.t==='多')return q.a.map(x=>'ABCD'[x]).join('');
+  if(q.t==='判')return q.a===0?'正确':'错误';
+  if(q.t==='填')return Array.isArray(q.a)?q.a.join(' / '):q.a;
+  return q.a.join('、');
+}
+function reset(){answered={};saveAns();loadAns();render();$('#result').className='result';$$('.expl').forEach(e=>e.className='expl');window.scrollTo(0,0)}
+$('#btnSubmit').onclick=grade;
+$('#btnReset').onclick=reset;
+$('#btnPrint').onclick=()=>{
+  const p=PAPERS[pi];let no=0;
+  for(const tp of TYPES){
+    p.questions.filter(q=>q.t===tp.k).forEach(q=>{
+      const idx=no++,el=document.getElementById('e'+idx);
+      if(el&&!el.classList.contains('show')){
+        el.className='expl show';el.innerHTML=`<b>正确答案：${ansText(q)}</b>　${q.e||''}${q.src?`<span class="tag">来源 ${q.src}</span>`:''}`;
+      }
+    });
+  }
+  window.print();
+};
+renderBtns();loadAns();render();
+</script>
+</body>
+</html>

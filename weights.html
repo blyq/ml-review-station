@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考点权重与复习优先级 · 机器学习</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#f8fbff,#e8f1ff);color:#1e293b;font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:26px 16px 60px}
+main{max-width:960px;margin:0 auto}
+h1{font-size:26px;color:#1d4ed8;margin:0 0 6px;text-align:center}
+.sub{text-align:center;color:#64748b;font-size:13px;margin:0 0 26px}
+h2{font-size:19px;margin:30px 0 12px;color:#1e3a8a;border-left:5px solid #3b82f6;padding-left:10px}
+.card{background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:20px 22px;box-shadow:0 6px 20px rgba(30,64,175,.05);margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;border-bottom:1px solid #e8eefc;text-align:left}
+th{background:#f1f6ff;color:#1e40af;font-weight:700;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.bar{height:7px;border-radius:4px;background:#e2ecff;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#2563eb)}
+.p1{display:inline-block;padding:1px 9px;border-radius:20px;background:#fee2e2;color:#b91c1c;font-size:12px;font-weight:700}
+.p2{display:inline-block;padding:1px 9px;border-radius:20px;background:#fef3c7;color:#b45309;font-size:12px;font-weight:700}
+.p3{display:inline-block;padding:1px 9px;border-radius:20px;background:#dcfce7;color:#15803d;font-size:12px;font-weight:700}
+.tier{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tier div{border-radius:12px;padding:14px 16px;font-size:13.5px}
+.t1{background:#fff1f2;border:1px solid #fecdd3}
+.t2{background:#fffbeb;border:1px solid #fde68a}
+.t3{background:#f0fdf4;border:1px solid #bbf7d0}
+.tier b{display:block;margin-bottom:6px;font-size:14px}
+code{background:#eef4ff;color:#1d4ed8;padding:1px 6px;border-radius:5px;font-size:13px;font-family:Consolas,Monaco,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.65}
+pre .k{color:#93c5fd}
+.note{font-size:12.5px;color:#64748b;margin-top:10px}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#9a3412;margin-top:12px}
+a.back{display:inline-block;margin-top:22px;color:#2563eb;text-decoration:none;font-size:14px}
+ol{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>考点权重与复习优先级</h1>
+<p class="sub">依据课程课件篇幅、教案掌握层级、教材章节结构与现有题库分布整理 · 12 章全考，本表用于分配时间，不等于考试分值</p>
+
+<h2>一、先看结论：三档优先级</h2>
+<div class="card">
+<div class="tier">
+<div class="t1"><b>A 档 · 必须吃透</b>第 4 章 线性模型<br>第 5 章 支持向量机<br>第 6 章 贝叶斯模型<br>第 7 章 聚类<br>第 3 章 决策树<br>第 2 章 K 近邻<br>第 1 章 机器学习概述</div>
+<div class="t2"><b>B 档 · 会做基本题</b>第 8 章 主成分分析<br>第 10 章 集成学习<br>第 9 章 奇异值分解<br>第 11 章 特征工程</div>
+<div class="t3"><b>C 档 · 记概念</b>第 12 章 深度学习<br>（概念、激活函数、CNN/RNN 组成、参数计算）</div>
+</div>
+<p class="note">A 档的判断依据：课件篇幅占比高、教案「掌握」层级条目多、且有 sklearn 代码案例。三档只代表时间分配顺序，不代表 C 档不考。</p>
+</div>
+
+<h2>二、12 章权重与题量对照</h2>
+<div class="card">
+<table>
+<thead><tr><th>章节</th><th>课件页数</th><th>教案掌握条目</th><th>参考权重</th><th>权重条</th><th>题库现有</th><th>优先级</th></tr></thead>
+<tbody>
+<tr><td>第 7 章 聚类</td><td class="n">32</td><td class="n">8</td><td class="n">14.7%</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="n">35</td><td><span class="p1">A</span></td></tr>
+<tr><td>第 6 章 贝叶斯模型</td><td class="n">34</td><td class="n">5</td><td class="n">11.9%</td><td><div class="bar"><i style="width:81%"></i></div></td><td class="n">17</td><td><span class="p1">A</span></td></tr>
+<tr><td>第 5 章 支持向量机</td><td class="n">49</td><td class="n">1</td><td class="n">10.5%</td><td><div class="bar"><i style="width:71%"></i></div></td><td class="n">29</td><td><span class="p1">A</span></td></tr>
+<tr><td>第 4 章 线性模型</td><td class="n">33</td><td class="n">3</td><td class="n">9.6%</td><td><div class="bar"><i style="width:65%"></i></div></td><td class="n">62</td><td><span class="p1">A</span></td></tr>
+<tr><td>第 3 章 决策树</td><td class="n">35</td><td class="n">2</td><td class="n">8.9%</td><td><div class="bar"><i style="width:61%"></i></div></td><td class="n">69</td><td><span class="p1">A</span></td></tr>
+<tr><td>第 1 章 机器学习概述</td><td class="n">40</td><td class="n">1</td><td class="n">8.8%</td><td><div class="bar"><i style="width:60%"></i></div></td><td class="n">51</td><td><span class="p1">A</span></td></tr>
+<tr><td>第 8 章 主成分分析</td><td class="n">19</td><td class="n">3</td><td class="n">6.9%</td><td><div class="bar"><i style="width:47%"></i></div></td><td class="n">15</td><td><span class="p2">B</span></td></tr>
+<tr><td>第 2 章 K 近邻</td><td class="n">29</td><td class="n">1</td><td class="n">6.7%</td><td><div class="bar"><i style="width:46%"></i></div></td><td class="n">44</td><td><span class="p1">A</span></td></tr>
+<tr><td>第 9 章 奇异值分解</td><td class="n">26</td><td class="n">1</td><td class="n">6.1%</td><td><div class="bar"><i style="width:41%"></i></div></td><td class="n">15</td><td><span class="p2">B</span></td></tr>
+<tr><td>第 10 章 集成学习</td><td class="n">26</td><td class="n">1</td><td class="n">6.1%</td><td><div class="bar"><i style="width:41%"></i></div></td><td class="n">13</td><td><span class="p2">B</span></td></tr>
+<tr><td>第 11 章 特征工程</td><td class="n">21</td><td class="n">1</td><td class="n">5.1%</td><td><div class="bar"><i style="width:35%"></i></div></td><td class="n">13</td><td><span class="p2">B</span></td></tr>
+<tr><td>第 12 章 深度学习</td><td class="n">20</td><td class="n">1</td><td class="n">4.9%</td><td><div class="bar"><i style="width:33%"></i></div></td><td class="n">123</td><td><span class="p3">C</span></td></tr>
+</tbody>
+</table>
+<p class="note">参考权重 = 课件页数占比 × 70% + 教案「掌握」条目占比 × 30%。教学大纲与教案中的学时栏均为空白，因此这里用课件篇幅代替课时，只能用于排序，不能当作考试分值。</p>
+<div class="warn">补入学习通作业后，题库共 486 题，其中第 12 章有 123 题，仍是全部章节里最多的；但它的课件只有 20 页、参考权重排最后。题量反映资料来源，不反映考试分值——不要按题目数量分配复习时间。</div>
+</div>
+
+<h2>三、代码题：占分最重的一块</h2>
+<div class="card">
+<p>试卷里代码应用题通常是 4 题共 32 分，且考的都是 sklearn 固定套路。记住下面这条流水线，再记住类名，代码题就能拿稳。</p>
+<pre><span class="k">import</span> 数据与模型类  →  train_test_split 切分  →  创建模型  →  model.fit 训练  →  model.predict 预测  →  accuracy_score / MSE 评价</pre>
+<table>
+<thead><tr><th>任务</th><th>类名 / 函数</th><th>关键参数</th></tr></thead>
+<tbody>
+<tr><td>切分训练集测试集</td><td><code>train_test_split</code></td><td>test_size、random_state</td></tr>
+<tr><td>K 近邻分类</td><td><code>KNeighborsClassifier</code></td><td>n_neighbors = K</td></tr>
+<tr><td>决策树分类 / 回归</td><td><code>DecisionTreeClassifier</code> / <code>DecisionTreeRegressor</code></td><td>max_depth</td></tr>
+<tr><td>线性回归</td><td><code>LinearRegression</code></td><td>—</td></tr>
+<tr><td>岭回归 / 套索</td><td><code>Ridge</code> / <code>Lasso</code></td><td>alpha</td></tr>
+<tr><td>逻辑回归</td><td><code>LogisticRegression</code></td><td>C</td></tr>
+<tr><td>支持向量机</td><td><code>SVC</code> / <code>SVR</code></td><td>kernel、C</td></tr>
+<tr><td>朴素贝叶斯</td><td><code>MultinomialNB</code> / <code>GaussianNB</code></td><td>文本用多项式，连续用高斯</td></tr>
+<tr><td>K 均值聚类</td><td><code>KMeans</code></td><td>n_clusters、labels_</td></tr>
+<tr><td>主成分分析</td><td><code>PCA</code></td><td>n_components、explained_variance_ratio_</td></tr>
+<tr><td>截断 SVD</td><td><code>TruncatedSVD</code></td><td>n_components</td></tr>
+<tr><td>随机森林 / AdaBoost</td><td><code>RandomForestClassifier</code> / <code>AdaBoostClassifier</code></td><td>n_estimators</td></tr>
+<tr><td>标准化</td><td><code>StandardScaler</code></td><td>训练集 fit_transform，测试集 transform</td></tr>
+<tr><td>评价指标</td><td><code>accuracy_score</code> / <code>confusion_matrix</code> / <code>mean_squared_error</code></td><td>分类看前两个，回归看最后一个</td></tr>
+<tr><td>交叉验证 / 调参</td><td><code>cross_val_score</code> / <code>GridSearchCV</code></td><td>cv</td></tr>
+</tbody>
+</table>
+<p class="note">易错点：训练集用 fit_transform、测试集只能用 transform，混用会造成数据泄露；KMeans 无监督只 fit(X)，不带 y；PCA 的 fit_transform 一步完成拟合和转换。</p>
+</div>
+
+<h2>四、时间不够时的取舍顺序</h2>
+<div class="card">
+<ol>
+<li>先把代码流水线和上表的类名背熟——32 分，性价比最高。</li>
+<li>再过 A 档七章：每章先看考点速记卡，再做该章题目，错题当场看解析。</li>
+<li>然后做前 5 套模拟卷中的 2～3 套，严格计时，找手感。</li>
+<li>B 档四章只做单选、判断和填空，不深究推导。</li>
+<li>C 档只记：激活函数作用、CNN 三层结构、池化作用、RNN 处理序列、参数数目计算。</li>
+<li>最后两天只看错题本，不再开新题。</li>
+</ol>
+<p class="note">如果只剩一天：代码题模板 + A 档速记卡 + 错题本，三件事按这个顺序做。</p>
+</div>
+
+<a class="back" href="index.html">← 返回复习站首页</a>
+</main>
+</body>
+</html>

@@ -2,91 +2,80 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>机器学习复习站</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="css/style.css">
-<!-- Supabase 官方 JS SDK -->
-<script src="js/vendor/supabase.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器学习期末复习站</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#f8fbff,#e8f1ff);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;padding:30px 18px}
+main{max-width:880px;width:100%}
+h1{text-align:center;font-size:30px;margin:0 0 8px;color:#1d4ed8}
+.sub{text-align:center;color:#64748b;margin:0 0 34px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+a.card{display:block;background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:28px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(30,64,175,.06);transition:.18s;border-top:5px solid #3b82f6}
+a.card:nth-child(2){border-top-color:#0ea5e9}
+a.card:nth-child(3){border-top-color:#6366f1}
+a.card:nth-child(4){border-top-color:#0f766e}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(30,64,175,.14);border-color:#93c5fd}
+.num{font-size:12px;color:#3b82f6;font-weight:700;letter-spacing:2px}
+a.card h2{font-size:21px;margin:8px 0 12px}
+a.card p{color:#64748b;font-size:14px;margin:0 0 16px}
+ul{margin:0;padding-left:18px;color:#475569;font-size:13px}
+li{margin:4px 0}
+.go{display:inline-block;margin-top:20px;color:#fff;background:#2563eb;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
+</style>
 </head>
 <body>
-
-<!-- 顶部导航 -->
-<header class="topbar">
-  <h1 class="logo">🧠 机器学习复习站</h1>
-  <div class="nav-right">
-    <!-- 登录前：显示登录/注册 -->
-    <span id="auth-guest" class="auth-hidden">
-      <a href="auth.html" class="btn btn-outline">登录 / 注册</a>
-    </span>
-    <!-- 登录后：显示用户名 + 退出 -->
-    <span id="auth-user" class="auth-hidden">
-      <span id="user-email" class="user-email"></span>
-      <button id="btn-logout" class="btn btn-sm btn-danger">退出</button>
-    </span>
-  </div>
-</header>
-
-<!-- 状态栏 -->
-<div class="statusbar">
-  <span>📚 <b id="progress-text">0 / 0</b></span>
-  <span>✅ 已做 <b id="done-count">0</b></span>
-  <span>🏆 得分 <b id="score">0</b></span>
-  <span id="sync-indicator" class="sync-local">💾 本地存储</span>
+<main>
+<h1>机器学习期末复习站</h1>
+<p class="sub">机房闭卷上机 · 全12章覆盖 · 单选 / 多选 / 填空 / 判断 / 代码填空</p>
+<div class="grid">
+<a class="card" href="review.html">
+<div class="num">PART 01</div>
+<h2>考前急救包</h2>
+<p>零基础也能用的互动复习系统——先用大白话把12章讲明白，再刷题巩固。</p>
+<ul>
+<li>12章考点速记卡，附术语对照</li>
+<li>486道互动题，每题带人话解析</li>
+<li>29道代码填空、模拟考试与错题本，进度自动保存</li>
+</ul>
+<span class="go">进入复习 →</span>
+</a>
+<a class="card" href="papers.html">
+<div class="num">PART 02</div>
+<h2>7套模拟卷</h2>
+<p>前5套按考试题型和分值 1:1 组卷，闭卷限时做，交卷自动判分。</p>
+<ul>
+<li>7套共257题，前5套满分100分，后2套为真题补充卷</li>
+<li>每题带答案、解析和来源标注</li>
+<li>代码应用题80个填空，附打印版</li>
+</ul>
+<span class="go">开始做题 →</span>
+</a>
+<a class="card" href="weights.html">
+<div class="num">PART 03</div>
+<h2>考点权重表</h2>
+<p>按课件篇幅、教案掌握层级和真题分布排出 12 章的复习优先级。</p>
+<ul>
+<li>每章权重、题量缺口与建议投入</li>
+<li>代码题覆盖清单与必背类名</li>
+<li>考前时间不够时的取舍顺序</li>
+</ul>
+<span class="go">查看优先级 →</span>
+</a>
+<a class="card" href="labs.html">
+<div class="num">PART 04</div>
+<h2>12章实训速查</h2>
+<p>把学习通里的 Jupyter Notebook 参考代码翻成案例地图，告诉你该会什么、哪里容易踩坑。</p>
+<ul>
+<li>分类、回归、聚类、降维与深度学习案例全覆盖</li>
+<li>每章核心类名、运行顺序和评估指标</li>
+<li>官方示例中的版本、数据路径与数据泄露提醒</li>
+</ul>
+<span class="go">查看实训 →</span>
+</a>
 </div>
-
-<!-- 登录遮罩（未登录时强制显示） -->
-<div id="login-overlay" class="overlay hidden">
-  <div class="overlay-content">
-    <h3>🔒 登录后进度跨设备同步</h3>
-    <p>登录后你的答题进度、分数和设置会自动同步到云端，换浏览器或换手机打开都能接着来。</p>
-    <a href="auth.html" class="btn btn-primary">去登录 / 注册</a>
-    <button id="btn-skip-login" class="btn btn-link">跳过，先用本地模式</button>
-  </div>
-</div>
-
-<!-- 答题主区 -->
-<main class="quiz-area">
-  <!-- 题目区域 -->
-  <section id="question-panel" class="question-panel">
-    <div id="question-text" class="question-text">加载题目中...</div>
-    <ul id="options-list" class="options-list"></ul>
-  </section>
-
-  <!-- 操作按钮 -->
-  <div class="actions">
-    <button id="btn-submit" class="btn btn-primary">提交答案</button>
-    <button id="btn-prev" class="btn btn-outline" disabled>← 上一题</button>
-    <button id="btn-next" class="btn btn-outline" disabled>下一题 →</button>
-  </div>
-
-  <!-- 反馈面板（提交后显示） -->
-  <section id="feedback-panel" class="feedback-panel hidden">
-    <div id="feedback-result" class="feedback-result"></div>
-    <div id="feedback-explanation" class="feedback-explanation"></div>
-    
-    <!-- 自动跳转进度条 -->
-    <div class="auto-advance">
-      <span id="auto-text">
-        <button id="btn-cancel-advance" class="btn btn-link btn-sm">暂停自动跳转</button>
-        <span id="auto-count">5</span> 秒后自动跳到下一题
-      </span>
-      <div class="progress-track">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-      <button id="btn-next-now" class="btn btn-sm btn-primary">立即下一题 →</button>
-    </div>
-  </section>
-
-  <!-- 全部做完的总结页 -->
-  <section id="finish-panel" class="finish-panel hidden">
-    <h2>🎉 全部做完了！</h2>
-    <p>总题数 <b id="finish-total">0</b>，答对 <b id="finish-correct">0</b>，得分 <b id="finish-score">0</b></p>
-    <div class="actions">
-      <button id="btn-restart" class="btn btn-primary">重新开始</button>
-    </div>
-  </section>
+<footer>手机、电脑、平板均可打开 · 无需登录 · 进度保存在本机浏览器</footer>
 </main>
-
-<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

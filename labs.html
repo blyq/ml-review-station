@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12章实训速查 · 机器学习</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2563eb;--dark:#1e3a8a;--ink:#1e293b;--gray:#64748b;--line:#dbeafe}
+body{margin:0;background:linear-gradient(160deg,#f8fbff,#e8f1ff);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:26px 16px 60px}
+main{max-width:1000px;margin:auto}
+h1{text-align:center;color:#1d4ed8;font-size:28px;margin:0 0 6px}
+.sub{text-align:center;color:var(--gray);font-size:13px;margin:0 0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 6px 20px rgba(30,64,175,.05);margin-bottom:16px;scroll-margin-top:16px}
+h2{font-size:20px;color:var(--dark);margin:0 0 12px}
+h3{font-size:15px;color:#1e40af;margin:16px 0 6px}
+p{margin:7px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:4px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--gray)}
+.nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px}
+.nav a{color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;text-decoration:none;border-radius:20px;padding:3px 11px;font-size:12px}
+.nav a:hover{background:#dbeafe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.label{font-size:12px;color:var(--gray);font-weight:700;letter-spacing:1px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tags span{background:#eff6ff;color:#1e40af;padding:2px 8px;border-radius:6px;font-size:12px}
+code{background:#eef4ff;color:#1d4ed8;padding:1px 6px;border-radius:5px;font:13px Consolas,Monaco,monospace;word-break:break-word}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font:13px/1.65 Consolas,Monaco,monospace}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:11px 13px;color:#9a3412;font-size:13px;margin-top:12px}
+.note{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:11px 13px;color:#075985;font-size:13px;margin-top:12px}
+.go{display:inline-block;margin-top:13px;color:#2563eb;text-decoration:none;font-size:13px;font-weight:700}
+.back{display:inline-block;margin-top:10px;color:#2563eb;text-decoration:none}
+.resources{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.resources a{background:#2563eb;color:#fff;text-decoration:none;padding:7px 13px;border-radius:8px;font-size:13px}
+.resources a.secondary{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.search{width:100%;border:1px solid #bfdbfe;border-radius:10px;padding:11px 14px;font:inherit;background:#fff;outline:none}
+.search:focus{border-color:#2563eb;box-shadow:0 0 0 3px #dbeafe}
+.empty{display:none;text-align:center;color:var(--gray);padding:25px}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:26px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.card{padding:17px}h1{font-size:24px}}
+@media print{body{background:#fff;padding:0}.nav,.search,.go,.back,.resources{display:none}.card{box-shadow:none;break-inside:avoid}.stats{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<main>
+<h1>12章实训速查</h1>
+<p class="sub">依据学习通教材配套 Jupyter Notebook 整理 · 用于看懂案例和避坑，不替代课件与题库</p>
+<div class="stats">
+<div class="stat"><b>12</b><span>章节案例地图</span></div>
+<div class="stat"><b>486</b><span>配套互动题</span></div>
+<div class="stat"><b>4</b><span>本地实训资源包</span></div>
+<div class="stat"><b>0</b><span>第三方运行依赖</span></div>
+</div>
+<div class="card">
+<h2>先记住这条通用流水线</h2>
+<p>分类和回归案例大多都在做同一件事：准备 X、y，切分数据，处理特征，训练，预测，评估。考试代码填空也常从这条线上挖空。</p>
+<pre>X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)</pre>
+<div class="warn"><b>顺序比背类名更重要：</b>先切分，再在训练集上 fit 标准化器，测试集只 transform。若先对全部数据 fit_transform，测试集的信息已经提前漏进预处理，评估会偏乐观。聚类和纯降维示例不一定需要 y 或训练测试切分，不要机械套模板。</div>
+</div>
+<input class="search" id="search" placeholder="搜索章节、案例、类名或问题，例如：KNN、剪枝、SVD、数据泄露">
+<div class="nav" id="nav"></div>
+<div id="empty" class="empty">没有匹配的章节，换个关键词试试。</div>
+<div id="labs"></div>
+<div class="card">
+<h2>完整资料在哪里</h2>
+<p>本地资料目录已经齐备：12 份 PPT、10 份 PDF、22 份习题与答案文档、12 份实训 Notebook，以及 4 个实训代码／数据压缩包。学习通顶层另有一份论文模板，与本课程期末复习无关，因此没有纳入本站。</p>
+<p>原参考代码注明「转载需联系教材作者授权」，所以公开页面只放重新整理的学习要点，不重新分发原 Notebook、PPT 或答案包。需要运行完整案例时，从课程资料区使用原文件，并把数据放在代码所需的 <code>data/</code> 相对路径下。</p>
+<div class="resources">
+<a href="https://www.educoder.net/paths/tbkwhqi3" target="_blank" rel="noopener">实训平台</a>
+<a href="https://www.xueyinonline.com/detail/244331890" target="_blank" rel="noopener">配套慕课</a>
+<a class="secondary" href="weights.html">查看复习权重</a>
+</div>
+</div>
+<a class="back" href="index.html">← 返回复习站首页</a>
+<footer>实训内容依据课程配套资源重新整理 · 页面本身无需安装 Python 即可阅读</footer>
+</main>
+<script>
+const LABS=[
+{n:1,name:"机器学习基础",tags:"Python NumPy Pandas 函数 文件 异常 类 分组聚合",cases:"函数与列表处理、文件写入、NumPy 布尔索引、Pandas 分组统计、自定义异常、类与方法。",points:["先会函数、循环、列表和文件读写，再看模型代码。","NumPy 用布尔条件一次筛出数组元素；Pandas 用 groupby 配合 agg 做分组均值、最大值。","这一章的实训是编程地基，不是机器学习算法。"],core:["numpy as np","pandas as pd","groupby","agg"],warn:"参考案例覆盖的是基础语法，不要因为它会写几个函数就跳过：后面读取数据、选择列、处理数组都靠这些。"},
+{n:2,name:"K近邻 KNN",tags:"KNN KNeighborsClassifier KNeighborsRegressor 分类 回归 标准化 糖尿病 MNIST 医疗费用",cases:"乳腺癌分类、MNIST 手写数字、糖尿病检测、医疗费用预测、汽车燃油效率预测。",points:["分类用 KNeighborsClassifier，多数投票；回归用 KNeighborsRegressor，输出邻居平均值。","n_neighbors 就是 K；分类常看 accuracy_score、confusion_matrix，回归看 MAE、MSE、R²。","类别文字先独热编码，距离模型再做标准化。"],core:["KNeighborsClassifier","KNeighborsRegressor","StandardScaler","get_dummies"],warn:"MNIST 原数据量大，本地运行先用小样本调试。保险费用、Auto MPG 是回归；Pima 糖尿病 Outcome 是分类，不要把模型和指标配反。"},
+{n:3,name:"决策树",tags:"DecisionTreeClassifier DecisionTreeRegressor 决策树 剪枝 max_depth 波士顿 乳腺癌",cases:"波士顿房价回归、乳腺癌分类，以及不剪枝与 max_depth=3 预剪枝的对照。",points:["分类用 DecisionTreeClassifier，回归用 DecisionTreeRegressor。","max_depth 限制树深，是最直观的预剪枝；可用 get_depth() 或 tree_.max_depth 看实际深度。","树模型不靠距离划分，通常不要求标准化。"],core:["DecisionTreeClassifier","DecisionTreeRegressor","max_depth","random_state"],warn:"新版 sklearn 已移除 load_boston，原示例中的注释代码不能直接恢复使用；按配套数据文件读取，或换用其他回归数据集。比较剪枝效果时，要同时看测试集表现和树深，不能只看训练分数。"},
+{n:4,name:"线性模型",tags:"LinearRegression LogisticRegression Softmax 线性回归 逻辑回归 交叉熵 标准化",cases:"NASA O 形密封圈回归、Seeds 分类、鸢尾花 Softmax 手写实现、MNIST 多分类。",points:["LinearRegression 预测连续值；LogisticRegression 虽叫回归，实际做分类。","Softmax 是多分类输出，配合交叉熵；最终类别通常取最大概率的位置。","回归评估看 MSE、R²，分类评估看准确率与分类报告。"],core:["LinearRegression","LogisticRegression","softmax","cross_entropy"],warn:"鸢尾花手写 Softmax 示例先对全体数据做标准化再切分，存在预处理泄露；自己写时应先切分。逻辑回归不收敛时先检查特征缩放，并适当增加 max_iter，而不是盲目增加训练轮数。"},
+{n:5,name:"支持向量机 SVM",tags:"SVC SVR 支持向量机 kernel linear C gamma MNIST 糖尿病 泰坦尼克",cases:"MNIST 与 Pima 糖尿病分类、Auto MPG 回归、泰坦尼克生存预测。",points:["SVC 做分类、SVR 做回归；kernel='linear' 是线性核，其他常见核还有 RBF。","SVM 对特征尺度敏感，先切分再标准化。","分类看准确率，SVR 回归看 MSE、R²。"],core:["SVC","SVR","kernel","StandardScaler"],warn:"参考代码里的“糖尿病”有两种来源：Pima 文件是分类任务，sklearn 的 load_diabetes 是回归任务，不能只看中文名。MNIST 上直接跑完整 SVC 可能很慢，先抽样子集验证流程。"},
+{n:6,name:"贝叶斯模型",tags:"GaussianNB MultinomialNB BayesianRidge 朴素贝叶斯 贝叶斯岭回归 拉普拉斯",cases:"鸢尾花与糖尿病高斯朴素贝叶斯、MNIST 多项式朴素贝叶斯、Auto MPG 贝叶斯岭回归等。",points:["连续数值常用 GaussianNB；计数或非负文本特征常用 MultinomialNB。","MultinomialNB 不接收含负值的标准化特征。","BayesianRidge 是回归模型，不要和朴素贝叶斯分类混为一谈。"],core:["GaussianNB","MultinomialNB","BayesianRidge","alpha"],warn:"参考 Notebook 最后一个案例标题写“波士顿房价”，代码却读取泰坦尼克生存数据，并用回归模型处理分类标签；这是原示例的内容错位，不要当作规范模板。标题、数据、任务类型三者必须先对齐。"},
+{n:7,name:"聚类",tags:"KMeans AgglomerativeClustering SpectralClustering GaussianMixture PCA ARI 聚类",cases:"手写数字层次聚类、乳腺癌谱聚类、Iris K 均值、Wine 高斯混合模型。",points:["KMeans 用 fit(X) 或 fit_predict(X)，标签在 labels_，中心在 cluster_centers_。","层次聚类和谱聚类常用 fit_predict；高斯混合用 n_components 指定成分数。","聚类本身不需要 y；只有用调整兰德指数等外部指标评估时，才拿真实标签作参照。"],core:["KMeans","AgglomerativeClustering","SpectralClustering","GaussianMixture"],warn:"不要把簇编号当成原始类别名称：编号可以置换，关键是样本是否被聚在一起。PCA 在这里用于压缩和可视化，不等于聚类算法本身。"},
+{n:8,name:"主成分分析 PCA",tags:"PCA 主成分分析 降维 explained_variance_ratio 乳腺癌 MNIST Wine",cases:"乳腺癌、手写数字、房价特征和 Wine 数据的二维降维与可视化。",points:["PCA(n_components=2) 表示保留两个主成分，fit_transform 同时完成拟合和转换。","explained_variance_ratio_ 看每个主成分保留的信息比例。","主成分彼此正交，但 PCA 找的是方差大的方向，不保证最利于分类。"],core:["PCA","n_components","fit_transform","explained_variance_ratio_"],warn:"特征量纲差异大时先标准化，否则大数值列容易主导主成分。若 PCA 是监督学习预处理的一环，应只在训练集 fit，再转换验证／测试集。"},
+{n:9,name:"奇异值分解 SVD",tags:"SVD np.linalg.svd scipy.linalg.svd 图像压缩 推荐系统 词嵌入 矩阵分解",cases:"矩阵分解与重构、词—文档矩阵、用户—物品评分矩阵、灰度图像压缩。",points:["分解结果是 U、s、Vt，其中 s 是奇异值的一维数组，不是完整对角矩阵。","保留前 k 项时用 U[:,:k]、s[:k]、Vt[:k,:] 重构低秩近似。","k 越小压缩越明显，但信息损失通常也越大。"],core:["np.linalg.svd","scipy.linalg.svd","np.diag","full_matrices=False"],warn:"注意矩阵形状和切片方向：U 取前 k 列，Vt 取前 k 行。参考代码既有 NumPy 也有 SciPy 接口，考试先看清导入来源，不要混写返回值。"},
+{n:10,name:"集成学习",tags:"RandomForest AdaBoost XGBoost Stacking Bagging Boosting 集成学习",cases:"随机森林回归与分类、AdaBoost、XGBoost、随机森林加梯度提升的 Stacking 回归。",points:["随机森林属于 Bagging；AdaBoost、XGBoost 属于 Boosting。","n_estimators 控制基学习器数量，learning_rate 控制 Boosting 每步贡献。","StackingRegressor 的 estimators 是基模型，final_estimator 是汇总模型。"],core:["RandomForestClassifier","AdaBoostClassifier","XGBClassifier","StackingRegressor"],warn:"参考的 Pima 糖尿病示例用了 RandomForestRegressor 处理 0/1 标签，流程能跑但任务类型不合适，做分类应改用 RandomForestClassifier。XGBoost 是额外依赖，未安装时先处理环境，别把安装命令当成模型代码。"},
+{n:11,name:"特征工程",tags:"StandardScaler get_dummies VarianceThreshold RFE Lasso 缺失值 特征选择 独热编码",cases:"缺失值填充、标准化、删除特征、独热编码、特征组合与非线性变换，以及三类特征选择。",points:["过滤式 VarianceThreshold 不看 y；包裹式 RFE 反复训练模型；嵌入式 Lasso 在训练中用系数选择特征。","类别特征可独热编码，数值特征可标准化，新特征可由相乘、平方等构造。","特征选择后要能解释保留了哪些列，而不是只拿一个数组。"],core:["fillna","VarianceThreshold","RFE","Lasso"],warn:"所有会从数据中学到参数的预处理——均值填充、标准化、RFE、Lasso——都应在训练集拟合，再应用到测试集。全数据先处理再切分，同样可能泄露信息。"},
+{n:12,name:"深度学习",tags:"TensorFlow Keras MLP CNN RNN LSTM Dense Conv2D Softmax Sigmoid 深度学习",cases:"Wine 的 MLP、多分类 CIFAR-10 CNN、垃圾短信 SimpleRNN、IMDB 情感分类 LSTM。",points:["MLP 主要堆 Dense；CNN 用 Conv2D、池化和 Flatten；文本序列用 Embedding 接 RNN 或 LSTM。","多分类输出常用 softmax；二分类输出一个 sigmoid 单元。","整数标签多分类用 sparse_categorical_crossentropy；独热标签用 categorical_crossentropy；二分类用 binary_crossentropy。"],core:["Sequential","Conv2D","Embedding","LSTM"],warn:"垃圾短信示例把测试集同时用于 validation_data 和最终 evaluate，这会让调参过程看到测试集；规范做法是单独划验证集。图像像素除 255 是缩放，文本还需分词、转序列和补齐，二者预处理不能互换。"}
+];
+const labs=document.getElementById('labs'),nav=document.getElementById('nav'),empty=document.getElementById('empty');
+function render(list){
+ labs.innerHTML=list.map(c=>`<section class="card" id="ch${c.n}"><div class="label">CHAPTER ${String(c.n).padStart(2,'0')}</div><h2>第 ${c.n} 章 ${c.name}</h2><div class="grid"><div><h3>参考案例</h3><p>${c.cases}</p><h3>本章要会</h3><ul>${c.points.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h3>核心类名 / 参数</h3><div class="tags">${c.core.map(x=>`<span><code>${x}</code></span>`).join('')}</div><div class="warn"><b>参考代码避坑</b><br>${c.warn}</div></div></div><a class="go" href="review.html?ch=${c.n}">去刷第 ${c.n} 章的题 →</a></section>`).join('');
+ empty.style.display=list.length?'none':'block';
+}
+nav.innerHTML=LABS.map(c=>`<a href="#ch${c.n}" data-ch="${c.n}">第${c.n}章 ${c.name}</a>`).join('');
+render(LABS);
+document.getElementById('search').addEventListener('input',e=>{
+ const key=e.target.value.trim().toLowerCase();
+ render(LABS.filter(c=>!key||[c.name,c.tags,c.cases,c.points.join(' '),c.core.join(' '),c.warn].join(' ').toLowerCase().includes(key)));
+});
+nav.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-ch]');if(!a)return;
+ const key=document.getElementById('search').value.trim();
+ if(key){e.preventDefault();document.getElementById('search').value='';render(LABS);setTimeout(()=>document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'}),0)}
+});
+</script>
+</body>
+</html>
