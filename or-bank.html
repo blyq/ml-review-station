@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理运筹学 · 期末题库（原题版）</title>
+<style>
+  :root{
+    --blue:#1565c0;--deep:#0d47a1;--pale:#e8f1fb;--line:#cfe0f3;
+    --ink:#1a2b3c;--muted:#5a7189;--bg:#f4f8fc;--card:#fff;--green:#2e7d32;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.7}
+  header{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:26px 18px}
+  header h1{margin:0;font-size:1.4rem}
+  header p{margin:6px 0 0;opacity:.92;font-size:.9rem}
+  .wrap{max-width:900px;margin:0 auto;padding:16px}
+  .toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:5}
+  .toolbar input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.95rem}
+  .toolbar button{border:1px solid var(--line);background:var(--pale);color:var(--deep);border-radius:8px;padding:8px 12px;font-size:.9rem;cursor:pointer}
+  .toolbar button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .stat{font-size:.85rem;color:var(--muted);width:100%}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+  h2{font-size:1.15rem;color:var(--deep);margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--pale)}
+  h2 .no{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:1px 9px;font-size:.9rem;margin-right:8px}
+  .lead{font-size:.9rem;color:var(--muted);margin:8px 0 12px}
+  .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#fcfdff}
+  .q .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .qid{font-weight:700;color:var(--deep)}
+  .qt{font-weight:600}
+  .badge{font-size:.75rem;padding:1px 7px;border-radius:5px;background:var(--pale);color:var(--deep)}
+  .badge.b2{background:#e8f5e9;color:var(--green)}
+  .badge.b3{background:#fff3e0;color:#e65100}
+  .stem{font-size:.95rem}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.88rem}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  th{background:var(--pale);color:var(--deep)}
+  .ansbtn{border:none;background:var(--blue);color:#fff;border-radius:7px;padding:7px 14px;cursor:pointer;font-size:.88rem;margin-top:8px}
+  .ansbtn:hover{background:var(--deep)}
+  .ans{display:none;margin-top:10px;background:#f1f8e9;border-left:4px solid var(--green);padding:10px 12px;border-radius:0 8px 8px 0;font-size:.93rem}
+  .ans.show{display:block}
+  .note{font-size:.82rem;color:var(--muted);margin-top:8px;font-style:italic}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.82rem;color:var(--muted);padding:10px 16px 40px}
+  @media(max-width:600px){header h1{font-size:1.2rem}section{padding:14px}.toolbar{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>管理运筹学 · 期末题库（原题版）</h1><p style="margin:4px 0 0"><a href="or.html" style="color:#fff;font-size:.85rem;opacity:.9;text-decoration:none">← 返回运筹学复习站</a></p>
+  <p>老师口述 6 道大题 · 原题来自教材官方答案 / 习题集 / 公开题库 · 点「显示答案」展开</p>
+</header>
+<div class="wrap">
+  <div class="toolbar">
+    <input id="search" placeholder="搜索题目关键词，如 大M法、对偶、匈牙利">
+    <button data-f="0" class="active">全部</button>
+    <button data-f="1">1 建模</button>
+    <button data-f="2">2 单纯形</button>
+    <button data-f="3">3 对偶</button>
+    <button data-f="4">4 匈牙利</button>
+    <button data-f="5">5 最短路/最大流</button>
+    <button data-f="6">6 决策</button>
+    <button id="expandAll">展开全部答案</button>
+    <div class="stat" id="stat"></div>
+  </div>
+  <div id="bank"></div>
+</div>
+<footer>题干据公开资源整理，具体页码以你手中课本为准 · 生成于 2026-12-03</footer>
+
+<script src="or-bank.js"></script>
+<script>
+const QNAMES={1:"线性规划建模 + 标准型",2:"单纯形法（含大 M 法）",3:"对偶规划",4:"匈牙利法（分派问题）",5:"最短路 / 最大流",6:"决策三准则"};
+const QLEADS={
+1:"老师：出题会给标准型作提示。教材 1.2(p1)、1.3(p4)、1.5.2(p17)。",
+2:"老师：这是个大题，拉分题。教材 1.5(p16)、1.5.6 大M法(p22)。",
+3:"老师：只考比较简单的，写出对应的对偶规划。教材 2.2(p41)。",
+4:"老师：目录上手写圈出的题。教材 3.6(p83)。",
+5:"老师：应该比较大量的。教材 4.3(p100)、5.4(p126)、5.5(p129)。",
+6:"老师：这个是最简单的，乐观/悲观/折中各 5 分。第2版教材已删此章，按讲义复习。"};
+const SRC={教材原题:"b1","习题集":"b2","同类题":"b3"};
+let filter=0,kw="";
+function render(){
+  const host=document.getElementById('bank');host.innerHTML='';let total=0;
+  for(let q=1;q<=6;q++){
+    const list=BANK.filter(x=>x.q===q&&(!filter||filter===q)&&(!kw||(x.title+x.stem+x.type+x.answer).toLowerCase().includes(kw)));
+    if(!list.length)continue;total+=list.length;
+    const s=document.createElement('section');
+    s.innerHTML=`<h2><span class="no">第${q}题</span>${QNAMES[q]}</h2><p class="lead">${QLEADS[q]}</p>`;
+    list.forEach(x=>{
+      const d=document.createElement('div');d.className='q';
+      let tables='';
+      (x.tables||[]).forEach(t=>{
+        tables+='<table><tr>'+t.head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'
+          +t.rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
+      });
+      d.innerHTML=`<div class="head"><span class="qid">${x.id}</span><span class="qt">${x.title}</span><span class="badge ${SRC[x.src]||'b1'}">${x.src}</span><span class="badge">${x.type}</span></div>
+      <div class="stem">${x.stem}</div>${tables}
+      <button class="ansbtn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'隐藏答案':'显示答案'">显示答案</button>
+      <div class="ans">${x.answer}</div>
+      <div class="note">来源：${x.note}</div>`;
+      s.appendChild(d);
+    });
+    host.appendChild(s);
+  }
+  document.getElementById('stat').textContent=`共 ${total} 道题 · 教材原题 ${BANK.filter(x=>x.src==='教材原题').length} 道`;
+}
+document.querySelectorAll('.toolbar button[data-f]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.toolbar button[data-f]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');filter=+b.dataset.f;render();
+});
+document.getElementById('search').oninput=e=>{kw=e.target.value.trim().toLowerCase();render();};
+let expanded=false;
+document.getElementById('expandAll').onclick=e=>{
+  expanded=!expanded;
+  document.querySelectorAll('.ans').forEach(a=>a.classList.toggle('show',expanded));
+  document.querySelectorAll('.ansbtn').forEach(b=>b.textContent=expanded?'隐藏答案':'显示答案');
+  e.target.textContent=expanded?'收起全部答案':'展开全部答案';
+};
+render();
+</script>
+</body>
+</html>

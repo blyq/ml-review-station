@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马克思主义基本原理 · 题库 717 题</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8ff;color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:50px}
+header{background:linear-gradient(135deg,#5b21b6,#7c3aed 55%,#6366f1);color:#fff;padding:26px 18px 22px}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
+header a{color:#fff;font-size:13px;opacity:.9;text-decoration:none}
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #e9d5ff;padding:10px 14px}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.row:last-child{margin-bottom:0}
+button.f{border:1px solid #e9d5ff;background:#faf5ff;color:#5b21b6;border-radius:7px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+button.f.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+input.search{flex:1;min-width:180px;border:1px solid #ddd6fe;border-radius:8px;padding:7px 12px;font-size:13.5px;font-family:inherit}
+.stat{font-size:12.5px;color:#6b7280;margin-left:auto}
+.tipbar{background:#faf5ff;border:1px solid #e9d5ff;color:#5b21b6;border-radius:10px;padding:10px 14px;font-size:13px;margin:16px 0}
+.q{background:#fff;border:1px solid #e9e5f7;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.q.ok{border-color:#86efac;background:#fbfffc}
+.q.no{border-color:#fca5a5;background:#fffbfb}
+.qh{display:flex;gap:8px;margin-bottom:10px;font-size:15px;line-height:1.7;color:#111827;font-weight:600}
+.qh .idx{flex:0 0 auto;background:#7c3aed;color:#fff;font-size:11.5px;border-radius:5px;padding:1px 7px;height:20px;margin-top:4px}
+.qh .tag{flex:0 0 auto;font-size:11px;font-weight:400;color:#6b7280;border:1px solid #e5e7eb;border-radius:5px;padding:0 6px;margin-top:4px;height:18px;line-height:17px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{border:1px solid #eef0f5;border-radius:8px;padding:8px 12px;font-size:14.5px;background:#fbfcff;color:#374151;cursor:pointer}
+.opt:hover{border-color:#c4b5fd;background:#faf5ff}
+.opt.sel{border-color:#a78bfa;background:#f5f3ff}
+.opt.right{border-color:#22c55e;background:#f0fdf4;color:#166534;font-weight:600}
+.opt.wrong{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+.submitRow{margin-top:9px}
+.submitRow button{border:none;background:#7c3aed;color:#fff;border-radius:7px;padding:6px 16px;font-size:13px;cursor:pointer}
+.ans{display:none;margin-top:10px;background:#f5f3ff;border-left:3px solid #8b5cf6;border-radius:0 8px 8px 0;padding:8px 13px;font-size:13.5px;color:#4c1d95;line-height:1.8}
+.ans.show{display:block}
+.loadmore{display:block;width:100%;border:1px dashed #c4b5fd;background:#fff;color:#6d28d9;border-radius:10px;padding:12px;font-size:14px;cursor:pointer;margin:6px 0 24px}
+footer{text-align:center;color:#9ca3af;font-size:12px;padding:16px}
+@media(max-width:640px){.wrap{padding:0 10px}.q{padding:13px 12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a href="marx.html">← 返回马克思主义复习站</a>
+<h1>《马克思主义基本原理》题库 · 717 题</h1>
+<p>教师版题库 · 仅收录导论与前三章（本学期的考试范围）· 单选 290 / 多选 176 / 判断 251</p>
+</div>
+</header>
+<div class="toolbar">
+<div class="wrap">
+<div class="row">
+<button class="f on" data-ch="all">全部章节</button>
+<button class="f" data-ch="导论">导论</button>
+<button class="f" data-ch="第一章">第一章</button>
+<button class="f" data-ch="第二章">第二章</button>
+<button class="f" data-ch="第三章">第三章</button>
+</div>
+<div class="row">
+<button class="f on" data-ty="all">全部题型</button>
+<button class="f" data-ty="single">单选</button>
+<button class="f" data-ty="multi">多选</button>
+<button class="f" data-ty="judge">判断</button>
+<button class="f" id="wrongBtn">只看错题</button>
+<button class="f" id="resetBtn">清空记录</button>
+<span class="stat" id="stat"></span>
+</div>
+<div class="row">
+<input class="search" id="search" placeholder="搜索关键词，例如：矛盾、实践、社会存在、剩余价值（不考）">
+</div>
+</div>
+</div>
+<div class="wrap">
+<div class="tipbar">
+<b>怎么用：</b>点选项立即判分，多选要勾完再点"提交答案"。进度存在本机浏览器，同一台设备刷新不丢。<b>范围提醒：</b>这套题库只截取了导论和前三章，第四章以后（商品经济、剩余价值、垄断、共产主义）这张卷子不考，不要在这里刷。
+</div>
+<div id="list"></div>
+<button class="loadmore" id="more">显示更多</button>
+</div>
+<footer>题目来源：教师版《马原题库》· 答案为原题库标注 · 与运筹学、机器学习复习站同属一个站点</footer>
+<script src="marx-bank.js"></script>
+<script>
+const DATA = window.MARX_BANK || [];
+const K_DONE='mb_done_v1', K_OK='mb_ok_v1', K_WRONG='mb_wrong_v1';
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(ls.get(K_DONE,[])), ok=new Set(ls.get(K_OK,[])), wrongSet=new Set(ls.get(K_WRONG,[]));
+let ch='all', ty='all', kw='', onlyWrong=false, shown=40;
+const list=document.getElementById('list'), moreBtn=document.getElementById('more');
+const TYPE={single:'单选',multi:'多选',judge:'判断'};
+function filtered(){
+  return DATA.filter(x=>(ch==='all'||x.chapter===ch)&&(ty==='all'||x.type===ty)
+    &&(!kw||(x.stem+ (x.options||[]).join('') ).includes(kw))
+    &&(!onlyWrong||wrongSet.has(x.id)));
+}
+function stat(){
+  const f=filtered();
+  document.getElementById('stat').textContent=`当前 ${f.length} 题 · 已做 ${done.size} · 正确 ${ok.size}`;
+}
+function render(reset){
+  if(reset) shown=40;
+  const arr=filtered().slice(0,shown);
+  list.innerHTML='';
+  arr.forEach((x,pos)=>{
+    const d=document.createElement('div');
+    d.className='q'; d.id='q'+x.id;
+    if(done.has(x.id)) d.classList.add(ok.has(x.id)?'ok':'no');
+    let body='';
+    if(x.type==='judge'){
+      body='<div class="opts"><div class="opt" data-i="'+x.id+'" data-j="1">对</div><div class="opt" data-i="'+x.id+'" data-j="0">错</div></div>';
+    }else{
+      body='<div class="opts">'+x.options.map((o,j)=>'<div class="opt" data-i="'+x.id+'" data-j="'+j+'">'+'ABCD'[j]+'．'+o+'</div>').join('')+'</div>';
+      if(x.type==='multi') body+='<div class="submitRow"><button data-sub="'+x.id+'">提交答案</button></div>';
+    }
+    const letters = x.type==='judge' ? (x.answer==='对'?'对':'错') : x.answer;
+    d.innerHTML='<div class="qh"><span class="idx">'+(pos+1)+'</span><span>'+x.stem+'</span><span class="tag">'+TYPE[x.type]+'·'+x.chapter+'</span></div>'
+      +body+'<div class="ans" id="a'+x.id+'"><b>正确答案：'+letters+'</b></div>';
+    list.appendChild(d);
+  });
+  if(filtered().length>shown){ moreBtn.style.display='block'; moreBtn.textContent='显示更多（还有 '+(filtered().length-shown)+' 题）'; }
+  else moreBtn.style.display='none';
+  bind(); stat();
+}
+function mark(id,right){
+  done.add(id);
+  if(right){ok.add(id);wrongSet.delete(id);}else{ok.delete(id);wrongSet.add(id);}
+  const d=document.getElementById('q'+id);
+  if(d){d.classList.remove('ok','no');d.classList.add(right?'ok':'no');}
+  const a=document.getElementById('a'+id); if(a) a.classList.add('show');
+  ls.set(K_DONE,[...done]);ls.set(K_OK,[...ok]);ls.set(K_WRONG,[...wrongSet]);
+  stat();
+}
+function bind(){
+  list.querySelectorAll('.opt').forEach(el=>{
+    el.onclick=()=>{
+      const id=+el.dataset.i, j=+el.dataset.j, x=DATA.find(v=>v.id===id);
+      if(done.has(id)) return;
+      if(x.type==='multi'){ el.classList.toggle('sel'); return; }
+      let right;
+      if(x.type==='judge'){ right=(j===1&&x.answer==='对')||(j===0&&x.answer==='错'); }
+      else { right=(j===x.answer_idx[0]); }
+      el.classList.add(right?'right':'wrong');
+      if(!right){
+        const target = x.type==='judge' ? (x.answer==='对'?'1':'0') : x.answer_idx[0];
+        const t=el.parentNode.querySelector('.opt[data-j="'+target+'"]');
+        if(t) t.classList.add('right');
+      }
+      mark(id,right);
+    };
+  });
+  list.querySelectorAll('button[data-sub]').forEach(b=>{
+    b.onclick=()=>{
+      const id=+b.dataset.sub, x=DATA.find(v=>v.id===id);
+      if(done.has(id)) return;
+      const sel=[...document.querySelectorAll('#q'+id+' .opt.sel')].map(e=>+e.dataset.j).sort((a,c)=>a-c);
+      if(!sel.length) return;
+      const ans=[...x.answer_idx].sort((a,c)=>a-c);
+      const right=sel.length===ans.length&&sel.every((v,k)=>v===ans[k]);
+      document.querySelectorAll('#q'+id+' .opt').forEach(e=>{
+        const j=+e.dataset.j; e.classList.remove('sel');
+        if(ans.includes(j)) e.classList.add('right');
+        else if(sel.includes(j)) e.classList.add('wrong');
+      });
+      mark(id,right);
+    };
+  });
+}
+document.querySelectorAll('button[data-ch]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('button[data-ch]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); ch=b.dataset.ch; render(true);
+});
+document.querySelectorAll('button[data-ty]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('button[data-ty]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); ty=b.dataset.ty; render(true);
+});
+document.getElementById('search').oninput=e=>{kw=e.target.value.trim();render(true);};
+document.getElementById('wrongBtn').onclick=()=>{
+  onlyWrong=!onlyWrong;
+  document.getElementById('wrongBtn').classList.toggle('on',onlyWrong);
+  render(true);
+};
+document.getElementById('resetBtn').onclick=()=>{
+  if(!confirm('清空全部作答记录？')) return;
+  done.clear();ok.clear();wrongSet.clear();
+  ls.set(K_DONE,[]);ls.set(K_OK,[]);ls.set(K_WRONG,[]);render(true);
+};
+moreBtn.onclick=()=>{shown+=40;render(false);};
+render(true);
+</script>
+</body>
+</html>
