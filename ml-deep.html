@@ -77,7 +77,7 @@ details .inner{padding:6px 16px 16px}
 <header>
 <h1>机器学习 · 零基础精讲</h1>
 <p>按考试顺序一章一章讲：先看例题，再一步步拆，最后总结、做题</p>
-<span class="badge">第 1 章 机器学习概述</span>
+<span class="badge">第 1 章 概述 · 第 2 章 KNN</span>
 </header>
 <main>
 
@@ -224,7 +224,171 @@ D. 测试集可以用来反复调参数</p>
 </div>
 
 <script>
-document.querySelectorAll('.qbox').forEach(function(box){
+document.querySelectorAll('#ch1 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch2">
+<h2>第 2 章 K 近邻 KNN</h2>
+<p class="where">这一章开始有计算了。你只需要会两件事：算两点之间的距离，然后数数谁多。没有复杂公式。</p>
+
+<h3>先用一句话说清 KNN 在干嘛</h3>
+<p>你搬到一个新小区，想知道这儿的人大概什么收入水平。最直接的办法：看离你最近的几户邻居，他们什么水平，你就大概什么水平。</p>
+<p>KNN 就是这个思路：<b>来了一个新样本，看离它最近的 K 个已知样本，这 K 个里哪一类多，新样本就归哪一类。</b>K 就是“看几个邻居”。</p>
+<p>所以 KNN 做分类时是“邻居投票”，做回归时是“邻居取平均”。它没有训练过程——所有数据都存着，来一个新样本就现算距离。这叫“懒惰学习”。</p>
+
+<h3>例题：用手算一遍，你就全懂了</h3>
+<p>下面是 6 个已知样本，两个特征 x₁、x₂，类别是红或蓝。现在来了一个新样本 P（4,4），问它应该是哪一类。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>样本</th><th>x₁</th><th>x₂</th><th>类别</th></tr>
+<tr><td>A</td><td>1</td><td>1</td><td>红</td></tr>
+<tr><td>B</td><td>2</td><td>2</td><td>红</td></tr>
+<tr><td>E</td><td>2</td><td>5</td><td>红</td></tr>
+<tr><td>C</td><td>5</td><td>3</td><td>蓝</td></tr>
+<tr><td>D</td><td>7</td><td>6</td><td>蓝</td></tr>
+<tr><td>F</td><td>8</td><td>4</td><td>蓝</td></tr>
+</table>
+</div>
+
+<h4 style="font-size:15px;margin:18px 0 6px;color:#1e40af"><span class="stepn">第一步</span>算 P 到每个已知样本的距离</h4>
+<p>用欧氏距离，公式就是勾股定理：<b>d = √[(x₁ 之差)² + (x₂ 之差)²]</b>。P 是 (4,4)，拿它和每个点分别减：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>到谁</th><th>算式</th><th>距离</th><th>类别</th></tr>
+<tr><td>A(1,1)</td><td>√[(4−1)² + (4−1)²] = √18</td><td>4.24</td><td>红</td></tr>
+<tr><td>B(2,2)</td><td>√[(4−2)² + (4−2)²] = √8</td><td>2.83</td><td>红</td></tr>
+<tr><td>E(2,5)</td><td>√[(4−2)² + (4−5)²] = √5</td><td>2.24</td><td>红</td></tr>
+<tr><td>C(5,3)</td><td>√[(4−5)² + (4−3)²] = √2</td><td><b>1.41</b></td><td>蓝</td></tr>
+<tr><td>D(7,6)</td><td>√[(4−7)² + (4−6)²] = √13</td><td>3.61</td><td>蓝</td></tr>
+<tr><td>F(8,4)</td><td>√[(4−8)² + (4−4)²] = √16</td><td>4.00</td><td>蓝</td></tr>
+</table>
+</div>
+<p>这一步不用算到很精确，知道谁大谁小就行。排序后是：<b>C 1.41 &lt; E 2.24 &lt; B 2.83 &lt; D 3.61 &lt; F 4.00 &lt; A 4.24</b>。</p>
+
+<h4 style="font-size:15px;margin:18px 0 6px;color:#1e40af"><span class="stepn">第二步</span>取最近的 K 个，投票</h4>
+<p><b>如果 K = 3：</b>取最近的 3 个，是 C（蓝）、E（红）、B（红）。红 2 票，蓝 1 票 → <b>P 判为红</b>。</p>
+<p><b>如果 K = 5：</b>取最近的 5 个，是 C（蓝）、E（红）、B（红）、D（蓝）、F（蓝）。蓝 3 票，红 2 票 → <b>P 判为蓝</b>。</p>
+<div class="pit"><b>这道例题最重要的结论：同一个新样本，K 取 3 和取 5，结果可以相反。</b>所以 KNN 里 K 不是一个随便填的数，它直接决定答案。考试如果只写一个结果，一定要先看清题目给的 K 是多少。</div>
+
+<h3>回头看：KNN 其实只有三步</h3>
+<ol>
+<li><b>算距离：</b>新样本到每个训练样本的距离（最常用欧氏距离）；</li>
+<li><b>取 K 个：</b>按距离从小到大排序，取前 K 个；</li>
+<li><b>投票或平均：</b>分类就数哪类多；回归就把这 K 个的数值取平均。</li>
+</ol>
+<p>就这三步，没有“训练”这个环节。这也是它的特点：<b>训练快（什么都不用做），预测慢（每个新样本都要和全部数据算一遍距离）。</b></p>
+
+<h3>K 取多大才合适</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>K 的取值</th><th>会发生什么</th><th>属于什么</th></tr>
+<tr><td>K 太小（比如 1）</td><td>只信最近的一个点，那个点如果是噪声，结论就错</td><td>容易<b>过拟合</b>，对噪声敏感</td></tr>
+<tr><td>K 太大（比如接近样本总数）</td><td>把很远的点也算进来，等于不管谁近谁远，直接看总数</td><td>容易<b>欠拟合</b>，边界模糊</td></tr>
+<tr><td>合适</td><td>既不太敏感，又能区分开</td><td>通常用交叉验证挑，二分类常取奇数避免平票</td></tr>
+</table>
+</div>
+<p>为什么二分类常取奇数？因为偶数可能出现“2 比 2”平票，没法投。这只是经验做法，不是硬规定。</p>
+
+<h3>为什么 KNN 必须做特征缩放</h3>
+<p>假设两个特征是“身高（厘米）”和“体重（千克）”。甲身高 170、体重 50；乙身高 180、体重 55。</p>
+<p>身高差 10，平方是 100；体重差 5，平方是 25。距离里身高贡献 100、体重只贡献 25——<b>身高把体重压过去了。</b></p>
+<p>如果换成“身高（米）”和“体重（克）”，体重又反过来压倒身高。同一个数据，换个单位，KNN 的结果就变了。这显然不对。</p>
+<p>所以 KNN 之前要做<b>标准化</b>：把每个特征都缩放到同一量级（比如都变成均值 0、标准差 1）。这样每个特征在距离里的话语权才公平。</p>
+<div class="tip"><b>一句话记：</b>只要模型靠“距离”做判断，就必须缩放；决策树这种不靠距离的，就不用。</div>
+
+<h3>距离不止一种</h3>
+<ul>
+<li><b>欧氏距离：</b>直线距离，最常用，就是上面的勾股定理；</li>
+<li><b>曼哈顿距离：</b>横着走加竖着走，|x₁ 差| + |x₂ 差|，像在城市街区里走路，不能穿墙；</li>
+<li><b>闵可夫斯基距离：</b>前两个的通用形式，p=2 就是欧氏，p=1 就是曼哈顿。</li>
+</ul>
+<p>考试如果只写“距离”，默认按欧氏距离算；如果题目明确说曼哈顿，就按绝对值相加。</p>
+
+<h3>KNN 的优缺点</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>优点</th><th>缺点</th></tr>
+<tr><td>简单、直观，没有训练过程</td><td>预测时要和全部样本算距离，数据大就慢</td></tr>
+<tr><td>天然支持多分类</td><td>必须做特征缩放</td></tr>
+<tr><td>能做分类也能做回归</td><td>K 值敏感，样本不平衡时多数类会压倒少数类</td></tr>
+</table>
+</div>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>KNN 就是“看最近的 K 个邻居，分类靠投票，回归靠平均”。</li>
+<li>三步：算距离 → 取前 K 个 → 投票/平均。</li>
+<li>K 太小容易过拟合，K 太大容易欠拟合；二分类常取奇数。</li>
+<li>KNN 靠距离，所以<b>必须做特征缩放</b>。</li>
+<li>常用欧氏距离，也有曼哈顿距离。</li>
+<li>没有训练过程，训练快、预测慢。</li>
+</ol>
+
+<h3>第 2 章刷题区</h3>
+<p class="where">点选项自动判分。想刷更多本章题，去 <a href="review.html">考前急救</a> 里选“第 2 章”。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. KNN 做分类时，新样本的类别由什么决定？</div>
+<button class="opt" data-i="0">A. 离它最远的那几个样本</button>
+<button class="opt" data-i="1">B. 离它最近的 K 个样本中数量最多的类别</button>
+<button class="opt" data-i="2">C. 所有样本的平均值</button>
+<button class="opt" data-i="3">D. 随机选一个样本的类别</button>
+<div class="fb"><b>答案：B。</b>KNN 的核心就是“看最近的 K 个邻居，哪类多算哪类”。最远的样本没有参考价值；平均值是回归的做法，不是分类。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. KNN 为什么必须做特征缩放？</div>
+<button class="opt" data-i="0">A. 因为 KNN 需要训练</button>
+<button class="opt" data-i="1">B. 因为缩放能提高准确率，但不做也行</button>
+<button class="opt" data-i="2">C. 因为它靠距离判断，量纲大的特征会主导距离</button>
+<button class="opt" data-i="3">D. 因为不缩放就无法计算概率</button>
+<div class="fb"><b>答案：C。</b>距离是各特征差的平方和，数值范围大的特征天然贡献更大，会把其他特征压过去。不缩放不是“效果差一点”，而是结果可能完全被一个特征决定。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. K 取得太小（比如 K=1），最可能出现什么问题？</div>
+<button class="opt" data-i="0">A. 过拟合，容易被个别噪声带偏</button>
+<button class="opt" data-i="1">B. 欠拟合，什么都学不到</button>
+<button class="opt" data-i="2">C. 计算量变小，结果更稳</button>
+<button class="opt" data-i="3">D. 一定会平票</button>
+<div class="fb"><b>答案：A。</b>K=1 只看最近的一个点，这个点如果是噪声或异常值，结论就跟着错，典型过拟合。K 太大才是欠拟合。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. 点 (1,1) 和点 (4,5) 的欧氏距离是</div>
+<button class="opt" data-i="0">A. 4</button>
+<button class="opt" data-i="1">B. 5</button>
+<button class="opt" data-i="2">C. 7</button>
+<button class="opt" data-i="3">D. 25</button>
+<div class="fb"><b>答案：B。</b>√[(4−1)² + (5−1)²] = √(9+16) = √25 = 5。注意最后要开根号，直接写 25 是把平方和当成了距离。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">5. 判断：KNN 也可以用来做回归。</div>
+<button class="opt" data-i="0">A. 对</button>
+<button class="opt" data-i="1">B. 错</button>
+<div class="fb"><b>答案：对。</b>分类是“K 个邻居投票”，回归是“K 个邻居的数值取平均”。同一个算法，换一下最后一步就行。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch2 .qbox').forEach(function(box){
   var ans = parseInt(box.getAttribute('data-answer'),10);
   box.querySelectorAll('.opt').forEach(function(btn){
     btn.addEventListener('click', function(){
