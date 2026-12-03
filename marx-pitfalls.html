@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马克思主义 · 易混辨析</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#fffafa 0%,#fef2f2 55%,#fff7f7 100%);color:#1e293b;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+header{background:linear-gradient(135deg,#991b1b,#b91c1c 45%,#ef4444);color:#fff;padding:34px 20px 30px;text-align:center;box-shadow:0 8px 26px rgba(153,27,27,.22)}
+header h1{margin:0 0 8px;font-size:28px;letter-spacing:1px}
+header p{margin:0;font-size:14px;opacity:.92}
+.badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #fecaca;padding:9px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:#b91c1c;font-size:13px;padding:6px 12px;border-radius:20px;background:#fef2f2;border:1px solid #fecaca;white-space:nowrap}
+nav a:hover{background:#fee2e2}
+main{max-width:960px;margin:0 auto;padding:26px 18px}
+.intro{background:#fff;border:1px solid #fecaca;border-left:5px solid #b91c1c;border-radius:14px;padding:20px 22px;margin-bottom:26px;box-shadow:0 4px 16px rgba(153,27,27,.05)}
+.intro h2{margin:0 0 10px;font-size:19px;color:#b91c1c}
+.intro p{margin:6px 0;font-size:14.5px;color:#334155}
+.warnline{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin-top:12px;font-size:14px;color:#9a3412}
+section.card{background:#fff;border:1px solid #fecaca;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(153,27,27,.05);scroll-margin-top:64px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#b91c1c;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;padding:2px 8px;font-weight:400}
+.where{font-size:12.5px;color:#64748b;margin:0 0 16px}
+h3{font-size:16px;margin:22px 0 8px;color:#0f172a;border-left:4px solid #f87171;padding-left:10px}
+h4{font-size:14.5px;margin:16px 0 6px;color:#7f1d1d}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+th,td{border:1px solid #fecaca;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#fef2f2;color:#991b1b;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+details{border:1px solid #fecaca;border-radius:12px;margin:14px 0;background:#fcfeff;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:#b91c1c;background:#fef2f2;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:#f87171}
+details[open]>summary::before{content:"▾ "}
+details .inner{padding:6px 18px 16px}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
+.pit b{color:#b91c1c}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
+.must{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #b91c1c;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:#7f1d1d}
+.must b{color:#991b1b}
+.quote{font-size:13.5px;color:#64748b;background:#f8fafc;border-radius:8px;padding:8px 12px;margin:10px 0;border-left:3px solid #94a3b8}
+/* 刷题区 */
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px;color:#991b1b}
+.qbar b{font-size:18px}
+.qbar button{border:none;background:#b91c1c;color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer}
+.qbar button.ghost{background:#fff;color:#b91c1c;border:1px solid #fca5a5}
+.q{border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin-bottom:16px;background:#fff}
+.q.ok{border-color:#86efac;background:#fafffb}
+.q.no{border-color:#fca5a5;background:#fffafa}
+.qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;font-size:15.5px;font-weight:600;color:#0f172a;line-height:1.65}
+.qh .idx{flex:0 0 auto;background:#b91c1c;color:#fff;border-radius:6px;font-size:12px;padding:2px 8px;margin-top:3px}
+.qh .type{flex:0 0 auto;font-size:11px;color:#64748b;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;margin-top:4px;font-weight:400}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{border:1px solid #e2e8f0;border-radius:9px;padding:9px 14px;font-size:14.5px;cursor:pointer;background:#fbfdff;transition:.15s;color:#334155}
+.opt:hover{border-color:#fca5a5;background:#fef2f2}
+.opt.sel{border-color:#f87171;background:#fef2f2}
+.opt.right{border-color:#22c55e;background:#f0fdf4;color:#166534;font-weight:600}
+.opt.wrong{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+.submitRow{margin-top:10px}
+.submitRow button{border:none;background:#b91c1c;color:#fff;border-radius:8px;padding:7px 18px;font-size:13px;cursor:pointer}
+.exp{display:none;margin-top:12px;background:#f8fafc;border-left:3px solid #f87171;border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;color:#334155;line-height:1.8}
+.exp.show{display:block}
+.exp b{color:#b91c1c}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-height:1.9}
+.backlink{display:inline-block;margin:0 0 6px;color:#64748b;font-size:13px;text-decoration:none}
+.backlink:hover{color:#b91c1c}
+@media(max-width:640px){main{padding:18px 12px}section.card{padding:18px 15px}header h1{font-size:22px}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid #fecaca;box-shadow:0 1px 4px rgba(127,29,29,.05)}
+.topbar .back{display:inline-flex;align-items:center;gap:4px;color:#b91c1c;font-size:14px;font-weight:700;text-decoration:none;padding:7px 14px;border:1px solid #fecaca;border-radius:9px;background:#fef2f2}
+.topbar .back:hover{background:#fee2e2}
+.topbar .subjnav{display:flex;gap:6px;flex-wrap:wrap}
+.topbar .subjnav a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:8px}
+.topbar .subjnav a:hover{background:#fef2f2}
+.topbar .subjnav a.on{background:#b91c1c;color:#fff;border-color:#b91c1c;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>马克思主义基本原理 · 期末复习站</h1>
+<p>依据 12 月 3 日课堂录音整理 · 只考导论 + 前三章</p>
+<div>
+<span class="badge">12 月 27 日下午</span><span class="badge">机房机考</span><span class="badge">70 分钟</span>
+</div>
+</header>
+<nav>
+<a href="#notice">考试情报</a>
+<a href="#intro0">导论</a>
+<a href="#ch1">第一章 唯物论</a>
+<a href="#ch1b">第一章 辩证法</a>
+<a href="#ch2">第二章 认识论</a>
+<a href="#ch3">第三章 唯物史观</a>
+<a href="#essay">解答题模板</a>
+<a href="#confuse">易混辨析</a>
+<a href="#official">论述题答案</a>
+<a href="#quiz">刷题</a>
+<a href="marx-deep.html">零基础精讲</a>
+<a href="marx-xiti.html">习题集 152 题</a>
+<a href="marx-bank.html">题库 717 题</a>
+</nav>
+<main>
+<section class="card" id="confuse">
+<h2>易混辨析：考前只看这一张表</h2>
+<div class="tbl-wrap">
+<table>
+<tr><th>易混点</th><th>正确表述 / 区分方法</th></tr>
+<tr><td>物质的唯一特性 vs 根本属性</td><td>唯一特性 = <b>客观实在性</b>；根本属性 / 存在方式 = <b>运动</b></td></tr>
+<tr><td>主要矛盾 vs 矛盾的主要方面</td><td>多个矛盾之间比轻重 → 主要矛盾（定进程）；一个矛盾内部看两边 → 主要方面（定性质）</td></tr>
+<tr><td>同一性 vs 斗争性</td><td>同一性<b>有条件、相对</b>；斗争性<b>无条件、绝对</b></td></tr>
+<tr><td>感性认识 vs 理性认识</td><td>形式：感觉知觉表象 vs 概念判断推理；地位：初级 vs 高级</td></tr>
+<tr><td>真理的绝对性 vs 相对性</td><td>绝对性 = 含客观内容、能被无限接近；相对性 = 广度深度有待扩展</td></tr>
+<tr><td>社会存在 vs 社会意识</td><td>社会存在 = 地理环境 + 人口 + 生产方式（决定）；社会意识 = 心理 + 意识形式（反作用）</td></tr>
+<tr><td>生产力 vs 生产关系</td><td>生产力 = 劳动者 + 劳动资料 + 劳动对象；生产关系 = 所有制 + 人与人的关系 + 分配</td></tr>
+<tr><td>经济基础 vs 上层建筑</td><td>经济基础 = 占统治地位的生产关系总和；上层建筑 = 观念上层建筑 + 政治上层建筑（国家政权是核心）</td></tr>
+<tr><td>根本动力 vs 直接动力</td><td>社会基本矛盾 = 根本动力；阶级斗争 = 阶级社会的直接动力；改革 = 社会主义的直接动力</td></tr>
+<tr><td>空想社会主义 vs 科学社会主义</td><td>分水岭是<b>唯物史观</b>和<b>剩余价值学说</b>这两大发现</td></tr>
+</table>
+</div>
+
+<h3>样卷里出现过的 6 道主观题（自己先写，再对照前面的答案要点）</h3>
+<p style="font-size:14px;color:#475569">这几道来自你发来的那张 6 页样卷（120 分钟闭卷版，题型比现在重）。格式虽然和这次机考不同，但考点一模一样，拿来当"答题手感训练"最合适。</p>
+<ol>
+<li>简述马克思主义的基本特征。（10 分）</li>
+<li>简述社会意识相对独立性的主要表现。（10 分）</li>
+<li>论述矛盾的普遍性与特殊性的辩证关系原理，及其对建设中国特色社会主义的指导意义。（10 分）</li>
+<li>论述实践在认识活动中的决定作用，并说明为什么实践是检验认识真理性的唯一标准。（10 分）</li>
+<li>材料一：马克思"人们自己创造自己的历史，但是他们并不是随心所欲地创造……"；材料二：习近平"人民是历史的创造者，群众是真正的英雄"。<br>（1）结合材料一，说明社会历史发展是决定性与主体选择性的统一；（2）结合材料二，论述人民群众是历史创造者的原理及其现实意义。</li>
+<li>材料："学"与"研"、产业链与科研创新的关系。<br>（1）分析"学""研"与产业发展的关系所体现的认识世界和改造世界的辩证关系；（2）"必须发挥更大的想象力去创新"对提高创新思维能力有何启示？</li>
+</ol>
+<div class="tip">写的时候记住：<b>每道题先亮原理，再写方法论，最后扣材料</b>。材料题如果只抄材料不写原理，基本拿不到分；只写原理不碰材料，最多一半分。</div>
+</section>
+</main>
+
+</body>
+</html>

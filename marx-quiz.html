@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马克思主义 · 刷题区</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#fffafa 0%,#fef2f2 55%,#fff7f7 100%);color:#1e293b;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+header{background:linear-gradient(135deg,#991b1b,#b91c1c 45%,#ef4444);color:#fff;padding:34px 20px 30px;text-align:center;box-shadow:0 8px 26px rgba(153,27,27,.22)}
+header h1{margin:0 0 8px;font-size:28px;letter-spacing:1px}
+header p{margin:0;font-size:14px;opacity:.92}
+.badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #fecaca;padding:9px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:#b91c1c;font-size:13px;padding:6px 12px;border-radius:20px;background:#fef2f2;border:1px solid #fecaca;white-space:nowrap}
+nav a:hover{background:#fee2e2}
+main{max-width:960px;margin:0 auto;padding:26px 18px}
+.intro{background:#fff;border:1px solid #fecaca;border-left:5px solid #b91c1c;border-radius:14px;padding:20px 22px;margin-bottom:26px;box-shadow:0 4px 16px rgba(153,27,27,.05)}
+.intro h2{margin:0 0 10px;font-size:19px;color:#b91c1c}
+.intro p{margin:6px 0;font-size:14.5px;color:#334155}
+.warnline{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin-top:12px;font-size:14px;color:#9a3412}
+section.card{background:#fff;border:1px solid #fecaca;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(153,27,27,.05);scroll-margin-top:64px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#b91c1c;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:6px;padding:2px 8px;font-weight:400}
+.where{font-size:12.5px;color:#64748b;margin:0 0 16px}
+h3{font-size:16px;margin:22px 0 8px;color:#0f172a;border-left:4px solid #f87171;padding-left:10px}
+h4{font-size:14.5px;margin:16px 0 6px;color:#7f1d1d}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+th,td{border:1px solid #fecaca;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#fef2f2;color:#991b1b;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+details{border:1px solid #fecaca;border-radius:12px;margin:14px 0;background:#fcfeff;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:#b91c1c;background:#fef2f2;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:#f87171}
+details[open]>summary::before{content:"▾ "}
+details .inner{padding:6px 18px 16px}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
+.pit b{color:#b91c1c}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
+.must{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #b91c1c;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:#7f1d1d}
+.must b{color:#991b1b}
+.quote{font-size:13.5px;color:#64748b;background:#f8fafc;border-radius:8px;padding:8px 12px;margin:10px 0;border-left:3px solid #94a3b8}
+/* 刷题区 */
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px;color:#991b1b}
+.qbar b{font-size:18px}
+.qbar button{border:none;background:#b91c1c;color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer}
+.qbar button.ghost{background:#fff;color:#b91c1c;border:1px solid #fca5a5}
+.q{border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin-bottom:16px;background:#fff}
+.q.ok{border-color:#86efac;background:#fafffb}
+.q.no{border-color:#fca5a5;background:#fffafa}
+.qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;font-size:15.5px;font-weight:600;color:#0f172a;line-height:1.65}
+.qh .idx{flex:0 0 auto;background:#b91c1c;color:#fff;border-radius:6px;font-size:12px;padding:2px 8px;margin-top:3px}
+.qh .type{flex:0 0 auto;font-size:11px;color:#64748b;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;margin-top:4px;font-weight:400}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{border:1px solid #e2e8f0;border-radius:9px;padding:9px 14px;font-size:14.5px;cursor:pointer;background:#fbfdff;transition:.15s;color:#334155}
+.opt:hover{border-color:#fca5a5;background:#fef2f2}
+.opt.sel{border-color:#f87171;background:#fef2f2}
+.opt.right{border-color:#22c55e;background:#f0fdf4;color:#166534;font-weight:600}
+.opt.wrong{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+.submitRow{margin-top:10px}
+.submitRow button{border:none;background:#b91c1c;color:#fff;border-radius:8px;padding:7px 18px;font-size:13px;cursor:pointer}
+.exp{display:none;margin-top:12px;background:#f8fafc;border-left:3px solid #f87171;border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;color:#334155;line-height:1.8}
+.exp.show{display:block}
+.exp b{color:#b91c1c}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-height:1.9}
+.backlink{display:inline-block;margin:0 0 6px;color:#64748b;font-size:13px;text-decoration:none}
+.backlink:hover{color:#b91c1c}
+@media(max-width:640px){main{padding:18px 12px}section.card{padding:18px 15px}header h1{font-size:22px}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid #fecaca;box-shadow:0 1px 4px rgba(127,29,29,.05)}
+.topbar .back{display:inline-flex;align-items:center;gap:4px;color:#b91c1c;font-size:14px;font-weight:700;text-decoration:none;padding:7px 14px;border:1px solid #fecaca;border-radius:9px;background:#fef2f2}
+.topbar .back:hover{background:#fee2e2}
+.topbar .subjnav{display:flex;gap:6px;flex-wrap:wrap}
+.topbar .subjnav a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:8px}
+.topbar .subjnav a:hover{background:#fef2f2}
+.topbar .subjnav a.on{background:#b91c1c;color:#fff;border-color:#b91c1c;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>马克思主义基本原理 · 期末复习站</h1>
+<p>依据 12 月 3 日课堂录音整理 · 只考导论 + 前三章</p>
+<div>
+<span class="badge">12 月 27 日下午</span><span class="badge">机房机考</span><span class="badge">70 分钟</span>
+</div>
+</header>
+<nav>
+<a href="#notice">考试情报</a>
+<a href="#intro0">导论</a>
+<a href="#ch1">第一章 唯物论</a>
+<a href="#ch1b">第一章 辩证法</a>
+<a href="#ch2">第二章 认识论</a>
+<a href="#ch3">第三章 唯物史观</a>
+<a href="#essay">解答题模板</a>
+<a href="#confuse">易混辨析</a>
+<a href="#official">论述题答案</a>
+<a href="#quiz">刷题</a>
+<a href="marx-deep.html">零基础精讲</a>
+<a href="marx-xiti.html">习题集 152 题</a>
+<a href="marx-bank.html">题库 717 题</a>
+</nav>
+<main>
+<section class="card" id="quiz">
+<h2>刷题区 <span class="tag">40 题 · 做完自动判分</span></h2>
+<div class="tip" style="margin-top:0;margin-bottom:12px;background:#fef2f2;border-color:#fecaca;border-left:5px solid #dc2626;color:#7f1d1d"><b>想从头学，不是突击：</b>我另开了一个 <a href="marx-deep.html" style="font-weight:700">零基础精讲</a>，从绪论开始把每个概念拆开讲，配例题和互动题，适合还有两三周时间打基础的节奏。</div>
+<div class="tip" style="margin-top:0;margin-bottom:16px"><b>两份题都补上了：</b>①课后习题集 152 题（每题附<b>教材原文 + 页码 + 解析</b>，对应高教社 2023 年版）；②老师版题库 717 题（答案都是题库原标注）。<a href="marx-xiti.html" style="font-weight:700">打开 152 题习题集 →</a>　<a href="marx-bank.html" style="font-weight:700">打开 717 题题库 →</a></div>
+<div class="qbar">
+<div>已做 <b id="doneNum">0</b> / <span id="totalNum">0</span> 题 · 正确 <b id="okNum">0</b> 题</div>
+<div>
+<button class="ghost" id="resetBtn">清空记录</button>
+<button id="wrongBtn">只看错题</button>
+</div>
+</div>
+<div id="quizBox"></div>
+</section>
+</main>
+<script>
+/* ============ 题库 ============ */
+const QS = [
+ /* 导论 */
+ {t:'single',q:'马克思主义由三个组成部分构成，其中处于核心地位、被称为"归宿"的是：',o:['马克思主义哲学','马克思主义政治经济学','科学社会主义','空想社会主义'],a:2,e:'哲学是理论基础，政治经济学是主体内容（运用和证明），科学社会主义是核心和归宿。'},
+ {t:'single',q:'马克思主义的直接理论来源不包括：',o:['德国古典哲学','英国古典政治经济学','英法空想社会主义','法国启蒙思想'],a:3,e:'三大直接来源是德国古典哲学、英国古典政治经济学、英法空想社会主义。'},
+ {t:'single',q:'马克思主义公开问世（诞生）的标志是：',o:['《关于费尔巴哈的提纲》写成','《共产党宣言》发表','《资本论》出版','第一国际成立'],a:1,e:'1848 年《共产党宣言》发表是马克思主义公开问世的标志；1845 年《关于费尔巴哈的提纲》是"新世界观天才萌芽的第一个文件"。'},
+ {t:'multi',q:'马克思一生的两大发现是：',o:['唯物史观','剩余价值学说','辩证法','阶级斗争学说'],a:[0,1],e:'唯物史观和剩余价值学说这两大发现，使社会主义从空想变成了科学。'},
+ {t:'multi',q:'马克思主义的鲜明特征包括：',o:['科学性','革命性','实践性','人民性'],a:[0,1,2,3],e:'教材表述为科学性、革命性、实践性、人民性、发展性五个；其中实践性是首要的基本观点，人民性是最鲜明的品格。'},
+ {t:'judge',q:'马克思主义是封闭的、最终完成了的真理体系。',a:0,e:'错。马克思主义具有发展性/开放性，是随着实践发展而不断发展的理论。'},
+ /* 第一章 唯物论 */
+ {t:'single',q:'物质的唯一特性是：',o:['运动','客观实在性','可知性','广延性'],a:1,e:'物质的唯一特性是客观实在性；运动是物质的根本属性和存在方式，两者不能混。'},
+ {t:'single',q:'"运动是物质的根本属性"这句话说明：',o:['物质和运动可以分离','没有不运动的物质，也没有无物质的运动','运动是相对的','静止是不存在的'],a:1,e:'物质是运动的承担者，运动是物质的存在方式，二者不可分割。'},
+ {t:'single',q:'意识产生的决定性环节是：',o:['感觉','劳动','语言','人脑'],a:1,e:'意识是自然界长期发展的产物，更是社会历史发展的产物，其中劳动是决定性环节，语言是意识的物质外壳。'},
+ {t:'single',q:'意识的本质是：',o:['人脑分泌的特殊物质','人脑的机能和属性，是客观世界的主观映象','主观自生的东西','感觉的总和'],a:1,e:'意识是人脑的机能和属性，内容是客观的、形式是主观的。'},
+ {t:'judge',q:'意识是人脑的机能，因此有了人脑就一定会产生意识。',a:0,e:'错。意识是客观世界的主观映象，脱离社会实践和客观对象，人脑不会自发产生意识。'},
+ {t:'single',q:'"心静自然凉"这一说法从哲学上看主要强调了：',o:['物质决定意识','意识的能动作用','运动是绝对的','静止是相对的'],a:1,e:'它强调精神状态的调节作用，属于意识能动反作用的体现，但不能夸大为意识决定物质。'},
+ {t:'multi',q:'意识对物质的能动反作用表现在：',o:['意识活动具有目的性和计划性','意识活动具有创造性','意识能指导实践改造客观世界','意识能调控人的行为和生理活动'],a:[0,1,2,3],e:'这四点是教材对意识能动作用的完整表述。'},
+ {t:'single',q:'世界的物质统一性原理的方法论意义是：',o:['坚持一切从实际出发、实事求是','坚持阶级斗争','坚持意识第一性','坚持相对主义'],a:0,e:'世界统一于物质，所以做一切工作都要从客观实际出发，这是这条原理最直接的方法论结论。'},
+ /* 第一章 辩证法 */
+ {t:'single',q:'唯物辩证法的实质和核心是：',o:['联系的观点','发展的观点','对立统一规律','否定之否定规律'],a:2,e:'对立统一规律揭示了事物发展的源泉和动力，是理解其他规律和范畴的钥匙，因而是实质和核心。'},
+ {t:'single',q:'矛盾的两个基本属性是：',o:['普遍性和特殊性','同一性和斗争性','主要方面和次要方面','内因和外因'],a:1,e:'同一性和斗争性是矛盾的两个基本属性；普遍性与特殊性是矛盾的性质范围问题。'},
+ {t:'judge',q:'矛盾的同一性是绝对的、无条件的，斗争性是相对的、有条件的。',a:0,e:'错，正好相反：同一性是有条件的、相对的，斗争性是无条件的、绝对的。'},
+ {t:'single',q:'"牵牛要牵牛鼻子"体现的哲学道理是：',o:['要抓主要矛盾','要抓矛盾的主要方面','要坚持两点论','要具体问题具体分析'],a:0,e:'牛鼻子是牵动整头牛的关键，比喻在多个矛盾中抓主要矛盾。'},
+ {t:'single',q:'事物发展的实质是：',o:['事物的运动和变化','新事物的产生和旧事物的灭亡','数量的增减','位置的移动'],a:1,e:'运动最宽泛，变化有前进也有倒退，只有前进上升的变化才是发展。'},
+ {t:'single',q:'量变和质变的辩证关系是：',o:['量变是质变的必要准备，质变是量变的必然结果','质变是量变的原因','二者互不相干','量变必然立即引起质变'],a:0,e:'量变积累到一定程度引起质变，质变又为新的量变开辟道路。'},
+ {t:'single',q:'辩证否定的实质是：',o:['全盘否定','全盘肯定','扬弃','循环往复'],a:2,e:'扬弃即既克服又保留，克服旧事物中过时的东西，保留其积极因素。'},
+ {t:'single',q:'否定之否定规律揭示的事物发展道路是：',o:['直线式前进','循环往复','螺旋式上升、波浪式前进','杂乱无章'],a:2,e:'事物发展是前进性与曲折性的统一，表现为螺旋式上升、波浪式前进。'},
+ {t:'multi',q:'下列属于唯物辩证法五对基本范畴的有：',o:['内容与形式','本质与现象','原因与结果','必然与偶然'],a:[0,1,2,3],e:'五对范畴是内容与形式、本质与现象、原因与结果、必然与偶然、现实与可能。'},
+ {t:'judge',q:'假象不是本质的表现，因为它歪曲地反映了事物。',a:0,e:'错。假象也是本质的表现，只是以歪曲的、颠倒的形式表现本质。'},
+ {t:'single',q:'"具体问题具体分析"的哲学依据是：',o:['矛盾的普遍性','矛盾的特殊性','矛盾的同一性','矛盾的斗争性'],a:1,e:'矛盾各有其特殊性，所以不能用一套办法解决所有问题，必须具体分析。'},
+ {t:'single',q:'"马克思主义的活的灵魂"是指：',o:['阶级斗争','具体问题具体分析','实事求是','群众路线'],a:1,e:'教材表述：具体问题具体分析是马克思主义的活的灵魂。'},
+ /* 第二章 认识论 */
+ {t:'single',q:'实践的三个基本特征不包括：',o:['直接现实性','自觉能动性','社会历史性','主观随意性'],a:3,e:'实践是客观物质性活动，不具有主观随意性；三个特征是直接现实性、自觉能动性、社会历史性。'},
+ {t:'single',q:'实践最基本的活动形式是：',o:['物质生产实践','社会政治实践','科学文化实践','虚拟实践'],a:0,e:'物质生产实践是最基本的实践活动，决定其他一切实践活动；虚拟实践是伴随互联网出现的新形式，不能替代现实实践。'},
+ {t:'single',q:'认识对实践的反作用表现为：',o:['正确的认识指导实践取得成功，错误的认识导致实践失败','认识可以代替实践','认识能直接改变客观世界','认识对实践没有影响'],a:0,e:'认识不能直接改变客观世界，必须通过实践；正确的认识起促进作用，错误的认识起阻碍作用。'},
+ {t:'single',q:'认识的本质是：',o:['主体对客体的直观反映','主体在实践基础上对客体的能动反映','人脑自生的观念','感觉的集合'],a:1,e:'能动反映论强调实践基础和辩证法，区别于旧唯物主义的直观反映论。'},
+ {t:'single',q:'感性认识的形式是：',o:['概念、判断、推理','感觉、知觉、表象','分析、综合、归纳','假说、理论、模型'],a:1,e:'感性认识三种形式：感觉、知觉、表象；理性认识三种形式：概念、判断、推理。'},
+ {t:'single',q:'认识过程的第二次飞跃是指：',o:['从实践到认识','从感性认识到理性认识','从理性认识到实践','从认识到实践再到认识'],a:2,e:'第一次飞跃是感性→理性，第二次是理性→实践，第二次更重要。'},
+ {t:'judge',q:'认识过程的第一次飞跃比第二次飞跃更重要。',a:0,e:'错。第二次飞跃（理性认识回到实践）更重要，因为认识世界是为了改造世界，且认识要在实践中检验。'},
+ {t:'single',q:'真理的客观性是指：',o:['真理的内容是客观的，检验标准也是客观的','真理是人主观创造的','多数人认同的就是真理','真理因人而异'],a:0,e:'真理是主观与客观相符合，内容是客观的，标准（实践）也是客观的，因此真理是一元的。'},
+ {t:'single',q:'实践之所以是检验真理的唯一标准，是因为：',o:['实践具有直接现实性，能把主观和客观联系起来','实践是人人都能做的','实践有目的性','实践是认识的基础'],a:0,e:'从真理本性看需要桥梁连接主客观，从实践特点看它具有直接现实性，能把理论变成现实。'},
+ {t:'judge',q:'逻辑证明可以代替实践作为检验真理的标准。',a:0,e:'错。逻辑证明是检验真理的重要补充，但不能替代实践，实践是唯一标准。'},
+ {t:'multi',q:'价值的特性包括：',o:['主体性','客观性','多维性','社会历史性'],a:[0,1,2,3],e:'价值的主体性、客观性、多维性、社会历史性是教材的四个特性。'},
+ {t:'single',q:'"自由是对必然的认识和对客观世界的改造"说明：',o:['自由是随心所欲','自由是具体的、历史的','自由与必然无关','自由就是摆脱一切规律'],a:1,e:'自由不是摆脱规律，而是认识规律并据此改造世界，因此是具体的历史的。'},
+ /* 第三章 唯物史观 */
+ {t:'single',q:'划分唯物史观和唯心史观的根本标准是：',o:['是否承认阶级斗争','是否承认社会存在决定社会意识','是否承认人民群众的作用','是否承认社会发展的规律性'],a:1,e:'这是唯一标准；唯心史观的两个缺陷是不追究思想动机的物质根源、否认人民群众的历史作用。'},
+ {t:'single',q:'社会历史发展的决定力量是：',o:['地理环境','人口因素','物质生产方式','阶级斗争'],a:2,e:'地理环境和人口因素起制约作用，物质生产方式才是社会历史发展的决定力量。'},
+ {t:'single',q:'社会意识相对独立性最突出的表现是：',o:['与社会存在发展不完全同步','与经济发展水平不平衡','具有历史继承性','对社会存在具有能动的反作用'],a:3,e:'相对独立性有五个表现，其中最突出的是社会意识对社会存在的反作用。'},
+ {t:'single',q:'生产力中最活跃、起主导作用的要素是：',o:['劳动者','劳动资料','劳动对象','科学技术'],a:0,e:'劳动者是生产力中最活跃的因素；生产工具是生产力水平的客观尺度；科技是渗透性要素。'},
+ {t:'single',q:'生产关系中最基本、具有决定意义的是：',o:['生产资料所有制关系','生产中人与人的关系','产品分配关系','交换关系'],a:0,e:'生产资料所有制是生产关系的基础，决定生产关系的性质。'},
+ {t:'judge',q:'上层建筑的核心是国家政权。',a:1,e:'对。政治上层建筑的核心是国家政权，它包括军队、警察、法庭、监狱等。'},
+ {t:'single',q:'社会发展的根本动力是：',o:['阶级斗争','社会基本矛盾','科学技术','人民群众'],a:1,e:'社会基本矛盾（生产力与生产关系、经济基础与上层建筑）是社会发展的根本动力。'},
+ {t:'single',q:'社会主义社会发展的直接动力是：',o:['阶级斗争','社会革命','改革','科学技术'],a:2,e:'改革是社会主义制度的自我完善和发展，是社会主义社会发展的直接动力。'},
+ {t:'multi',q:'人民群众是历史的创造者，表现在：',o:['是社会物质财富的创造者','是社会精神财富的创造者','是社会变革的决定力量','是社会发展规律的决定者'],a:[0,1,2],e:'前三条是教材表述；规律是客观的，人民群众不能"决定"规律，只能认识和利用规律。'},
+ {t:'judge',q:'杰出人物的作用可以改变历史发展的总趋势。',a:0,e:'错。杰出人物可以加速或延缓历史进程，但不能改变历史发展的总趋势。'},
+ {t:'single',q:'评价历史人物应坚持的方法是：',o:['历史分析方法和阶级分析方法','抽象的人性论方法','个人崇拜方法','道德评判方法'],a:0,e:'教材表述：评价历史人物要坚持历史分析方法和阶级分析方法。'}
+];
+
+/* ============ 引擎 ============ */
+const K_DONE='marx_done_v1', K_OK='marx_ok_v1', K_WRONG='marx_wrong_v1';
+const ls={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let done=new Set(ls.get(K_DONE,[])), ok=new Set(ls.get(K_OK,[])), wrong=new Set(ls.get(K_WRONG,[]));
+let onlyWrong=false;
+const box=document.getElementById('quizBox');
+document.getElementById('totalNum').textContent=QS.length;
+function refreshBar(){
+  document.getElementById('doneNum').textContent=done.size;
+  document.getElementById('okNum').textContent=ok.size;
+}
+function save(){ls.set(K_DONE,[...done]);ls.set(K_OK,[...ok]);ls.set(K_WRONG,[...wrong]);refreshBar();}
+function render(){
+  box.innerHTML='';
+  QS.forEach((q,i)=>{
+    if(onlyWrong && !wrong.has(i)) return;
+    const d=document.createElement('div');
+    d.className='q'; d.id='q'+i;
+    if(done.has(i)) d.classList.add(ok.has(i)?'ok':'no');
+    const typeName={single:'单选',multi:'多选',judge:'判断'}[q.t];
+    let body='';
+    if(q.t==='single'||q.t==='multi'){
+      const letters=['A','B','C','D','E'];
+      body='<div class="opts">'+q.o.map((o,j)=>`<div class="opt" data-i="${i}" data-j="${j}">${letters[j]}. ${o}</div>`).join('')+'</div>';
+      if(q.t==='multi') body+='<div class="submitRow"><button data-submit="'+i+'">提交答案</button></div>';
+    }else{
+      body=`<div class="opts"><div class="opt" data-i="${i}" data-j="1">对</div><div class="opt" data-i="${i}" data-j="0">错</div></div>`;
+    }
+    d.innerHTML=`<div class="qh"><span class="idx">${i+1}</span><span>${q.q}</span><span class="type">${typeName}</span></div>${body}<div class="exp" id="exp${i}"><b>解析：</b>${q.e}</div>`;
+    box.appendChild(d);
+  });
+  bind();
+}
+function mark(i,right){
+  done.add(i);
+  if(right){ok.add(i);wrong.delete(i);}else{ok.delete(i);wrong.add(i);}
+  const d=document.getElementById('q'+i);
+  d.classList.remove('ok','no'); d.classList.add(right?'ok':'no');
+  document.getElementById('exp'+i).classList.add('show');
+  save();
+}
+function bind(){
+  box.querySelectorAll('.opt').forEach(el=>{
+    el.onclick=()=>{
+      const i=+el.dataset.i, q=QS[i];
+      if(done.has(i)) return;
+      if(q.t==='multi'){ el.classList.toggle('sel'); return; }
+      const j=+el.dataset.j;
+      el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      el.classList.add('sel');
+      let right;
+      if(q.t==='judge'){ right=(j===q.a); }
+      else { right=(j===q.a); }
+      el.classList.add(right?'right':'wrong');
+      if(!right){ const t=el.parentNode.querySelector('.opt[data-j="'+q.a+'"]'); if(t)t.classList.add('right'); }
+      mark(i,right);
+    };
+  });
+  box.querySelectorAll('button[data-submit]').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.submit, q=QS[i];
+      if(done.has(i)) return;
+      const sel=[...document.querySelectorAll('#q'+i+' .opt.sel')].map(e=>+e.dataset.j).sort((a,c)=>a-c);
+      if(!sel.length) return;
+      const ans=[...q.a].sort((a,c)=>a-c);
+      const right=sel.length===ans.length && sel.every((v,k)=>v===ans[k]);
+      document.querySelectorAll('#q'+i+' .opt').forEach(e=>{
+        const j=+e.dataset.j;
+        e.classList.remove('sel');
+        if(ans.includes(j)) e.classList.add('right');
+        else if(sel.includes(j)) e.classList.add('wrong');
+      });
+      mark(i,right);
+    };
+  });
+}
+document.getElementById('resetBtn').onclick=()=>{
+  if(!confirm('清空所有作答记录？')) return;
+  done.clear();ok.clear();wrong.clear();save();render();
+};
+document.getElementById('wrongBtn').onclick=()=>{
+  onlyWrong=!onlyWrong;
+  document.getElementById('wrongBtn').textContent=onlyWrong?'看全部题':'只看错题';
+  render();
+};
+refreshBar();
+render();
+</script>
+</body>
+</html>
