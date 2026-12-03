@@ -499,41 +499,57 @@ s.t. &nbsp;4x₁ + 2x₂ − x₃ = 240<br>
 <p class="where">2.2 对偶规划（p41）· 2.2.2 对偶问题与原问题的关系（p42）</p>
 <p>老师这句说得非常明确："<b>只考比较简单的，写出对应的对偶规划即可</b>"。也就是说，这题不需要你做任何推导、不需要你求对偶解、不需要你讲互补松弛——只要<b>照着规则把对偶模型抄出来</b>。这题的分本质上是在考"你记不记得那四组对应关系"。</p>
 
-<h3>四组对应关系（背这一张表就够）</h3>
+<h3>例题：习题 2.4（教材 p70）</h3>
+<p>已知线性规划问题：</p>
+<div class="fml">
+Max Z = 7x₁ + 4x₂ + 3x₃<br>
+s.t. &nbsp;4x₁ + 2x₂ − 6x₃ ≤ 24<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3x₁ − 6x₂ − 4x₃ ≥ 15<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁, x₂, x₃ ≥ 0
+</div>
+<p>要求：写出它的对偶问题。</p>
+<p><b>第一步，数个数。</b>原问题有 <b>2 个约束</b>、<b>3 个变量</b>。对偶正好反过来：<b>2 个变量</b>（y₁、y₂）、<b>3 条约束</b>。先把这句话写下来，后面就不会乱。</p>
+<p><b>第二步，写目标函数。</b>原问题是 Max，对偶就是 Min；对偶目标的系数，抄原问题的<b>右端项</b> 24 和 15（不是抄 7、4、3）：</p>
+<div class="fml">min W = 24y₁ + 15y₂</div>
+<p><b>第三步，写三条约束。原问题有几个变量，对偶就有几条约束。</b>每条约束的系数，抄原问题系数矩阵的<b>一竖列</b>，右端项用这个变量在目标里的系数。</p>
+<ul>
+<li>对偶第 1 条对应原问题的 x₁。把 x₁ 那一竖列（4、3）抄下来，右端项用 c₁ = 7，方向 ≥：</li>
+</ul>
+<div class="fml">4y₁ + 3y₂ ≥ 7</div>
+<ul>
+<li>第 2 条对应 x₂。竖列（2、−6），右端项 c₂ = 4：</li>
+</ul>
+<div class="fml">2y₁ − 6y₂ ≥ 4</div>
+<ul>
+<li>第 3 条对应 x₃。竖列（−6、−4），右端项 c₃ = 3：</li>
+</ul>
+<div class="fml">−6y₁ − 4y₂ ≥ 3</div>
+<p><b>第四步，定 y 的符号。看原问题里对应的那条约束是 ≤ 还是 ≥。</b>原问题第 1 条是 ≤，所以 y₁ ≥ 0；第 2 条是 ≥，所以 <b>y₂ ≤ 0</b>。很多人到这里顺手写“y₁, y₂ ≥ 0”，那就错了——这道题专门考这个。</p>
+<p>合起来就是最终答案：</p>
+<div class="fml">
+min W = 24y₁ + 15y₂<br>
+s.t. &nbsp;4y₁ + 3y₂ ≥ 7<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2y₁ − 6y₂ ≥ 4<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;−6y₁ − 4y₂ ≥ 3<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y₁ ≥ 0，y₂ ≤ 0
+</div>
+
+<h3>回头总结：四组对应关系</h3>
+<p>你刚才做的四步，就是下面这张表。以后照着表走，不用每次重新想：</p>
 <div class="tbl-wrap">
 <table>
-<tr><th class="l">原问题（max）</th><th class="l">对偶问题（min）</th></tr>
-<tr><td class="l">目标求 max z = c₁x₁ + … + cₙxₙ</td><td class="l">目标求 min w = b₁y₁ + … + bₘyₘ</td></tr>
-<tr><td class="l">有 m 个约束</td><td class="l">有 m 个对偶变量 y₁ … yₘ</td></tr>
-<tr><td class="l">有 n 个变量 x₁ … xₙ</td><td class="l">有 n 个对偶约束</td></tr>
-<tr><td class="l">第 i 个约束是 ≤</td><td class="l">第 i 个对偶变量 yᵢ ≥ 0</td></tr>
-<tr><td class="l">第 j 个变量 xⱼ ≥ 0</td><td class="l">第 j 个对偶约束是 ≥</td></tr>
-<tr><td class="l">约束系数矩阵 A（m×n）</td><td class="l">转置矩阵 A<sup>T</sup>（n×m）</td></tr>
-<tr><td class="l">目标系数 cⱼ</td><td class="l">对偶约束的右端项</td></tr>
-<tr><td class="l">约束右端项 bᵢ</td><td class="l">对偶目标系数</td></tr>
+<tr><th class="l">原问题（max）</th><th class="l">对偶问题（min）</th><th class="l">在 2.4 里对应</th></tr>
+<tr><td class="l">目标求 max Z</td><td class="l">目标求 min W</td><td class="l">Max Z → min W</td></tr>
+<tr><td class="l">有 m 个约束</td><td class="l">有 m 个对偶变量 y</td><td class="l">2 条约束 → y₁、y₂</td></tr>
+<tr><td class="l">有 n 个变量 x</td><td class="l">有 n 条对偶约束</td><td class="l">3 个变量 → 3 条约束</td></tr>
+<tr><td class="l">第 i 条约束是 ≤</td><td class="l">yᵢ ≥ 0</td><td class="l">第 1 条 ≤ → y₁ ≥ 0</td></tr>
+<tr><td class="l">第 i 条约束是 ≥</td><td class="l">yᵢ ≤ 0</td><td class="l">第 2 条 ≥ → y₂ ≤ 0</td></tr>
+<tr><td class="l">xⱼ ≥ 0</td><td class="l">第 j 条对偶约束是 ≥</td><td class="l">三条都是 ≥</td></tr>
+<tr><td class="l">目标系数 cⱼ</td><td class="l">对偶约束的右端项</td><td class="l">7、4、3</td></tr>
+<tr><td class="l">约束右端项 bᵢ</td><td class="l">对偶目标系数</td><td class="l">24、15</td></tr>
 </table>
 </div>
-<div class="tip"><b>一句话记法：</b>"<b>目标互换、矩阵转置、右端项和目标系数对调、≤ 配 ≥</b>"。写的时候按顺序走一遍：先写 min w，系数抄 b；再逐列写约束，第 j 条约束的系数是 A 的第 j 列，右端项是 c<sub>j</sub>，方向是 ≥；最后每个 y<sub>i</sub> ≥ 0。</div>
-
-<h3>例题</h3>
-<p>原问题：max z = 5x₁ + 4x₂，s.t. 6x₁ + 4x₂ ≤ 24，x₁ + 2x₂ ≤ 6，x₁, x₂ ≥ 0。写出对偶问题。</p>
-<details><summary>点开看答案与逐步对照</summary>
-<div class="inner">
-<p>原问题有 2 个约束、2 个变量，所以对偶有 2 个变量 y₁、y₂，2 个约束。对偶目标系数取原问题右端项 24、6：</p>
-<div class="fml">min w = 24y₁ + 6y₂</div>
-<p>对偶第 1 条约束对应原问题第 1 个变量 x₁：系数是 A 的第 1 列（6, 1），右端项是 c₁ = 5，方向 ≥：</p>
-<div class="fml">6y₁ + y₂ ≥ 5</div>
-<p>对偶第 2 条约束对应 x₂：系数是第 2 列（4, 2），右端项 c₂ = 4：</p>
-<div class="fml">4y₁ + 2y₂ ≥ 4</div>
-<p>原问题约束都是 ≤，所以 y₁, y₂ ≥ 0。合起来：</p>
-<div class="fml">
-min w = 24y₁ + 6y₂<br>
-s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4y₁ + 2y₂ ≥ 4<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y₁, y₂ ≥ 0
-</div>
-</div>
-</details>
+<div class="tip"><b>一句话记法：</b>“<b>目标互换、矩阵转置、右端项和目标系数对调、≤ 配 ≥</b>”。写的时候按顺序走：先写 min W，系数抄 b；再一竖列一竖列写约束，右端项抄 c；最后看原约束方向定 y 的符号。</div>
 
 <h3>非对称形式怎么办（B 卷可能出）</h3>
 <p>上面是"对称形式"。如果原问题里出现了<b>等式约束</b>或<b>自由变量</b>，对应关系会变，这是 B 卷比 A 卷难的地方：</p>
@@ -544,6 +560,44 @@ s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
 </ul>
 <p>如果实在记不清，就用<b>对称形式表 + 两条补充规则</b>硬推：先按 ≤ 全写成对称形式，遇到等式约束就把对应 y 的自由性写出来，遇到自由变量就把对应约束写成等号。老师既然说"只考简单的"，那大概率还是对称形式，但这两条要留着防身。</p>
 
+
+<h3>第③节刷题区</h3>
+<p class="where">教材第二章原题。先自己写，再点开答案。</p>
+<details style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin:12px 0;background:#f8fafc">
+<summary style="cursor:pointer;font-weight:700;color:#0f766e">练习（教材 p69 习题 2.1）：min 型原问题写对偶</summary>
+<div style="padding-top:10px">
+<p><b>题目：</b>写出下面线性规划问题的对偶问题：</p>
+<div class="fml">
+Min Z = 5x₁ − 4x₂ + 3x₃<br>
+s.t. &nbsp;8x₁ + 7x₃ ≤ 15<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4x₁ + 6x₂ + 6x₃ ≥ 30<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁, x₂, x₃ ≥ 0
+</div>
+<details style="margin-top:10px;border:1px dashed #f59e0b;border-radius:8px;padding:8px 12px;background:#fffbeb">
+<summary style="cursor:pointer;font-weight:700;color:#b45309">点这里查看答案</summary>
+<div style="padding-top:8px">
+<p><b>先数个数：</b>原问题 2 条约束、3 个变量 → 对偶 2 个变量 y₁、y₂，3 条约束。原问题是 <b>Min</b>，对偶就是 <b>Max</b>。</p>
+<p><b>目标：</b>系数抄右端项 15、30：</p>
+<div class="fml">max W = 15y₁ + 30y₂</div>
+<p><b>三条约束</b>（竖列抄系数，右端项抄 c）：</p>
+<div class="fml">
+8y₁ + 4y₂ ≤ 5 &nbsp;（对应 x₁）<br>
+6y₂ ≤ −4 &nbsp;（对应 x₂，x₂ 在第 1 条里系数是 0）<br>
+7y₁ + 6y₂ ≤ 3 &nbsp;（对应 x₃）
+</div>
+<p><b>符号：</b>原问题是 Min，所以方向反过来——原约束 ≤ → y₁ ≤ 0；原约束 ≥ → y₂ ≥ 0；对偶约束方向都是 ≤（因为 xⱼ ≥ 0）。</p>
+<div class="fml">
+max W = 15y₁ + 30y₂<br>
+s.t. &nbsp;8y₁ + 4y₂ ≤ 5<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6y₂ ≤ −4<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7y₁ + 6y₂ ≤ 3<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y₁ ≤ 0，y₂ ≥ 0
+</div>
+<p><b>易错：</b>这道题是 Min，所以“≤ 配 y ≥ 0”要反过来变成“≤ 配 y ≤ 0”。如果按 max 的习惯写，y 的符号会全反。</p>
+</div>
+</details>
+</div>
+</details>
 <div class="pit"><b>两个常见错：</b>① 忘了转置，直接把 A 原样抄过去（对偶约束应该是按<b>列</b>写，不是按行）；② 把对偶目标写成 min w = 5y₁ + 4y₂（那是把 c 和 b 弄反了）。</div>
 </section>
 
@@ -552,41 +606,99 @@ s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
 <p class="where">3.6 分派问题和匈牙利法（p83）· 属于第 3 章整数规划</p>
 <p>这是标准的"按步骤给分"题：只要你把每一步做出来、矩阵写清楚，即使最后没凑出完整指派，过程分也很可观。反过来说，这题<b>最忌讳跳步</b>——直接写个答案，老师没法给分。</p>
 
-<h3>五步流程</h3>
-<ol>
-<li><b>系数矩阵变换</b>：每行减去该行最小元素；再每列减去该列最小元素。目的是让每行每列至少出现一个 0（这一步不改变最优指派）。</li>
-<li><b>试指派</b>：找"独立 0 元素"。操作上就是：先看只有一个 0 的行或列，把它圈起来，然后划掉与它同行同列的其他 0；反复做到圈不出新的为止。</li>
-<li><b>判断</b>：若圈出的独立 0 个数 <b>等于矩阵阶数 n</b> → 已得最优指派，结束。否则继续第 4 步。</li>
-<li><b>画最少覆盖线</b>：用最少的横线/竖线覆盖所有 0。技巧是"打勾法"：对没有圈 0 的行打√ → 对打√行中含划掉 0 的列打√ → 对打√列中含圈 0 的行打√，循环；然后<b>没打√的行画横线、打√的列画竖线</b>。线数一定等于独立 0 个数。</li>
-<li><b>调整矩阵</b>：在<b>未被覆盖</b>的元素中找最小值 k，未覆盖元素全部减 k，<b>覆盖线交叉处</b>的元素加 k，其余（只被一条线覆盖的）不变。回到第 2 步。</li>
-</ol>
 
-<h3>例题一：3 阶，一次成功</h3>
-<p>三项工作分给三个人，成本矩阵如下（行是人，列是工作）：</p>
+
+<div class="warnline"><b>★ 老师期中课划的题（期末接近原题）：习题 3.6(1)。</b>这道题在教材 p95，老师板书里单独写了“3.6(1)”。就是下面这个 5×5 矩阵，用它把匈牙利法从头到尾走一遍。</div>
+<h3>例题：习题 3.6(1)（教材 p95）</h3>
+<p>有 5 项任务要分给 5 个人，每项任务只能一个人做，每个人只能做一项。下表是“第 i 个人做第 j 项任务的成本”。求总成本最小的分派方案。</p>
 <div class="tbl-wrap">
 <table>
-<tr><th></th><th>工作 1</th><th>工作 2</th><th>工作 3</th></tr>
-<tr><th>甲</th><td>2</td><td>10</td><td>5</td></tr>
-<tr><th>乙</th><td>8</td><td>4</td><td>2</td></tr>
-<tr><th>丙</th><td>6</td><td>6</td><td>7</td></tr>
+<tr><th></th><th>B₁</th><th>B₂</th><th>B₃</th><th>B₄</th><th>B₅</th></tr>
+<tr><th>A₁</th><td>4</td><td>8</td><td>7</td><td>15</td><td>12</td></tr>
+<tr><th>A₂</th><td>7</td><td>9</td><td>17</td><td>14</td><td>10</td></tr>
+<tr><th>A₃</th><td>6</td><td>9</td><td>12</td><td>8</td><td>7</td></tr>
+<tr><th>A₄</th><td>6</td><td>7</td><td>14</td><td>6</td><td>10</td></tr>
+<tr><th>A₅</th><td>6</td><td>9</td><td>12</td><td>10</td><td>6</td></tr>
 </table>
 </div>
-<details><summary>点开看完整过程</summary>
-<div class="inner">
-<p><b>行变换</b>（各行减本行最小值 2、2、6）：</p>
+
+<h3>第一步：每行减掉本行的最小值</h3>
+<p>各行最小值分别是 4、7、6、6、6，减完：</p>
 <div class="tbl-wrap">
 <table>
-<tr><th>甲</th><td>0</td><td>8</td><td>3</td></tr>
-<tr><th>乙</th><td>6</td><td>2</td><td>0</td></tr>
-<tr><th>丙</th><td>0</td><td>0</td><td>1</td></tr>
+<tr><th></th><th>B₁</th><th>B₂</th><th>B₃</th><th>B₄</th><th>B₅</th></tr>
+<tr><th>A₁</th><td>0</td><td>4</td><td>3</td><td>11</td><td>8</td></tr>
+<tr><th>A₂</th><td>0</td><td>2</td><td>10</td><td>7</td><td>3</td></tr>
+<tr><th>A₃</th><td>0</td><td>3</td><td>6</td><td>2</td><td>1</td></tr>
+<tr><th>A₄</th><td>0</td><td>1</td><td>8</td><td>0</td><td>4</td></tr>
+<tr><th>A₅</th><td>0</td><td>3</td><td>6</td><td>4</td><td>0</td></tr>
 </table>
 </div>
-<p><b>列变换</b>：第 1 列最小值 0，第 2 列最小值 0，第 3 列最小值 0 → 矩阵不变。</p>
-<p><b>试指派</b>：乙行的 0 是第 3 列唯一 0 → 圈 (乙,3)，划掉第 3 列其余 0（没有）；丙行的 0 在 1、2 列，甲行的 0 在 1 列。圈 (丙,2) 后划掉第 2 列；再圈 (甲,1)。得到 3 个独立 0 = 阶数 3 → 最优。</p>
-<p><b>结论</b>：甲做工作 1，乙做工作 3，丙做工作 2，总成本 = 2 + 2 + 6 = <b>10</b>。</p>
-<p>验算其他方案：甲1+乙2+丙3 = 2+4+7 = 13；甲3+乙2+丙1 = 5+4+6 = 15。10 确实最小。</p>
+<p>这一步只是“把每个人的成本往下压”，<b>不会改变谁做哪项最优</b>，只是让 0 露出来。</p>
+
+<h3>第二步：每列减掉本列的最小值</h3>
+<p>各列最小值是 0、1、3、0、0，只有 B₂ 列要减 1：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>B₁</th><th>B₂</th><th>B₃</th><th>B₄</th><th>B₅</th></tr>
+<tr><th>A₁</th><td>0</td><td>3</td><td>0</td><td>11</td><td>8</td></tr>
+<tr><th>A₂</th><td>0</td><td>1</td><td>7</td><td>7</td><td>3</td></tr>
+<tr><th>A₃</th><td>0</td><td>2</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><th>A₄</th><td>0</td><td>0</td><td>5</td><td>0</td><td>4</td></tr>
+<tr><th>A₅</th><td>0</td><td>2</td><td>3</td><td>4</td><td>0</td></tr>
+</table>
 </div>
-</details>
+
+<h3>第三步：试指派（圈 0）</h3>
+<p>规则：先找“只有唯一 0”的行或列，圈它，然后把与它同一列的其他 0 划掉。</p>
+<ul>
+<li>A₂ 行只有 B₁ 一个 0 → 圈 <b>(A₂,B₁)</b>，划掉 B₁ 列其他 0（A₁、A₃、A₄、A₅ 的 B₁）；</li>
+<li>A₅ 行只剩 B₅ → 圈 <b>(A₅,B₅)</b>；</li>
+<li>A₁ 行只剩 B₃ → 圈 <b>(A₁,B₃)</b>；</li>
+<li>A₄ 行有 B₂、B₄ 两个 0，随便圈一个，比如 <b>(A₄,B₂)</b>；</li>
+<li>A₃ 行已经没有 0 可圈。</li>
+</ul>
+<p>现在圈出 <b>4 个</b>独立 0，矩阵是 5 阶，<b>4 &lt; 5，不够</b>，必须继续。</p>
+
+<h3>第四步：画最少的线覆盖所有 0</h3>
+<p>用打勾法：没圈 0 的行 A₃ 打√ → A₃ 里被划掉的 0 在 B₁ 列，B₁ 列打√ → B₁ 列里有圈 0 的是 A₂ 行，A₂ 行打√ → A₂ 行再没有别的 0。</p>
+<p>结果：<b>没打√的行 A₁、A₄、A₅ 画横线，打√的列 B₁ 画竖线</b>，一共 4 条线，正好等于 4 个独立 0。</p>
+
+<h3>第五步：调整矩阵</h3>
+<p>没被线盖住的元素 = A₂、A₃ 两行 × B₂~B₅ 四列。其中最小的是 <b>1</b>。</p>
+<p>规则：没盖住的全部减 1；<b>横线和竖线交叉处</b>（A₁B₁、A₄B₁、A₅B₁）加 1；只被一条线盖住的不变。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>B₁</th><th>B₂</th><th>B₃</th><th>B₄</th><th>B₅</th></tr>
+<tr><th>A₁</th><td>1</td><td>3</td><td>0</td><td>11</td><td>8</td></tr>
+<tr><th>A₂</th><td>0</td><td>0</td><td>6</td><td>6</td><td>2</td></tr>
+<tr><th>A₃</th><td>0</td><td>1</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><th>A₄</th><td>1</td><td>0</td><td>5</td><td>0</td><td>4</td></tr>
+<tr><th>A₅</th><td>1</td><td>2</td><td>3</td><td>4</td><td>0</td></tr>
+</table>
+</div>
+
+<h3>第六步：重新试指派</h3>
+<ul>
+<li>A₁ 只有 B₃ → 圈 (A₁,B₃)；</li>
+<li>A₅ 只有 B₅ → 圈 (A₅,B₅)，划掉 B₅ 列的 A₃；</li>
+<li>A₃ 只剩 B₁ → 圈 (A₃,B₁)，划掉 B₁ 列的 A₂；</li>
+<li>A₂ 只剩 B₂ → 圈 (A₂,B₂)，划掉 B₂ 列的 A₄；</li>
+<li>A₄ 只剩 B₄ → 圈 (A₄,B₄)。</li>
+</ul>
+<p>这次圈出 <b>5 个</b>独立 0 = 阶数 5，<b>得到最优指派</b>。</p>
+<p><b>结论：</b>A₁→B₃（7）、A₂→B₂（9）、A₃→B₁（6）、A₄→B₄（6）、A₅→B₅（6），总成本 = 7+9+6+6+6 = <b>34</b>。</p>
+<p>注意：答案要用<b>原矩阵</b>的数字算，不是用变换后矩阵的数字。变换只是帮你找“谁配谁”，最后加总必须翻回原表。</p>
+
+<h3>回头总结：匈牙利法就是这五步循环</h3>
+<ol>
+<li><b>行减最小</b>：每行减去本行最小值；</li>
+<li><b>列减最小</b>：每列减去本列最小值；</li>
+<li><b>试指派</b>：从“唯一 0”开始圈，圈完划同行同列的其他 0；</li>
+<li><b>判断</b>：圈够 n 个 → 结束；不够 → 画覆盖线，找未覆盖最小值 k，未覆盖减 k、交叉处加 k，回到第 3 步；</li>
+<li><b>算总成本</b>：按最终指派回原矩阵取数相加。</li>
+</ol>
+<p>你在上面经历的，就是第 1→2→3→4→5→3 走了一圈半：第一次只圈出 4 个，调整一次后圈满 5 个。</p>
 
 <h3>例题二：4 阶，需要画线调整</h3>
 <p>成本矩阵：</p>
@@ -639,6 +751,39 @@ s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
 <div class="tip"><b>三种变形的处理：</b>最大化 → 用最大元素减各元素（或用负数再加常数）；人数≠工作数 → 补虚拟行/列，元素全填 0；某人不能做某工作 → 该位置设成一个足够大的数 M，最优解自然会避开它。</div>
 </section>
 
+
+<h3>第④节刷题区</h3>
+<p class="where">先自己画，再点开答案。</p>
+<details style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin:12px 0;background:#f8fafc">
+<summary style="cursor:pointer;font-weight:700;color:#0f766e">练习：3 阶，一次就能圈满</summary>
+<div style="padding-top:10px">
+<p><b>题目：</b>三项工作分给三个人，成本矩阵如下（行是人，列是工作）。求最小成本分派。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>工作 1</th><th>工作 2</th><th>工作 3</th></tr>
+<tr><th>甲</th><td>2</td><td>10</td><td>5</td></tr>
+<tr><th>乙</th><td>8</td><td>4</td><td>2</td></tr>
+<tr><th>丙</th><td>6</td><td>6</td><td>7</td></tr>
+</table>
+</div>
+<details style="margin-top:10px;border:1px dashed #f59e0b;border-radius:8px;padding:8px 12px;background:#fffbeb">
+<summary style="cursor:pointer;font-weight:700;color:#b45309">点这里查看答案</summary>
+<div style="padding-top:8px">
+<p><b>行减</b>（各行最小值 2、2、6）：</p>
+<div class="fml">
+甲：0 &nbsp;8 &nbsp;3<br>
+乙：6 &nbsp;2 &nbsp;0<br>
+丙：0 &nbsp;0 &nbsp;1
+</div>
+<p><b>列减</b>：三列最小值都是 0，矩阵不变。</p>
+<p><b>试指派</b>：乙行第 3 列是唯一 0 → 圈 (乙,3)；丙行剩 1、2 列两个 0，圈 (丙,2)；甲行只剩第 1 列 → 圈 (甲,1)。3 个独立 0 = 3 阶，结束。</p>
+<p><b>结论：</b>甲→工作 1（2）、乙→工作 3（2）、丙→工作 2（6），总成本 = <b>10</b>。</p>
+<p><b>易错：</b>总成本要用原矩阵算，不是用减完 0 的矩阵算；圈的时候“先找唯一 0 的行或列”，不要从 0 最多的行开始硬猜。</p>
+</div>
+</details>
+</div>
+</details>
+
 <section class="card" id="t5">
 <h2>⑤ 图与网络 + 动态规划最短路 <span class="tag">了解 + 重点</span></h2>
 <p class="where">5.4 最短路径问题（p126）· 5.5 网络最大流问题（p129）· <b>4.3 动态规划最短路（p100）</b></p>
@@ -653,7 +798,7 @@ s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
 <b>怎么判断用哪种：</b>给的是分阶段的网络图（如“从 A 地经 B、C 到 D 地，每段有若干路线”）→ 动态规划逆推；给的是普通带权图、只问两点间最短路 → Dijkstra。老师强调的重点是前者。
 </div>
 
-<h4>例：4 阶段网络最短路（老师偏好的题型）</h4>
+<h3>例题：4 阶段网络最短路（老师板书就是这个题型）</h3>
 <p>从 A 到 D，中间分三阶段：A→B（B1、B2）→C（C1、C2）→D。边长：A–B1=2，A–B2=5，B1–C1=3，B1–C2=6，B2–C1=4，B2–C2=2，C1–D=3，C2–D=4。求 A 到 D 的最短路。</p>
 <div class="tbl-wrap">
 <table>
@@ -719,6 +864,31 @@ s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
 </div>
 </details>
 
+<h3>第⑤节刷题区</h3>
+<p class="where">同一题型换一组数据。先自己从 D 倒推到 A，再点开答案。</p>
+<details style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin:12px 0;background:#f8fafc">
+<summary style="cursor:pointer;font-weight:700;color:#0f766e">练习：3 阶段网络，A 到 D 的最短路</summary>
+<div style="padding-top:10px">
+<p><b>题目：</b>A→B₁=3，A→B₂=6；B₁→C₁=2，B₁→C₂=5；B₂→C₁=4，B₂→C₂=1；C₁→D=3，C₂→D=2。用动态规划逆推求 A 到 D 的最短路。</p>
+<details style="margin-top:10px;border:1px dashed #f59e0b;border-radius:8px;padding:8px 12px;background:#fffbeb">
+<summary style="cursor:pointer;font-weight:700;color:#b45309">点这里查看答案</summary>
+<div style="padding-top:8px">
+<p><b>从终点往起点推（每个点只留一个 f 值）：</b></p>
+<div class="fml">
+D：f(D) = 0<br>
+C₁：f = 0 + 3 = <b>3</b>，走 C₁→D<br>
+C₂：f = 0 + 2 = <b>2</b>，走 C₂→D<br>
+B₁：min(2+3, 5+2) = <b>5</b>，走 B₁→C₁<br>
+B₂：min(4+3, 1+2) = <b>3</b>，走 B₂→C₂<br>
+A：min(3+5, 6+3) = <b>8</b>，走 A→B₁
+</div>
+<p><b>最短路：A → B₁ → C₁ → D，总长 3+2+3 = 8。</b></p>
+<p><b>易错：</b>每一层必须把“所有下游的 边长 + f 值”都算出来再取最小，不能只顺着一条路走到底；答案要写出每一层的 f 值，老师按层给分。</p>
+</div>
+</details>
+</div>
+</details>
+
 <div class="pit"><b>最容易出错的三个点：</b>① 最大流忘记写"反向边减流"，导致后面没法退流、提前判定结束；② 增广路上不是取最小值而是取第一条边的容量；③ 求最小割时把割边方向搞反——割只算<b>从 S 指向 T</b> 的边，T 指向 S 的不算。</div>
 <div class="tip"><b>答题格式建议：</b>先画原网络图（边上标 c），每次增广后在图上改标"剩余容量"，并在旁边写一行"第 k 条增广路：… 流量 Δ"。老师看的是这个过程，图越清楚分越稳。</div>
 </section>
@@ -728,16 +898,7 @@ s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
 <p class="where">以课堂讲义为准 · 关联 1.3.6、3.7.3 选点决策问题</p>
 <p>老师原话："<b>这个是最简单的</b>"，三个准则各 5 分，合计 15 分。这 15 分属于"只要你不空着就一定能拿到"的类型，<b>考场上应该第一个做它</b>。</p>
 
-<h3>三个准则的算法</h3>
-<div class="tbl-wrap">
-<table>
-<tr><th class="l">准则</th><th class="l">算法</th><th class="l">一句话理解</th></tr>
-<tr><td class="l">乐观准则（maximax）</td><td class="l">每行取<b>最大</b>收益，再在这些最大值里取<b>最大</b></td><td class="l">假设每个方案都走最好的状态，选最爽的那个</td></tr>
-<tr><td class="l">悲观准则（maximin）</td><td class="l">每行取<b>最小</b>收益，再在这些最小值里取<b>最大</b></td><td class="l">假设每个方案都走最差的状态，选最不惨的那个</td></tr>
-<tr><td class="l">折中准则（Hurwicz）</td><td class="l">每行算 H = α·max + (1−α)·min，取最大</td><td class="l">给最好和最差各加权，α 越大越乐观</td></tr>
-</table>
-</div>
-<p>老师给的记忆口诀就是字面意思：<b>"行最大求最大"＝乐观，"行最小求最大"＝悲观</b>。注意第二个"求最大"是三个准则共有的——因为都是在挑方案，永远挑数值大的那个方案。</p>
+
 
 <h3>例题</h3>
 <p>三个方案在三种市场状态下的收益（万元）：</p>
@@ -763,9 +924,51 @@ C：0.6×20 + 0.4×20 = <b>20</b>
 </div>
 </details>
 
+<h3>回头总结：三个准则怎么算</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th class="l">准则</th><th class="l">算法</th><th class="l">一句话理解</th></tr>
+<tr><td class="l">乐观准则（maximax）</td><td class="l">每行取<b>最大</b>收益，再在这些最大值里取<b>最大</b></td><td class="l">假设每个方案都走最好的状态，选最爽的那个</td></tr>
+<tr><td class="l">悲观准则（maximin）</td><td class="l">每行取<b>最小</b>收益，再在这些最小值里取<b>最大</b></td><td class="l">假设每个方案都走最差的状态，选最不惨的那个</td></tr>
+<tr><td class="l">折中准则（Hurwicz）</td><td class="l">每行算 H = α·max + (1−α)·min，取最大</td><td class="l">给最好和最差各加权，α 越大越乐观</td></tr>
+</table>
+</div>
+<p>老师给的记忆口诀就是字面意思：<b>"行最大求最大"＝乐观，"行最小求最大"＝悲观</b>。注意第二个"求最大"是三个准则共有的——因为都是在挑方案，永远挑数值大的那个方案。</p>
 <h3>顺手加两个（B 卷可能拿来凑难度）</h3>
 <p><b>等可能准则（Laplace）</b>：认为各状态概率相同，算每行平均值，取最大。上例：A = (40+20+10)/3 = 23.33，B = 23.33，C = 20 → A、B 并列。</p>
 <p><b>后悔值准则（Savage，minimax regret）</b>：先算后悔矩阵——每列用该列最大值减去各元素；再每行取最大后悔值；最后取这些最大值里的<b>最小</b>。上例后悔矩阵：状态 1 列最大 40 → 0、10、20；状态 2 列最大 25 → 5、0、5；状态 3 列最大 20 → 10、5、0。各行最大后悔：A = 10，B = 10，C = 20 → 取最小 10，A 或 B 均可。</p>
+
+<h3>第⑥节刷题区</h3>
+<p class="where">换一组数据，把三个准则各算一遍。先自己写，再点开答案。</p>
+<details style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin:12px 0;background:#f8fafc">
+<summary style="cursor:pointer;font-weight:700;color:#0f766e">练习：三个方案、两种状态，α = 0.5</summary>
+<div style="padding-top:10px">
+<p><b>题目：</b>收益表如下（万元）。分别用乐观、悲观、折中（α = 0.5）三准则选方案。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>状态 1</th><th>状态 2</th></tr>
+<tr><th>A 方案</th><td>50</td><td>10</td></tr>
+<tr><th>B 方案</th><td>30</td><td>25</td></tr>
+<tr><th>C 方案</th><td>20</td><td>20</td></tr>
+</table>
+</div>
+<details style="margin-top:10px;border:1px dashed #f59e0b;border-radius:8px;padding:8px 12px;background:#fffbeb">
+<summary style="cursor:pointer;font-weight:700;color:#b45309">点这里查看答案</summary>
+<div style="padding-top:8px">
+<p><b>乐观（行最大求最大）：</b>A 50，B 30，C 20 → 最大 50，<b>选 A</b>。</p>
+<p><b>悲观（行最小求最大）：</b>A 10，B 25，C 20 → 最大 25，<b>选 B</b>。</p>
+<p><b>折中（α = 0.5）：</b></p>
+<div class="fml">
+A：0.5×50 + 0.5×10 = <b>30</b><br>
+B：0.5×30 + 0.5×25 = <b>27.5</b><br>
+C：0.5×20 + 0.5×20 = <b>20</b>
+</div>
+<p>取最大 → <b>30，选 A</b>。</p>
+<p><b>易错：</b>悲观准则不是“选最惨的方案”，是“每个方案先看最惨，再选其中最不惨的”，这一步很多人在考场上写反。</p>
+</div>
+</details>
+</div>
+</details>
 
 <div class="pit"><b>最容易丢分的地方：</b>① 悲观准则写成了"行最小求最小"（那是绝对悲观，不是决策准则）；② 折中准则公式里 α 和 (1−α) 套反；③ 只写结论不写中间过程——<b>三个准则各自 5 分，分是给在"每行算一遍"的过程上的</b>，一定要把每行的最大/最小/H 值列出来。</div>
 </section>
