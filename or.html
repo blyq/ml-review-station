@@ -34,9 +34,39 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
 .topbar .subjnav a:hover{background:#f0fdfa}
 .topbar .subjnav a.on{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700}
 </style>
+<style id="sidebar-style">
+.layout,.mainarea{}
+@media(min-width:821px){body{padding-left:236px !important}}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:linear-gradient(180deg,#0b1220,#13213f 60%,#16294d);padding:20px 12px 28px;overflow-y:auto;z-index:200;scrollbar-width:thin;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#7dd3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.45;font-weight:400}
+.sidebar a:hover{background:rgba(255,255,255,.10);color:#fff}
+.sidebar a.on{background:var(--sb,#2563eb);color:#fff;font-weight:700}
+@media(max-width:820px){
+ body{padding-left:0 !important}
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+</style>
 </head>
 <body>
-<div class="topbar"><a class="back" href="index.html">← 返回总入口</a><div class="subjnav"><a href="ml.html">机器学习</a><a class="on" href="or.html">管理运筹学</a><a href="marx.html">马克思主义</a></div></div>
+<aside class="sidebar" style="--sb:#0f766e">
+<div class="logo">管理运筹学<span>期末复习站</span></div>
+<div class="grp">入口</div>
+<a href="index.html">← 返回总入口</a>
+<a href="or.html">管理运筹学主页</a>
+<div class="grp">导航</div>
+<a href="or-guide.html">大题精讲</a>
+<a href="or-bank.html">原题题库</a>
+<div class="grp">其他科目</div>
+<a href="ml.html">机器学习</a>
+<a href="marx.html">马克思主义</a>
+</aside>
+</div>
 <main>
 <h1>管理运筹学</h1>
 <p class="sub">期末六道大题 · 每题都有例题、逐步讲解和刷题区</p>
