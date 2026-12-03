@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器学习 · 零基础精讲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#f7fbff 0%,#eaf2ff 55%,#f4f9ff 100%);color:#1e293b;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:70px}
+.topnav{position:sticky;top:0;z-index:30;background:#0f172a;display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;text-decoration:none;color:#cbd5e1;font-size:13px;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#1e293b;color:#fff}
+.topnav a.back{background:#1d4ed8;color:#fff;font-weight:700;margin-right:auto}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb 50%,#3b82f6);color:#fff;padding:34px 20px 30px;text-align:center;box-shadow:0 8px 26px rgba(30,58,138,.22)}
+header h1{margin:0 0 8px;font-size:27px;letter-spacing:1px}
+header p{margin:0;font-size:14px;opacity:.94}
+.badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
+main{max-width:940px;margin:0 auto;padding:26px 18px}
+section.card{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(30,58,138,.06);scroll-margin-top:60px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#1d4ed8}
+.where{font-size:12.5px;color:#64748b;margin:0 0 16px}
+h3{font-size:17px;margin:26px 0 10px;color:#0f172a;border-left:4px solid #60a5fa;padding-left:10px}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+th,td{border:1px solid #dbeafe;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eff6ff;color:#1e40af;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+.fml{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #3b82f6;border-radius:8px;padding:10px 14px;margin:12px 0;font-family:"Cambria Math",Georgia,serif;font-size:15px;line-height:2;overflow-x:auto}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
+.warnline{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px;color:#9a3412}
+.ex{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:16px 0}
+.ex .qh{font-weight:700;color:#0f172a;font-size:15.5px;margin-bottom:8px}
+details{border:1px solid #dbeafe;border-radius:12px;margin:12px 0;background:#fcfeff;overflow:hidden}
+details>summary{cursor:pointer;padding:11px 15px;font-weight:700;color:#1d4ed8;background:#f0f7ff;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:#60a5fa}
+details[open]>summary::before{content:"▾ "}
+details .inner{padding:6px 16px 16px}
+.details-ans{border:1px dashed #f59e0b;background:#fffbeb}
+.details-ans>summary{color:#b45309;background:#fffbeb;font-weight:700}
+.stepn{display:inline-block;background:#1d4ed8;color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:6px}
+</style>
+</head>
+<body>
+<nav class="topnav">
+<a class="back" href="index.html">← 返回总入口</a>
+<a href="ml.html">机器学习</a>
+<a href="or.html">管理运筹学</a>
+<a href="marx.html">马克思主义</a>
+</nav>
+<header>
+<h1>机器学习 · 零基础精讲</h1>
+<p>按考试顺序一章一章讲：先看例题，再一步步拆，最后总结、做题</p>
+<span class="badge">第 1 章 机器学习概述</span>
+</header>
+<main>
+
+<section class="card" id="ch1">
+<h2>第 1 章 机器学习概述</h2>
+<p class="where">这一章不考计算，考的是“你分得清这些词”。单选和判断里最容易送分，也最容易因为概念混了而丢分。</p>
+
+<h3>先搞清楚这门课到底在干嘛</h3>
+<p>传统写程序，是人把规则一条条写死：如果邮件里有“中奖”两个字，就判成垃圾邮件。问题是规则写不完，骗子换个词就失效了。</p>
+<p>机器学习的思路反过来：<b>人给一堆例子，让机器自己从例子里总结规则。</b>给它一万封已经标好“垃圾/正常”的邮件，它自己去找“哪些词组合起来更像垃圾邮件”。以后来了新邮件，它按自己总结的规律判断。</p>
+<p>所以这门课的核心不是“写代码”，是<b>“选一个合适的办法，让机器从数据里学”</b>。考试考的就是：你知不知道有哪些办法、每个办法适合什么情况、它的优点和坑在哪。</p>
+
+<h3>两个最基本的词：特征和标签</h3>
+<p>拿“判断西瓜好不好”举例。你凭什么判断？看颜色、听敲击声、看大小——这些<b>用来判断的依据</b>，叫<b>特征</b>（也叫属性、输入）。最后那个“好/坏”，叫<b>标签</b>（也叫答案、输出）。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>编号</th><th>颜色（特征）</th><th>敲声（特征）</th><th>大小（特征）</th><th>好坏（标签）</th></tr>
+<tr><td>1</td><td>青绿</td><td>清脆</td><td>大</td><td>好</td></tr>
+<tr><td>2</td><td>乌黑</td><td>沉闷</td><td>小</td><td>坏</td></tr>
+<tr><td>3</td><td>浅白</td><td>清脆</td><td>中</td><td>好</td></tr>
+</table>
+</div>
+<p>一句话记：<b>特征是一列一列的表头，标签是最后一列的标准答案。</b>后面所有章节，无非是在研究“怎么用前面几列，去猜最后一列”。</p>
+
+<h3>监督学习 vs 无监督学习</h3>
+<p>判断标准只有一个：<b>你手里的训练数据，有没有“答案”这一列。</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>监督学习</th><th>无监督学习</th></tr>
+<tr><td>有没有标签</td><td>有，每条数据都告诉机器正确答案</td><td>没有，只给特征，不给答案</td></tr>
+<tr><td>机器在干嘛</td><td>学“特征 → 答案”的对应关系</td><td>自己找数据里的结构、分组、异常</td></tr>
+<tr><td>典型任务</td><td>分类、回归</td><td>聚类、降维、异常检测、关联规则</td></tr>
+<tr><td>生活类比</td><td>有答案的练习册</td><td>把一筐混在一起的袜子自己配对</td></tr>
+</table>
+</div>
+<div class="ex">
+<div class="qh">例题 1：判断下面五个场景分别属于哪一类</div>
+<p>① 根据邮件内容判断是不是垃圾邮件；② 把商场的顾客按消费习惯分成几群；③ 根据房屋面积、地段预测房价；④ 根据天气数据预测明天是否下雨；⑤ 从银行交易记录里找出异常转账。</p>
+<details>
+<summary>点开看答案与逐条解释</summary>
+<div class="inner">
+<p><b>① 监督学习 · 分类。</b>你手里有历史邮件，每封都标了“垃圾/正常”，这是有答案；答案是“类别”，所以是分类。</p>
+<p><b>② 无监督学习 · 聚类。</b>你只有顾客的消费金额、频次，没有任何人告诉你“这个顾客属于哪一群”。机器自己按相似度分组，这就是聚类。</p>
+<p><b>③ 监督学习 · 回归。</b>历史房子有成交价（答案），所以是监督；答案是具体的钱数，是连续数值，所以是回归，不是分类。</p>
+<p><b>④ 监督学习 · 分类。</b>历史天气记录里有“下/不下”（答案）；答案是两个类别，所以是分类。注意：虽然叫“预测”，但只要答案是类别，就是分类。</p>
+<p><b>⑤ 无监督学习 · 异常检测。</b>没有人给每笔交易标“正常/异常”，机器只能自己找“和大多数交易长得不一样”的记录。</p>
+<p><b>这类题的判断顺序：</b>先问“有没有标签”→ 没有就是无监督；有标签再问“答案是类别还是数值”→ 类别是分类，数值是回归。</p>
+</div>
+</details>
+</div>
+
+<h3>分类 vs 回归：只看答案长什么样</h3>
+<p>这两个都是监督学习，区别只在<b>标签的类型</b>：</p>
+<ul>
+<li><b>分类：</b>答案是“哪一类”，数量有限、可以数出来。比如：垃圾/正常、猫/狗、患病/健康。</li>
+<li><b>回归：</b>答案是“一个数”，连续、可以取小数。比如：房价 235.6 万、明天气温 18.3℃。</li>
+</ul>
+<p>一个常见的坑：<b>“预测”不等于“回归”。</b>预测明天下不下雨，是分类；预测明天气温多少度，才是回归。看答案，不看动词。</p>
+
+<h3>训练集 / 验证集 / 测试集：为什么要分三份</h3>
+<p>用准备考试打比方，一下就通了：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>数据</th><th>类比</th><th>作用</th></tr>
+<tr><td>训练集</td><td>平时做的练习册</td><td>让模型学习规律</td></tr>
+<tr><td>验证集</td><td>模拟考</td><td>调参数、选模型，看哪套方案更好</td></tr>
+<tr><td>测试集</td><td>高考</td><td>最后只考一次，估计真实水平</td></tr>
+</table>
+</div>
+<p>为什么不能只用一份？因为模型会“记住”它见过的题。如果拿训练集来考它，它当然考得好，但这不代表它遇到新题也会做。所以必须留出<b>它从来没见过的数据</b>来考它。</p>
+<p>为什么还要单独分一个验证集？因为你要反复调参数、试很多方案，如果一直拿测试集来调，等于提前偷看了高考答案，最后那个分数就不真实了。<b>测试集只能用一次。</b></p>
+
+<h3>过拟合 vs 欠拟合：这章最重要的一对词</h3>
+<p>还是用考试打比方：</p>
+<ul>
+<li><b>过拟合：</b>把练习册的答案背下来了，练习题全对，一换新题就崩。模型太复杂，把数据里的噪声也当成规律学了。</li>
+<li><b>欠拟合：</b>根本没学会，练习题也错、考试也错。模型太简单，连基本规律都没抓住。</li>
+</ul>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>训练集表现</th><th>测试集表现</th><th>原因</th><th>怎么救</th></tr>
+<tr><td>过拟合</td><td>很好</td><td>明显变差</td><td>模型太复杂、数据太少、噪声太多</td><td>简化模型、加正则化、增加数据、剪枝、早停</td></tr>
+<tr><td>欠拟合</td><td>也差</td><td>也差</td><td>模型太简单、特征太少</td><td>换更复杂的模型、加特征、减小正则化</td></tr>
+</table>
+</div>
+<p>注意看第二列和第三列：<b>过拟合是“训练好、测试差”，欠拟合是“训练差、测试也差”。</b>考试如果给你两个数字让你判断，就看这两个数差多少。</p>
+<div class="pit"><b>最容易混的一句：</b>“训练集准确率 99%，测试集 60%”不是模型好，是<b>过拟合</b>。很多人看到 99% 就以为厉害，恰恰相反。</div>
+
+<h3>一道综合题，把这一章串起来</h3>
+<div class="ex">
+<div class="qh">例题 2（单选）：下列关于机器学习的说法，正确的是</div>
+<p>A. 无监督学习需要使用带标签的数据<br>
+B. 预测房价属于分类问题<br>
+C. 如果模型在训练集上表现很好、在测试集上表现很差，说明过拟合<br>
+D. 测试集可以用来反复调参数</p>
+<details>
+<summary>点开看答案与逐项解析</summary>
+<div class="inner">
+<p><b>答案：C。</b></p>
+<p><b>A 错：</b>无监督学习的定义就是“没有标签”，带标签的是监督学习。</p>
+<p><b>B 错：</b>房价是一个连续数值，属于回归；分类的答案必须是类别。</p>
+<p><b>C 对：</b>这正是过拟合的典型表现——记住了训练数据，换新数据就崩。</p>
+<p><b>D 错：</b>调参数只能用验证集；测试集只能用一次，否则等于提前看答案，评估结果会虚高。</p>
+</div>
+</details>
+</div>
+
+<h3>回头总结：这一章要背的六句</h3>
+<ol>
+<li>机器学习 = 用数据训练算法，让机器自己找规律，用来预测或决策。</li>
+<li>监督学习：数据<b>带标签</b>；无监督学习：数据<b>没有标签</b>。</li>
+<li>分类 = 猜类别（离散）；回归 = 猜数值（连续）。</li>
+<li>训练集练手、验证集调参、测试集最终考一次，不能混用。</li>
+<li>过拟合 = 训练好、测试差（背答案）；欠拟合 = 训练差、测试也差（没学会）。</li>
+<li>模型太复杂容易过拟合，太简单容易欠拟合。</li>
+</ol>
+
+<h3>第 1 章刷题区</h3>
+<p class="where">先自己选，再点“点这里查看答案”。</p>
+
+<details>
+<summary>练习 1：把顾客按购买习惯自动分成几组，属于？</summary>
+<div class="inner">
+<p>A. 监督学习 · 分类　B. 监督学习 · 回归　C. 无监督学习 · 聚类　D. 无监督学习 · 降维</p>
+<details class="details-ans">
+<summary>点这里查看答案</summary>
+<div class="inner">
+<p><b>答案：C。</b>没有任何人告诉机器“这个顾客属于哪一组”，没有标签，所以是无监督；任务是按相似度分组，所以是聚类。降维是把很多列压缩成少数几列（比如 PCA），不是分组。</p>
+</div>
+</details>
+</div>
+</details>
+
+<details>
+<summary>练习 2：模型训练集准确率 98%、测试集 55%，最可能是什么问题？</summary>
+<div class="inner">
+<p>A. 欠拟合　B. 过拟合　C. 数据没有标签　D. 测试集太小</p>
+<details class="details-ans">
+<summary>点这里查看答案</summary>
+<div class="inner">
+<p><b>答案：B。</b>训练集很高、测试集掉得厉害，是过拟合的典型特征。欠拟合是两个都低。看到“训练好、测试差”就直接选过拟合。</p>
+</div>
+</details>
+</div>
+</details>
+
+<details>
+<summary>练习 3：判断——测试集可以用来反复调整模型参数。</summary>
+<div class="inner">
+<details class="details-ans">
+<summary>点这里查看答案</summary>
+<div class="inner">
+<p><b>答案：错。</b>调参数要用验证集。测试集只能用一次，用来估计模型面对全新数据的能力；反复拿它调参，等于提前看答案，最后的分数不可信。</p>
+</div>
+</details>
+</div>
+</details>
+
+</section>
+
+</main>
+</body>
+</html>
