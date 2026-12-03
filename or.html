@@ -140,50 +140,12 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-heigh
 <div class="tbl-wrap">
 <table>
 <tr><th class="l">词</th><th class="l">说人话</th><th class="l">在这道题里长什么样</th></tr>
-<tr><td class="l"><b>决策变量</b></td><td class="l">这道题要你“决定”的那个数</td><td class="l">“甲生产几件、乙生产几件”→ 设成 x₁、x₂</td></tr>
-<tr><td class="l"><b>目标函数</b></td><td class="l">你要最大或最小的那个总数</td><td class="l">总利润 = 3x₁ + 4x₂，要求它最大</td></tr>
-<tr><td class="l"><b>约束条件</b></td><td class="l">现实里卡着你的限制</td><td class="l">原料只有 60、工时只有 48，不能超</td></tr>
+<tr><td class="l"><b>决策变量</b></td><td class="l">这道题要你“决定”的那个数</td><td class="l">“A 型生产几吨、B 型生产几吨”→ 设成 x₁、x₂</td></tr>
+<tr><td class="l"><b>目标函数</b></td><td class="l">你要最大或最小的那个总数</td><td class="l">总产值 = 1200x₁ + 800x₂，要求它最大</td></tr>
+<tr><td class="l"><b>约束条件</b></td><td class="l">现实里卡着你的限制</td><td class="l">甲只有 400 吨、乙只有 44 吨、丙只有 36 吨，不能超</td></tr>
 </table>
 </div>
 <p>记一句话就够：<b>变量是“我问你”，目标是“我想要”，约束是“但是不行”。</b></p>
-
-<h3>中文怎么翻成数学：一张对照表</h3>
-<div class="tbl-wrap">
-<table>
-<tr><th class="l">题里的话</th><th class="l">数学写法</th><th class="l">为什么</th></tr>
-<tr><td class="l">每件甲用 2 单位 A 料</td><td class="l">2x₁</td><td class="l">一件用 2，x₁ 件就用 2x₁</td></tr>
-<tr><td class="l">每件乙用 1 单位 A 料</td><td class="l">1x₂</td><td class="l">同上，系数 1 可以省略不写</td></tr>
-<tr><td class="l">A 料总共只有 60</td><td class="l">2x₁ + x₂ ≤ 60</td><td class="l">甲用的 + 乙用的，不能超过 60</td></tr>
-<tr><td class="l">“不超过”“最多”“只有”</td><td class="l">≤</td><td class="l">上限</td></tr>
-<tr><td class="l">“至少”“不少于”“必须满足”</td><td class="l">≥</td><td class="l">下限</td></tr>
-<tr><td class="l">产量不能是负数</td><td class="l">x₁, x₂ ≥ 0</td><td class="l">可以不生产，但不能负生产</td></tr>
-</table>
-</div>
-<p>你会发现，<b>每一行约束都能读回一句中文</b>。写完一定反过来读一遍：读不通就是写错了。这是检查建模最快的办法，比重新推一遍还快。</p>
-
-<h3>标准型长什么样（背这四个条件）</h3>
-<div class="fml">
-max z = c₁x₁ + c₂x₂ + … + cₙxₙ<br>
-s.t. &nbsp; a₁₁x₁ + … + a₁ₙxₙ <b>=</b> b₁ &nbsp;(b₁ ≥ 0)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⋮<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; aₘ₁x₁ + … + aₘₙxₙ <b>=</b> bₘ &nbsp;(bₘ ≥ 0)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x₁, x₂, …, xₙ <b>≥ 0</b>
-</div>
-<p>四个条件缺一不可：<b>目标求 max</b>、<b>约束全是等式</b>、<b>右端项全部非负</b>、<b>变量全部非负</b>。化标准型就是把不满足的地方一个个掰回来。</p>
-
-<h3>五条改写规则（照着抄就行）</h3>
-<div class="tbl-wrap">
-<table>
-<tr><th class="l">原形态</th><th class="l">怎么改</th><th class="l">原因</th></tr>
-<tr><td class="l">min z = …</td><td class="l">改成 max z′ = −z，最后答案的 z 记得取负回来</td><td class="l">标准型只认 max</td></tr>
-<tr><td class="l">≤ 约束</td><td class="l">左边 <b>加</b> 松弛变量 x<sub>s</sub> ≥ 0，变等式</td><td class="l">"没用完的资源"要有个变量接住</td></tr>
-<tr><td class="l">≥ 约束</td><td class="l">左边 <b>减</b> 剩余变量 x<sub>s</sub> ≥ 0，变等式</td><td class="l">"超出的部分"要减掉</td></tr>
-<tr><td class="l">右端项 b &lt; 0</td><td class="l">整行两边乘 −1，<b>不等号同时翻转</b></td><td class="l">右端项必须非负</td></tr>
-<tr><td class="l">x<sub>j</sub> ≤ 0</td><td class="l">令 x<sub>j</sub> = −x<sub>j</sub>′，x<sub>j</sub>′ ≥ 0</td><td class="l">变量必须非负</td></tr>
-<tr><td class="l">x<sub>j</sub> 无约束</td><td class="l">令 x<sub>j</sub> = x<sub>j</sub>′ − x<sub>j</sub>″，两者都 ≥ 0</td><td class="l">自由变量拆成正负两部分</td></tr>
-</table>
-</div>
-<div class="pit"><b>最容易翻车的地方：</b>整行乘 −1 的时候只改了数字、忘了把 ≤ 翻成 ≥（或者反过来）。老师上周就是抓到同学"明明都化成大于等于了，非得还写成小于等于"。<b>每化完一行，回头单独检查一次不等号方向。</b></div>
 
 <div class="warnline"><b>★ 老师期中课划的题（期末接近原题）：习题 1.1。</b>下面直接用这道书上的原题讲，不另外编题。它在教材 p37，是第一章习题的第一题。</div>
 <h3>例题：习题 1.1（教材 p37）</h3>
@@ -209,7 +171,34 @@ s.t. &nbsp; a₁₁x₁ + … + a₁ₙxₙ <b>=</b> b₁ &nbsp;(b₁ ≥ 0)<br>
 x₁, x₂ ≥ 0
 </div>
 <p><b>第五步，反向读一遍检查。</b>“0.85x₁ + 0.88x₂ ≤ 400”读回来就是：A 型用的甲 + B 型用的甲，不超过甲的总供应 400 吨。读得通，说明没写反。三条约束都这样读一遍，比重新推一遍快得多。</p>
-<p><b>第六步，化标准型。</b>为什么非要化？因为下一题的单纯形法只处理等式，看到 ≤ 没法开工。标准型四条：目标求 max、约束全是“=”、右边常数 ≥ 0、所有变量 ≥ 0。现在三条都是 ≤，各补一个松弛变量（代表这种原料还剩多少）：</p>
+
+<h3>回头总结：你刚才做的，就是“中文→数学”的翻译</h3>
+<p>把刚才这五步抽出来，其实只有一张对照表。以后看到类似的题，直接往表里套，不用每次都从头想：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th class="l">题里的话</th><th class="l">数学写法</th><th class="l">为什么</th></tr>
+<tr><td class="l">每吨 A 型炸药用甲 85%</td><td class="l">0.85x₁</td><td class="l">1 吨用 0.85 吨，x₁ 吨就用 0.85x₁ 吨</td></tr>
+<tr><td class="l">每吨 B 型炸药用甲 88%</td><td class="l">0.88x₂</td><td class="l">同上，产量是 x₂ 吨</td></tr>
+<tr><td class="l">甲原料总共只有 400 吨</td><td class="l">0.85x₁ + 0.88x₂ ≤ 400</td><td class="l">A 用的甲 + B 用的甲，不能超过 400</td></tr>
+<tr><td class="l">A 型售价 1200 元/吨</td><td class="l">1200x₁</td><td class="l">产值 = 单价 × 产量</td></tr>
+<tr><td class="l">“只有”“不超过”“最多”</td><td class="l">≤</td><td class="l">上限</td></tr>
+<tr><td class="l">“至少”“不少于”</td><td class="l">≥</td><td class="l">下限</td></tr>
+<tr><td class="l">产量不能是负数</td><td class="l">x₁, x₂ ≥ 0</td><td class="l">可以不生产，但不能负生产</td></tr>
+</table>
+</div>
+<p>这就是建模的全部：<b>把每一句中文单独翻译成一行式子，再拼起来。</b>你刚才不是“学了一个新方法”，你只是把这段中文逐句翻译了一遍。</p>
+
+<h3>但你现在写出来的还不叫“标准型”</h3>
+<p>上面那个 max Z 加三条 ≤ 的式子，叫<b>普通模型</b>。老师要交的、下一节单纯形法要用的，是它的<b>标准型</b>。标准型只有四条要求，拿这道题一条条对：</p>
+<ol>
+<li><b>目标求 max</b> —— 你这题是“产值最高”，已经是 max，不用动；</li>
+<li><b>约束全是“=”</b> —— 你现在三条都是“≤”，<b>这一条要改</b>；</li>
+<li><b>右边常数 ≥ 0</b> —— 400、44、36 都是正数，不用动；</li>
+<li><b>所有变量 ≥ 0</b> —— 你已经写了 x₁, x₂ ≥ 0，不用动。</li>
+</ol>
+<p>所以这道题只差第二条：把“≤”变成“=”。怎么变？给每条约束补一个“没用完的量”。甲原料那条：0.85x₁ + 0.88x₂ 是实际用掉的，库存 400，剩下的是 400 − 0.85x₁ − 0.88x₂。把这个“剩多少”记成 x₃，移项就得到：</p>
+<div class="fml">0.85x₁ + 0.88x₂ + x₃ = 400 &nbsp;&nbsp;（x₃ 就是甲原料还剩多少）</div>
+<p>x₃ 叫<b>松弛变量</b>，它永远 ≥ 0，因为剩的量不可能是负数。乙、丙同理，各补一个 x₄、x₅。松弛变量不产生产值，所以目标函数里它们的系数写 0。合起来就是：</p>
 <div class="fml">
 max Z = 1200x₁ + 800x₂ + 0x₃ + 0x₄ + 0x₅<br>
 s.t. &nbsp;0.85x₁ + 0.88x₂ + x₃ = 400<br>
@@ -217,8 +206,23 @@ s.t. &nbsp;0.85x₁ + 0.88x₂ + x₃ = 400<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.04x₁ + 0.09x₂ + x₅ = 36<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁, x₂, x₃, x₄, x₅ ≥ 0
 </div>
-<p><b>这里有个坑要单独说：</b>三个系数是小数，如果你写成 0.85，右边就配 400 吨；如果写成 85，右边必须配 40000 吨（因为单位换成了“百分之一的吨”）。<b>两条约束必须统一，不能一行写 0.85 配 400、下一行写 11 配 44。</b>混着写是这套题最常见的扣分点。</p>
-<p>化完之后，x₃、x₄、x₅ 正好组成单位矩阵，可以直接当初始基变量——下一节单纯形法就能直接开工。</p>
+<p>你看，标准型不是新东西，就是把“≤”撑成“=”，每条约束塞一个“剩余量”进去。化完之后 x₃、x₄、x₅ 正好组成单位矩阵，下一节单纯形法可以直接拿它们当初始基变量。</p>
+<p><b>这里有个坑要单独说：</b>系数写成 0.85，右边就配 400 吨；写成 85，右边必须配 40000 吨。<b>同一道题里两种写法必须统一</b>，不能一行 0.85 配 400、下一行 11 配 44，混着写是这道题最常见的扣分点。</p>
+
+<h3>以后遇到别的形态：五条改写规则</h3>
+<p>这道题只用到第二条（≤ 加松弛变量）。剩下几条是别的题会遇到的，先混个脸熟，见到再回来查：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th class="l">原形态</th><th class="l">怎么改</th><th class="l">原因</th></tr>
+<tr><td class="l">min z = …</td><td class="l">改成 max z′ = −z，最后答案的 z 记得取负回来</td><td class="l">标准型只认 max</td></tr>
+<tr><td class="l">≤ 约束（本题）</td><td class="l">左边 <b>加</b> 松弛变量 x<sub>s</sub> ≥ 0，变等式</td><td class="l">“没用完的资源”要有个变量接住</td></tr>
+<tr><td class="l">≥ 约束</td><td class="l">左边 <b>减</b> 剩余变量 x<sub>s</sub> ≥ 0，变等式</td><td class="l">“超出的部分”要减掉</td></tr>
+<tr><td class="l">右端项 b &lt; 0</td><td class="l">整行两边乘 −1，<b>不等号同时翻转</b></td><td class="l">右端项必须非负</td></tr>
+<tr><td class="l">x<sub>j</sub> ≤ 0</td><td class="l">令 x<sub>j</sub> = −x<sub>j</sub>′，x<sub>j</sub>′ ≥ 0</td><td class="l">变量必须非负</td></tr>
+<tr><td class="l">x<sub>j</sub> 无约束</td><td class="l">令 x<sub>j</sub> = x<sub>j</sub>′ − x<sub>j</sub>″，两者都 ≥ 0</td><td class="l">自由变量拆成正负两部分</td></tr>
+</table>
+</div>
+<div class="pit"><b>最容易翻车的地方：</b>整行乘 −1 的时候只改了数字、忘了把 ≤ 翻成 ≥（或者反过来）。老师上周就是抓到同学“明明都化成大于等于了，非得还写成小于等于”。<b>每化完一行，回头单独检查一次不等号方向。</b></div>
 
 <h3>换个方向：遇到“≥”或者右边是负数怎么办</h3>
 <p>考试不会只给你 ≤。下面两种是老师专门点过的坑。</p>
