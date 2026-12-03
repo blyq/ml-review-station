@@ -136,7 +136,29 @@ html.compact header h1{font-size:22px !important}
 </style>
 </head>
 <body>
-<div class="topstrip"><div class="crumb"><span>马克思主义复习站</span> <em>&gt;</em> <b>逐章精讲</b></div><span class="ts-badge">精讲 1/4</span></div>
+<div class="topstrip"><div class="crumb"><span>马克思主义复习站</span> <em>&gt;</em> <b>逐章精讲</b></div><span class="ts-badge">绪论</span></div>
+<script id="crumb-badge-js">
+(function(){
+  function init(){
+  var badge=document.querySelector('.ts-badge'); if(!badge) return;
+  var secs=[].slice.call(document.querySelectorAll('main section[id]')).filter(function(s){return /^ch\d+$/.test(s.id);}); if(!secs.length) return;
+  var total=secs.filter(function(s){return parseInt(s.id.replace('ch',''),10)>0;}).length;
+  var last='';
+  function num(s){return parseInt(s.id.replace('ch',''),10);}
+  function upd(){
+    var line=60+34, idx=0;
+    for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top<=line) idx=i; }
+    var n=num(secs[idx]);
+    var label=(n===0)?'绪论':(n+'/'+total);
+    if(label!==last){ badge.textContent=label; last=label; }
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
 <div class="me-mask" id="meMask">
 <div class="me-dlg">
 <h3>我的资料</h3>

@@ -169,7 +169,27 @@ html.compact header h1{font-size:22px !important}
 </style>
 </head>
 <body>
-<div class="topstrip"><div class="crumb"><span>管理运筹学复习站</span> <em>&gt;</em> <b>大题精讲</b></div><span class="ts-badge">6 道</span></div>
+<div class="topstrip"><div class="crumb"><span>管理运筹学复习站</span> <em>&gt;</em> <b>大题精讲</b></div><span class="ts-badge">1/6</span></div>
+<script id="crumb-badge-js">
+(function(){
+  function init(){
+  var badge=document.querySelector('.ts-badge'); if(!badge) return;
+  var secs=[].slice.call(document.querySelectorAll('main section[id]')).filter(function(s){return /^t\d+$/.test(s.id);}); if(!secs.length) return;
+  var total=secs.length, last='';
+  function upd(){
+    var line=60+34, idx=0;
+    for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top<=line) idx=i; }
+    var n=parseInt(secs[idx].id.replace('t',''),10);
+    var label=n+'/'+total;
+    if(label!==last){ badge.textContent=label; last=label; }
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
 <div class="me-mask" id="meMask">
 <div class="me-dlg">
 <h3>我的资料</h3>
