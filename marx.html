@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马克思主义基本原理 · 期末复习站</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#f7fbff 0%,#eaf2ff 55%,#f4f9ff 100%);color:#1e293b;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+header{background:linear-gradient(135deg,#5b21b6,#7c3aed 45%,#6366f1);color:#fff;padding:34px 20px 30px;text-align:center;box-shadow:0 8px 26px rgba(91,33,182,.22)}
+header h1{margin:0 0 8px;font-size:28px;letter-spacing:1px}
+header p{margin:0;font-size:14px;opacity:.92}
+.badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e9d5ff;padding:9px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:#6d28d9;font-size:13px;padding:6px 12px;border-radius:20px;background:#f5f3ff;border:1px solid #e9d5ff;white-space:nowrap}
+nav a:hover{background:#ede9fe}
+main{max-width:960px;margin:0 auto;padding:26px 18px}
+.intro{background:#fff;border:1px solid #e9d5ff;border-left:5px solid #7c3aed;border-radius:14px;padding:20px 22px;margin-bottom:26px;box-shadow:0 4px 16px rgba(91,33,182,.05)}
+.intro h2{margin:0 0 10px;font-size:19px;color:#6d28d9}
+.intro p{margin:6px 0;font-size:14.5px;color:#334155}
+.warnline{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin-top:12px;font-size:14px;color:#9a3412}
+section.card{background:#fff;border:1px solid #e9d5ff;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(91,33,182,.05);scroll-margin-top:64px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#6d28d9;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;background:#f5f3ff;color:#7c3aed;border:1px solid #ddd6fe;border-radius:6px;padding:2px 8px;font-weight:400}
+.where{font-size:12.5px;color:#64748b;margin:0 0 16px}
+h3{font-size:16px;margin:22px 0 8px;color:#0f172a;border-left:4px solid #a78bfa;padding-left:10px}
+h4{font-size:14.5px;margin:16px 0 6px;color:#4c1d95}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+th,td{border:1px solid #e9d5ff;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f5f3ff;color:#5b21b6;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+details{border:1px solid #e9d5ff;border-radius:12px;margin:14px 0;background:#fcfeff;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:#6d28d9;background:#faf5ff;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:#a78bfa}
+details[open]>summary::before{content:"▾ "}
+details .inner{padding:6px 18px 16px}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
+.pit b{color:#b91c1c}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
+.must{background:#faf5ff;border:1px solid #ddd6fe;border-left:5px solid #7c3aed;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:#4c1d95}
+.must b{color:#5b21b6}
+.quote{font-size:13.5px;color:#64748b;background:#f8fafc;border-radius:8px;padding:8px 12px;margin:10px 0;border-left:3px solid #94a3b8}
+/* 刷题区 */
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px;color:#5b21b6}
+.qbar b{font-size:18px}
+.qbar button{border:none;background:#7c3aed;color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer}
+.qbar button.ghost{background:#fff;color:#7c3aed;border:1px solid #c4b5fd}
+.q{border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin-bottom:16px;background:#fff}
+.q.ok{border-color:#86efac;background:#fafffb}
+.q.no{border-color:#fca5a5;background:#fffafa}
+.qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;font-size:15.5px;font-weight:600;color:#0f172a;line-height:1.65}
+.qh .idx{flex:0 0 auto;background:#7c3aed;color:#fff;border-radius:6px;font-size:12px;padding:2px 8px;margin-top:3px}
+.qh .type{flex:0 0 auto;font-size:11px;color:#64748b;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;margin-top:4px;font-weight:400}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{border:1px solid #e2e8f0;border-radius:9px;padding:9px 14px;font-size:14.5px;cursor:pointer;background:#fbfdff;transition:.15s;color:#334155}
+.opt:hover{border-color:#c4b5fd;background:#faf5ff}
+.opt.sel{border-color:#a78bfa;background:#f5f3ff}
+.opt.right{border-color:#22c55e;background:#f0fdf4;color:#166534;font-weight:600}
+.opt.wrong{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+.submitRow{margin-top:10px}
+.submitRow button{border:none;background:#7c3aed;color:#fff;border-radius:8px;padding:7px 18px;font-size:13px;cursor:pointer}
+.exp{display:none;margin-top:12px;background:#f8fafc;border-left:3px solid #a78bfa;border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;color:#334155;line-height:1.8}
+.exp.show{display:block}
+.exp b{color:#6d28d9}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-height:1.9}
+.backlink{display:inline-block;margin:0 0 6px;color:#64748b;font-size:13px;text-decoration:none}
+.backlink:hover{color:#6d28d9}
+@media(max-width:640px){main{padding:18px 12px}section.card{padding:18px 15px}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+<h1>马克思主义基本原理 · 期末复习站</h1>
+<p>依据 12 月 3 日课堂录音整理 · 只考导论 + 前三章</p>
+<div>
+<span class="badge">12 月 27 日下午</span><span class="badge">机房机考</span><span class="badge">70 分钟</span>
+</div>
+</header>
+<nav>
+<a href="#notice">考试情报</a>
+<a href="#intro0">导论</a>
+<a href="#ch1">第一章 唯物论</a>
+<a href="#ch1b">第一章 辩证法</a>
+<a href="#ch2">第二章 认识论</a>
+<a href="#ch3">第三章 唯物史观</a>
+<a href="#essay">解答题模板</a>
+<a href="#confuse">易混辨析</a>
+<a href="#quiz">刷题</a>
+</nav>
+<main>
+<a class="backlink" href="index.html">← 返回复习总站</a>
+
+<section class="intro" id="notice">
+<h2>这场考试的全部情报（老师亲口说的）</h2>
+<p>这学期马原改成了<b>无纸化机考</b>，到机房去考，不再是纸质卷。时间<b>提前</b>了：原来是十六周结课之后再留一周复习，现在改成<b>第十六周周末就考</b>，所以老师原话是"现在就要开始复习了"。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>考试时间</td><td><b>2026 年 12 月 27 日（周日）下午</b></td></tr>
+<tr><td>考试形式</td><td>机房上机，无纸化</td></tr>
+<tr><td>考试时长</td><td><b>70 分钟</b></td></tr>
+<tr><td>考试范围</td><td><b>导论 + 前三章</b>（即专题二、三、四，前四个专题）</td></tr>
+<tr><td>单选题</td><td>40 题 × 1 分 = <b>40 分</b></td></tr>
+<tr><td>多选题</td><td>10 题 × 2 分 = <b>20 分</b></td></tr>
+<tr><td>判断题</td><td>10 题 × 1 分 = <b>10 分</b></td></tr>
+<tr><td>解答题</td><td>2 题 × 15 分 = <b>30 分</b></td></tr>
+<tr><td>总分</td><td><b>100 分</b></td></tr>
+</table>
+</div>
+<div class="warnline"><b>最重要的两个结论：</b>① 客观题占 70 分，单选题就占 40 分——<b>这一科的胜负手在选择题，不在背书</b>；② 解答题只有 2 道共 30 分，老师明确说"问答题、案例分析题这样的重题型不出了"，所以<b>不需要练长篇大论</b>，但要会写"原理 + 方法论 + 结合材料"的三段式。</div>
+<p style="font-size:14px;color:#475569">另外提醒：范围是<b>导论加前三章</b>，也就是马克思主义哲学部分（唯物论、辩证法、认识论、唯物史观）。<b>第四章以后的资本主义政治经济学、科学社会主义，这学期不考</b>——不要在这里浪费时间，也别被各种"马原必背 200 题"里那些剩余价值、资本积累的题带偏。</p>
+<div class="tip"><b>70 分钟怎么分配（按分值倒推）：</b>单选 40 题约 20 分钟（30 秒一题），多选 10 题约 10 分钟（多选最容易纠结，别超过 1 分钟一题），判断 10 题约 5 分钟，解答题 2 道留 30 分钟（每题 15 分钟），最后 5 分钟检查。机考一般不能回头改太多，<b>不会的先标记跳过，别卡死</b>。</div>
+</section>
+
+<section class="card" id="intro0">
+<h2>导论：马克思主义是什么 <span class="tag">高频单选</span></h2>
+<p class="where">对应教材导论 · 这部分的考法几乎全是单选和多选，考"是什么、由什么组成、来源是哪三个"</p>
+
+<h3>1. 三大组成部分（必背，多选题原题级别）</h3>
+<ul>
+<li><b>马克思主义哲学</b>——理论基础</li>
+<li><b>马克思主义政治经济学</b>——主体内容 / 运用和证明</li>
+<li><b>科学社会主义</b>——核心、归宿、最终目标</li>
+</ul>
+<div class="must"><b>必背表述：</b>马克思主义是由马克思、恩格斯创立的，为他们的后继者所发展的，以<b>反对资本主义、建设社会主义和共产主义</b>为目标的科学理论体系。它是关于<b>无产阶级和人类解放</b>的科学。</div>
+
+<h3>2. 三个直接理论来源（每年必考，记清对应关系）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>来源</th><th>代表人物</th><th>被吸收的部分</th></tr>
+<tr><td>德国古典哲学</td><td>黑格尔、费尔巴哈</td><td>黑格尔的<b>辩证法</b>（合理内核）+ 费尔巴哈的<b>唯物主义</b>（基本内核）</td></tr>
+<tr><td>英国古典政治经济学</td><td>亚当·斯密、大卫·李嘉图</td><td><b>劳动价值论</b></td></tr>
+<tr><td>英法空想社会主义</td><td>圣西门、傅立叶、欧文</td><td>对资本主义的批判和对未来社会的设想</td></tr>
+</table>
+</div>
+<div class="pit"><b>最容易错的对应：</b>黑格尔是<b>唯心主义</b>但辩证法是合理的；费尔巴哈是<b>唯物主义</b>但方法是形而上学的。马克思是"取了黑格尔的辩证法 + 费尔巴哈的唯物论"，不是"取了黑格尔的唯物论"。选项里一旦出现"黑格尔的唯物主义"，直接判错。</div>
+
+<h3>3. 创立与发展的时间线</h3>
+<ul>
+<li><b>1845 年《关于费尔巴哈的提纲》</b>——"包含着新世界观的天才萌芽的第一个文件"。</li>
+<li><b>1848 年《共产党宣言》</b>——马克思主义<b>公开问世 / 诞生的标志</b>。</li>
+<li>马克思一生的<b>两大发现</b>：<b>唯物史观</b>和<b>剩余价值学说</b>——这两项使社会主义从空想变成科学。</li>
+</ul>
+
+<h3>4. 鲜明特征（多选高频）</h3>
+<p>教材表述为五个：<b>科学性、革命性、实践性、人民性、发展性</b>。如果选项里给你"开放性""真理性""阶级性"，要判断它是不是教材原话——教材的固定五性是上面这五个，其中<b>实践性是首要的和基本的观点</b>，<b>人民性是马克思主义最鲜明的品格</b>。</p>
+
+<h3>5. 当代价值 / 为什么要学</h3>
+<p>三个层面：观察当代世界变化的<b>认识工具</b>；指引当代中国发展的<b>行动指南</b>；引领人类社会进步的<b>科学真理</b>。这种题一般是多选，看到"认识工具 / 行动指南 / 科学真理"三个词基本就能锁定。</p>
+</section>
+
+<section class="card" id="ch1">
+<h2>第一章（上）世界的物质性 <span class="tag">唯物论</span></h2>
+<p class="where">对应教材第一章第一节 · 物质、意识、运动、规律</p>
+
+<h3>1. 物质的定义（列宁，必须原文级记忆）</h3>
+<div class="must">物质是标志<b>客观实在</b>的哲学范畴，这种客观实在是人通过感觉感知的，它<b>不依赖于我们的感觉而存在</b>，为我们的感觉所复写、摄影、反映。</div>
+<p>这句话拆开就是三个考点：① 物质的<b>唯一特性是客观实在性</b>；② 物质<b>不依赖于意识</b>而存在（物质第一性）；③ 物质<b>可以被认识</b>（不是不可知论）。</p>
+<div class="pit"><b>常见陷阱：</b>"物质的唯一特性是运动"——错，<b>运动是物质的根本属性和存在方式</b>，唯一特性是<b>客观实在性</b>。这两个概念每年都有人混。</div>
+
+<h3>2. 物质与运动、静止、时空</h3>
+<ul>
+<li><b>运动</b>是物质的根本属性和存在方式，物质是运动的<b>承担者</b>。世界上没有不运动的物质，也没有无物质的运动。</li>
+<li><b>静止</b>是运动的特殊状态（位置、性质暂时不变），是<b>相对的</b>；运动是<b>绝对的</b>。静止的意义：是事物存在和发展的条件，是区分事物的前提。</li>
+<li><b>时间和空间</b>是运动着的物质的<b>存在形式</b>：时间是物质运动的<b>持续性、顺序性</b>（一维、不可逆）；空间是物质运动的<b>广延性、伸张性</b>（三维）。时空既是绝对的（客观存在），又是相对的（受物质运动影响，相对论证明了这一点）。</li>
+</ul>
+
+<h3>3. 意识的起源与本质</h3>
+<ul>
+<li><b>起源</b>：意识是<b>自然界长期发展的产物</b>（三个环节：无机物的反应特性 → 低等生物的刺激感应性 → 动物的感觉和心理 → 人类意识），更是<b>社会历史发展的产物</b>。其中<b>劳动</b>是意识产生的决定性环节，<b>语言</b>是意识的物质外壳和现实载体。</li>
+<li><b>本质</b>：意识是<b>人脑的机能和属性</b>，是<b>客观世界的主观映象</b>。注意这两个短语：生理基础是人脑，内容是客观的，形式是主观的。</li>
+</ul>
+
+<h3>4. 物质与意识的辩证关系（解答题常客）</h3>
+<ol>
+<li><b>物质决定意识</b>：意识来源于物质，是人脑对客观存在的反映；物质的发展决定意识的发展。</li>
+<li><b>意识对物质具有能动的反作用</b>：意识活动具有<b>目的性、计划性</b>，具有<b>创造性</b>，能<b>指导实践改造客观世界</b>，还能<b>调控人的行为和生理活动</b>。</li>
+<li>所以要把<b>尊重客观规律</b>和<b>发挥主观能动性</b>统一起来：尊重规律是发挥能动性的<b>前提</b>，发挥能动性是认识利用规律的<b>条件</b>。</li>
+</ol>
+<div class="tip"><b>答题模板（15 分解答题可直接套）：</b>先答"物质决定意识，意识是物质的反映，这要求我们一切从实际出发、实事求是"；再答"意识具有能动反作用，正确的意识促进事物发展，错误的意识阻碍发展，这要求我们重视精神的力量、树立正确的意识"；最后结合材料说一句"材料中的做法正体现了……"。</div>
+
+<h3>5. 世界的物质统一性原理</h3>
+<p>世界的本原是物质，世界统一于物质。这里的"统一"是<b>多样性的统一</b>，不是单一性；统一的基础是<b>物质</b>，不是"存在"或"精神"。这条原理是马克思主义哲学的<b>基石</b>，也是我们坚持<b>一切从实际出发</b>的哲学依据。</p>
+<div class="quote">记忆链：世界本原是物质 → 物质唯一特性是客观实在性 → 意识是物质的产物和反映 → 所以必须从实际出发、实事求是。</div>
+</section>
+
+<section class="card" id="ch1b">
+<h2>第一章（下）唯物辩证法 <span class="tag">全科最重要的一章</span></h2>
+<p class="where">对应教材第一章第二、三节 · 联系发展 + 三大规律 + 五对范畴。这一章出题量最大，选择题能占到 10 题以上</p>
+
+<h3>1. 两大总特征：联系和发展</h3>
+<p><b>联系</b>的特点：<b>客观性</b>（不以人的意志为转移）、<b>普遍性</b>（任何事物都处在联系中）、<b>多样性</b>（直接/间接、内部/外部、本质/非本质……）、<b>条件性</b>（联系受条件制约，一切以时间地点条件为转移）。</p>
+<p><b>发展</b>的实质：<b>新事物的产生和旧事物的灭亡</b>。注意"发展"不等于"运动"也不等于"变化"——运动最宽泛，变化分前进和倒退，只有前进上升的变化才叫发展。</p>
+<div class="pit"><b>高频错项：</b>"联系是主观的，人可以创造联系"——错，联系是客观的，人只能<b>改变联系的条件</b>，不能创造或消灭联系本身。</div>
+
+<h3>2. 对立统一规律（辩证法的实质和核心）</h3>
+<p>为什么它是核心？因为它<b>揭示了事物发展的源泉和动力</b>，是理解其他规律和范畴的<b>钥匙</b>，也是<b>矛盾分析法</b>的理论基础。</p>
+<h4>（1）矛盾的同一性和斗争性</h4>
+<div class="tbl-wrap">
+<table>
+<tr><th>同一性</th><th>斗争性</th></tr>
+<tr><td>矛盾双方<b>相互依存</b>（互为前提）、<b>相互贯通</b>（在一定条件下相互转化）</td><td>矛盾双方<b>相互排斥、相互分离</b>的性质和趋势</td></tr>
+<tr><td>是<b>有条件</b>的、相对的</td><td>是<b>无条件</b>的、绝对的</td></tr>
+</table>
+</div>
+<p>二者关系：<b>同一性寓于斗争性之中</b>，斗争性寓于同一性之中；同一性是斗争性的<b>前提</b>，斗争性是同一性的<b>基础</b>；二者共同推动事物发展。同一性规定事物发展的<b>基本趋势</b>，斗争性推动事物<b>量变到质变</b>。</p>
+<h4>（2）矛盾的普遍性和特殊性</h4>
+<ul>
+<li><b>普遍性</b>：矛盾存在于一切事物中，存在于事物发展过程的始终（"事事有矛盾、时时有矛盾"）。</li>
+<li><b>特殊性</b>：不同事物的矛盾各有其特点；同一事物在不同发展阶段有不同特点；构成事物的诸多矛盾及每一矛盾的不同方面各有不同性质。</li>
+<li><b>关系</b>：普遍性寓于特殊性之中，特殊性包含普遍性，二者在一定条件下相互转化。这是<b>矛盾普遍性与特殊性、共性与个性、绝对与相对</b>的关系，是<b>事物矛盾问题的精髓</b>，也是"马克思主义基本原理同中国具体实际相结合"的哲学基础。</li>
+</ul>
+<h4>（3）主要矛盾和次要矛盾、矛盾的主要方面和次要方面</h4>
+<p>主要矛盾<b>决定</b>事物发展进程，次要矛盾<b>影响</b>发展；矛盾的主要方面<b>决定</b>事物的性质，次要方面影响性质。方法论就是"<b>两点论与重点论相统一</b>"——既看全面，又抓主流。</p>
+<div class="tip"><b>选择题常这么挖坑：</b>把"主要矛盾"和"矛盾的主要方面"互换。记法：<b>主要矛盾 = 多个矛盾之间排座次</b>（决定进程）；<b>矛盾的主要方面 = 一个矛盾内部看两边</b>（决定性质）。</div>
+
+<h3>3. 量变质变规律</h3>
+<ul>
+<li><b>量变</b>：数量的增减、场所的变更，是<b>渐进的、不显著的</b>变化，体现事物的<b>连续性</b>。</li>
+<li><b>质变</b>：事物根本性质的变化，是<b>飞跃</b>，体现事物的<b>间断性</b>。</li>
+<li><b>辩证关系</b>：量变是质变的<b>必要准备</b>，质变是量变的<b>必然结果</b>；质变又为新的量变开辟道路（"新的量变"）。量变质变相互渗透：量变中有部分质变，质变中有量的扩张。</li>
+<li><b>方法论</b>：既要重视量的积累（"不积跬步无以至千里"），又要抓住时机促成质变。</li>
+</ul>
+
+<h3>4. 否定之否定规律</h3>
+<ul>
+<li>辩证否定的实质是<b>"扬弃"</b>：既克服又保留，克服旧事物中过时的东西，保留积极因素。</li>
+<li>两次否定、三个阶段：<b>肯定 → 否定 → 否定之否定</b>，形成一个周期。第三阶段仿佛是向出发点的<b>复归</b>，但这是<b>螺旋式上升、波浪式前进</b>，不是简单循环。</li>
+<li>方法论：前途是光明的，道路是曲折的——<b>事物发展是前进性和曲折性的统一</b>。</li>
+</ul>
+
+<h3>5. 五对范畴（多选重灾区）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>范畴</th><th>核心考点</th></tr>
+<tr><td>内容与形式</td><td>内容决定形式，形式反作用于内容；形式具有相对独立性</td></tr>
+<tr><td>本质与现象</td><td>现象是外部联系、可感知；本质是内在联系、靠思维把握；现象有真象和假象，<b>假象也是本质的表现</b></td></tr>
+<tr><td>原因与结果</td><td>引起与被引起；因果联系具有客观性、普遍性、多样性；原因和结果在一定条件下相互转化</td></tr>
+<tr><td>必然与偶然</td><td>必然性由内部根本矛盾决定，偶然性由外部条件决定；必然性通过偶然性开辟道路，偶然性背后隐藏必然性</td></tr>
+<tr><td>现实与可能</td><td>现实是已实现的可能，可能是尚未实现的现实；区分<b>现实的可能</b>与<b>抽象的可能</b></td></tr>
+</table>
+</div>
+
+<h3>6. 唯物辩证法的基本方法</h3>
+<p><b>矛盾分析法</b>是根本方法；具体包括：一分为二看问题、具体问题具体分析（马克思主义的<b>活的灵魂</b>）、抓主要矛盾、两点论与重点论统一。另外还有<b>辩证思维方法</b>：归纳与演绎、分析与综合、抽象与具体、逻辑与历史相统一。</p>
+<div class="must"><b>一句话总结这一章：</b>世界是物质的，物质是运动变化的，变化是有规律的，规律的核心是<b>矛盾</b>；矛盾推动量变质变，量变质变循环表现为否定之否定，所以发展是螺旋上升。</div>
+</section>
+
+<section class="card" id="ch2">
+<h2>第二章 实践与认识及其发展规律 <span class="tag">认识论</span></h2>
+<p class="where">对应教材第二章 · 实践、认识、真理、价值。解答题最爱从这一章出</p>
+
+<h3>1. 实践的本质与基本特征</h3>
+<div class="must">实践是人类<b>能动地改造世界</b>的<b>客观物质性活动</b>。三个关键词缺一不可：人（主体）、改造（不是单纯认识）、客观物质性（不是纯精神活动）。</div>
+<p>三个基本特征：</p>
+<ul>
+<li><b>直接现实性</b>（客观实在性）：实践是把理论变成现实的物质活动，这是实践<b>区别于认识</b>的根本特点。</li>
+<li><b>自觉能动性</b>：实践是有目的、有意识的活动，这是实践<b>区别于动物本能活动</b>的特点。</li>
+<li><b>社会历史性</b>：实践受社会历史条件制约，并随历史发展而发展。</li>
+</ul>
+
+<h3>2. 实践的基本结构</h3>
+<p>三要素：<b>实践主体</b>（有一定能力从事实践的人）、<b>实践客体</b>（实践和认识所指的对象）、<b>实践中介</b>（工具、手段、方法等）。三者关系中，<b>主体和客体的关系首先是改造与被改造的关系</b>，其次才是认识与被认识的关系。</p>
+<p>基本形式三种：<b>物质生产实践</b>（最基本、决定其他一切实践）、<b>社会政治实践</b>、<b>科学文化实践</b>。注意"虚拟实践"是伴随互联网出现的新形式，但它<b>不能替代</b>现实实践。</p>
+
+<h3>3. 实践对认识的决定作用（四句话，必背）</h3>
+<ol>
+<li>实践是认识的<b>来源</b>（一切真知都来源于实践，但个人知识有间接来源——书本）。</li>
+<li>实践是认识发展的<b>动力</b>（提出新课题、提供新手段、锻炼提高人的认识能力）。</li>
+<li>实践是认识的<b>目的</b>（认识世界是为了改造世界）。</li>
+<li>实践是<b>检验认识真理性的唯一标准</b>。</li>
+</ol>
+<p>反过来，认识对实践具有<b>能动的反作用</b>：正确的认识指导实践取得成功，错误的认识导致失败。</p>
+
+<h3>4. 认识的本质</h3>
+<p>认识是<b>主体在实践基础上对客体的能动反映</b>。这句话同时划清了三条界线：</p>
+<ul>
+<li>对<b>唯心主义先验论</b>：认识不是头脑里固有的，也不是天上掉下来的，而是来自客观世界。</li>
+<li>对<b>不可知论</b>：世界是可以被认识的。</li>
+<li>对<b>旧唯物主义直观反映论</b>：旧唯物主义把认识看成消极被动的照镜子，<b>离开了实践、离开了辩证法</b>；能动反映论引入了实践观点和辩证法，认为认识是<b>摹写与创造的统一</b>。</li>
+</ul>
+
+<h3>5. 感性认识与理性认识</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>感性认识</th><th>理性认识</th></tr>
+<tr><td>形式</td><td>感觉、知觉、表象</td><td>概念、判断、推理</td></tr>
+<tr><td>特点</td><td>直接性、具体性、生动性</td><td>间接性、抽象性</td></tr>
+<tr><td>地位</td><td>认识的<b>初级阶段</b></td><td>认识的<b>高级阶段</b></td></tr>
+</table>
+</div>
+<p><b>辩证关系</b>：理性认识依赖于感性认识（否则成了无源之水）；感性认识有待于发展为理性认识（否则停留在现象层面）。二者相互渗透——没有纯粹的感性，也没有纯粹的理性。</p>
+<div class="pit"><b>两种错误倾向：</b>只重感性、否定理性叫<b>经验论</b>（经验主义）；只重理性、否定感性叫<b>唯理论</b>（教条主义）。这两个名字经常被拿去和哲学史上的"经验论/唯理论"混，考试里主要指认识过程中的两种片面性。</div>
+
+<h3>6. 认识运动的两次飞跃</h3>
+<ul>
+<li><b>第一次飞跃：感性认识 → 理性认识</b>。条件是：获得丰富真实的感性材料；运用科学思维方法进行加工（"去粗取精、去伪存真、由此及彼、由表及里"）。</li>
+<li><b>第二次飞跃：理性认识 → 实践</b>。<b>这一次更重要</b>，因为认识世界的目的是改造世界，而且理性认识只有回到实践才能被检验和发展。</li>
+<li>认识运动是<b>反复性和无限性</b>的统一："实践—认识—再实践—再认识"，循环往复以至无穷，每一循环都进入高一级程度。</li>
+</ul>
+
+<h3>7. 真理</h3>
+<ul>
+<li><b>真理的客观性</b>：真理是主观与客观相<b>符合</b>，内容是客观的，检验标准（实践）也是客观的。真理<b>一元</b>——对同一对象的真理性认识只有一个。</li>
+<li><b>真理的绝对性</b>：任何真理都包含不依赖于人的客观内容，都同谬误有原则界限，人的认识能力能够无限接近真理。</li>
+<li><b>真理的相对性</b>：任何真理在广度上有待扩展、在深度上有待深化，都是对客观世界的近似正确的反映。</li>
+<li>二者关系：绝对真理寓于相对真理之中，相对真理包含绝对真理的成分；真理是一个<b>由相对走向绝对</b>的无限发展过程。</li>
+<li><b>真理与谬误</b>：相互对立又相互依存，在一定条件下<b>相互转化</b>（真理超出适用范围就变成谬误）。</li>
+</ul>
+<h4>为什么实践是检验真理的唯一标准？</h4>
+<p>两个理由：① 从<b>真理的本性</b>看，真理是主观与客观相符合，要检验这种"符合"，就必须把主观和客观<b>联系起来对照</b>，而只有实践才能充当这个桥梁；② 从<b>实践的特点</b>看，实践具有<b>直接现实性</b>，能把理论变成现实，从而证明认识是否正确。</p>
+<div class="pit"><b>注意：</b>逻辑证明是检验真理的<b>重要补充</b>，但不是唯一标准，也不能替代实践。选项里出现"逻辑证明是检验真理的标准之一"要谨慎——教材口径是"实践是唯一标准，逻辑证明是补充"。</div>
+
+<h3>8. 真理与价值</h3>
+<ul>
+<li><b>价值的特性</b>：主体性（因人而异）、客观性（以客体的属性为基础）、多维性、社会历史性。</li>
+<li><b>价值评价</b>的特点：评价对象是<b>主客体之间的价值关系</b>；评价结果正确与否<b>依赖于对客体和主体的正确认识</b>；评价的根本标准是<b>是否符合社会发展的客观规律、是否促进社会进步</b>。</li>
+<li><b>真理尺度与价值尺度</b>：成功的实践必然是二者的统一——既遵循事物的客观规律（真理尺度），又满足人的需要（价值尺度）。</li>
+</ul>
+<p><b>自由与必然</b>：自由是对<b>必然</b>的认识和对客观世界的改造；自由是<b>具体的、历史的</b>，不是随心所欲。</p>
+</section>
+
+<section class="card" id="ch3">
+<h2>第三章 人类社会及其发展规律 <span class="tag">唯物史观</span></h2>
+<p class="where">对应教材第三章 · 社会存在与社会意识、两大基本规律、社会形态更替、发展动力、人民群众</p>
+
+<h3>1. 两种历史观的对立</h3>
+<p>划分标准只有一条：<b>是否承认社会存在决定社会意识</b>。承认的是<b>唯物史观</b>，否认的是<b>唯心史观</b>。唯心史观的两个主要缺陷：只看思想动机、不追究动机背后的物质根源；否认人民群众的历史作用。</p>
+
+<h3>2. 社会存在</h3>
+<p>三要素：<b>地理环境、人口因素、物质生产方式</b>。</p>
+<ul>
+<li>地理环境和人口因素<b>制约</b>社会发展，但<b>不起决定作用</b>。</li>
+<li><b>物质生产方式是社会历史发展的决定力量</b>：它是社会赖以存在和发展的基础，决定社会的结构、性质和面貌，决定社会形态的更替。</li>
+</ul>
+
+<h3>3. 社会意识</h3>
+<p>按层次分：<b>社会心理</b>（自发的、感性的）和<b>社会意识形式</b>（自觉的、理性的）。按是否反映经济基础分：<b>意识形态</b>（政治法律思想、道德、艺术、宗教、哲学等，属于上层建筑）和<b>非意识形态</b>（自然科学、语言学、逻辑学等，不属于上层建筑）。</p>
+<h4>社会意识的相对独立性（五条表现，多选必考）</h4>
+<ol>
+<li>社会意识与社会存在的发展<b>不完全同步</b>（可能超前或滞后）。</li>
+<li>社会意识与经济发展水平<b>不平衡</b>（经济落后的国家可能有先进的思想）。</li>
+<li>社会意识的发展具有<b>历史继承性</b>。</li>
+<li>各种社会意识形式之间<b>相互影响、相互制约</b>。</li>
+<li>社会意识对社会存在具有<b>能动的反作用</b>——这是相对独立性最突出的表现。</li>
+</ol>
+<div class="must"><b>核心原理表述：</b>社会存在<b>决定</b>社会意识，社会意识<b>反作用</b>于社会存在。落后的社会意识阻碍社会发展，先进的社会意识促进社会发展。</div>
+
+<h3>4. 生产力与生产关系</h3>
+<p><b>生产力</b>三要素：<b>劳动者</b>（最活跃、起主导作用）、<b>劳动资料</b>（其中生产工具是生产力水平的<b>客观尺度</b>）、<b>劳动对象</b>。科学技术是第一生产力，属于<b>渗透性要素</b>（它渗透到三要素中起作用，不是并列的第四个要素）。</p>
+<p><b>生产关系</b>三方面：<b>生产资料所有制关系</b>（最基本、决定性的）、生产中人与人的关系、产品分配关系。</p>
+<p><b>规律</b>：生产力<b>决定</b>生产关系（决定其性质和变革）；生产关系<b>反作用</b>于生产力（适合则促进，不适合则阻碍）。这就是<b>生产关系一定要适合生产力状况的规律</b>，是马克思主义政党制定路线方针政策的重要依据。</p>
+
+<h3>5. 经济基础与上层建筑</h3>
+<p><b>经济基础</b>：由社会一定发展阶段的生产力所决定的<b>生产关系的总和</b>——注意是"占统治地位的生产关系"的总和，不是全部生产关系。</p>
+<p><b>上层建筑</b>：建立在经济基础之上的意识形态以及相应的制度、组织和设施。分两部分：<b>观念上层建筑</b>（意识形态）和<b>政治上层建筑</b>（政治法律制度及设施，如国家政权、军队、警察、法庭）。<b>国家政权是上层建筑的核心</b>。</p>
+<p><b>规律</b>：经济基础<b>决定</b>上层建筑；上层建筑<b>反作用</b>于经济基础（为自己的经济基础服务）。这就是<b>上层建筑一定要适合经济基础状况的规律</b>。</p>
+<div class="tip"><b>把两条规律串起来记：</b>生产力 → 生产关系（= 经济基础）→ 上层建筑。左边决定右边，右边反过来服务于左边。社会基本矛盾就是这两对矛盾，它是社会发展的<b>根本动力</b>。</div>
+
+<h3>6. 社会形态更替</h3>
+<ul>
+<li>五种社会形态依次更替：原始社会 → 奴隶社会 → 封建社会 → 资本主义社会 → 共产主义社会（社会主义是其第一阶段）。</li>
+<li><b>统一性</b>：人类社会总体上遵循由低级到高级的发展顺序；<b>多样性</b>：不同国家民族可以选择不同的发展道路、可以跨越某些阶段。</li>
+<li><b>必然性</b>：社会形态更替是客观规律作用的结果；<b>选择性</b>：人们可以在多种可能中作出选择，但选择不是随意的，要受规律和条件的制约。</li>
+<li><b>前进性</b>：总趋势是上升的；<b>曲折性</b>：可能出现暂时倒退。</li>
+</ul>
+
+<h3>7. 社会发展的动力体系</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>动力</th><th>地位</th></tr>
+<tr><td>社会基本矛盾（生产力与生产关系、经济基础与上层建筑）</td><td><b>根本动力</b></td></tr>
+<tr><td>阶级斗争</td><td><b>阶级社会</b>发展的<b>直接动力</b></td></tr>
+<tr><td>社会革命</td><td>社会形态更替的<b>决定性环节</b>，是阶级斗争的最高形式</td></tr>
+<tr><td>改革</td><td>同一社会形态内部的<b>自我调整和自我完善</b>，是社会主义社会发展的<b>直接动力</b></td></tr>
+<tr><td>科学技术</td><td>推动社会发展的<b>重要动力</b>（"第一生产力"）</td></tr>
+</table>
+</div>
+
+<h3>8. 人民群众是历史的创造者</h3>
+<p>三个方面：人民群众是<b>社会物质财富的创造者</b>、<b>社会精神财富的创造者</b>、<b>社会变革的决定力量</b>。这是群众史观；与之对立的是英雄史观。</p>
+<p>个人的历史作用：任何个人都在历史上起作用，但<b>杰出人物</b>的作用再大，也不能改变历史发展的<b>总趋势</b>，只能加速或延缓历史进程。评价历史人物要坚持<b>历史分析方法</b>和<b>阶级分析方法</b>。</p>
+<div class="must"><b>这一章最容易出的解答题：</b>"结合材料说明为什么要坚持以人民为中心"。答题骨架：人民群众是历史的创造者（三个创造者）→ 因此必须坚持群众观点和群众路线 → 结合材料说明具体做法 → 落到"发展为了人民、发展依靠人民、发展成果由人民共享"。</div>
+</section>
+
+<section class="card" id="essay">
+<h2>解答题：2 道 × 15 分，怎么写才拿分</h2>
+<p>老师明确说重题型不出了，但 30 分还是实打实的。机考解答题一般给一段材料，让你用某个原理分析。阅卷是按<b>要点</b>给分的，所以格式比文采重要。</p>
+
+<h3>万能三段式</h3>
+<ol>
+<li><b>原理段（6 分左右）</b>：直接默写原理内容。开头用"辩证唯物主义认为……""唯物史观认为……"，把原理的<b>定义 + 两个方面的关系</b>写全。</li>
+<li><b>方法论段（4 分左右）</b>：写"这要求我们……"。原理一定对应一个方法论，别漏。</li>
+<li><b>结合材料段（5 分左右）</b>：用"材料中……正体现了……"的句式，把材料里的关键词抄进去两个，说明它对应原理的哪一半。</li>
+</ol>
+<div class="pit"><b>三个扣分点：</b>① 只写原理不结合材料（最多给一半分）；② 只复述材料不写原理（几乎不给分）；③ 原理背串了（比如把"量变质变"写成"否定之否定"），阅卷老师一眼就能看出来，直接判低分。</div>
+
+<h3>六个高频原理的"成品段落"</h3>
+<details><summary>① 物质与意识的辩证关系</summary>
+<div class="inner"><p><b>原理：</b>物质决定意识，意识是物质的反映；意识对物质具有能动的反作用，正确的意识促进事物发展，错误的意识阻碍事物发展。<b>方法论：</b>这要求我们坚持一切从实际出发、实事求是，同时重视意识的作用，树立正确的思想意识。<b>结合材料：</b>材料中……的做法，正是从客观实际出发制定政策，同时又用先进理念凝聚力量，体现了物质决定作用和意识能动作用的统一。</p></div>
+</details>
+<details><summary>② 矛盾的普遍性与特殊性</summary>
+<div class="inner"><p><b>原理：</b>矛盾具有普遍性，事事有矛盾、时时有矛盾；矛盾又具有特殊性，不同事物的矛盾各有特点。普遍性寓于特殊性之中，二者在一定条件下相互转化。<b>方法论：</b>这要求我们坚持具体问题具体分析，把一般原理与具体实际相结合。<b>结合材料：</b>材料中既坚持了……的一般原则，又根据本地实际采取了……的具体做法，体现了共性与个性的统一。</p></div>
+</details>
+<details><summary>③ 量变与质变</summary>
+<div class="inner"><p><b>原理：</b>量变是质变的必要准备，质变是量变的必然结果，质变又为新的量变开辟道路。<b>方法论：</b>既要重视量的积累，脚踏实地，又要抓住时机促成质变。<b>结合材料：</b>材料中……经历了长期的积累过程，最终实现……的突破，体现了量变到质变的飞跃。</p></div>
+</details>
+<details><summary>④ 实践与认识的辩证关系</summary>
+<div class="inner"><p><b>原理：</b>实践是认识的基础，是认识的来源、动力、目的和检验标准；认识对实践具有能动的反作用。<b>方法论：</b>坚持实践第一的观点，在实践中检验和发展真理，同时用科学理论指导实践。<b>结合材料：</b>材料中……是在实践中探索形成的，又回到实践中接受检验并不断修正，体现了认识运动的反复性和无限性。</p></div>
+</details>
+<details><summary>⑤ 社会存在与社会意识</summary>
+<div class="inner"><p><b>原理：</b>社会存在决定社会意识，社会意识是社会存在的反映；社会意识具有相对独立性，对社会存在具有能动的反作用。<b>方法论：</b>既要立足社会现实，又要重视思想文化建设。<b>结合材料：</b>材料中……的观念/政策，是对……现实的反映，同时又反过来推动了……的发展，体现了社会意识的相对独立性。</p></div>
+</details>
+<details><summary>⑥ 人民群众是历史的创造者</summary>
+<div class="inner"><p><b>原理：</b>人民群众是社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。<b>方法论：</b>坚持群众观点和群众路线，一切为了群众、一切依靠群众，从群众中来、到群众中去。<b>结合材料：</b>材料中……依靠群众力量推进……，并把成果惠及群众，正是群众史观的具体体现。</p></div>
+</details>
+
+<h3>两道模拟解答题（自己先写，再点开）</h3>
+<details><summary>模拟题一：某地用十年时间治理荒山，先种耐旱草固土，再种灌木，最后成林；期间有人主张"一步到位种大树"，结果失败。请用唯物辩证法相关原理分析。</summary>
+<div class="inner"><p><b>参考答案：</b>① 量变是质变的必要准备，质变是量变的必然结果。治理荒山必须遵循生态恢复的客观进程，先固土、再灌木、后成林，是通过量的积累逐步实现质变；"一步到位"违背了量变质变规律，所以失败。② 规律具有客观性，发挥主观能动性必须以尊重客观规律为前提。③ 矛盾具有特殊性，要具体问题具体分析，根据荒山不同阶段的特点采取不同措施。④ 这启示我们既要重视量的积累、久久为功，又要抓住时机促成质变。</p></div>
+</details>
+<details><summary>模拟题二：某高校把思政小课堂同社会大课堂结合，组织学生下乡实践后再回校讨论。请用认识论原理分析。</summary>
+<div class="inner"><p><b>参考答案：</b>① 实践是认识的基础：实践是认识的来源、发展动力、目的和检验标准。学生下乡实践获得第一手材料，正是认识来源于实践的体现。② 认识运动是"实践—认识—再实践—再认识"的反复循环，回校讨论是把感性认识上升为理性认识（第一次飞跃），再回到实践中检验（第二次飞跃）。③ 感性认识有待于发展为理性认识，理性认识依赖于感性认识，二者相互渗透。④ 这说明要坚持理论联系实际，在实践中检验和发展真理。</p></div>
+</details>
+</section>
+
+<section class="card" id="confuse">
+<h2>易混辨析：考前只看这一张表</h2>
+<div class="tbl-wrap">
+<table>
+<tr><th>易混点</th><th>正确表述 / 区分方法</th></tr>
+<tr><td>物质的唯一特性 vs 根本属性</td><td>唯一特性 = <b>客观实在性</b>；根本属性 / 存在方式 = <b>运动</b></td></tr>
+<tr><td>主要矛盾 vs 矛盾的主要方面</td><td>多个矛盾之间比轻重 → 主要矛盾（定进程）；一个矛盾内部看两边 → 主要方面（定性质）</td></tr>
+<tr><td>同一性 vs 斗争性</td><td>同一性<b>有条件、相对</b>；斗争性<b>无条件、绝对</b></td></tr>
+<tr><td>感性认识 vs 理性认识</td><td>形式：感觉知觉表象 vs 概念判断推理；地位：初级 vs 高级</td></tr>
+<tr><td>真理的绝对性 vs 相对性</td><td>绝对性 = 含客观内容、能被无限接近；相对性 = 广度深度有待扩展</td></tr>
+<tr><td>社会存在 vs 社会意识</td><td>社会存在 = 地理环境 + 人口 + 生产方式（决定）；社会意识 = 心理 + 意识形式（反作用）</td></tr>
+<tr><td>生产力 vs 生产关系</td><td>生产力 = 劳动者 + 劳动资料 + 劳动对象；生产关系 = 所有制 + 人与人的关系 + 分配</td></tr>
+<tr><td>经济基础 vs 上层建筑</td><td>经济基础 = 占统治地位的生产关系总和；上层建筑 = 观念上层建筑 + 政治上层建筑（国家政权是核心）</td></tr>
+<tr><td>根本动力 vs 直接动力</td><td>社会基本矛盾 = 根本动力；阶级斗争 = 阶级社会的直接动力；改革 = 社会主义的直接动力</td></tr>
+<tr><td>空想社会主义 vs 科学社会主义</td><td>分水岭是<b>唯物史观</b>和<b>剩余价值学说</b>这两大发现</td></tr>
+</table>
+</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>刷题区 <span class="tag">40 题 · 做完自动判分</span></h2>
+<div class="qbar">
+<div>已做 <b id="doneNum">0</b> / <span id="totalNum">0</span> 题 · 正确 <b id="okNum">0</b> 题</div>
+<div>
+<button class="ghost" id="resetBtn">清空记录</button>
+<button id="wrongBtn">只看错题</button>
+</div>
+</div>
+<div id="quizBox"></div>
+</section>
+
+<footer>
+马克思主义基本原理 · 期末复习站<br>
+考试信息依据 12 月 3 日课堂录音转写 · 知识体系依据教材导论及前三章<br>
+与机器学习、管理运筹学复习站同属一个站点
+</footer>
+</main>
+<script>
+/* ============ 题库 ============ */
+const QS = [
+ /* 导论 */
+ {t:'single',q:'马克思主义由三个组成部分构成，其中处于核心地位、被称为"归宿"的是：',o:['马克思主义哲学','马克思主义政治经济学','科学社会主义','空想社会主义'],a:2,e:'哲学是理论基础，政治经济学是主体内容（运用和证明），科学社会主义是核心和归宿。'},
+ {t:'single',q:'马克思主义的直接理论来源不包括：',o:['德国古典哲学','英国古典政治经济学','英法空想社会主义','法国启蒙思想'],a:3,e:'三大直接来源是德国古典哲学、英国古典政治经济学、英法空想社会主义。'},
+ {t:'single',q:'马克思主义公开问世（诞生）的标志是：',o:['《关于费尔巴哈的提纲》写成','《共产党宣言》发表','《资本论》出版','第一国际成立'],a:1,e:'1848 年《共产党宣言》发表是马克思主义公开问世的标志；1845 年《关于费尔巴哈的提纲》是"新世界观天才萌芽的第一个文件"。'},
+ {t:'multi',q:'马克思一生的两大发现是：',o:['唯物史观','剩余价值学说','辩证法','阶级斗争学说'],a:[0,1],e:'唯物史观和剩余价值学说这两大发现，使社会主义从空想变成了科学。'},
+ {t:'multi',q:'马克思主义的鲜明特征包括：',o:['科学性','革命性','实践性','人民性'],a:[0,1,2,3],e:'教材表述为科学性、革命性、实践性、人民性、发展性五个；其中实践性是首要的基本观点，人民性是最鲜明的品格。'},
+ {t:'judge',q:'马克思主义是封闭的、最终完成了的真理体系。',a:0,e:'错。马克思主义具有发展性/开放性，是随着实践发展而不断发展的理论。'},
+ /* 第一章 唯物论 */
+ {t:'single',q:'物质的唯一特性是：',o:['运动','客观实在性','可知性','广延性'],a:1,e:'物质的唯一特性是客观实在性；运动是物质的根本属性和存在方式，两者不能混。'},
+ {t:'single',q:'"运动是物质的根本属性"这句话说明：',o:['物质和运动可以分离','没有不运动的物质，也没有无物质的运动','运动是相对的','静止是不存在的'],a:1,e:'物质是运动的承担者，运动是物质的存在方式，二者不可分割。'},
+ {t:'single',q:'意识产生的决定性环节是：',o:['感觉','劳动','语言','人脑'],a:1,e:'意识是自然界长期发展的产物，更是社会历史发展的产物，其中劳动是决定性环节，语言是意识的物质外壳。'},
+ {t:'single',q:'意识的本质是：',o:['人脑分泌的特殊物质','人脑的机能和属性，是客观世界的主观映象','主观自生的东西','感觉的总和'],a:1,e:'意识是人脑的机能和属性，内容是客观的、形式是主观的。'},
+ {t:'judge',q:'意识是人脑的机能，因此有了人脑就一定会产生意识。',a:0,e:'错。意识是客观世界的主观映象，脱离社会实践和客观对象，人脑不会自发产生意识。'},
+ {t:'single',q:'"心静自然凉"这一说法从哲学上看主要强调了：',o:['物质决定意识','意识的能动作用','运动是绝对的','静止是相对的'],a:1,e:'它强调精神状态的调节作用，属于意识能动反作用的体现，但不能夸大为意识决定物质。'},
+ {t:'multi',q:'意识对物质的能动反作用表现在：',o:['意识活动具有目的性和计划性','意识活动具有创造性','意识能指导实践改造客观世界','意识能调控人的行为和生理活动'],a:[0,1,2,3],e:'这四点是教材对意识能动作用的完整表述。'},
+ {t:'single',q:'世界的物质统一性原理的方法论意义是：',o:['坚持一切从实际出发、实事求是','坚持阶级斗争','坚持意识第一性','坚持相对主义'],a:0,e:'世界统一于物质，所以做一切工作都要从客观实际出发，这是这条原理最直接的方法论结论。'},
+ /* 第一章 辩证法 */
+ {t:'single',q:'唯物辩证法的实质和核心是：',o:['联系的观点','发展的观点','对立统一规律','否定之否定规律'],a:2,e:'对立统一规律揭示了事物发展的源泉和动力，是理解其他规律和范畴的钥匙，因而是实质和核心。'},
+ {t:'single',q:'矛盾的两个基本属性是：',o:['普遍性和特殊性','同一性和斗争性','主要方面和次要方面','内因和外因'],a:1,e:'同一性和斗争性是矛盾的两个基本属性；普遍性与特殊性是矛盾的性质范围问题。'},
+ {t:'judge',q:'矛盾的同一性是绝对的、无条件的，斗争性是相对的、有条件的。',a:0,e:'错，正好相反：同一性是有条件的、相对的，斗争性是无条件的、绝对的。'},
+ {t:'single',q:'"牵牛要牵牛鼻子"体现的哲学道理是：',o:['要抓主要矛盾','要抓矛盾的主要方面','要坚持两点论','要具体问题具体分析'],a:0,e:'牛鼻子是牵动整头牛的关键，比喻在多个矛盾中抓主要矛盾。'},
+ {t:'single',q:'事物发展的实质是：',o:['事物的运动和变化','新事物的产生和旧事物的灭亡','数量的增减','位置的移动'],a:1,e:'运动最宽泛，变化有前进也有倒退，只有前进上升的变化才是发展。'},
+ {t:'single',q:'量变和质变的辩证关系是：',o:['量变是质变的必要准备，质变是量变的必然结果','质变是量变的原因','二者互不相干','量变必然立即引起质变'],a:0,e:'量变积累到一定程度引起质变，质变又为新的量变开辟道路。'},
+ {t:'single',q:'辩证否定的实质是：',o:['全盘否定','全盘肯定','扬弃','循环往复'],a:2,e:'扬弃即既克服又保留，克服旧事物中过时的东西，保留其积极因素。'},
+ {t:'single',q:'否定之否定规律揭示的事物发展道路是：',o:['直线式前进','循环往复','螺旋式上升、波浪式前进','杂乱无章'],a:2,e:'事物发展是前进性与曲折性的统一，表现为螺旋式上升、波浪式前进。'},
+ {t:'multi',q:'下列属于唯物辩证法五对基本范畴的有：',o:['内容与形式','本质与现象','原因与结果','必然与偶然'],a:[0,1,2,3],e:'五对范畴是内容与形式、本质与现象、原因与结果、必然与偶然、现实与可能。'},
+ {t:'judge',q:'假象不是本质的表现，因为它歪曲地反映了事物。',a:0,e:'错。假象也是本质的表现，只是以歪曲的、颠倒的形式表现本质。'},
+ {t:'single',q:'"具体问题具体分析"的哲学依据是：',o:['矛盾的普遍性','矛盾的特殊性','矛盾的同一性','矛盾的斗争性'],a:1,e:'矛盾各有其特殊性，所以不能用一套办法解决所有问题，必须具体分析。'},
+ {t:'single',q:'"马克思主义的活的灵魂"是指：',o:['阶级斗争','具体问题具体分析','实事求是','群众路线'],a:1,e:'教材表述：具体问题具体分析是马克思主义的活的灵魂。'},
+ /* 第二章 认识论 */
+ {t:'single',q:'实践的三个基本特征不包括：',o:['直接现实性','自觉能动性','社会历史性','主观随意性'],a:3,e:'实践是客观物质性活动，不具有主观随意性；三个特征是直接现实性、自觉能动性、社会历史性。'},
+ {t:'single',q:'实践最基本的活动形式是：',o:['物质生产实践','社会政治实践','科学文化实践','虚拟实践'],a:0,e:'物质生产实践是最基本的实践活动，决定其他一切实践活动；虚拟实践是伴随互联网出现的新形式，不能替代现实实践。'},
+ {t:'single',q:'认识对实践的反作用表现为：',o:['正确的认识指导实践取得成功，错误的认识导致实践失败','认识可以代替实践','认识能直接改变客观世界','认识对实践没有影响'],a:0,e:'认识不能直接改变客观世界，必须通过实践；正确的认识起促进作用，错误的认识起阻碍作用。'},
+ {t:'single',q:'认识的本质是：',o:['主体对客体的直观反映','主体在实践基础上对客体的能动反映','人脑自生的观念','感觉的集合'],a:1,e:'能动反映论强调实践基础和辩证法，区别于旧唯物主义的直观反映论。'},
+ {t:'single',q:'感性认识的形式是：',o:['概念、判断、推理','感觉、知觉、表象','分析、综合、归纳','假说、理论、模型'],a:1,e:'感性认识三种形式：感觉、知觉、表象；理性认识三种形式：概念、判断、推理。'},
+ {t:'single',q:'认识过程的第二次飞跃是指：',o:['从实践到认识','从感性认识到理性认识','从理性认识到实践','从认识到实践再到认识'],a:2,e:'第一次飞跃是感性→理性，第二次是理性→实践，第二次更重要。'},
+ {t:'judge',q:'认识过程的第一次飞跃比第二次飞跃更重要。',a:0,e:'错。第二次飞跃（理性认识回到实践）更重要，因为认识世界是为了改造世界，且认识要在实践中检验。'},
+ {t:'single',q:'真理的客观性是指：',o:['真理的内容是客观的，检验标准也是客观的','真理是人主观创造的','多数人认同的就是真理','真理因人而异'],a:0,e:'真理是主观与客观相符合，内容是客观的，标准（实践）也是客观的，因此真理是一元的。'},
+ {t:'single',q:'实践之所以是检验真理的唯一标准，是因为：',o:['实践具有直接现实性，能把主观和客观联系起来','实践是人人都能做的','实践有目的性','实践是认识的基础'],a:0,e:'从真理本性看需要桥梁连接主客观，从实践特点看它具有直接现实性，能把理论变成现实。'},
+ {t:'judge',q:'逻辑证明可以代替实践作为检验真理的标准。',a:0,e:'错。逻辑证明是检验真理的重要补充，但不能替代实践，实践是唯一标准。'},
+ {t:'multi',q:'价值的特性包括：',o:['主体性','客观性','多维性','社会历史性'],a:[0,1,2,3],e:'价值的主体性、客观性、多维性、社会历史性是教材的四个特性。'},
+ {t:'single',q:'"自由是对必然的认识和对客观世界的改造"说明：',o:['自由是随心所欲','自由是具体的、历史的','自由与必然无关','自由就是摆脱一切规律'],a:1,e:'自由不是摆脱规律，而是认识规律并据此改造世界，因此是具体的历史的。'},
+ /* 第三章 唯物史观 */
+ {t:'single',q:'划分唯物史观和唯心史观的根本标准是：',o:['是否承认阶级斗争','是否承认社会存在决定社会意识','是否承认人民群众的作用','是否承认社会发展的规律性'],a:1,e:'这是唯一标准；唯心史观的两个缺陷是不追究思想动机的物质根源、否认人民群众的历史作用。'},
+ {t:'single',q:'社会历史发展的决定力量是：',o:['地理环境','人口因素','物质生产方式','阶级斗争'],a:2,e:'地理环境和人口因素起制约作用，物质生产方式才是社会历史发展的决定力量。'},
+ {t:'single',q:'社会意识相对独立性最突出的表现是：',o:['与社会存在发展不完全同步','与经济发展水平不平衡','具有历史继承性','对社会存在具有能动的反作用'],a:3,e:'相对独立性有五个表现，其中最突出的是社会意识对社会存在的反作用。'},
+ {t:'single',q:'生产力中最活跃、起主导作用的要素是：',o:['劳动者','劳动资料','劳动对象','科学技术'],a:0,e:'劳动者是生产力中最活跃的因素；生产工具是生产力水平的客观尺度；科技是渗透性要素。'},
+ {t:'single',q:'生产关系中最基本、具有决定意义的是：',o:['生产资料所有制关系','生产中人与人的关系','产品分配关系','交换关系'],a:0,e:'生产资料所有制是生产关系的基础，决定生产关系的性质。'},
+ {t:'judge',q:'上层建筑的核心是国家政权。',a:1,e:'对。政治上层建筑的核心是国家政权，它包括军队、警察、法庭、监狱等。'},
+ {t:'single',q:'社会发展的根本动力是：',o:['阶级斗争','社会基本矛盾','科学技术','人民群众'],a:1,e:'社会基本矛盾（生产力与生产关系、经济基础与上层建筑）是社会发展的根本动力。'},
+ {t:'single',q:'社会主义社会发展的直接动力是：',o:['阶级斗争','社会革命','改革','科学技术'],a:2,e:'改革是社会主义制度的自我完善和发展，是社会主义社会发展的直接动力。'},
+ {t:'multi',q:'人民群众是历史的创造者，表现在：',o:['是社会物质财富的创造者','是社会精神财富的创造者','是社会变革的决定力量','是社会发展规律的决定者'],a:[0,1,2],e:'前三条是教材表述；规律是客观的，人民群众不能"决定"规律，只能认识和利用规律。'},
+ {t:'judge',q:'杰出人物的作用可以改变历史发展的总趋势。',a:0,e:'错。杰出人物可以加速或延缓历史进程，但不能改变历史发展的总趋势。'},
+ {t:'single',q:'评价历史人物应坚持的方法是：',o:['历史分析方法和阶级分析方法','抽象的人性论方法','个人崇拜方法','道德评判方法'],a:0,e:'教材表述：评价历史人物要坚持历史分析方法和阶级分析方法。'}
+];
+
+/* ============ 引擎 ============ */
+const K_DONE='marx_done_v1', K_OK='marx_ok_v1', K_WRONG='marx_wrong_v1';
+const ls={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let done=new Set(ls.get(K_DONE,[])), ok=new Set(ls.get(K_OK,[])), wrong=new Set(ls.get(K_WRONG,[]));
+let onlyWrong=false;
+const box=document.getElementById('quizBox');
+document.getElementById('totalNum').textContent=QS.length;
+function refreshBar(){
+  document.getElementById('doneNum').textContent=done.size;
+  document.getElementById('okNum').textContent=ok.size;
+}
+function save(){ls.set(K_DONE,[...done]);ls.set(K_OK,[...ok]);ls.set(K_WRONG,[...wrong]);refreshBar();}
+function render(){
+  box.innerHTML='';
+  QS.forEach((q,i)=>{
+    if(onlyWrong && !wrong.has(i)) return;
+    const d=document.createElement('div');
+    d.className='q'; d.id='q'+i;
+    if(done.has(i)) d.classList.add(ok.has(i)?'ok':'no');
+    const typeName={single:'单选',multi:'多选',judge:'判断'}[q.t];
+    let body='';
+    if(q.t==='single'||q.t==='multi'){
+      const letters=['A','B','C','D','E'];
+      body='<div class="opts">'+q.o.map((o,j)=>`<div class="opt" data-i="${i}" data-j="${j}">${letters[j]}. ${o}</div>`).join('')+'</div>';
+      if(q.t==='multi') body+='<div class="submitRow"><button data-submit="'+i+'">提交答案</button></div>';
+    }else{
+      body=`<div class="opts"><div class="opt" data-i="${i}" data-j="1">对</div><div class="opt" data-i="${i}" data-j="0">错</div></div>`;
+    }
+    d.innerHTML=`<div class="qh"><span class="idx">${i+1}</span><span>${q.q}</span><span class="type">${typeName}</span></div>${body}<div class="exp" id="exp${i}"><b>解析：</b>${q.e}</div>`;
+    box.appendChild(d);
+  });
+  bind();
+}
+function mark(i,right){
+  done.add(i);
+  if(right){ok.add(i);wrong.delete(i);}else{ok.delete(i);wrong.add(i);}
+  const d=document.getElementById('q'+i);
+  d.classList.remove('ok','no'); d.classList.add(right?'ok':'no');
+  document.getElementById('exp'+i).classList.add('show');
+  save();
+}
+function bind(){
+  box.querySelectorAll('.opt').forEach(el=>{
+    el.onclick=()=>{
+      const i=+el.dataset.i, q=QS[i];
+      if(done.has(i)) return;
+      if(q.t==='multi'){ el.classList.toggle('sel'); return; }
+      const j=+el.dataset.j;
+      el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      el.classList.add('sel');
+      let right;
+      if(q.t==='judge'){ right=(j===q.a); }
+      else { right=(j===q.a); }
+      el.classList.add(right?'right':'wrong');
+      if(!right){ const t=el.parentNode.querySelector('.opt[data-j="'+q.a+'"]'); if(t)t.classList.add('right'); }
+      mark(i,right);
+    };
+  });
+  box.querySelectorAll('button[data-submit]').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.submit, q=QS[i];
+      if(done.has(i)) return;
+      const sel=[...document.querySelectorAll('#q'+i+' .opt.sel')].map(e=>+e.dataset.j).sort((a,c)=>a-c);
+      if(!sel.length) return;
+      const ans=[...q.a].sort((a,c)=>a-c);
+      const right=sel.length===ans.length && sel.every((v,k)=>v===ans[k]);
+      document.querySelectorAll('#q'+i+' .opt').forEach(e=>{
+        const j=+e.dataset.j;
+        e.classList.remove('sel');
+        if(ans.includes(j)) e.classList.add('right');
+        else if(sel.includes(j)) e.classList.add('wrong');
+      });
+      mark(i,right);
+    };
+  });
+}
+document.getElementById('resetBtn').onclick=()=>{
+  if(!confirm('清空所有作答记录？')) return;
+  done.clear();ok.clear();wrong.clear();save();render();
+};
+document.getElementById('wrongBtn').onclick=()=>{
+  onlyWrong=!onlyWrong;
+  document.getElementById('wrongBtn').textContent=onlyWrong?'看全部题':'只看错题';
+  render();
+};
+refreshBar();
+render();
+</script>
+</body>
+</html>

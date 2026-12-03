@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理运筹学 · 期末复习站</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#f7fbff 0%,#eaf2ff 55%,#f4f9ff 100%);color:#1e293b;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+header{background:linear-gradient(135deg,#1d4ed8,#2563eb 45%,#0ea5e9);color:#fff;padding:34px 20px 30px;text-align:center;box-shadow:0 8px 26px rgba(29,78,216,.22)}
+header h1{margin:0 0 8px;font-size:28px;letter-spacing:1px}
+header p{margin:0;font-size:14px;opacity:.92}
+.badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dbeafe;padding:9px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:#1e40af;font-size:13px;padding:6px 12px;border-radius:20px;background:#eff6ff;border:1px solid #dbeafe;white-space:nowrap}
+nav a:hover{background:#dbeafe}
+main{max-width:960px;margin:0 auto;padding:26px 18px}
+.intro{background:#fff;border:1px solid #dbeafe;border-left:5px solid #2563eb;border-radius:14px;padding:20px 22px;margin-bottom:26px;box-shadow:0 4px 16px rgba(30,64,175,.05)}
+.intro h2{margin:0 0 10px;font-size:19px;color:#1d4ed8}
+.intro p{margin:6px 0;font-size:14.5px;color:#334155}
+.warnline{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin-top:12px;font-size:14px;color:#9a3412}
+section.card{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(30,64,175,.05);scroll-margin-top:64px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#1d4ed8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:6px;padding:2px 8px;font-weight:400}
+.where{font-size:12.5px;color:#64748b;margin:0 0 16px}
+h3{font-size:16px;margin:22px 0 8px;color:#0f172a;border-left:4px solid #38bdf8;padding-left:10px}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.fml{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px 16px;margin:12px 0;font-family:"Cambria Math","Times New Roman",serif;font-size:16px;line-height:2.05;color:#0f172a;overflow-x:auto}
+.fml b{color:#1d4ed8}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+th,td{border:1px solid #dbeafe;padding:8px 10px;text-align:center}
+th{background:#eff6ff;color:#1e40af;font-weight:600}
+td.l,th.l{text-align:left}
+.tbl-wrap{overflow-x:auto}
+details{border:1px solid #dbeafe;border-radius:12px;margin:14px 0;background:#fcfeff;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:#1d4ed8;background:#f0f7ff;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:#38bdf8}
+details[open]>summary::before{content:"▾ "}
+details .inner{padding:6px 18px 16px}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
+.pit b{color:#b91c1c}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
+.quote{font-size:13.5px;color:#64748b;background:#f8fafc;border-radius:8px;padding:8px 12px;margin:10px 0;border-left:3px solid #94a3b8}
+.kbd{display:inline-block;background:#1e293b;color:#fff;border-radius:5px;padding:1px 7px;font-size:12.5px;font-family:Consolas,monospace}
+/* 刷题区 */
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px;color:#1e40af}
+.qbar b{font-size:18px}
+.qbar button{border:none;background:#2563eb;color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer}
+.qbar button.ghost{background:#fff;color:#2563eb;border:1px solid #93c5fd}
+.q{border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin-bottom:16px;background:#fff;transition:.2s}
+.q.ok{border-color:#86efac;background:#fafffb}
+.q.no{border-color:#fca5a5;background:#fffafa}
+.qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;font-size:15.5px;font-weight:600;color:#0f172a;line-height:1.65}
+.qh .idx{flex:0 0 auto;background:#1d4ed8;color:#fff;border-radius:6px;font-size:12px;padding:2px 8px;margin-top:3px}
+.qh .type{flex:0 0 auto;font-size:11px;color:#64748b;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;margin-top:4px;font-weight:400}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{border:1px solid #e2e8f0;border-radius:9px;padding:9px 14px;font-size:14.5px;cursor:pointer;background:#fbfdff;transition:.15s;color:#334155}
+.opt:hover{border-color:#93c5fd;background:#f0f7ff}
+.opt.sel{border-color:#93c5fd;background:#f0f7ff}
+.opt.right{border-color:#22c55e;background:#f0fdf4;color:#166534;font-weight:600}
+.opt.wrong{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+.fillrow{display:flex;gap:9px;flex-wrap:wrap}
+.fillrow input{flex:1;min-width:180px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 13px;font-size:15px;font-family:inherit}
+.fillrow input:focus{outline:2px solid #93c5fd;border-color:#60a5fa}
+.fillrow button{border:none;background:#2563eb;color:#fff;border-radius:9px;padding:9px 18px;font-size:14px;cursor:pointer}
+.exp{display:none;margin-top:12px;background:#f8fafc;border-left:3px solid #38bdf8;border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;color:#334155;line-height:1.8}
+.exp.show{display:block}
+.exp b{color:#1d4ed8}
+mark{background:#fef08a;padding:0 3px;border-radius:3px}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-height:1.9}
+.backlink{display:inline-block;margin:0 0 6px;color:#64748b;font-size:13px;text-decoration:none}
+.backlink:hover{color:#1d4ed8}
+@media(max-width:640px){main{padding:18px 12px}section.card{padding:18px 15px}header h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+<h1>管理运筹学 · 期末复习站</h1>
+<p>按老师 12 月课堂录音整理 · 6 道大题 · 闭卷</p>
+<div>
+<span class="badge">A 卷 / B 卷</span><span class="badge">B 卷明显更难</span><span class="badge">课上跟住即可</span>
+</div>
+</header>
+<nav>
+<a href="#overview">考试结构</a>
+<a href="#t1">① 建模+标准型</a>
+<a href="#t2">② 单纯形法</a>
+<a href="#t3">③ 对偶规划</a>
+<a href="#t4">④ 匈牙利法</a>
+<a href="#t5">⑤ 最短路/最大流</a>
+<a href="#t6">⑥ 决策三准则</a>
+<a href="#quiz">刷题</a>
+<a href="#checklist">考场清单</a>
+</nav>
+<main>
+<a class="backlink" href="index.html">← 返回复习总站</a>
+
+<section class="intro" id="overview">
+<h2>先搞清楚这场考试长什么样</h2>
+<p>老师原话是"<b>总共就是 6 道大题</b>"，闭卷，<b>B 卷比 A 卷难很多</b>。最后三周课上把六块内容讲完，每两节课讲两块，所以课上跟住基本不用课后额外加班——这句话反过来听就是：<b>你缺的那节课，得自己补回来</b>。</p>
+<p>六道题的顺序、教材页码、老师的要求都在下面这张表里。页码是老师自己在目录上圈出来的，不是猜的。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>#</th><th class="l">题型</th><th class="l">教材位置</th><th class="l">定位</th></tr>
+<tr><td>1</td><td class="l">线性规划建模 + 化标准型</td><td class="l">1.2 / 1.3 / 1.5.2（p1、p4、p17）</td><td class="l">起步送分，标准型会给提示</td></tr>
+<tr><td>2</td><td class="l">单纯形法（含大 M 法）</td><td class="l">1.5 / 1.5.5 / 1.5.6（p16、p20、p22）</td><td class="l"><b>拉分题一</b>，最多约 18 行约束，别放弃</td></tr>
+<tr><td>3</td><td class="l">对偶规划</td><td class="l">2.2 / 2.2.2（p41、p42）</td><td class="l">只要求"写出对偶"，不做复杂推导</td></tr>
+<tr><td>4</td><td class="l">匈牙利法</td><td class="l">3.6（p83）</td><td class="l">整数规划里出，送分与拉分之间</td></tr>
+<tr><td>5</td><td class="l">最短路 / 最大流</td><td class="l">5.4、5.5（p126、p129）+ 4.3（p100）</td><td class="l"><b>拉分题二</b>，分值占比大</td></tr>
+<tr><td>6</td><td class="l">决策：乐观 / 悲观 / 折中</td><td class="l">课堂讲义为主</td><td class="l">最简单，三个准则各 5 分，共 15 分</td></tr>
+</table>
+</div>
+<p style="font-size:14px;color:#64748b">老师明确划掉不考的：<b>8.2.3 有鞍点二人有限零和对策（p194）</b>、<b>8.4 无鞍点二人有限零和对策（p198）</b>——目录上两个大叉，按不考处理，别浪费时间。</p>
+<div class="warnline">
+<b>老师点名的三个"惯性错误"：</b>① 化完标准型把 ≥ 写回 ≤；② 增加变量时下标凭惯性乱套（只有两个约束却写 Y15、Y25、Y31）；③ 第一次错了不改，考场上按惯性再错一遍。<br>
+老师给的对策是他自己也在用的：<b>一进考场就把最容易错的点先写在卷面上</b>，让眼睛先看到，形成先入为主的提醒。
+</div>
+<p style="font-size:14px;color:#475569">另外三条命题原则，能帮你判断"这题到底想考多深"：同一题拆成两小问时倾向出简单的；题太难就换更容易的问法；得分点尽量分散、题型多一点。所以<b>不要在一道题上死磕到空白</b>，先把会写的步骤铺满。</p>
+</section>
+
+<section class="card" id="t1">
+<h2>① 线性规划建模 + 化标准型 <span class="tag">送分题</span></h2>
+<p class="where">1.2 线性规划及其数学模型（p1）· 1.3 线性规划问题建模（p4）· 1.5.2 标准型（p17）</p>
+<p>这道题的本质是两件事：<b>把一段中文翻译成不等式组</b>，然后<b>把它整理成标准型</b>。老师说"好像是上一个标准型，这一个标准型"——意思就是出题时会给你一个原模型，让你化标准型，这一步是白送的，但每年都有人在这里把符号写反。</p>
+
+<h3>标准型长什么样（背这四个条件）</h3>
+<div class="fml">
+max z = c₁x₁ + c₂x₂ + … + cₙxₙ<br>
+s.t. &nbsp; a₁₁x₁ + … + a₁ₙxₙ <b>=</b> b₁ &nbsp;(b₁ ≥ 0)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⋮<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; aₘ₁x₁ + … + aₘₙxₙ <b>=</b> bₘ &nbsp;(bₘ ≥ 0)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x₁, x₂, …, xₙ <b>≥ 0</b>
+</div>
+<p>四个条件缺一不可：<b>目标求 max</b>、<b>约束全是等式</b>、<b>右端项全部非负</b>、<b>变量全部非负</b>。化标准型就是把不满足的地方一个个掰回来。</p>
+
+<h3>五条改写规则（照着抄就行）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th class="l">原形态</th><th class="l">怎么改</th><th class="l">原因</th></tr>
+<tr><td class="l">min z = …</td><td class="l">改成 max z′ = −z，最后答案的 z 记得取负回来</td><td class="l">标准型只认 max</td></tr>
+<tr><td class="l">≤ 约束</td><td class="l">左边 <b>加</b> 松弛变量 x<sub>s</sub> ≥ 0，变等式</td><td class="l">"没用完的资源"要有个变量接住</td></tr>
+<tr><td class="l">≥ 约束</td><td class="l">左边 <b>减</b> 剩余变量 x<sub>s</sub> ≥ 0，变等式</td><td class="l">"超出的部分"要减掉</td></tr>
+<tr><td class="l">右端项 b &lt; 0</td><td class="l">整行两边乘 −1，<b>不等号同时翻转</b></td><td class="l">右端项必须非负</td></tr>
+<tr><td class="l">x<sub>j</sub> ≤ 0</td><td class="l">令 x<sub>j</sub> = −x<sub>j</sub>′，x<sub>j</sub>′ ≥ 0</td><td class="l">变量必须非负</td></tr>
+<tr><td class="l">x<sub>j</sub> 无约束</td><td class="l">令 x<sub>j</sub> = x<sub>j</sub>′ − x<sub>j</sub>″，两者都 ≥ 0</td><td class="l">自由变量拆成正负两部分</td></tr>
+</table>
+</div>
+<div class="pit"><b>最容易翻车的地方：</b>整行乘 −1 的时候只改了数字、忘了把 ≤ 翻成 ≥（或者反过来）。老师上周就是抓到同学"明明都化成大于等于了，非得还写成小于等于"。<b>每化完一行，回头单独检查一次不等号方向。</b></div>
+
+<h3>例题：建模 + 化标准型（完整版）</h3>
+<p>某车间生产甲、乙两种产品。每件甲消耗 A 料 2 单位、B 料 1 单位，利润 3 百元；每件乙消耗 A 料 1 单位、B 料 2 单位，利润 4 百元。A 料库存 60 单位，B 料库存 48 单位。问如何安排生产使总利润最大，并化为标准型。</p>
+<details><summary>点开看完整解答</summary>
+<div class="inner">
+<p><b>第一步，设变量。</b>设甲生产 x₁ 件、乙生产 x₂ 件。变量一定带"≥0"，因为产量不能是负数——这一步写上去就有分。</p>
+<p><b>第二步，写目标。</b>总利润是 3x₁ + 4x₂，要最大：</p>
+<div class="fml">max z = 3x₁ + 4x₂</div>
+<p><b>第三步，写约束。</b>两种资源分别不能超库存：</p>
+<div class="fml">
+2x₁ + x₂ ≤ 60 &nbsp;&nbsp;<span style="color:#64748b;font-family:inherit;font-size:13px">（A 料）</span><br>
+x₁ + 2x₂ ≤ 48 &nbsp;&nbsp;<span style="color:#64748b;font-family:inherit;font-size:13px">（B 料）</span><br>
+x₁, x₂ ≥ 0
+</div>
+<p><b>第四步，化标准型。</b>两条都是 ≤，各加一个松弛变量 x₃、x₄ ≥ 0；目标函数里它们的系数是 0（松弛变量不产生利润）：</p>
+<div class="fml">
+max z = 3x₁ + 4x₂ + 0x₃ + 0x₄<br>
+s.t. &nbsp;2x₁ + x₂ + x₃ = 60<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁ + 2x₂ + x₄ = 48<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁, x₂, x₃, x₄ ≥ 0
+</div>
+<p>到这里标准型就完成了，而且<b>松弛变量自带单位矩阵</b>，x₃、x₄ 正好可以直接当初始基变量——下一题单纯形法就能直接开工。这不是巧合，≤ 型约束的松弛变量天生就是初始可行基。</p>
+</div>
+</details>
+
+<div class="tip"><b>建模的三个常见套路，看到关键词就往这三个筐里放：</b>① "资源有限、求最大利润"→ 资源约束全 ≤，目标 max；② "至少满足需求 / 最低配比"→ 约束 ≥，目标常为 min 成本；③ "配套生产 / 工序衔接"→ 用等式约束把前后工序的产量锁死。</div>
+</section>
+
+<section class="card" id="t2">
+<h2>② 单纯形法（含大 M 法） <span class="tag">拉分题一</span></h2>
+<p class="where">1.5 单纯形法（p16）· 1.5.5 单纯形表求解（p20）· 1.5.6 大 M 法（p22）</p>
+<p>老师原话"这个是个大"——这是整张卷子里最吃时间、也最能拉开差距的题，约束最多到 18 行左右。<b>18 行你也得写</b>，因为它是按步骤给分的：会建模、会列表、会判优，就算没算到最终答案，前面几步的分照样拿。</p>
+
+<h3>六步流程（每一次迭代都重复 3~6 步）</h3>
+<ol>
+<li><b>化标准型</b>，让约束里出现单位矩阵，确定初始基变量和初始基本可行解。</li>
+<li><b>算检验数</b>：σ<sub>j</sub> = c<sub>j</sub> − z<sub>j</sub>，其中 z<sub>j</sub> = Σ(c<sub>B</sub>)<sub>i</sub> · a<sub>ij</sub>（c<sub>B</sub> 是基变量在目标里的系数）。</li>
+<li><b>判优</b>：max 问题里，所有 σ<sub>j</sub> ≤ 0 → 已最优，停。若有 σ<sub>j</sub> &gt; 0，继续。</li>
+<li><b>定入基变量</b>：取最大的正检验数那一列（也可以按 Bland 规则取下标最小的正检验数，防循环）。</li>
+<li><b>定出基变量</b>：用右端项 b<sub>i</sub> 除以该列正系数 a<sub>ik</sub>，取比值最小的那一行（"最小比值原则"）。若该列所有 a<sub>ik</sub> ≤ 0 → <b>无界解</b>，停。</li>
+<li><b>主元消去</b>：主元行整行除以主元，再用它把该列其他行消成 0；回到第 2 步。</li>
+</ol>
+
+<h3>例题：完整三张表</h3>
+<p>max z = 2x₁ + 3x₂，s.t. x₁ + 2x₂ ≤ 8，4x₁ ≤ 16，4x₂ ≤ 12，x₁, x₂ ≥ 0。</p>
+<p>加松弛变量 x₃、x₄、x₅，初始基是 x₃=8、x₄=16、x₅=12。</p>
+<p><b>表 0（初始表）</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th><th>θ</th></tr>
+<tr><td>0</td><td>x₃</td><td>8</td><td>1</td><td>2</td><td>1</td><td>0</td><td>0</td><td>8/2=4</td></tr>
+<tr><td>0</td><td>x₄</td><td>16</td><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>—</td></tr>
+<tr><td>0</td><td>x₅</td><td>12</td><td>0</td><td><b>4</b></td><td>0</td><td>0</td><td>1</td><td>12/4=3</td></tr>
+<tr><td colspan="2">σ<sub>j</sub></td><td></td><td>2</td><td><b>3</b></td><td>0</td><td>0</td><td>0</td><td></td></tr>
+</table>
+</div>
+<p>σ₂ = 3 最大 → x₂ 入基；比值最小的是 x₅ 那一行（3）→ x₅ 出基，主元是 4。</p>
+<p><b>表 1</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th><th>θ</th></tr>
+<tr><td>0</td><td>x₃</td><td>2</td><td><b>1</b></td><td>0</td><td>1</td><td>0</td><td>−1/2</td><td>2</td></tr>
+<tr><td>0</td><td>x₄</td><td>16</td><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>4</td></tr>
+<tr><td>3</td><td>x₂</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1/4</td><td>—</td></tr>
+<tr><td colspan="2">σ<sub>j</sub></td><td></td><td><b>2</b></td><td>0</td><td>0</td><td>0</td><td>−3/4</td><td></td></tr>
+</table>
+</div>
+<p>σ₁ = 2 &gt; 0 → x₁ 入基；比值 2 最小 → x₃ 出基，主元是 1。</p>
+<p><b>表 2</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th><th>θ</th></tr>
+<tr><td>2</td><td>x₁</td><td>2</td><td>1</td><td>0</td><td>1</td><td>0</td><td>−1/2</td><td>—</td></tr>
+<tr><td>0</td><td>x₄</td><td>8</td><td>0</td><td>0</td><td>−4</td><td>1</td><td><b>2</b></td><td>4</td></tr>
+<tr><td>3</td><td>x₂</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1/4</td><td>12</td></tr>
+<tr><td colspan="2">σ<sub>j</sub></td><td></td><td>0</td><td>0</td><td>−2</td><td>0</td><td><b>1/4</b></td><td></td></tr>
+</table>
+</div>
+<p>σ₅ = 1/4 &gt; 0，还没最优——这就是很多人容易漏的地方：<b>表 2 的 x₁=2、x₂=3、z=13 不是最终答案</b>，因为 x₅ 还能改进。x₅ 入基，比值 4 最小 → x₄ 出基，主元 2。</p>
+<p><b>表 3（最终表）</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th></tr>
+<tr><td>2</td><td>x₁</td><td>4</td><td>1</td><td>0</td><td>0</td><td>1/4</td><td>0</td></tr>
+<tr><td>0</td><td>x₅</td><td>4</td><td>0</td><td>0</td><td>−2</td><td>1/2</td><td>1</td></tr>
+<tr><td>3</td><td>x₂</td><td>2</td><td>0</td><td>1</td><td>1/2</td><td>−1/8</td><td>0</td></tr>
+<tr><td colspan="2">σ<sub>j</sub></td><td></td><td>0</td><td>0</td><td>−3/2</td><td>−1/8</td><td>0</td></tr>
+</table>
+</div>
+<p>所有 σ<sub>j</sub> ≤ 0 → 最优解 <b>x₁ = 4，x₂ = 2，z = 14</b>。顺手验算：x₁+2x₂ = 4+4 = 8（A 约束正好用满），4x₁ = 16（用满），4x₂ = 8 ≤ 12（还剩 4，正好是 x₅ 的值）。三个数全部对得上，说明表没算错。</p>
+
+<div class="tip"><b>考场省时间的做法：</b>每得到一张新表，立刻用"把解代回原约束"验算一遍。这个动作只要十秒，但能在你抄错一个数的时候当场发现，不至于一路错到最后一页。</div>
+
+<h3>大 M 法：什么时候用</h3>
+<p>约束里有 <b>≥</b> 或 <b>=</b> 时，减去剩余变量后系数是 −1，凑不出单位矩阵，就没有初始基。这时候要再<b>加一个人工变量</b>，并在目标函数里给它一个惩罚系数：max 问题给 <b>−M</b>，min 问题给 <b>+M</b>，M 是"充分大的正数"（写的时候就说"设 M 为充分大的正数"，不用给具体值）。</p>
+<p>大 M 法有两个必须记住的结论：</p>
+<ul>
+<li>最优表里<b>人工变量全部等于 0</b>（都出基了）→ 原问题有可行解，解就是最优解。</li>
+<li>最优表里<b>人工变量还大于 0</b> → 原问题<b>无可行解</b>。这时不是算错了，是题本身没有可行域。</li>
+</ul>
+<details><summary>点开看一个大 M 法的整套推导</summary>
+<div class="inner">
+<p>max z = 2x₁ + x₂，s.t. x₁ + x₂ ≥ 4，x₁ − x₂ ≤ 2，x₁, x₂ ≥ 0。</p>
+<p><b>化标准型 + 加人工变量：</b>第一条 ≥，减 x₃ 再加人工变量 x₄；第二条 ≤，加 x₅。</p>
+<div class="fml">
+max z = 2x₁ + x₂ + 0x₃ − Mx₄ + 0x₅<br>
+s.t. &nbsp;x₁ + x₂ − x₃ + x₄ = 4<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁ − x₂ + x₅ = 2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁, …, x₅ ≥ 0
+</div>
+<p>初始基 x₄ = 4、x₅ = 2，c<sub>B</sub> = (−M, 0)。检验数：</p>
+<div class="fml">
+σ₁ = 2 − (−M·1 + 0·1) = <b>2 + M</b><br>
+σ₂ = 1 − (−M·1 + 0·(−1)) = <b>1 + M</b><br>
+σ₃ = 0 − (−M·(−1)) = −M &nbsp;&nbsp;&nbsp;σ₅ = 0
+</div>
+<p>σ₂ = 1+M 最大 → x₂ 入基。比值：第一行 4/1 = 4；第二行系数 −1 &lt; 0 不算 → x₄ 出基。</p>
+<p>消元后得到：</p>
+<div class="fml">
+x₂ = 4 − x₁ + x₃ − x₄<br>
+x₅ = 6 − 2x₁ + x₃ − x₄<br>
+z = 4 + x₁ + x₃ − (1+M)x₄
+</div>
+<p>σ₁ = 1 &gt; 0，σ₃ = 1 &gt; 0 → 继续。x₁ 入基，比值 4 和 3，取 3 → x₅ 出基，主元 2。</p>
+<p>最终得到：</p>
+<div class="fml">
+x₁ = 3 + 0.5x₃ − 0.5x₄ + 0.5x₅<br>
+x₂ = 1 + 0.5x₃ − 0.5x₄ − 0.5x₅<br>
+z = 7 + 1.5x₃ − (1.5+M)x₄ + 0.5x₅
+</div>
+<p>所有 σ ≤ 0，人工变量 x₄ = 0 已出基 → 最优解 <b>x₁ = 3，x₂ = 1，z = 7</b>。验算：x₁+x₂ = 4 ≥ 4 ✓，x₁−x₂ = 2 ≤ 2 ✓。</p>
+</div>
+</details>
+<div class="pit"><b>大 M 法的三个高频错点：</b>① 人工变量的惩罚系数符号写反（max 是 −M，min 是 +M）；② 算检验数时把 −M 当成普通系数忽略掉，导致入基顺序算错；③ 最后不检查人工变量是否为 0，直接把"有值"的解抄上去。</div>
+</section>
+
+<section class="card" id="t3">
+<h2>③ 对偶规划 <span class="tag">只写不推</span></h2>
+<p class="where">2.2 对偶规划（p41）· 2.2.2 对偶问题与原问题的关系（p42）</p>
+<p>老师这句说得非常明确："<b>只考比较简单的，写出对应的对偶规划即可</b>"。也就是说，这题不需要你做任何推导、不需要你求对偶解、不需要你讲互补松弛——只要<b>照着规则把对偶模型抄出来</b>。这题的分本质上是在考"你记不记得那四组对应关系"。</p>
+
+<h3>四组对应关系（背这一张表就够）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th class="l">原问题（max）</th><th class="l">对偶问题（min）</th></tr>
+<tr><td class="l">目标求 max z = c₁x₁ + … + cₙxₙ</td><td class="l">目标求 min w = b₁y₁ + … + bₘyₘ</td></tr>
+<tr><td class="l">有 m 个约束</td><td class="l">有 m 个对偶变量 y₁ … yₘ</td></tr>
+<tr><td class="l">有 n 个变量 x₁ … xₙ</td><td class="l">有 n 个对偶约束</td></tr>
+<tr><td class="l">第 i 个约束是 ≤</td><td class="l">第 i 个对偶变量 yᵢ ≥ 0</td></tr>
+<tr><td class="l">第 j 个变量 xⱼ ≥ 0</td><td class="l">第 j 个对偶约束是 ≥</td></tr>
+<tr><td class="l">约束系数矩阵 A（m×n）</td><td class="l">转置矩阵 A<sup>T</sup>（n×m）</td></tr>
+<tr><td class="l">目标系数 cⱼ</td><td class="l">对偶约束的右端项</td></tr>
+<tr><td class="l">约束右端项 bᵢ</td><td class="l">对偶目标系数</td></tr>
+</table>
+</div>
+<div class="tip"><b>一句话记法：</b>"<b>目标互换、矩阵转置、右端项和目标系数对调、≤ 配 ≥</b>"。写的时候按顺序走一遍：先写 min w，系数抄 b；再逐列写约束，第 j 条约束的系数是 A 的第 j 列，右端项是 c<sub>j</sub>，方向是 ≥；最后每个 y<sub>i</sub> ≥ 0。</div>
+
+<h3>例题</h3>
+<p>原问题：max z = 5x₁ + 4x₂，s.t. 6x₁ + 4x₂ ≤ 24，x₁ + 2x₂ ≤ 6，x₁, x₂ ≥ 0。写出对偶问题。</p>
+<details><summary>点开看答案与逐步对照</summary>
+<div class="inner">
+<p>原问题有 2 个约束、2 个变量，所以对偶有 2 个变量 y₁、y₂，2 个约束。对偶目标系数取原问题右端项 24、6：</p>
+<div class="fml">min w = 24y₁ + 6y₂</div>
+<p>对偶第 1 条约束对应原问题第 1 个变量 x₁：系数是 A 的第 1 列（6, 1），右端项是 c₁ = 5，方向 ≥：</p>
+<div class="fml">6y₁ + y₂ ≥ 5</div>
+<p>对偶第 2 条约束对应 x₂：系数是第 2 列（4, 2），右端项 c₂ = 4：</p>
+<div class="fml">4y₁ + 2y₂ ≥ 4</div>
+<p>原问题约束都是 ≤，所以 y₁, y₂ ≥ 0。合起来：</p>
+<div class="fml">
+min w = 24y₁ + 6y₂<br>
+s.t. &nbsp;6y₁ + y₂ ≥ 5<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4y₁ + 2y₂ ≥ 4<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y₁, y₂ ≥ 0
+</div>
+</div>
+</details>
+
+<h3>非对称形式怎么办（B 卷可能出）</h3>
+<p>上面是"对称形式"。如果原问题里出现了<b>等式约束</b>或<b>自由变量</b>，对应关系会变，这是 B 卷比 A 卷难的地方：</p>
+<ul>
+<li>原问题的<b>等式约束</b> → 对应对偶变量 <b>无符号限制</b>（自由变量）。</li>
+<li>原问题的<b>自由变量</b> → 对应对偶约束取<b>等式</b>。</li>
+<li>原问题 min、约束 ≥，则对偶是 max、约束 ≤、y ≤ 0 或 ≥ 0 要按"同向/反向"判断。</li>
+</ul>
+<p>如果实在记不清，就用<b>对称形式表 + 两条补充规则</b>硬推：先按 ≤ 全写成对称形式，遇到等式约束就把对应 y 的自由性写出来，遇到自由变量就把对应约束写成等号。老师既然说"只考简单的"，那大概率还是对称形式，但这两条要留着防身。</p>
+
+<div class="pit"><b>两个常见错：</b>① 忘了转置，直接把 A 原样抄过去（对偶约束应该是按<b>列</b>写，不是按行）；② 把对偶目标写成 min w = 5y₁ + 4y₂（那是把 c 和 b 弄反了）。</div>
+</section>
+
+<section class="card" id="t4">
+<h2>④ 匈牙利法（指派问题） <span class="tag">步骤题</span></h2>
+<p class="where">3.6 分派问题和匈牙利法（p83）· 属于第 3 章整数规划</p>
+<p>这是标准的"按步骤给分"题：只要你把每一步做出来、矩阵写清楚，即使最后没凑出完整指派，过程分也很可观。反过来说，这题<b>最忌讳跳步</b>——直接写个答案，老师没法给分。</p>
+
+<h3>五步流程</h3>
+<ol>
+<li><b>系数矩阵变换</b>：每行减去该行最小元素；再每列减去该列最小元素。目的是让每行每列至少出现一个 0（这一步不改变最优指派）。</li>
+<li><b>试指派</b>：找"独立 0 元素"。操作上就是：先看只有一个 0 的行或列，把它圈起来，然后划掉与它同行同列的其他 0；反复做到圈不出新的为止。</li>
+<li><b>判断</b>：若圈出的独立 0 个数 <b>等于矩阵阶数 n</b> → 已得最优指派，结束。否则继续第 4 步。</li>
+<li><b>画最少覆盖线</b>：用最少的横线/竖线覆盖所有 0。技巧是"打勾法"：对没有圈 0 的行打√ → 对打√行中含划掉 0 的列打√ → 对打√列中含圈 0 的行打√，循环；然后<b>没打√的行画横线、打√的列画竖线</b>。线数一定等于独立 0 个数。</li>
+<li><b>调整矩阵</b>：在<b>未被覆盖</b>的元素中找最小值 k，未覆盖元素全部减 k，<b>覆盖线交叉处</b>的元素加 k，其余（只被一条线覆盖的）不变。回到第 2 步。</li>
+</ol>
+
+<h3>例题一：3 阶，一次成功</h3>
+<p>三项工作分给三个人，成本矩阵如下（行是人，列是工作）：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>工作 1</th><th>工作 2</th><th>工作 3</th></tr>
+<tr><th>甲</th><td>2</td><td>10</td><td>5</td></tr>
+<tr><th>乙</th><td>8</td><td>4</td><td>2</td></tr>
+<tr><th>丙</th><td>6</td><td>6</td><td>7</td></tr>
+</table>
+</div>
+<details><summary>点开看完整过程</summary>
+<div class="inner">
+<p><b>行变换</b>（各行减本行最小值 2、2、6）：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>甲</th><td>0</td><td>8</td><td>3</td></tr>
+<tr><th>乙</th><td>6</td><td>2</td><td>0</td></tr>
+<tr><th>丙</th><td>0</td><td>0</td><td>1</td></tr>
+</table>
+</div>
+<p><b>列变换</b>：第 1 列最小值 0，第 2 列最小值 0，第 3 列最小值 0 → 矩阵不变。</p>
+<p><b>试指派</b>：乙行的 0 是第 3 列唯一 0 → 圈 (乙,3)，划掉第 3 列其余 0（没有）；丙行的 0 在 1、2 列，甲行的 0 在 1 列。圈 (丙,2) 后划掉第 2 列；再圈 (甲,1)。得到 3 个独立 0 = 阶数 3 → 最优。</p>
+<p><b>结论</b>：甲做工作 1，乙做工作 3，丙做工作 2，总成本 = 2 + 2 + 6 = <b>10</b>。</p>
+<p>验算其他方案：甲1+乙2+丙3 = 2+4+7 = 13；甲3+乙2+丙1 = 5+4+6 = 15。10 确实最小。</p>
+</div>
+</details>
+
+<h3>例题二：4 阶，需要画线调整</h3>
+<p>成本矩阵：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><th>甲</th><td>6</td><td>7</td><td>11</td><td>2</td></tr>
+<tr><th>乙</th><td>4</td><td>5</td><td>6</td><td>11</td></tr>
+<tr><th>丙</th><td>8</td><td>9</td><td>3</td><td>4</td></tr>
+<tr><th>丁</th><td>9</td><td>10</td><td>5</td><td>4</td></tr>
+</table>
+</div>
+<details><summary>点开看完整过程（这一步考试最容易卡）</summary>
+<div class="inner">
+<p><b>行减最小</b>（2、4、3、4）：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>甲</th><td>4</td><td>5</td><td>9</td><td>0</td></tr>
+<tr><th>乙</th><td>0</td><td>1</td><td>2</td><td>7</td></tr>
+<tr><th>丙</th><td>5</td><td>6</td><td>0</td><td>1</td></tr>
+<tr><th>丁</th><td>5</td><td>6</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+<p><b>列减最小</b>（0、1、0、0），第 2 列减 1：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>甲</th><td>4</td><td>4</td><td>9</td><td>0</td></tr>
+<tr><th>乙</th><td><b>0</b></td><td><b>0</b></td><td>2</td><td>7</td></tr>
+<tr><th>丙</th><td>5</td><td>5</td><td><b>0</b></td><td>1</td></tr>
+<tr><th>丁</th><td>5</td><td>5</td><td>1</td><td><b>0</b></td></tr>
+</table>
+</div>
+<p><b>试指派</b>：能圈出的独立 0 最多只有 3 个（比如甲4、乙2、丙3），小于 4 → 需要调整。</p>
+<p><b>画最少覆盖线</b>：用 3 条线可以把所有 0 盖住——第 4 列、第 2 行、第 3 列。未被覆盖的是第 1、3 行与第 1、2 列交出来的四个数：4、4、5、5，最小值 k = 4。</p>
+<p><b>调整</b>：未覆盖元素减 4；交叉处（第 2 行与第 3、4 列）加 4，即 2→6、7→11；只被一条线覆盖的不变。得到：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>甲</th><td><b>0</b></td><td><b>0</b></td><td>9</td><td><b>0</b></td></tr>
+<tr><th>乙</th><td><b>0</b></td><td><b>0</b></td><td>6</td><td>11</td></tr>
+<tr><th>丙</th><td>1</td><td>1</td><td><b>0</b></td><td>1</td></tr>
+<tr><th>丁</th><td>5</td><td>5</td><td>1</td><td><b>0</b></td></tr>
+</table>
+</div>
+<p><b>重新试指派</b>：甲做 1，乙做 2，丙做 3，丁做 4 → 4 个独立 0，达到阶数，最优。</p>
+<p><b>回到原矩阵算总成本</b>：甲1 = 6，乙2 = 5，丙3 = 3，丁4 = 4，合计 <b>18</b>。</p>
+</div>
+</details>
+
+<div class="pit"><b>四个坑：</b>① 最后直接从化简后的矩阵报"总成本"——<b>必须回到原矩阵</b>相加；② 画覆盖线时线数比独立 0 多，说明线画多了，调整会出错；③ 交叉处忘记加 k（这是最容易漏的一步）；④ 最大化问题没转换就直接做——要用"最大元素 − 各元素"先转成最小化。</div>
+<div class="tip"><b>三种变形的处理：</b>最大化 → 用最大元素减各元素（或用负数再加常数）；人数≠工作数 → 补虚拟行/列，元素全填 0；某人不能做某工作 → 该位置设成一个足够大的数 M，最优解自然会避开它。</div>
+</section>
+
+<section class="card" id="t5">
+<h2>⑤ 最短路 / 最大流 <span class="tag">拉分题二</span></h2>
+<p class="where">5.4 最短路径问题（p126）· 5.5 网络最大流问题（p129）· 4.3 动态规划最短路（p100）</p>
+<p>老师原话"最大最短用的，应该比较大量的"——意思是这两种题型<b>分值占比大</b>，而且很可能两个都考、或者至少考一个大的。这题的特点是：<b>画图就有分</b>。把网络图画到答题纸上、把标号写在节点边，过程清清楚楚，哪怕最后一步算错，前面的标号分也在。</p>
+
+<h3>A. 最短路：Dijkstra 标号法</h3>
+<p>适用条件：<b>所有边权非负</b>。思路是"从起点一圈圈往外扩，每次把距离最近的那个未定点永久确定下来"。</p>
+<ol>
+<li>起点 v₁ 标 <b>(0)</b>，其余节点标 (∞)；起点永久标号（用方框或加圈表示）。</li>
+<li>从刚定标的节点出发，更新它能直接到达的每个未定节点的临时标号：<b>新距离 = 已定距离 + 边长</b>，比原来小就替换。</li>
+<li>在所有临时标号里挑<b>最小</b>的那个，把它定为永久标号。</li>
+<li>重复 2、3，直到终点被定标。终点的数值就是最短距离，<b>沿"是谁更新了我"回溯</b>就得到路径。</li>
+</ol>
+<p>另一条路是第 4 章动态规划的<b>逆推法</b>（4.3，p100）：从终点往前，f<sub>k</sub>(vᵢ) = min{ 边长 + f<sub>k+1</sub>(vⱼ) }。如果题目给的是"分阶段"的网络图，用逆推反而更省事。</p>
+
+<h3>例题：6 节点最短路</h3>
+<p>网络边及长度：1–2 长 2，1–3 长 5，2–3 长 2，2–4 长 7，3–4 长 4，3–5 长 6，4–5 长 1，4–6 长 5，5–6 长 3。求 1 到 6 的最短路。</p>
+<details><summary>点开看标号全过程</summary>
+<div class="inner">
+<div class="tbl-wrap">
+<table>
+<tr><th>步骤</th><th class="l">操作</th><th class="l">各点临时标号</th></tr>
+<tr><td>0</td><td class="l">定标 1 = 0</td><td class="l">d₂=2，d₃=5，其余 ∞</td></tr>
+<tr><td>1</td><td class="l">2 最小 → 定标 d₂=2</td><td class="l">d₃=min(5, 2+2)=4，d₄=2+7=9</td></tr>
+<tr><td>2</td><td class="l">3 最小 → 定标 d₃=4</td><td class="l">d₄=min(9, 4+4)=8，d₅=4+6=10</td></tr>
+<tr><td>3</td><td class="l">4 最小 → 定标 d₄=8</td><td class="l">d₅=min(10, 8+1)=9，d₆=8+5=13</td></tr>
+<tr><td>4</td><td class="l">5 最小 → 定标 d₅=9</td><td class="l">d₆=min(13, 9+3)=12</td></tr>
+<tr><td>5</td><td class="l">6 定标 d₆=12</td><td class="l">结束</td></tr>
+</table>
+</div>
+<p><b>回溯</b>：d₆=12 由 d₅+3 得到 → d₅=9 由 d₄+1 得到 → d₄=8 由 d₃+4 得到 → d₃=4 由 d₂+2 得到 → d₂=2 由 d₁+2 得到。</p>
+<p><b>最短路：1 → 2 → 3 → 4 → 5 → 6，总长 12。</b></p>
+</div>
+</details>
+
+<h3>B. 最大流：Ford–Fulkerson 标号法</h3>
+<p>思路是"<b>能推就推，推不动了就是最大流</b>"：反复找从源点到汇点的增广路，每次推这条路上<b>剩余容量最小的那个值</b>，直到找不到增广路。</p>
+<ol>
+<li>初始可行流：通常全取 0（若给了初始流就从它开始）。</li>
+<li><b>标号</b>：源点标 (0, +∞)。沿边往前看，若 f &lt; c（还有剩余容量），给下游点标 (前点, +剩余容量)；沿边往后看，若 f &gt; 0（还能退流），给上游点标 (前点, −当前流量)。</li>
+<li>若能标到汇点 t，按标号回溯得到增广路，取路上剩余容量的最小值 Δ，<b>正向边加 Δ、反向边减 Δ</b>，回到第 2 步。</li>
+<li>若标不到 t，<b>当前流即最大流</b>。此时已标号点集组成 S，未标号点集组成 T，(S,T) 就是<b>最小割</b>，其容量等于最大流。</li>
+</ol>
+
+<h3>例题：5 节点最大流</h3>
+<p>源点 1，汇点 5。容量：1→2 为 4，1→3 为 2，2→3 为 1，2→4 为 4，3→4 为 3，3→5 为 2，4→5 为 5。</p>
+<details><summary>点开看增广过程与最小割</summary>
+<div class="inner">
+<p><b>第 1 条增广路：1→2→4→5</b>，瓶颈 = min(4, 4, 5) = 4。推完：1→2 满，2→4 满，4→5 剩 1。</p>
+<p><b>第 2 条：1→3→4→5</b>，瓶颈 = min(2, 3, 1) = 1。推完：1→3 剩 1，3→4 剩 2，4→5 满。</p>
+<p><b>第 3 条：1→3→5</b>，瓶颈 = min(1, 2) = 1。推完：1→3 满，3→5 剩 1。</p>
+<p>此时从 1 出发的两条边全部满载，标号过程无法再前进 → <b>最大流 = 4 + 1 + 1 = 6</b>。</p>
+<p><b>最小割验证</b>：S = {1}，T = {2,3,4,5}，割容量 = c(1,2) + c(1,3) = 4 + 2 = 6，与最大流相等 ✓。这就是最快的验算方式——<b>只要找出一个容量等于当前流的割，就能断定它是最大流</b>。</p>
+</div>
+</details>
+
+<div class="pit"><b>最容易出错的三个点：</b>① 最大流忘记写"反向边减流"，导致后面没法退流、提前判定结束；② 增广路上不是取最小值而是取第一条边的容量；③ 求最小割时把割边方向搞反——割只算<b>从 S 指向 T</b> 的边，T 指向 S 的不算。</div>
+<div class="tip"><b>答题格式建议：</b>先画原网络图（边上标 c），每次增广后在图上改标"剩余容量"，并在旁边写一行"第 k 条增广路：… 流量 Δ"。老师看的是这个过程，图越清楚分越稳。</div>
+</section>
+
+<section class="card" id="t6">
+<h2>⑥ 决策：乐观 / 悲观 / 折中 <span class="tag">最简单 15 分</span></h2>
+<p class="where">以课堂讲义为准 · 关联 1.3.6、3.7.3 选点决策问题</p>
+<p>老师原话："<b>这个是最简单的</b>"，三个准则各 5 分，合计 15 分。这 15 分属于"只要你不空着就一定能拿到"的类型，<b>考场上应该第一个做它</b>。</p>
+
+<h3>三个准则的算法</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th class="l">准则</th><th class="l">算法</th><th class="l">一句话理解</th></tr>
+<tr><td class="l">乐观准则（maximax）</td><td class="l">每行取<b>最大</b>收益，再在这些最大值里取<b>最大</b></td><td class="l">假设每个方案都走最好的状态，选最爽的那个</td></tr>
+<tr><td class="l">悲观准则（maximin）</td><td class="l">每行取<b>最小</b>收益，再在这些最小值里取<b>最大</b></td><td class="l">假设每个方案都走最差的状态，选最不惨的那个</td></tr>
+<tr><td class="l">折中准则（Hurwicz）</td><td class="l">每行算 H = α·max + (1−α)·min，取最大</td><td class="l">给最好和最差各加权，α 越大越乐观</td></tr>
+</table>
+</div>
+<p>老师给的记忆口诀就是字面意思：<b>"行最大求最大"＝乐观，"行最小求最大"＝悲观</b>。注意第二个"求最大"是三个准则共有的——因为都是在挑方案，永远挑数值大的那个方案。</p>
+
+<h3>例题</h3>
+<p>三个方案在三种市场状态下的收益（万元）：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>状态 1</th><th>状态 2</th><th>状态 3</th></tr>
+<tr><th>A 方案</th><td>40</td><td>20</td><td>10</td></tr>
+<tr><th>B 方案</th><td>30</td><td>25</td><td>15</td></tr>
+<tr><th>C 方案</th><td>20</td><td>20</td><td>20</td></tr>
+</table>
+</div>
+<details><summary>点开看三准则答案（含 α = 0.6 的折中）</summary>
+<div class="inner">
+<p><b>乐观准则</b>：A 行最大 40，B 行最大 30，C 行最大 20 → 取最大 <b>40，选 A</b>。</p>
+<p><b>悲观准则</b>：A 行最小 10，B 行最小 15，C 行最小 20 → 取最大 <b>20，选 C</b>。</p>
+<p><b>折中准则（α = 0.6）</b>：</p>
+<div class="fml">
+A：0.6×40 + 0.4×10 = 24 + 4 = <b>28</b><br>
+B：0.6×30 + 0.4×15 = 18 + 6 = <b>24</b><br>
+C：0.6×20 + 0.4×20 = <b>20</b>
+</div>
+<p>取最大 → <b>28，选 A</b>。</p>
+</div>
+</details>
+
+<h3>顺手加两个（B 卷可能拿来凑难度）</h3>
+<p><b>等可能准则（Laplace）</b>：认为各状态概率相同，算每行平均值，取最大。上例：A = (40+20+10)/3 = 23.33，B = 23.33，C = 20 → A、B 并列。</p>
+<p><b>后悔值准则（Savage，minimax regret）</b>：先算后悔矩阵——每列用该列最大值减去各元素；再每行取最大后悔值；最后取这些最大值里的<b>最小</b>。上例后悔矩阵：状态 1 列最大 40 → 0、10、20；状态 2 列最大 25 → 5、0、5；状态 3 列最大 20 → 10、5、0。各行最大后悔：A = 10，B = 10，C = 20 → 取最小 10，A 或 B 均可。</p>
+
+<div class="pit"><b>最容易丢分的地方：</b>① 悲观准则写成了"行最小求最小"（那是绝对悲观，不是决策准则）；② 折中准则公式里 α 和 (1−α) 套反；③ 只写结论不写中间过程——<b>三个准则各自 5 分，分是给在"每行算一遍"的过程上的</b>，一定要把每行的最大/最小/H 值列出来。</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>刷题区 <span class="tag">做完自动判分</span></h2>
+<div class="qbar">
+<div>已做 <b id="doneNum">0</b> / <span id="totalNum">0</span> 题 · 正确 <b id="okNum">0</b> 题</div>
+<div>
+<button class="ghost" id="resetBtn">清空记录</button>
+<button id="wrongBtn">只看错题</button>
+</div>
+</div>
+<div id="quizBox"></div>
+</section>
+
+<section class="card" id="checklist">
+<h2>考场 5 分钟清单</h2>
+<ol>
+<li><b>进考场先在草稿纸顶部写三句话</b>：整行乘 −1 要翻不等号；新增变量下标按实际行数写；max 问题 σ 全 ≤ 0 才停。</li>
+<li><b>先扫一遍六道题</b>，判断哪道是"决策三准则"（最简单，15 分），优先把它做完锁分。</li>
+<li><b>单纯形法先搭表再算数</b>：表头、c<sub>B</sub> 列、b 列先画好，再填系数，比直接在横线纸上硬算错得少。</li>
+<li><b>每张表验算一次</b>：把当前解代回原约束，看是否满足、松弛量是否对得上。</li>
+<li><b>对偶只写不推</b>：max→min、约束数↔变量数、≤↔≥、A↔A<sup>T</sup>、b↔c，四组对应关系走一遍就出来了。</li>
+<li><b>匈牙利法最后一定回到原矩阵算总成本</b>，不要拿化简后的矩阵报答案。</li>
+<li><b>最短路/最大流画图</b>：把网络图抄到答题纸上，标号写在节点旁边，过程分全在图上。</li>
+</ol>
+<div class="warnline">老师明确说过最后三次课严查考勤，旷课累计 5 次直接重修——这条比任何复习技巧都硬。</div>
+</section>
+
+<footer>
+管理运筹学 · 期末复习站<br>
+依据 12 月课堂录音与教材目录整理 · 与机器学习、马克思主义复习站同属一个站点
+</footer>
+</main>
+<script>
+/* ============ 题库 ============ */
+const QS = [
+ {t:'single',q:'把 max z = 3x₁ + 4x₂，2x₁ + x₂ ≤ 60 化为标准型，正确做法是：',o:['左边减去剩余变量 x₃，变等式','左边加上松弛变量 x₃ ≥ 0，变等式','两边乘 −1','把 ≤ 直接改成 ='],a:1,e:'≤ 型约束加松弛变量（≥0）变等式，系数在目标函数里取 0，代表"没用完的资源"。'},
+ {t:'single',q:'约束 2x₁ − x₂ ≥ −6 化标准型的第一步应该怎么做？',o:['直接减剩余变量','两边乘 −1 得 −2x₁ + x₂ ≤ 6，再加松弛变量','加人工变量','把 ≥ 改成 ≤ 即可'],a:1,e:'右端项为负时必须整行乘 −1，同时把 ≥ 翻成 ≤，然后再加松弛变量。'},
+ {t:'single',q:'变量 x₃ 无符号限制（可正可负），化标准型时应：',o:['直接令 x₃ ≥ 0','令 x₃ = x₃′ − x₃″，两者均 ≥ 0','删掉该变量','令 x₃ = −x₃′'],a:1,e:'自由变量拆成两个非负变量之差，这是唯一不丢失解集的做法。'},
+ {t:'judge',q:'min 型目标函数可以直接套用 max 型单纯形法的判优规则。',a:0,e:'错。min 要先转成 max（z′ = −z），或者改用"σ 全 ≥ 0 才最优"的判据，不能混用。'},
+ {t:'fill',q:'max 型单纯形法中，判断当前解已最优的条件是全部检验数 σⱼ ______ 0。（填 ≤ 或 ≥）',a:['≤','<=','小于等于'],e:'max 问题所有 σⱼ ≤ 0 时最优；min 问题（不转换时）是全部 σⱼ ≥ 0。'},
+ {t:'single',q:'单纯形法迭代中，入基变量怎么选？',o:['取检验数绝对值最大的','取最大的正检验数所在列的变量','取右端项最小的','随便选一个非基变量'],a:1,e:'max 问题取最大正检验数入基（也可按 Bland 规则取下标最小的正检验数以防循环）。'},
+ {t:'single',q:'最小比值原则中，若入基列所有系数 aᵢₖ 都 ≤ 0，说明：',o:['无可行解','有无界解','有唯一最优解','有多个最优解'],a:1,e:'没有任何一行能限制该变量增大，目标可以无限改进 → 无界解。'},
+ {t:'single',q:'大 M 法中，人工变量在目标函数里的系数（max 问题）应为：',o:['+M','−M','0','1'],a:1,e:'max 问题给 −M 作为惩罚，迫使人工变量在最优解中退出（变为 0）。'},
+ {t:'judge',q:'大 M 法算到最优表时，若人工变量仍大于 0，说明计算一定出错了。',a:0,e:'错。这通常说明原问题无可行解，是正确结论，不一定是算错。'},
+ {t:'fill',q:'原问题 max z = CX，AX ≤ b，X ≥ 0，其对偶问题的目标是求 ______。',a:['min','最小','min w = bY','最小值'],e:'max 型（≤ 约束）的对偶是 min w = bᵀY，约束为 AᵀY ≥ Cᵀ，Y ≥ 0。'},
+ {t:'single',q:'原问题有 m 个约束、n 个变量，对偶问题有：',o:['m 个变量、n 个约束','n 个变量、m 个约束','m 个变量、m 个约束','n 个变量、n 个约束'],a:0,e:'约束数与变量数互换：原问题 m 个约束 → 对偶 m 个变量；原问题 n 个变量 → 对偶 n 个约束。'},
+ {t:'single',q:'写出 max z = 5x₁ + 4x₂，6x₁ + 4x₂ ≤ 24，x₁ + 2x₂ ≤ 6，x₁,x₂ ≥ 0 的对偶问题，正确的是：',o:['min w = 24y₁ + 6y₂，6y₁ + y₂ ≥ 5，4y₁ + 2y₂ ≥ 4，y ≥ 0','max w = 24y₁ + 6y₂，6y₁ + y₂ ≤ 5，4y₁ + 2y₂ ≤ 4','min w = 5y₁ + 4y₂，6y₁ + 4y₂ ≥ 24','min w = 24y₁ + 6y₂，6y₁ + y₂ ≤ 5'],a:0,e:'对偶目标系数取原问题右端项（24、6），对偶约束系数矩阵转置，≤ 变 ≥，右端项取原目标系数（5、4）。'},
+ {t:'judge',q:'对偶问题的最优目标值与原问题的最优目标值相等。',a:1,e:'对。这就是强对偶定理（在两者都有最优解的前提下）。'},
+ {t:'single',q:'匈牙利法第一步"系数矩阵变换"做的是什么？',o:['每行减该行最小元素，再每列减该列最小元素','每行加该行最小元素','把矩阵转置','把最大元素变成 0'],a:0,e:'行减行最小、列减列最小，保证每行每列至少出现一个 0，且不改变最优指派。'},
+ {t:'single',q:'匈牙利法中，若独立 0 元素的个数小于矩阵阶数，下一步应该：',o:['直接结束，当前就是最优','画最少覆盖线，未覆盖元素减最小值、交叉处加最小值','把矩阵转置','重新做行变换'],a:1,e:'用最少直线覆盖所有 0（线数 = 独立 0 个数）；未覆盖元素减最小值，覆盖线交叉处加该最小值，其余不变，再重新试指派。'},
+ {t:'judge',q:'最大化型的指派问题，可以先用"最大元素减去各元素"把矩阵转成最小化问题，再用匈牙利法。',a:1,e:'对。取 M − aᵢⱼ（M 为足够大的常数）即可把 max 转成 min，最优指派不变。'},
+ {t:'fill',q:'用匈牙利法解 3 阶指派问题，若试指派时圈出 3 个独立 0 元素，则说明已经得到 ______ 解。',a:['最优','最优解','最佳'],e:'独立 0 的个数等于矩阵阶数时，即得到最优指派。'},
+ {t:'single',q:'Dijkstra 标号法要求网络中：',o:['允许负权但不能有负回路','所有边权非负','必须是完全图','必须是树'],a:1,e:'Dijkstra 依赖"已标号点的距离不会再被改进"，所以边权必须非负；有负权要用其他方法（如 Bellman-Ford）。'},
+ {t:'single',q:'最大流问题中，当标号过程无法给汇点 t 标上号时，说明：',o:['流还为 0','当前流已是最大流','网络不连通','需要重新选源点'],a:1,e:'找不到增广路即当前流最大；此时把已标号点集记为 S，未标号点集记为 T，(S,T) 就是最小割。'},
+ {t:'judge',q:'最大流的值等于最小割的容量。',a:1,e:'对，这就是最大流最小割定理，也是判断答案是否正确的最快验算方式。'},
+ {t:'single',q:'乐观准则（maximax）的决策方法是：',o:['每行取最小值，再取最大','每行取最大值，再取最大','每行求平均，再取最大','每行取最大值，再取最小'],a:1,e:'乐观准则 = 行最大求最大，先假设每个方案都遇到最好的状态。'},
+ {t:'single',q:'悲观准则（maximin）的决策方法是：',o:['行最大求最大','行最小求最大','行最小求最小','行平均求最大'],a:1,e:'悲观准则 = 行最小求最大，先假设每个方案都遇到最差的状态，再从最差里挑最好的。'},
+ {t:'fill',q:'折中准则中，折中系数 α = 0.7，某方案最好收益 40、最差收益 10，其折中值为 ______。',a:['31'],e:'H = α·max + (1−α)·min = 0.7×40 + 0.3×10 = 28 + 3 = 31。'},
+ {t:'judge',q:'折中准则中 α = 0 时，等价于悲观准则；α = 1 时，等价于乐观准则。',a:1,e:'对。α 越大越乐观，越小越保守，两端正好退化到乐观/悲观准则。'}
+];
+
+/* ============ 引擎 ============ */
+const K_DONE='or_done_v1', K_OK='or_ok_v1', K_WRONG='or_wrong_v1';
+const ls={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let done=new Set(ls.get(K_DONE,[])), ok=new Set(ls.get(K_OK,[])), wrong=new Set(ls.get(K_WRONG,[]));
+let onlyWrong=false;
+const box=document.getElementById('quizBox');
+document.getElementById('totalNum').textContent=QS.length;
+
+function norm(s){
+  return String(s).replace(/\s+/g,'').replace(/[，,。；;：:]/g,'').replace(/≤/g,'<=').replace(/≥/g,'>=').toLowerCase();
+}
+function refreshBar(){
+  document.getElementById('doneNum').textContent=done.size;
+  document.getElementById('okNum').textContent=ok.size;
+}
+function save(){ls.set(K_DONE,[...done]);ls.set(K_OK,[...ok]);ls.set(K_WRONG,[...wrong]);refreshBar();}
+
+function render(){
+  box.innerHTML='';
+  QS.forEach((q,i)=>{
+    if(onlyWrong && !wrong.has(i)) return;
+    const d=document.createElement('div');
+    d.className='q'; d.id='q'+i;
+    if(done.has(i)) d.classList.add(ok.has(i)?'ok':'no');
+    const typeName={single:'单选',fill:'填空',judge:'判断'}[q.t];
+    let body='';
+    if(q.t==='single'){
+      body='<div class="opts">'+q.o.map((o,j)=>`<div class="opt" data-i="${i}" data-j="${j}">${'ABCD'[j]}. ${o}</div>`).join('')+'</div>';
+    }else if(q.t==='judge'){
+      body=`<div class="opts"><div class="opt" data-i="${i}" data-j="1">对</div><div class="opt" data-i="${i}" data-j="0">错</div></div>`;
+    }else{
+      body=`<div class="fillrow"><input id="in${i}" placeholder="在这里输入答案" autocomplete="off"><button data-fill="${i}">检查</button></div>`;
+    }
+    d.innerHTML=`<div class="qh"><span class="idx">${i+1}</span><span>${q.q}</span><span class="type">${typeName}</span></div>${body}<div class="exp" id="exp${i}"><b>解析：</b>${q.e}</div>`;
+    box.appendChild(d);
+  });
+  bind();
+  // 恢复填空回显
+  QS.forEach((q,i)=>{ if(q.t==='fill' && done.has(i)){ const inp=document.getElementById('in'+i); if(inp) inp.value=q.a[0]; } });
+}
+function mark(i,right){
+  done.add(i);
+  if(right){ok.add(i);wrong.delete(i);}else{ok.delete(i);wrong.add(i);}
+  const d=document.getElementById('q'+i);
+  d.classList.remove('ok','no'); d.classList.add(right?'ok':'no');
+  document.getElementById('exp'+i).classList.add('show');
+  save();
+}
+function bind(){
+  box.querySelectorAll('.opt').forEach(el=>{
+    el.onclick=()=>{
+      const i=+el.dataset.i, j=+el.dataset.j, q=QS[i];
+      if(done.has(i)) return;
+      const ans = q.t==='single'? q.a : (q.a===1?1:0);
+      el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      el.classList.add('sel');
+      if(q.t==='judge'){
+        // 对=1 错=0，正确答案是 a===1 表示为"对"
+        const right=(j===1 && q.a===1) || (j===0 && q.a===0);
+        el.classList.add(right?'right':'wrong');
+        if(!right){ const other=el.parentNode.querySelectorAll('.opt')[q.a===1?0:1]; other.classList.add('right'); }
+        mark(i,right);
+      }else{
+        const right=(j===ans);
+        el.classList.add(right?'right':'wrong');
+        if(!right){ const t=el.parentNode.querySelector('.opt[data-j="'+ans+'"]'); if(t)t.classList.add('right'); }
+        mark(i,right);
+      }
+    };
+  });
+  box.querySelectorAll('button[data-fill]').forEach(b=>{
+    b.onclick=()=>{
+      const i=+b.dataset.fill;
+      if(done.has(i)) return;
+      const v=document.getElementById('in'+i).value;
+      if(!v.trim()) return;
+      const right=QS[i].a.some(a=>norm(a)===norm(v));
+      if(!right) document.getElementById('in'+i).style.borderColor='#ef4444';
+      mark(i,right);
+    };
+  });
+  box.querySelectorAll('input[data-enter]').forEach(()=>{});
+  box.querySelectorAll('.fillrow input').forEach(inp=>{
+    inp.onkeydown=e=>{ if(e.key==='Enter'){ const b=inp.parentNode.querySelector('button'); b&&b.click(); } };
+  });
+}
+document.getElementById('resetBtn').onclick=()=>{
+  if(!confirm('清空所有作答记录？')) return;
+  done.clear();ok.clear();wrong.clear();save();render();
+};
+document.getElementById('wrongBtn').onclick=()=>{
+  onlyWrong=!onlyWrong;
+  document.getElementById('wrongBtn').textContent=onlyWrong?'看全部题':'只看错题';
+  render();
+};
+refreshBar();
+render();
+</script>
+</body>
+</html>
