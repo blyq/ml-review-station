@@ -68,6 +68,18 @@ details .inner{padding:6px 16px 16px}
  .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
 }
 </style>
+<style id="sb-resize">
+:root{--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+@media(min-width:821px){
+ body{padding-left:var(--sbw) !important}
+ .sidebar{width:var(--sbw) !important}
+ .mainarea{margin-left:var(--sbw) !important}
+}
+.sb-resizer{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize;background:transparent;z-index:201}
+.sb-resizer:hover,.sb-resizer.drag{background:rgba(255,255,255,.18)}
+@media(max-width:820px){.sb-resizer{display:none}}
+</style>
 </head>
 <body>
 <aside class="sidebar" style="--sb:#b91c1c">
@@ -299,5 +311,34 @@ document.querySelectorAll('.qbox').forEach(function(box){
 </section>
 
 </main>
+<script id="sb-resize-js">
+(function(){
+ if(window.innerWidth<=820) return;
+ var root=document.documentElement, sb=document.querySelector('.sidebar');
+ if(!sb) return;
+ var saved=localStorage.getItem('sbw');
+ if(saved) root.style.setProperty('--sbw', saved+'px');
+ var h=document.createElement('div'); h.className='sb-resizer'; sb.appendChild(h);
+ var dragging=false;
+ function start(e){dragging=true;h.classList.add('drag');document.body.style.userSelect='none';e.preventDefault&&e.preventDefault();}
+ function move(e){
+  if(!dragging)return;
+  var x=(e.touches?e.touches[0].clientX:e.clientX);
+  var w=Math.min(380,Math.max(160,x));
+  root.style.setProperty('--sbw', w+'px');
+ }
+ function end(){
+  if(!dragging)return; dragging=false; h.classList.remove('drag'); document.body.style.userSelect='';
+  var w=parseInt(getComputedStyle(root).getPropertyValue('--sbw'))||236;
+  localStorage.setItem('sbw', w);
+ }
+ h.addEventListener('mousedown',start);
+ window.addEventListener('mousemove',move);
+ window.addEventListener('mouseup',end);
+ h.addEventListener('touchstart',start,{passive:false});
+ window.addEventListener('touchmove',move,{passive:true});
+ window.addEventListener('touchend',end);
+})();
+</script>
 </body>
 </html>
