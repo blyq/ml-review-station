@@ -40,6 +40,15 @@ details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸ ";color:#60a5fa}
 details[open]>summary::before{content:"▾ "}
 details .inner{padding:6px 16px 16px}
+.qbox{border:1px solid #dbeafe;border-radius:12px;padding:16px 18px;margin:14px 0;background:#fff}
+.qbox .qq{font-weight:700;color:#0f172a;font-size:15.5px;margin-bottom:10px;line-height:1.7}
+.qbox .opt{display:block;width:100%;text-align:left;border:1px solid #dbeafe;background:#f8fbff;color:#1e293b;border-radius:9px;padding:10px 14px;font-size:14.5px;margin:7px 0;cursor:pointer;font-family:inherit;line-height:1.6}
+.qbox .opt:hover{border-color:#93c5fd;background:#eff6ff}
+.qbox .opt:disabled{cursor:default}
+.qbox .opt.right{border-color:#22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
+.qbox .opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
+.qbox .fb{display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #3b82f6;font-size:14px;color:#334155;line-height:1.8}
+.qbox .fb.show{display:block}
 .details-ans{border:1px dashed #f59e0b;background:#fffbeb}
 .details-ans>summary{color:#b45309;background:#fffbeb;font-weight:700}
 .stepn{display:inline-block;background:#1d4ed8;color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:6px}
@@ -174,45 +183,51 @@ D. 测试集可以用来反复调参数</p>
 </ol>
 
 <h3>第 1 章刷题区</h3>
-<p class="where">先自己选，再点“点这里查看答案”。</p>
+<p class="where">点选项自动判分。想刷更多本章题，去 <a href="review.html">486 题库</a>，在题型/章节里选“机器学习概述”。</p>
 
-<details>
-<summary>练习 1：把顾客按购买习惯自动分成几组，属于？</summary>
-<div class="inner">
-<p>A. 监督学习 · 分类　B. 监督学习 · 回归　C. 无监督学习 · 聚类　D. 无监督学习 · 降维</p>
-<details class="details-ans">
-<summary>点这里查看答案</summary>
-<div class="inner">
-<p><b>答案：C。</b>没有任何人告诉机器“这个顾客属于哪一组”，没有标签，所以是无监督；任务是按相似度分组，所以是聚类。降维是把很多列压缩成少数几列（比如 PCA），不是分组。</p>
+<div class="qbox" data-answer="2">
+<div class="qq">1. 把顾客按购买习惯自动分成几组，属于哪一类？</div>
+<button class="opt" data-i="0">A. 监督学习 · 分类</button>
+<button class="opt" data-i="1">B. 监督学习 · 回归</button>
+<button class="opt" data-i="2">C. 无监督学习 · 聚类</button>
+<button class="opt" data-i="3">D. 无监督学习 · 降维</button>
+<div class="fb"><b>答案：C。</b>没有任何人告诉机器“这个顾客属于哪一组”，没有标签，所以是无监督；任务是按相似度分组，所以是聚类。降维是把很多列压缩成少数几列（比如 PCA），不是分组。</div>
 </div>
-</details>
-</div>
-</details>
 
-<details>
-<summary>练习 2：模型训练集准确率 98%、测试集 55%，最可能是什么问题？</summary>
-<div class="inner">
-<p>A. 欠拟合　B. 过拟合　C. 数据没有标签　D. 测试集太小</p>
-<details class="details-ans">
-<summary>点这里查看答案</summary>
-<div class="inner">
-<p><b>答案：B。</b>训练集很高、测试集掉得厉害，是过拟合的典型特征。欠拟合是两个都低。看到“训练好、测试差”就直接选过拟合。</p>
+<div class="qbox" data-answer="1">
+<div class="qq">2. 模型训练集准确率 98%、测试集 55%，最可能是什么问题？</div>
+<button class="opt" data-i="0">A. 欠拟合</button>
+<button class="opt" data-i="1">B. 过拟合</button>
+<button class="opt" data-i="2">C. 数据没有标签</button>
+<button class="opt" data-i="3">D. 测试集太小</button>
+<div class="fb"><b>答案：B。</b>训练集很高、测试集掉得厉害，是过拟合的典型特征。欠拟合是两个都低。记住这句话：训练好、测试差 = 过拟合。</div>
 </div>
-</details>
-</div>
-</details>
 
-<details>
-<summary>练习 3：判断——测试集可以用来反复调整模型参数。</summary>
-<div class="inner">
-<details class="details-ans">
-<summary>点这里查看答案</summary>
-<div class="inner">
-<p><b>答案：错。</b>调参数要用验证集。测试集只能用一次，用来估计模型面对全新数据的能力；反复拿它调参，等于提前看答案，最后的分数不可信。</p>
+<div class="qbox" data-answer="1">
+<div class="qq">3. 判断：测试集可以用来反复调整模型参数。</div>
+<button class="opt" data-i="0">A. 对</button>
+<button class="opt" data-i="1">B. 错</button>
+<div class="fb"><b>答案：错。</b>调参数要用验证集。测试集只能用一次，用来估计模型面对全新数据的能力；反复拿它调参，等于提前看答案，最后的分数不可信。</div>
 </div>
-</details>
-</div>
-</details>
+
+<script>
+document.querySelectorAll('.qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
 
 </section>
 

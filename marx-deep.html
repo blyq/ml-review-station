@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马克思主义基本原理 · 零基础精讲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#fffafa 0%,#fef2f2 55%,#fff7f7 100%);color:#1e293b;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:70px}
+.topnav{position:sticky;top:0;z-index:30;background:#450a0a;display:flex;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;text-decoration:none;color:#fecaca;font-size:13px;padding:6px 12px;border-radius:8px;white-space:nowrap}
+.topnav a:hover{background:#7f1d1d;color:#fff}
+.topnav a.back{background:#b91c1c;color:#fff;font-weight:700;margin-right:auto}
+header{background:linear-gradient(135deg,#7f1d1d,#b91c1c 50%,#ef4444);color:#fff;padding:34px 20px 30px;text-align:center;box-shadow:0 8px 26px rgba(127,29,29,.25)}
+header h1{margin:0 0 8px;font-size:27px;letter-spacing:1px}
+header p{margin:0;font-size:14px;opacity:.94}
+.badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
+main{max-width:940px;margin:0 auto;padding:26px 18px}
+section.card{background:#fff;border:1px solid #fecaca;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(127,29,29,.06);scroll-margin-top:60px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#b91c1c}
+.where{font-size:12.5px;color:#64748b;margin:0 0 16px}
+h3{font-size:17px;margin:26px 0 10px;color:#0f172a;border-left:4px solid #f87171;padding-left:10px}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+th,td{border:1px solid #fecaca;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#fef2f2;color:#991b1b;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+.fml{background:#fffafa;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px;line-height:2;overflow-x:auto}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
+.warnline{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px;color:#9a3412}
+.ex{background:#fffafa;border:1px solid #fecaca;border-radius:12px;padding:16px 18px;margin:16px 0}
+.ex .qh{font-weight:700;color:#0f172a;font-size:15.5px;margin-bottom:8px}
+details{border:1px solid #fecaca;border-radius:12px;margin:12px 0;background:#fffcfc;overflow:hidden}
+details>summary{cursor:pointer;padding:11px 15px;font-weight:700;color:#b91c1c;background:#fef6f6;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:#f87171}
+details[open]>summary::before{content:"▾ "}
+details .inner{padding:6px 16px 16px}
+.qbox{border:1px solid #fecaca;border-radius:12px;padding:16px 18px;margin:14px 0;background:#fff}
+.qbox .qq{font-weight:700;color:#0f172a;font-size:15.5px;margin-bottom:10px;line-height:1.7}
+.qbox .opt{display:block;width:100%;text-align:left;border:1px solid #fecaca;background:#fffafa;color:#1e293b;border-radius:9px;padding:10px 14px;font-size:14.5px;margin:7px 0;cursor:pointer;font-family:inherit;line-height:1.6}
+.qbox .opt:hover{border-color:#fca5a5;background:#fef2f2}
+.qbox .opt:disabled{cursor:default}
+.qbox .opt.right{border-color:#22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
+.qbox .opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
+.qbox .fb{display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #dc2626;font-size:14px;color:#334155;line-height:1.8}
+.qbox .fb.show{display:block}
+</style>
+</head>
+<body>
+<nav class="topnav">
+<a class="back" href="index.html">← 返回总入口</a>
+<a href="ml.html">机器学习</a>
+<a href="or.html">管理运筹学</a>
+<a href="marx.html">马克思主义</a>
+</nav>
+<header>
+<h1>马克思主义基本原理 · 零基础精讲</h1>
+<p>先把道理讲透，再去背题；一章一章来，不跳步</p>
+<span class="badge">绪论 · 马克思主义是关于无产阶级和人类解放的科学</span>
+</header>
+<main>
+
+<section class="card" id="ch0">
+<h2>绪论 马克思主义是怎么来的、到底是什么</h2>
+<p class="where">对应教材绪论（P1–P24）。这一章不是“背定义”，是先把这门课的地图看懂：它讲谁、从哪来、凭什么成立。</p>
+
+<h3>先说说这一章在整门课里的位置</h3>
+<p>后面三章分别讲世界观（辩证唯物主义）、认识论、历史观，再往后是政治经济学和科学社会主义。绪论不涉及具体原理，它只回答三个问题：<b>马克思主义是什么、它是怎么产生的、它有什么特点。</b></p>
+<p>很多人一上来就背“马克思主义是无产阶级解放的学说”，背完不知道这句话在说什么。我们先把它拆开，你理解之后再背，会快很多。</p>
+
+<h3>一、马克思主义到底是什么</h3>
+<p>这个词有狭义和广义两种用法，考试经常在这里设陷阱：</p>
+<ul>
+<li><b>狭义：</b>专指马克思、恩格斯两个人创立的基本理论、基本观点和基本方法构成的科学体系。</li>
+<li><b>广义：</b>除了马恩创始的部分，还包括列宁等人在俄国的发展，以及中国共产党人把马克思主义和中国实际结合产生的中国化成果（毛泽东思想、邓小平理论、“三个代表”、科学发展观、习近平新时代中国特色社会主义思想）。</li>
+</ul>
+<p>所以题目里如果说“作为中国共产党指导思想的马克思主义”，那指的就是<b>广义</b>，必须把中国化成果算进去；如果问“马克思、恩格斯创立的理论体系”，那才是狭义。</p>
+<p>从内容上看，它由三个部分组成：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>组成部分</th><th>研究什么</th><th>一句话理解</th></tr>
+<tr><td>马克思主义哲学</td><td>世界的本质、认识的来源、社会发展的规律</td><td>提供世界观和方法论，是整栋楼的地基</td></tr>
+<tr><td>马克思主义政治经济学</td><td>资本主义怎么运转、剩余价值从哪来</td><td>用经济规律剖开资本主义，是主体</td></tr>
+<tr><td>科学社会主义</td><td>社会主义、共产主义怎么实现</td><td>前两部分的结论和落脚点</td></tr>
+</table>
+</div>
+<p>三者的关系不是并列的三块砖，而是<b>哲学是基础、政治经济学是主体、科学社会主义是核心和结论</b>。考试如果问“马克思主义理论体系的核心”，答案是科学社会主义；问“基础”，是哲学。</p>
+
+<h3>二、它为什么会在 19 世纪 40 年代产生</h3>
+<p>任何理论都不是凭空冒出来的，马克思主义有三个条件：</p>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#991b1b">1. 经济社会条件：资本主义大工业发展，矛盾暴露</h4>
+<p>19 世纪上半叶，工业革命让生产力飞速发展，但同时也带来了周期性的经济危机。工厂里工人一天干十几个小时，却吃不饱；产品堆在仓库里卖不出去，工人却没钱买。这种“一边过剩、一边贫困”的怪现象，让很多人开始怀疑：资本主义是不是有问题？</p>
+<p>马克思主义就是对这个问题的回答——它不是书斋里的空想，是看到了现实矛盾之后，去找矛盾的根源。</p>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#991b1b">2. 阶级基础：无产阶级作为独立政治力量登上历史舞台</h4>
+<p>工人不再只是“受苦的人”，他们开始组织起来斗争。标志性的就是<b>三大工人起义</b>：</p>
+<ul>
+<li>1831 年、1834 年法国里昂工人两次起义；</li>
+<li>1838 年开始、持续十余年的英国宪章运动；</li>
+<li>1844 年德国西里西亚纺织工人起义。</li>
+</ul>
+<p>这三次斗争说明：无产阶级已经是一支独立的政治力量了。但他们都失败了，失败的原因是没有科学理论指导。这就产生了一个需求：<b>工人运动需要一套理论，告诉他们为什么受苦、应该往哪走。</b>马克思主义就是回应这个需求产生的。</p>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#991b1b">3. 理论来源：德国古典哲学、英国古典政治经济学、英法空想社会主义</h4>
+<p>马克思不是从零发明，他吸收了当时欧洲最优秀的思想成果，然后做了改造：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>来源</th><th>代表人物</th><th>马克思拿走了什么</th><th>丢掉了什么</th></tr>
+<tr><td>德国古典哲学</td><td>黑格尔、费尔巴哈</td><td>黑格尔的<b>辩证法</b>（“合理内核”）、费尔巴哈的<b>唯物主义</b>（“基本内核”）</td><td>黑格尔的唯心主义、费尔巴哈的半截子唯物主义（自然观唯物、历史观唯心）</td></tr>
+<tr><td>英国古典政治经济学</td><td>亚当·斯密、大卫·李嘉图</td><td>劳动价值论</td><td>把资本主义当成永恒制度的辩护性</td></tr>
+<tr><td>英法空想社会主义</td><td>圣西门、傅立叶、欧文</td><td>对资本主义的批判、对未来社会的设想</td><td>找不到实现道路、看不到无产阶级的力量</td></tr>
+</table>
+</div>
+<p>这里有两个高频考点，一定要分清：</p>
+<ul>
+<li><b>黑格尔的辩证法</b>，马克思称为“合理内核”；<b>费尔巴哈的唯物主义</b>，是“基本内核”。别记反。</li>
+<li>费尔巴哈的唯物主义是“半截子的”：<b>自然观上是唯物主义，社会历史观上还是唯心主义</b>。</li>
+</ul>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#991b1b">4. 创立过程：两大发现让社会主义从空想变成科学</h4>
+<p>1848 年《共产党宣言》发表，标志着马克思主义的诞生。但真正让这套理论站住脚的，是马克思的两个发现：</p>
+<ul>
+<li><b>唯物史观：</b>社会存在决定社会意识，生产力与生产关系、经济基础与上层建筑的矛盾推动社会发展；</li>
+<li><b>剩余价值学说：</b>揭开了资本家发财的秘密——工人创造的价值，一部分被资本家无偿拿走了。</li>
+</ul>
+<p>这两大发现的意义：在这之前，社会主义者只会说“资本主义不好，应该建立一个更好的社会”，但说不出为什么不好、怎么实现。有了这两大发现，社会主义才从“空想”变成“科学”。</p>
+
+<h3>三、它的基本特征</h3>
+<p>教材概括为五个：<b>科学性、革命性、实践性、人民性、发展性</b>。不要只背五个词，要能解释：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>特征</th><th>什么意思</th><th>怎么理解</th></tr>
+<tr><td>科学性</td><td>以客观事实为依据，经得起实践检验</td><td>它不是信仰，是能被验证、能被修正的理论</td></tr>
+<tr><td>革命性</td><td>批判旧世界，追求人的解放</td><td>它不满足于解释世界，还要改变世界</td></tr>
+<tr><td>实践性</td><td>全部理论都服务于实践</td><td>这是马克思主义<b>最鲜明</b>的特征</td></tr>
+<tr><td>人民性</td><td>站在人民立场，为绝大多数人谋利益</td><td>它不是为少数人服务的学说</td></tr>
+<tr><td>发展性</td><td>随着时代和实践不断发展</td><td>所以它有中国化、时代化的成果</td></tr>
+</table>
+</div>
+<p>考试常见的问法：“马克思主义最鲜明的特征是？”——<b>实践性</b>；“马克思主义最根本的特征是？”——通常答<b>科学性与革命性的统一</b>。“最重要的理论品质是？”——<b>与时俱进</b>。这三个别混。</p>
+
+<h3>四、今天学它有什么用</h3>
+<p>不是让你背完去考试就完了。它提供的是三样东西：</p>
+<ul>
+<li><b>看世界的方法：</b>遇到复杂问题，能分清什么是现象、什么是本质，什么是主要矛盾、什么是次要矛盾；</li>
+<li><b>认识规律的框架：</b>知道社会不是一堆偶然事件的堆砌，背后有生产力、生产关系在起作用；</li>
+<li><b>判断的立场：</b>站在大多数人的一边，而不是只看少数人的利益。</li>
+</ul>
+
+<h3>五、怎么学：理论联系实际</h3>
+<p>教材给的根本方法是<b>理论联系实际</b>。翻成大白话：学一个原理，就去找一个现实里的例子对上；看到一个现实问题，就想想能用哪个原理去分析。只背不联系，考试一换例子就不会；只联系不背，答题时说不出术语，也拿不到分。</p>
+
+<h3>例题：把上面的内容用一遍</h3>
+
+<div class="ex">
+<div class="qh">例题 1（单选）：马克思主义产生的阶级基础是</div>
+<p>A. 资本主义经济的发展　B. 无产阶级作为独立的政治力量登上历史舞台　C. 三大空想社会主义者的设想　D. 德国古典哲学</p>
+<details>
+<summary>点开看答案与解析</summary>
+<div class="inner">
+<p><b>答案：B。</b></p>
+<p>A 是<b>经济社会条件</b>，不是阶级基础；C 是<b>理论来源</b>之一；D 也是理论来源。只有 B 说的是“无产阶级”这个阶级本身的力量，才叫阶级基础。</p>
+<p>这道题的坑在于：四个选项都是马克思主义产生的条件，但问的是“阶级基础”，只能选和无产阶级直接相关的那一项。</p>
+</div>
+</details>
+</div>
+
+<div class="ex">
+<div class="qh">例题 2（单选）：马克思把黑格尔的辩证法称为</div>
+<p>A. 基本内核　B. 合理内核　C. 精髓　D. 核心</p>
+<details>
+<summary>点开看答案与解析</summary>
+<div class="inner">
+<p><b>答案：B。</b>黑格尔的辩证法是“合理内核”，费尔巴哈的唯物主义是“基本内核”。这两个词是配套的，记的时候成对记：<b>黑格尔—辩证法—合理内核；费尔巴哈—唯物主义—基本内核。</b></p>
+<p>“精髓”一般指具体问题具体分析（马克思主义活的灵魂），不是用来形容黑格尔的。</p>
+</div>
+</details>
+</div>
+
+<div class="ex">
+<div class="qh">例题 3（判断）：马克思主义这一概念是马克思去世后才开始使用的。</div>
+<details>
+<summary>点开看答案与解析</summary>
+<div class="inner">
+<p><b>答案：对。</b>马克思在世时，并没有用“马克思主义”来称呼自己的理论；这个概念是后来（尤其是恩格斯和各国工人政党）逐渐固定下来的。这类题考的是细节，看到“马克思本人自称马克思主义”就要警惕。</p>
+</div>
+</details>
+</div>
+
+<h3>回头总结：绪论要记住的六件事</h3>
+<ol>
+<li>马克思主义狭义指马恩创立的理论体系，广义还包括列宁的发展和中国化成果。</li>
+<li>三个组成部分：哲学（基础）、政治经济学（主体）、科学社会主义（核心和结论）。</li>
+<li>产生条件：资本主义大工业发展（经济社会条件）、三大工人起义（阶级基础）、三大理论来源。</li>
+<li>黑格尔辩证法是“合理内核”，费尔巴哈唯物主义是“基本内核”，后者是“半截子唯物主义”。</li>
+<li>两大发现：唯物史观、剩余价值学说，使社会主义从空想变成科学。</li>
+<li>五个特征：科学性、革命性、实践性（最鲜明）、人民性、发展性；最重要的理论品质是与时俱进。</li>
+</ol>
+
+<h3>绪论刷题区</h3>
+<p class="where">点选项自动判分。想刷更多绪论题，去 <a href="marx-xiti.html">152 题习题集</a> 或 <a href="marx-bank.html">717 题题库</a>。</p>
+
+<div class="qbox" data-answer="0">
+<div class="qq">1. 作为中国共产党和社会主义事业指导思想的马克思主义，指的是</div>
+<button class="opt" data-i="0">A. 包括马恩创立、列宁发展以及中国化成果的广义马克思主义</button>
+<button class="opt" data-i="1">B. 只包括马克思、恩格斯两个人创立的理论</button>
+<button class="opt" data-i="2">C. 只包括列宁创立的理论</button>
+<button class="opt" data-i="3">D. 只包括中国化成果</button>
+<div class="fb"><b>答案：A。</b>题干限定了“作为中国共产党和社会主义事业指导思想”，这对应广义马克思主义，必须把列宁的发展和中国化成果都算进去。B 是狭义。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. 马克思主义理论体系中，处于核心和结论地位的是</div>
+<button class="opt" data-i="0">A. 马克思主义哲学</button>
+<button class="opt" data-i="1">B. 马克思主义政治经济学</button>
+<button class="opt" data-i="2">C. 科学社会主义</button>
+<button class="opt" data-i="3">D. 辩证唯物主义</button>
+<div class="fb"><b>答案：C。</b>哲学是基础，政治经济学是主体，科学社会主义是核心和结论。这三个定位要一一对上，不能混。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">3. 马克思主义最鲜明的特征是</div>
+<button class="opt" data-i="0">A. 科学性</button>
+<button class="opt" data-i="1">B. 实践性</button>
+<button class="opt" data-i="2">C. 革命性</button>
+<button class="opt" data-i="3">D. 阶级性</button>
+<div class="fb"><b>答案：B。</b>“最鲜明”对应实践性；“最根本”通常答科学性与革命性的统一；“最重要的理论品质”是与时俱进。三个问法三个答案，别串。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. 判断：费尔巴哈的唯物主义是彻底的唯物主义。</div>
+<button class="opt" data-i="0">A. 对</button>
+<button class="opt" data-i="1">B. 错</button>
+<div class="fb"><b>答案：错。</b>费尔巴哈是“半截子唯物主义”：自然观上是唯物主义，一到社会历史领域就变成唯心主义。所以不是“彻底”的。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">5. 使社会主义从空想变成科学的两个理论是</div>
+<button class="opt" data-i="0">A. 唯物史观和剩余价值学说</button>
+<button class="opt" data-i="1">B. 辩证法和劳动价值论</button>
+<button class="opt" data-i="2">C. 阶级斗争学说和无产阶级专政理论</button>
+<button class="opt" data-i="3">D. 空想社会主义和启蒙思想</button>
+<div class="fb"><b>答案：A。</b>恩格斯明确说，唯物史观和剩余价值学说是马克思的两大发现，正是这两大发现让社会主义从空想变成科学。B 里的辩证法和劳动价值论是理论来源中被改造的部分，不是“两大发现”。</div>
+</div>
+
+<script>
+document.querySelectorAll('.qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+</main>
+</body>
+</html>
