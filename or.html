@@ -292,7 +292,7 @@ s.t. &nbsp;0.85x₁ + 0.88x₂ + x₃ = 400<br>
 </div>
 <p>经费 80 万元；要求：① 至少 200 万名女顾客接触广告；② 电视广告费用不超过 50 万元；③ 电视至少 3 个一般时间单元、2 个黄金时间单元；④ 广播和报纸各不少于 5 个、不超过 10 个单元。建立线性规划模型。</p>
 <details style="margin-top:10px;border:1px dashed #f59e0b;border-radius:8px;padding:8px 12px;background:#fffbeb">
-<summary style="cursor:pointer;font-weight:700;color:#b45309">👉 先在纸上写完，再点这里看答案</summary>
+<summary style="cursor:pointer;font-weight:700;color:#b45309">点这里查看答案</summary>
 <div style="padding-top:8px">
 <p><b>答案：</b>设 x₁=电视一般单元数，x₂=电视黄金单元数，x₃=广播单元数，x₄=报纸单元数。</p>
 <div class="fml">
@@ -315,7 +315,7 @@ s.t. &nbsp;4000x₁ + 7000x₂ + 3000x₃ + 1500x₄ ≤ 800000 &nbsp;（经费 
 <div style="padding-top:10px">
 <p><b>题目：</b>养鸡场有 1 万只鸡，用动物饲料和谷物饲料混合喂养。每天每只鸡平均吃 0.5 千克混合饲料，其中动物饲料不少于 1/5。动物饲料 0.2 元/千克，谷物饲料 0.16 元/千克。饲料公司每周只保证供应谷物饲料 25000 千克。问怎样混合成本最低？</p>
 <details style="margin-top:10px;border:1px dashed #f59e0b;border-radius:8px;padding:8px 12px;background:#fffbeb">
-<summary style="cursor:pointer;font-weight:700;color:#b45309">👉 先在纸上写完，再点这里看答案</summary>
+<summary style="cursor:pointer;font-weight:700;color:#b45309">点这里查看答案</summary>
 <div style="padding-top:8px">
 <p><b>答案：</b>设每只鸡每天吃动物饲料 x₁ 千克、谷物饲料 x₂ 千克。</p>
 <div class="fml">
@@ -338,65 +338,84 @@ s.t. &nbsp;x₁ + x₂ = 0.5<br>
 <p class="where">1.5 单纯形法（p16）· 1.5.5 单纯形表求解（p20）· 1.5.6 大 M 法（p22）</p>
 <p>老师原话"这个是个大"——这是整张卷子里最吃时间、也最能拉开差距的题，约束最多到 18 行左右。<b>18 行你也得写</b>，因为它是按步骤给分的：会建模、会列表、会判优，就算没算到最终答案，前面几步的分照样拿。</p>
 
-<h3>六步流程（每一次迭代都重复 3~6 步）</h3>
+<div class="warnline"><b>★ 老师期中课划的题（期末接近原题）：习题 1.6。</b>这道题在教材 p38，是老师板书里标了①的那组之一。用它把单纯形法从头走一遍。</div>
+
+<h3>例题：习题 1.6（教材 p38）</h3>
+<p>某工厂用 A₁、A₂ 两种原料生产 B₁、B₂ 两种产品，每吨产品的原料消耗和利润如下表。现有原料 A₁ 3 吨、A₂ 4 吨，问如何安排生产使利润最大？</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>每吨产品</th><th>B₁</th><th>B₂</th><th>现有原料</th></tr>
+<tr><td>A₁</td><td>2</td><td>3</td><td>3</td></tr>
+<tr><td>A₂</td><td>4</td><td>2</td><td>4</td></tr>
+<tr><td>利润（万元/吨）</td><td>3</td><td>2</td><td></td></tr>
+</table>
+</div>
+<p><b>先建模型（和上一节一样）：</b>设 B₁ 生产 x₁ 吨、B₂ 生产 x₂ 吨：</p>
+<div class="fml">
+max Z = 3x₁ + 2x₂<br>
+s.t. 2x₁ + 3x₂ ≤ 3 &nbsp;（A₁）<br>
+4x₁ + 2x₂ ≤ 4 &nbsp;（A₂）<br>
+x₁, x₂ ≥ 0
+</div>
+<p><b>第一步，化标准型。</b>两条都是 ≤，各加一个松弛变量 x₃、x₄：</p>
+<div class="fml">
+max Z = 3x₁ + 2x₂ + 0x₃ + 0x₄<br>
+s.t. 2x₁ + 3x₂ + x₃ = 3<br>
+4x₁ + 2x₂ + x₄ = 4<br>
+x₁, x₂, x₃, x₄ ≥ 0
+</div>
+<p>初始基就是 x₃、x₄，初始解：x₃ = 3、x₄ = 4、x₁ = x₂ = 0。</p>
+
+<h3>表 0：初始表</h3>
+<p>表格怎么读：<b>cB</b> 是这一行基变量在目标函数里的系数；<b>b</b> 是右端常数；中间是系数；最右 <b>θ</b> 是“b ÷ 这一列的正系数”，用来决定谁出基；最后一行 <b>σ</b> 是检验数。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>cB</th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>θ</th></tr>
+<tr><td>0</td><td>x₃</td><td>3</td><td>2</td><td>3</td><td>1</td><td>0</td><td>3/2 = 1.5</td></tr>
+<tr><td>0</td><td>x₄</td><td>4</td><td><b>4</b></td><td>2</td><td>0</td><td>1</td><td>4/4 = 1</td></tr>
+<tr><td colspan="2">σ</td><td></td><td><b>3</b></td><td>2</td><td>0</td><td>0</td><td></td></tr>
+</table>
+</div>
+<p><b>σ 怎么算：</b>σⱼ = cⱼ − Σ(cB × 这一列的系数)。比如 σ₁ = 3 − (0×2 + 0×4) = 3。初始 cB 全是 0，所以 σ 就等于目标系数本身。</p>
+<p><b>判优：</b>σ₁=3、σ₂=2 都 &gt; 0，还没最优。<b>入基</b>选最大的正 σ → x₁。<b>出基</b>看 θ：1.5 和 1，取小的 1 → x₄ 出基。<b>主元</b>是 x₁ 列和 x₄ 行交叉处的 4。</p>
+
+<h3>表 1：第一次换基</h3>
+<p>主元行（x₄ 行）整行除以 4；再用它把 x₁ 列的另一个数（2）消成 0。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>cB</th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>θ</th></tr>
+<tr><td>0</td><td>x₃</td><td>1</td><td>0</td><td><b>2</b></td><td>1</td><td>−1/2</td><td>1/2 = 0.5</td></tr>
+<tr><td>3</td><td>x₁</td><td>1</td><td>1</td><td>1/2</td><td>0</td><td>1/4</td><td>1 ÷ 0.5 = 2</td></tr>
+<tr><td colspan="2">σ</td><td></td><td>0</td><td><b>1/2</b></td><td>0</td><td>−3/4</td><td></td></tr>
+</table>
+</div>
+<p>逐格核对 x₃ 行 = 原 x₃ 行 − 2 ×（新 x₁ 行）：b 是 3 − 2×1 = 1；x₂ 是 3 − 2×0.5 = 2；x₄ 是 0 − 2×0.25 = −0.5。</p>
+<p>σ₂ = 2 − (0×2 + 3×0.5) = 0.5 &gt; 0，继续。x₂ 入基；θ 取 0.5 → x₃ 出基，主元 2。</p>
+
+<h3>表 2：第二次换基（最终表）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>cB</th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th></tr>
+<tr><td>2</td><td>x₂</td><td>0.5</td><td>0</td><td>1</td><td>1/2</td><td>−1/4</td></tr>
+<tr><td>3</td><td>x₁</td><td>0.75</td><td>1</td><td>0</td><td>−1/4</td><td>3/8</td></tr>
+<tr><td colspan="2">σ</td><td></td><td>0</td><td>0</td><td>−1/4</td><td>−5/8</td></tr>
+</table>
+</div>
+<p>所有 σ ≤ 0 → 最优。<b>x₁ = 0.75 吨，x₂ = 0.5 吨，Z = 3×0.75 + 2×0.5 = 3.25 万元。</b></p>
+<p><b>验算：</b>A₁ 用 2×0.75 + 3×0.5 = 3（正好用满）；A₂ 用 4×0.75 + 2×0.5 = 4（正好用满）。对得上，说明表没算错。</p>
+
+<h3>回头总结：单纯形法就是这六步循环</h3>
 <ol>
-<li><b>化标准型</b>，让约束里出现单位矩阵，确定初始基变量和初始基本可行解。</li>
-<li><b>算检验数</b>：σ<sub>j</sub> = c<sub>j</sub> − z<sub>j</sub>，其中 z<sub>j</sub> = Σ(c<sub>B</sub>)<sub>i</sub> · a<sub>ij</sub>（c<sub>B</sub> 是基变量在目标里的系数）。</li>
-<li><b>判优</b>：max 问题里，所有 σ<sub>j</sub> ≤ 0 → 已最优，停。若有 σ<sub>j</sub> &gt; 0，继续。</li>
-<li><b>定入基变量</b>：取最大的正检验数那一列（也可以按 Bland 规则取下标最小的正检验数，防循环）。</li>
-<li><b>定出基变量</b>：用右端项 b<sub>i</sub> 除以该列正系数 a<sub>ik</sub>，取比值最小的那一行（"最小比值原则"）。若该列所有 a<sub>ik</sub> ≤ 0 → <b>无界解</b>，停。</li>
-<li><b>主元消去</b>：主元行整行除以主元，再用它把该列其他行消成 0；回到第 2 步。</li>
+<li>化标准型，找到单位矩阵，确定初始基；</li>
+<li>算检验数 σⱼ = cⱼ − Σ(cB × 该列系数)；</li>
+<li>判优：max 问题所有 σ ≤ 0 → 停；</li>
+<li>入基：选最大的正 σ 所在列；</li>
+<li>出基：b ÷ 该列正系数，取最小的 θ 所在行；</li>
+<li>主元消去：主元行除以主元，再把该列其他行消成 0，回到第 2 步。</li>
 </ol>
+<p>你在表 0 → 表 1 → 表 2 里经历的，就是这套动作重复了两次。考试时不用背“第几步”，记住<b>“看 σ 选列、看 θ 选行、交叉处做主元”</b>就够了。</p>
 
-<h3>例题：完整三张表</h3>
-<p>max z = 2x₁ + 3x₂，s.t. x₁ + 2x₂ ≤ 8，4x₁ ≤ 16，4x₂ ≤ 12，x₁, x₂ ≥ 0。</p>
-<p>加松弛变量 x₃、x₄、x₅，初始基是 x₃=8、x₄=16、x₅=12。</p>
-<p><b>表 0（初始表）</b></p>
-<div class="tbl-wrap">
-<table>
-<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th><th>θ</th></tr>
-<tr><td>0</td><td>x₃</td><td>8</td><td>1</td><td>2</td><td>1</td><td>0</td><td>0</td><td>8/2=4</td></tr>
-<tr><td>0</td><td>x₄</td><td>16</td><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>—</td></tr>
-<tr><td>0</td><td>x₅</td><td>12</td><td>0</td><td><b>4</b></td><td>0</td><td>0</td><td>1</td><td>12/4=3</td></tr>
-<tr><td colspan="2">σ<sub>j</sub></td><td></td><td>2</td><td><b>3</b></td><td>0</td><td>0</td><td>0</td><td></td></tr>
-</table>
-</div>
-<p>σ₂ = 3 最大 → x₂ 入基；比值最小的是 x₅ 那一行（3）→ x₅ 出基，主元是 4。</p>
-<p><b>表 1</b></p>
-<div class="tbl-wrap">
-<table>
-<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th><th>θ</th></tr>
-<tr><td>0</td><td>x₃</td><td>2</td><td><b>1</b></td><td>0</td><td>1</td><td>0</td><td>−1/2</td><td>2</td></tr>
-<tr><td>0</td><td>x₄</td><td>16</td><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>4</td></tr>
-<tr><td>3</td><td>x₂</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1/4</td><td>—</td></tr>
-<tr><td colspan="2">σ<sub>j</sub></td><td></td><td><b>2</b></td><td>0</td><td>0</td><td>0</td><td>−3/4</td><td></td></tr>
-</table>
-</div>
-<p>σ₁ = 2 &gt; 0 → x₁ 入基；比值 2 最小 → x₃ 出基，主元是 1。</p>
-<p><b>表 2</b></p>
-<div class="tbl-wrap">
-<table>
-<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th><th>θ</th></tr>
-<tr><td>2</td><td>x₁</td><td>2</td><td>1</td><td>0</td><td>1</td><td>0</td><td>−1/2</td><td>—</td></tr>
-<tr><td>0</td><td>x₄</td><td>8</td><td>0</td><td>0</td><td>−4</td><td>1</td><td><b>2</b></td><td>4</td></tr>
-<tr><td>3</td><td>x₂</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1/4</td><td>12</td></tr>
-<tr><td colspan="2">σ<sub>j</sub></td><td></td><td>0</td><td>0</td><td>−2</td><td>0</td><td><b>1/4</b></td><td></td></tr>
-</table>
-</div>
-<p>σ₅ = 1/4 &gt; 0，还没最优——这就是很多人容易漏的地方：<b>表 2 的 x₁=2、x₂=3、z=13 不是最终答案</b>，因为 x₅ 还能改进。x₅ 入基，比值 4 最小 → x₄ 出基，主元 2。</p>
-<p><b>表 3（最终表）</b></p>
-<div class="tbl-wrap">
-<table>
-<tr><th>c<sub>B</sub></th><th>基</th><th>b</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th></tr>
-<tr><td>2</td><td>x₁</td><td>4</td><td>1</td><td>0</td><td>0</td><td>1/4</td><td>0</td></tr>
-<tr><td>0</td><td>x₅</td><td>4</td><td>0</td><td>0</td><td>−2</td><td>1/2</td><td>1</td></tr>
-<tr><td>3</td><td>x₂</td><td>2</td><td>0</td><td>1</td><td>1/2</td><td>−1/8</td><td>0</td></tr>
-<tr><td colspan="2">σ<sub>j</sub></td><td></td><td>0</td><td>0</td><td>−3/2</td><td>−1/8</td><td>0</td></tr>
-</table>
-</div>
-<p>所有 σ<sub>j</sub> ≤ 0 → 最优解 <b>x₁ = 4，x₂ = 2，z = 14</b>。顺手验算：x₁+2x₂ = 4+4 = 8（A 约束正好用满），4x₁ = 16（用满），4x₂ = 8 ≤ 12（还剩 4，正好是 x₅ 的值）。三个数全部对得上，说明表没算错。</p>
-
-<div class="tip"><b>考场省时间的做法：</b>每得到一张新表，立刻用"把解代回原约束"验算一遍。这个动作只要十秒，但能在你抄错一个数的时候当场发现，不至于一路错到最后一页。</div>
+<div class="tip"><b>省时间的验算：</b>每得到一张新表，把解代回原约束看是否满足。十秒钟，但能当场发现抄错的数字。</div>
 
 <h3>大 M 法：什么时候用</h3>
 <p>约束里有 <b>≥</b> 或 <b>=</b> 时，减去剩余变量后系数是 −1，凑不出单位矩阵，就没有初始基。这时候要再<b>加一个人工变量</b>，并在目标函数里给它一个惩罚系数：max 问题给 <b>−M</b>，min 问题给 <b>+M</b>，M 是"充分大的正数"（写的时候就说"设 M 为充分大的正数"，不用给具体值）。</p>
@@ -438,7 +457,41 @@ z = 7 + 1.5x₃ − (1.5+M)x₄ + 0.5x₅
 <p>所有 σ ≤ 0，人工变量 x₄ = 0 已出基 → 最优解 <b>x₁ = 3，x₂ = 1，z = 7</b>。验算：x₁+x₂ = 4 ≥ 4 ✓，x₁−x₂ = 2 ≤ 2 ✓。</p>
 </div>
 </details>
-<div class="pit"><b>大 M 法的三个高频错点：</b>① 人工变量的惩罚系数符号写反（max 是 −M，min 是 +M）；② 算检验数时把 −M 当成普通系数忽略掉，导致入基顺序算错；③ 最后不检查人工变量是否为 0，直接把"有值"的解抄上去。</div>
+<div class="pit"><b>大 M 法的三个高频错点：</b>① 人工变量的惩罚系数符号写反（max 是 −M，min 是 +M）；② 算检验数时把 −M 当成普通系数忽略掉，导致入基顺序算错；③ 最后不检查人工变量是否为 0，直接把“有值”的解抄上去。</div>
+
+<h3>第②节刷题区</h3>
+<p class="where">教材第一章原题。先自己写，再点开答案。</p>
+<details style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin:12px 0;background:#f8fafc">
+<summary style="cursor:pointer;font-weight:700;color:#0f766e">练习（教材 p38 习题 1.5）：仓库提货 —— 四条“不少于”</summary>
+<div style="padding-top:10px">
+<p><b>题目：</b>某公司营业部每天需从 A、B 两个仓库提货用于销售。A 仓库每天能提取甲 4 件、乙 2 件、丙 6 吨、丁 7 吨；B 仓库每天能提取甲 2 件、乙 4 件、丙 6 吨、丁 3 吨。每天至少销售甲 240 件、乙 80 台、丙 120 吨、丁 180 吨。A 仓库每辆车每天运费 160 元，B 仓库每辆车每天运费 120 元。问如何安排车辆使总运费最少？建立模型并化为标准型。</p>
+<details style="margin-top:10px;border:1px dashed #f59e0b;border-radius:8px;padding:8px 12px;background:#fffbeb">
+<summary style="cursor:pointer;font-weight:700;color:#b45309">点这里查看答案</summary>
+<div style="padding-top:8px">
+<p><b>建模：</b>设 A 仓库派 x₁ 辆车，B 仓库派 x₂ 辆车。</p>
+<div class="fml">
+min Z = 160x₁ + 120x₂<br>
+s.t. &nbsp;4x₁ + 2x₂ ≥ 240 &nbsp;（甲）<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2x₁ + 4x₂ ≥ 80 &nbsp;（乙）<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6x₁ + 6x₂ ≥ 120 &nbsp;（丙）<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7x₁ + 3x₂ ≥ 180 &nbsp;（丁）<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁, x₂ ≥ 0
+</div>
+<p><b>易错：</b>四条全是“至少”，方向都是 ≥，别写成 ≤；目标是运费最少，是 min，不是 max。</p>
+<p><b>化标准型：</b>先按规则 1 把 min 转 max：max Z′ = −160x₁ − 120x₂（最后 Z = −Z′）。再按规则 3 给每条 ≥ 减一个剩余变量：</p>
+<div class="fml">
+max Z′ = −160x₁ − 120x₂ + 0x₃ + 0x₄ + 0x₅ + 0x₆<br>
+s.t. &nbsp;4x₁ + 2x₂ − x₃ = 240<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2x₁ + 4x₂ − x₄ = 80<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6x₁ + 6x₂ − x₅ = 120<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7x₁ + 3x₂ − x₆ = 180<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x₁, …, x₆ ≥ 0
+</div>
+<p>注意：化成这样之后没有单位矩阵，不能直接开始单纯形法——要继续求，还得加人工变量用大 M 法（见本节上面）。如果考试只要求“建立模型并化标准型”，写到这一步就够。</p>
+</div>
+</details>
+</div>
+</details>
 </section>
 
 <section class="card" id="t3">
