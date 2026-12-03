@@ -37,6 +37,10 @@ input.search{flex:1;min-width:180px;border:1px solid #ddd6fe;border-radius:8px;p
 .ans{display:none;margin-top:10px;background:#f5f3ff;border-left:3px solid #8b5cf6;border-radius:0 8px 8px 0;padding:8px 13px;font-size:13.5px;color:#4c1d95;line-height:1.8}
 .ans.show{display:block}
 .ans .ref{color:#6b7280;font-size:12.5px;display:block;margin-top:2px}
+.ans .quote{margin-top:7px;background:#fff7e6;border-left:3px solid #f59e0b;padding:8px 11px;border-radius:0 6px 6px 0;color:#b91c1c;font-size:13px;line-height:1.85}
+.ans .quote .qtag{display:inline-block;background:#f59e0b;color:#fff;font-size:11px;border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600;vertical-align:1px}
+.ans .why{margin-top:6px;color:#475569;font-size:13px;line-height:1.85}
+.ans .why b{color:#334155}
 .loadmore{display:block;width:100%;border:1px dashed #c4b5fd;background:#fff;color:#6d28d9;border-radius:10px;padding:12px;font-size:14px;cursor:pointer;margin:6px 0 24px}
 footer{text-align:center;color:#9ca3af;font-size:12px;padding:16px;line-height:1.9}
 @media(max-width:640px){.wrap{padding:0 10px}.q{padding:13px 12px}}
@@ -47,7 +51,7 @@ footer{text-align:center;color:#9ca3af;font-size:12px;padding:16px;line-height:1
 <div class="wrap">
 <a href="marx.html">← 返回马克思主义复习站</a>
 <h1>《马克思主义基本原理概论》习题集 · 152 题</h1>
-<p>课后习题集（不是教师题库）· 单选 62 / 多选 52 / 判断 38 · 答案由 AI 推导，仅供参考</p>
+<p>课后习题集（不是教师题库）· 单选 62 / 多选 52 / 判断 38 · 答案后附教材原文与解析</p>
 </div>
 </header>
 <div class="toolbar">
@@ -75,12 +79,12 @@ footer{text-align:center;color:#9ca3af;font-size:12px;padding:16px;line-height:1
 </div>
 <div class="wrap">
 <div class="tipbar">
-<b>怎么用：</b>点选项立即判分，多选要勾完再点“提交答案”。每道题后面都标了教材页码段落，拿不准的直接翻书核对。<b>注意：</b>这套是课后习题集，书上原来括号里是空的，答案是 AI 按教材和学科通识推出来的，不是老师给的标准答案，个别题（尤其多选）可能与老师的口径有出入。<br><b>150 → 152：</b>原 PDF 有两处双栏排版把两组题粘成了一道，这里已经拆回成两道独立题。
+<b>怎么用：</b>点选项立即判分，多选要勾完再点“提交答案”。判完不管你选对还是选错，下面都会展开三样东西：<b>参考答案</b>、<b>教材原文（标页码，红字黄底）</b>、<b>解析（为什么选它、别项错在哪）</b>。<br><b>教材版本：</b>高等教育出版社《马克思主义基本原理》2023 年版（ISBN 978-7-04-059900-8）。原文页码按这一版标注。<br><b>150 → 152：</b>原 PDF 有两处双栏排版把两组题粘成了一道，这里已经拆回成两道独立题。
 </div>
 <div id="list"></div>
 <button class="loadmore" id="more">显示更多</button>
 </div>
-<footer>题目来源：《马克思主义基本原理概论》习题集 PDF · 范围：绪论 + 前三章 · 答案：AI 推导（非官方）<br>与运筹学、机器学习复习站同属一个站点</footer>
+<footer>题目来源：《马克思主义基本原理概论》习题集 PDF · 范围：绪论 + 前三章<br>教材依据：高等教育出版社《马克思主义基本原理》2023 年版 · 解析为 AI 整理，原文可直接翻书核对<br>与运筹学、机器学习复习站同属一个站点</footer>
 <script src="xiti-bank.js"></script>
 <script>
 const DATA = window.XITI_BANK || [];
@@ -115,9 +119,14 @@ function render(reset){
       if(x.type==='multi') body+='<div class="submitRow"><button data-sub="'+x.id+'">提交答案</button></div>';
     }
     const letters = x.type==='judge' ? (x.answer==='对'?'对':'错') : x.answer;
-    const ref = x.ref ? '<span class="ref">定位：'+x.ref+' · AI 作答，建议翻书核对</span>' : '<span class="ref">AI 作答，建议翻书核对</span>';
+    let extra='';
+    if(x.quote){
+      const tag = x.qp ? ('教材原文 · P'+x.qp) : '教材未直接收录';
+      extra += '<div class="quote"><span class="qtag">'+tag+'</span>'+x.quote+'</div>';
+    }
+    if(x.why) extra += '<div class="why"><b>解析：</b>'+x.why+'</div>';
     d.innerHTML='<div class="qh"><span class="idx">'+x.id+'</span><span>'+x.stem+'</span><span class="tag">'+TYPE[x.type]+'·'+x.chapter+'</span></div>'
-      +body+'<div class="ans" id="a'+x.id+'"><b>参考答案：'+letters+'</b>'+ref+'</div>';
+      +body+'<div class="ans" id="a'+x.id+'"><b>参考答案：'+letters+'</b>'+extra+'</div>';
     list.appendChild(d);
   });
   if(filtered().length>shown){ moreBtn.style.display='block'; moreBtn.textContent='显示更多（还有 '+(filtered().length-shown)+' 题）'; }
