@@ -11,7 +11,7 @@ header{background:linear-gradient(135deg,#1d4ed8,#2563eb 45%,#0ea5e9);color:#fff
 header h1{margin:0 0 8px;font-size:28px;letter-spacing:1px}
 header p{margin:0;font-size:14px;opacity:.92}
 .badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dbeafe;padding:9px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:42px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dbeafe;padding:9px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:0 0 auto;text-decoration:none;color:#1e40af;font-size:13px;padding:6px 12px;border-radius:20px;background:#eff6ff;border:1px solid #dbeafe;white-space:nowrap}
 nav a:hover{background:#dbeafe}
@@ -75,9 +75,15 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-heigh
 .backlink{display:inline-block;margin:0 0 6px;color:#64748b;font-size:13px;text-decoration:none}
 .backlink:hover{color:#1d4ed8}
 @media(max-width:640px){main{padding:18px 12px}section.card{padding:18px 15px}header h1{font-size:22px}}
+.subjbar{position:sticky;top:0;z-index:99;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0b1220;padding:7px 10px}
+.subjbar a{color:#94a3b8;text-decoration:none;font-size:13px;padding:4px 12px;border-radius:6px;white-space:nowrap}
+.subjbar a:hover{color:#fff;background:#1e293b}
+.subjbar a.on{background:#0d9488;color:#fff;font-weight:700}
+.subjbar .home{color:#64748b}
 </style>
 </head>
 <body>
+<div class="subjbar"><a class="home" href="index.html">总站</a><a href="ml.html">机器学习</a><a class="on" href="or.html">管理运筹学</a><a href="marx.html">马克思主义</a></div>
 <header>
 <h1>管理运筹学 · 期末复习站</h1>
 <p>按老师 12 月课堂录音整理 · 6 道大题 · 闭卷</p>
