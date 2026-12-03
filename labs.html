@@ -46,6 +46,24 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:26px}
 </style>
 </head>
 <body>
+<div class="mlnav">
+<style>
+.mlnav{position:sticky;top:0;z-index:60;display:flex;gap:6px;align-items:center;background:#0f172a;padding:8px 12px;overflow-x:auto;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;scrollbar-width:none}
+.mlnav::-webkit-scrollbar{display:none}
+.mlnav a{flex:0 0 auto;color:#cbd5e1;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:8px;white-space:nowrap}
+.mlnav a:hover{background:#1e293b;color:#fff}
+.mlnav a.home{background:#1d4ed8;color:#fff;font-weight:700}
+.mlnav a.on{background:#2563eb;color:#fff;font-weight:700}
+</style>
+<a class="home" href="index.html">← 总入口</a>
+<a href="ml.html">机器学习</a>
+<a href="ml-deep.html">逐章精讲</a>
+<a href="review.html">考前急救</a>
+<a href="papers.html">7 套模拟卷</a>
+<a href="weights.html">考点权重表</a>
+<a href="labs.html" class="on">12 章实训</a>
+</div>
+
 <main>
 <h1>12章实训速查</h1>
 <p class="sub">依据学习通教材配套 Jupyter Notebook 整理 · 用于看懂案例和避坑，不替代课件与题库</p>
@@ -82,7 +100,7 @@ y_pred = model.predict(X_test)</pre>
 <a class="secondary" href="weights.html">查看复习权重</a>
 </div>
 </div>
-<a class="back" href="ml.html">← 返回复习站首页</a>
+
 <footer>实训内容依据课程配套资源重新整理 · 页面本身无需安装 Python 即可阅读</footer>
 </main>
 <script>

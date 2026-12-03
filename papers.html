@@ -67,6 +67,24 @@ input[type=text]:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
 </style>
 </head>
 <body>
+<div class="mlnav">
+<style>
+.mlnav{position:sticky;top:0;z-index:60;display:flex;gap:6px;align-items:center;background:#0f172a;padding:8px 12px;overflow-x:auto;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;scrollbar-width:none}
+.mlnav::-webkit-scrollbar{display:none}
+.mlnav a{flex:0 0 auto;color:#cbd5e1;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:8px;white-space:nowrap}
+.mlnav a:hover{background:#1e293b;color:#fff}
+.mlnav a.home{background:#1d4ed8;color:#fff;font-weight:700}
+.mlnav a.on{background:#2563eb;color:#fff;font-weight:700}
+</style>
+<a class="home" href="index.html">← 总入口</a>
+<a href="ml.html">机器学习</a>
+<a href="ml-deep.html">逐章精讲</a>
+<a href="review.html">考前急救</a>
+<a href="papers.html" class="on">7 套模拟卷</a>
+<a href="weights.html">考点权重表</a>
+<a href="labs.html">12 章实训</a>
+</div>
+
 <div class="wrap">
 <header>
   <h1>机器学习期末 · 全真模拟卷 7 套</h1>

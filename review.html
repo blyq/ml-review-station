@@ -164,6 +164,24 @@ kbd{background:#f1f5f9;border:1px solid var(--line);border-radius:4px;padding:1p
 </style>
 </head>
 <body>
+<div class="mlnav">
+<style>
+.mlnav{position:sticky;top:0;z-index:60;display:flex;gap:6px;align-items:center;background:#0f172a;padding:8px 12px;overflow-x:auto;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;scrollbar-width:none}
+.mlnav::-webkit-scrollbar{display:none}
+.mlnav a{flex:0 0 auto;color:#cbd5e1;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:8px;white-space:nowrap}
+.mlnav a:hover{background:#1e293b;color:#fff}
+.mlnav a.home{background:#1d4ed8;color:#fff;font-weight:700}
+.mlnav a.on{background:#2563eb;color:#fff;font-weight:700}
+</style>
+<a class="home" href="index.html">← 总入口</a>
+<a href="ml.html">机器学习</a>
+<a href="ml-deep.html">逐章精讲</a>
+<a href="review.html" class="on">考前急救</a>
+<a href="papers.html">7 套模拟卷</a>
+<a href="weights.html">考点权重表</a>
+<a href="labs.html">12 章实训</a>
+</div>
+
 <header>
  <div class="hd">
   <div class="logo"><span class="ic">ML</span><span>考前急救包</span></div>
@@ -250,6 +268,7 @@ kbd{background:#f1f5f9;border:1px solid var(--line);border-radius:4px;padding:1p
   <div class="row" style="margin-bottom:14px">
    <span class="tag g" id="quizStat">—</span>
    <button class="btn ghost sm" onclick="shuffleQuiz()">🔀 打乱顺序</button>
+<button class="btn ghost sm" onclick="sortQuiz()">↕ 按题型排序</button>
    <button class="btn gray sm" onclick="resetQuiz()">重置进度</button>
   </div>
  </div>
@@ -1019,19 +1038,21 @@ function renderChapters(){
    刷题
    ========================================================= */
 const TYPES=['全部','单选','多选','判断','填空','代码补全'];
-function setType(t){curType=t;go('quiz')}
+function setType(t){curType=t;window.__shuffle=false;go('quiz')}
 function renderFilters(){
- $('#typeFilters').innerHTML=TYPES.map(t=>`<button class="fbtn ${t===curType?'on':''}" onclick="curType='${t}';qIdx=0;renderQuiz()">${t}</button>`).join('');
- $('#chapFilters').innerHTML=`<button class="fbtn ${curChap==='全部'?'on':''}" onclick="curChap='全部';qIdx=0;renderQuiz()">全部章节</button>`+
-  CHAPTERS.map(c=>`<button class="fbtn ${curChap===c.n?'on':''}" onclick="curChap=${c.n};qIdx=0;renderQuiz()">第${c.n}章</button>`).join('');
+ $('#typeFilters').innerHTML=TYPES.map(t=>`<button class="fbtn ${t===curType?'on':''}" onclick="curType='${t}';window.__shuffle=false;qIdx=0;renderQuiz()">${t}</button>`).join('');
+ $('#chapFilters').innerHTML=`<button class="fbtn ${curChap==='全部'?'on':''}" onclick="curChap='全部';window.__shuffle=false;qIdx=0;renderQuiz()">全部章节</button>`+
+  CHAPTERS.map(c=>`<button class="fbtn ${curChap===c.n?'on':''}" onclick="curChap=${c.n};window.__shuffle=false;qIdx=0;renderQuiz()">第${c.n}章</button>`).join('');
 }
 function filtered(){
- return QUIZ.map((q,i)=>({...q,_i:i})).filter(q=>(curType==='全部'||q.type===curType)&&(curChap==='全部'||q.ch===curChap));
+ const ord={'单选':0,'多选':1,'判断':2,'填空':3,'代码补全':4};
+ return QUIZ.map((q,i)=>({...q,_i:i})).filter(q=>(curType==='全部'||q.type===curType)&&(curChap==='全部'||q.ch===curChap)).sort((a,b)=>((ord[a.type]==null?9:ord[a.type])-(ord[b.type]==null?9:ord[b.type]))||(a.ch-b.ch));
 }
-function shuffleQuiz(){qList=filtered().sort(()=>Math.random()-.5);qIdx=0;renderQuiz();toast('已打乱顺序')}
+function shuffleQuiz(){window.__shuffle=true;qList=filtered().sort(()=>Math.random()-.5);qIdx=0;renderQuiz();toast('已打乱顺序')}
+function sortQuiz(){window.__shuffle=false;qIdx=0;renderQuiz();toast('已按题型排序')}
 function resetQuiz(){answered={};qAnswered={};store.set('answered',answered);renderQuiz();updateProgress();toast('进度已重置')}
 function renderQuiz(){
- renderFilters(); qList=filtered();
+ renderFilters(); if(!window.__shuffle)qList=filtered();
  if(!qList.length){$('#quizBox').innerHTML='<div class="empty">该筛选下暂无题目</div>';return}
  if(qIdx>=qList.length)qIdx=0;
  const q=qList[qIdx],done=answered[q._i];
