@@ -49,6 +49,11 @@ details .inner{padding:6px 16px 16px}
 .qbox .opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
 .qbox .fb{display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #3b82f6;font-size:14px;color:#334155;line-height:1.8}
 .qbox .fb.show{display:block}
+.chnav{position:sticky;top:44px;z-index:70;display:flex;gap:6px;align-items:center;background:#0b1220;padding:7px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #1e293b}
+.chnav::-webkit-scrollbar{display:none}
+.chnav a{flex:0 0 auto;color:#94a3b8;text-decoration:none;font-size:12.5px;padding:5px 10px;border-radius:7px;white-space:nowrap;border:1px solid transparent}
+.chnav a:hover{background:#1e293b;color:#fff}
+.chnav a.on{background:#2563eb;color:#fff;border-color:#3b82f6;font-weight:700}
 .details-ans{border:1px dashed #f59e0b;background:#fffbeb}
 .details-ans>summary{color:#b45309;background:#fffbeb;font-weight:700}
 .stepn{display:inline-block;background:#1d4ed8;color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:6px}
@@ -77,8 +82,22 @@ details .inner{padding:6px 16px 16px}
 <header>
 <h1>机器学习 · 零基础精讲</h1>
 <p>按考试顺序一章一章讲：先看例题，再一步步拆，最后总结、做题</p>
-<span class="badge">第 1 章 概述 · 第 2 章 KNN</span>
+<span class="badge">12 章全部上线 · 从概述到深度学习</span>
 </header>
+<div class="chnav">
+<a href="#ch1">1 概述</a>
+<a href="#ch2">2 KNN</a>
+<a href="#ch3">3 决策树</a>
+<a href="#ch4">4 线性模型</a>
+<a href="#ch5">5 SVM</a>
+<a href="#ch6">6 贝叶斯</a>
+<a href="#ch7">7 聚类</a>
+<a href="#ch8">8 PCA</a>
+<a href="#ch9">9 SVD</a>
+<a href="#ch10">10 集成学习</a>
+<a href="#ch11">11 特征工程</a>
+<a href="#ch12">12 深度学习</a>
+</div>
 <main>
 
 <section class="card" id="ch1">
@@ -389,6 +408,1322 @@ document.querySelectorAll('#ch1 .qbox').forEach(function(box){
 
 <script>
 document.querySelectorAll('#ch2 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch3">
+<h2>第 3 章 决策树</h2>
+<p class="where">这一章考“信息增益怎么算、为什么选它”。计算量不大，但要会看表、会套公式。</p>
+
+<h3>先用一句话说清决策树在干嘛</h3>
+<p>玩“二十个问题”：你心里想一个动物，我只能问“是/否”问题——会飞吗？有毛吗？是哺乳动物吗？问到最后，答案就锁定了。</p>
+<p>决策树就是把这套问答画成树：<b>每个节点问一个特征，按答案分叉，一直分到能下结论为止。</b>它的关键问题是：<b>先问哪个特征最好？</b>这就是信息增益要解决的问题。</p>
+
+<h3>例题：7 个样本，判断“今天打不打球”</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>编号</th><th>天气</th><th>温度</th><th>湿度</th><th>风</th><th>打球</th></tr>
+<tr><td>1</td><td>晴</td><td>热</td><td>高</td><td>弱</td><td>否</td></tr>
+<tr><td>2</td><td>晴</td><td>热</td><td>高</td><td>强</td><td>否</td></tr>
+<tr><td>3</td><td>阴</td><td>热</td><td>高</td><td>弱</td><td>是</td></tr>
+<tr><td>4</td><td>雨</td><td>温</td><td>高</td><td>弱</td><td>是</td></tr>
+<tr><td>5</td><td>雨</td><td>凉</td><td>正</td><td>弱</td><td>是</td></tr>
+<tr><td>6</td><td>雨</td><td>凉</td><td>正</td><td>强</td><td>否</td></tr>
+<tr><td>7</td><td>阴</td><td>凉</td><td>正</td><td>强</td><td>是</td></tr>
+</table>
+</div>
+
+<h4 style="font-size:15px;margin:18px 0 6px;color:#1e40af"><span class="stepn">第一步</span>先算“划分前有多乱”——熵</h4>
+<p>熵衡量“混杂程度”：全是同一类，熵是 0；一半一半，熵最大（二分类时是 1）。公式：</p>
+<div class="fml">H = −Σ pᵢ · log₂ pᵢ</div>
+<p>7 个样本里，打球“是”4 个、“否”3 个。代进去：</p>
+<div class="fml">
+H(D) = −(4/7)·log₂(4/7) − (3/7)·log₂(3/7)<br>
+≈ −0.571×(−0.807) − 0.429×(−1.222)<br>
+≈ 0.461 + 0.524 = <b>0.985</b>
+</div>
+<p>这个 0.985 就是“还没问任何问题时的混乱程度”。后面要做的，就是问一个问题，让这个数尽量降下来。</p>
+
+<h4 style="font-size:15px;margin:18px 0 6px;color:#1e40af"><span class="stepn">第二步</span>按“天气”分三堆，分别算熵</h4>
+<ul>
+<li><b>晴：</b>样本 1、2，都是“否”→ 纯，H = 0；</li>
+<li><b>阴：</b>样本 3、7，都是“是”→ 纯，H = 0；</li>
+<li><b>雨：</b>样本 4、5、6，两个“是”一个“否”→ H = −(2/3)log₂(2/3) − (1/3)log₂(1/3) ≈ 0.918。</li>
+</ul>
+<p>三堆按样本数加权平均（每堆占总数的比例）：</p>
+<div class="fml">
+H(D|天气) = (2/7)×0 + (2/7)×0 + (3/7)×0.918 ≈ <b>0.393</b>
+</div>
+
+<h4 style="font-size:15px;margin:18px 0 6px;color:#1e40af"><span class="stepn">第三步</span>增益 = 原来多乱 − 分完还多乱</h4>
+<div class="fml">Gain(天气) = 0.985 − 0.393 = <b>0.592</b></div>
+<p>0.592 就是“用天气来问，能消掉多少混乱”。接下来把另外三个特征也各算一遍：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>特征</th><th>划分后的条件熵</th><th>信息增益</th><th>排名</th></tr>
+<tr><td>天气</td><td>0.393</td><td><b>0.592</b></td><td>1</td></tr>
+<tr><td>温度</td><td>0.787</td><td>0.198</td><td>2</td></tr>
+<tr><td>风</td><td>0.857</td><td>0.128</td><td>3</td></tr>
+<tr><td>湿度</td><td>0.965</td><td>0.020</td><td>4</td></tr>
+</table>
+</div>
+<p><b>结论：天气的增益最大，所以根节点选“天气”。</b>然后在每个分支里，对剩下的特征重复同样的动作，直到分纯或者没有特征可用。</p>
+<div class="tip"><b>为什么增益大就好：</b>增益大 = 分完之后每堆更纯 = 离答案更近。ID3 算法就是每次挑增益最大的特征。</div>
+
+<h3>回头看：一棵树是这样长出来的</h3>
+<ol>
+<li>算当前节点的熵（有多乱）；</li>
+<li>对每个候选特征，按它分堆，算分堆后的加权熵；</li>
+<li>用“原来 − 分完”算增益；</li>
+<li>选增益最大的特征做这个节点；</li>
+<li>对每个分支递归重复，直到纯了、或者没特征了（这时取多数类）。</li>
+</ol>
+
+<h3>三个算法，看用什么指标</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>算法</th><th>划分指标</th><th>特点</th></tr>
+<tr><td>ID3</td><td><b>信息增益</b></td><td>偏好取值多的特征，可能不公平</td></tr>
+<tr><td>C4.5</td><td>增益率</td><td>用“固有值”惩罚取值多的特征</td></tr>
+<tr><td>CART</td><td><b>基尼系数</b></td><td>不用 log，计算更快，可做分类和回归</td></tr>
+</table>
+</div>
+<p>基尼系数也是衡量“纯度”的：Gini = 1 − Σpᵢ²。全是同一类时 Gini = 0，越杂越接近 0.5（二分类）。它和信息增益方向一致：<b>越小越纯。</b></p>
+
+<h3>过拟合了怎么办：剪枝</h3>
+<ul>
+<li><b>预剪枝：</b>建树的时候就限制——最大深度、叶子最少样本数、增益小于阈值就不再分。优点是快，缺点是可能剪早。</li>
+<li><b>后剪枝：</b>先把树长完整，再自底向上把“剪掉后效果不降”的枝去掉。优点更稳，缺点计算量大。</li>
+</ul>
+
+<h3>决策树的优缺点</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>优点</th><th>缺点</th></tr>
+<tr><td>直观、可解释，能画出来给人看</td><td>容易过拟合，尤其树很深时</td></tr>
+<tr><td><b>不需要特征缩放</b>，只看大小顺序</td><td>不稳定，数据稍微一变树就变样</td></tr>
+<tr><td>能处理离散和连续特征</td><td>对类别多的特征有偏好（ID3）</td></tr>
+</table>
+</div>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>决策树就是一层层问“是/否”，每个节点选一个特征来分。</li>
+<li>选特征的依据：<b>信息增益最大</b>（ID3）。</li>
+<li>信息增益 = 划分前的熵 − 划分后的加权熵。</li>
+<li>C4.5 用增益率，CART 用基尼系数。</li>
+<li>防过拟合靠剪枝：预剪枝（边建边限）、后剪枝（建完再剪）。</li>
+<li>决策树<b>不需要特征缩放</b>，这是它和 KNN、SVM 的重要区别。</li>
+</ol>
+
+<h3>第 3 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. 信息增益越大，说明这个特征</div>
+<button class="opt" data-i="0">A. 取值越多</button>
+<button class="opt" data-i="1">B. 划分后样本越纯，越适合当前节点</button>
+<button class="opt" data-i="2">C. 计算越慢</button>
+<button class="opt" data-i="3">D. 和类别越不相关</button>
+<div class="fb"><b>答案：B。</b>增益 = 划分前熵 − 划分后熵，增益大说明混乱消掉得多，也就是分完更纯。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. 某节点有 4 个样本，2 个正类、2 个负类，它的熵是</div>
+<button class="opt" data-i="0">A. 0</button>
+<button class="opt" data-i="1">B. 0.5</button>
+<button class="opt" data-i="2">C. 1</button>
+<button class="opt" data-i="3">D. 2</button>
+<div class="fb"><b>答案：C。</b>二分类一半一半时熵最大，等于 1。全纯时才是 0。记住这两个极端值，中间不用硬算。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. 决策树做分类时，通常需不需要对特征做归一化？</div>
+<button class="opt" data-i="0">A. 不需要，它只看特征取值的大小顺序</button>
+<button class="opt" data-i="1">B. 必须做，否则无法分裂</button>
+<button class="opt" data-i="2">C. 只有连续特征才必须做</button>
+<button class="opt" data-i="3">D. 和 KNN 一样必须做</button>
+<div class="fb"><b>答案：A。</b>决策树按阈值切分，量纲不影响切分结果；KNN、SVM 靠距离，才必须缩放。这是高频对比题。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. 建树时就限制最大深度、叶子最少样本数，属于</div>
+<button class="opt" data-i="0">A. 后剪枝</button>
+<button class="opt" data-i="1">B. 预剪枝</button>
+<button class="opt" data-i="2">C. 特征选择</button>
+<button class="opt" data-i="3">D. 集成学习</button>
+<div class="fb"><b>答案：B。</b>边建边限制叫预剪枝；先长完整再回头剪叫后剪枝。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">5. CART 算法划分节点时使用的指标是</div>
+<button class="opt" data-i="0">A. 信息增益</button>
+<button class="opt" data-i="1">B. 增益率</button>
+<button class="opt" data-i="2">C. 基尼系数</button>
+<button class="opt" data-i="3">D. 均方误差</button>
+<div class="fb"><b>答案：C。</b>ID3 用信息增益，C4.5 用增益率，CART 用基尼系数。这三个对应关系是必背的。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch3 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch4">
+<h2>第 4 章 线性模型</h2>
+<p class="where">线性回归猜数值，逻辑回归猜类别。两个名字里都有“回归”，但逻辑回归是做分类的，这是本章第一个坑。</p>
+
+<h3>先说线性回归：画一条最合适的直线</h3>
+<p>你有一堆“面积—房价”的数据，想画一条直线，让这条线尽量贴近所有点。以后来了一个新面积，带到直线上就能算出预测房价。</p>
+<p>直线就是 <b>y = wx + b</b>：w 是斜率（面积每多 1 平米，房价涨多少），b 是截距（面积为 0 时的基准价）。</p>
+<p>“最合适”怎么定义？让所有点的<b>预测值和真实值的差的平方之和最小</b>。这就是<b>最小二乘法</b>，也就是最小化均方误差 MSE。</p>
+
+<h3>例题：3 个点，手算 w 和 b</h3>
+<p>数据：(1,2)、(2,4)、(3,5)。求线性回归方程。</p>
+<p>先算平均值：x̄ = (1+2+3)/3 = 2，ȳ = (2+4+5)/3 = 11/3 ≈ 3.67。</p>
+<div class="fml">
+w = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²<br>
+分子 = (−1)×(−1.67) + 0×0.33 + 1×1.33 ≈ 1.67 + 0 + 1.33 = 3<br>
+分母 = 1 + 0 + 1 = 2<br>
+w = 3 / 2 = <b>1.5</b>
+</div>
+<div class="fml">b = ȳ − w·x̄ = 3.67 − 1.5×2 = <b>0.67</b></div>
+<p>所以回归方程是 <b>y = 1.5x + 0.67</b>。预测 x = 4 时，y = 1.5×4 + 0.67 = <b>6.67</b>。</p>
+<p>考试一般不会让你手算很复杂的回归，但这个套路要会：<b>先算两个均值，再套 w 的公式，最后用 b = ȳ − wx̄ 收尾。</b></p>
+
+<h3>逻辑回归：把直线掰成 S 形，输出概率</h3>
+<p>如果要判断“是/否”，直线输出的可能是 −3、0.5、8，没法解释成概率。逻辑回归就套一个 <b>sigmoid 函数</b>，把任意数压到 0 到 1 之间：</p>
+<div class="fml">p = 1 / (1 + e<sup>−z</sup>)，其中 z = wx + b</div>
+<ul>
+<li>z = 0 → p = 0.5（正好一半，判哪边都行，通常按阈值定）；</li>
+<li>z = 2 → p ≈ 0.88（偏向“是”）；</li>
+<li>z = −2 → p ≈ 0.12（偏向“否”）。</li>
+</ul>
+<p>然后定一个阈值，常用 0.5：p ≥ 0.5 判正类，否则判负类。<b>所以逻辑回归虽然叫“回归”，输出的是概率，做的是分类。</b></p>
+
+<h3>两个模型的损失函数不一样</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>线性回归</th><th>逻辑回归</th></tr>
+<tr><td>任务</td><td>预测连续数值</td><td>预测类别（输出概率）</td></tr>
+<tr><td>输出</td><td>y = wx + b</td><td>p = sigmoid(wx + b)</td></tr>
+<tr><td>损失</td><td>均方误差 MSE</td><td>交叉熵</td></tr>
+<tr><td>例子</td><td>房价、气温</td><td>是否违约、是否患病</td></tr>
+</table>
+</div>
+<p>为什么逻辑回归不用 MSE？因为 sigmoid 套 MSE 之后曲线不是凸的，容易卡在局部最优；交叉熵配合 sigmoid 是凸的，好优化。这是常考的解释题。</p>
+
+<h3>正则化：防止权重飘太大</h3>
+<ul>
+<li><b>L1 正则化（Lasso）：</b>在损失后面加 λΣ|w|。效果是让一部分权重直接变成 0，<b>可以做特征选择</b>。</li>
+<li><b>L2 正则化（Ridge）：</b>加 λΣw²。效果是让权重都变小但不为 0，<b>更稳、防过拟合</b>。</li>
+</ul>
+<p>λ 越大，惩罚越重，模型越简单，越不容易过拟合；λ 太大又会欠拟合。</p>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>线性回归：y = wx + b，用最小二乘（最小化 MSE）求 w、b。</li>
+<li>逻辑回归：在线性输出外面套 sigmoid，输出 0~1 的概率，做分类。</li>
+<li>阈值常用 0.5，p ≥ 0.5 判正类。</li>
+<li>线性回归用 MSE，逻辑回归用交叉熵。</li>
+<li>L1 让权重变 0（稀疏、特征选择），L2 让权重变小（防过拟合）。</li>
+<li>“逻辑回归”是分类算法，不是回归算法——名字骗人。</li>
+</ol>
+
+<h3>第 4 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="0">
+<div class="qq">1. 线性回归用最小二乘法，最小化的是</div>
+<button class="opt" data-i="0">A. 预测值与真实值差的平方和（MSE）</button>
+<button class="opt" data-i="1">B. 预测值与真实值差的绝对值之和</button>
+<button class="opt" data-i="2">C. 交叉熵</button>
+<button class="opt" data-i="3">D. 权重的个数</button>
+<div class="fb"><b>答案：A。</b>最小二乘就是“误差平方和最小”。绝对值之和是另一种损失（MAE），不是最小二乘。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">2. 逻辑回归的输出是什么？</div>
+<button class="opt" data-i="0">A. 一个任意实数</button>
+<button class="opt" data-i="1">B. 0 到 1 之间的概率</button>
+<button class="opt" data-i="2">C. 只有 0 或 1</button>
+<button class="opt" data-i="3">D. 多个类别的得分向量</button>
+<div class="fb"><b>答案：B。</b>sigmoid 把任意实数压到 (0,1)，输出是“属于正类的概率”。再按阈值才变成 0/1 的类别。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">3. sigmoid 函数在 z = 0 时的取值是</div>
+<button class="opt" data-i="0">A. 0</button>
+<button class="opt" data-i="1">B. 1</button>
+<button class="opt" data-i="2">C. 0.5</button>
+<button class="opt" data-i="3">D. 无穷大</button>
+<div class="fb"><b>答案：C。</b>1/(1+e⁰) = 1/(1+1) = 0.5。记住这个点，sigmoid 的图像关于 (0,0.5) 对称。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">4. L1 正则化的一个典型效果是</div>
+<button class="opt" data-i="0">A. 让部分权重变成 0，可以做特征选择</button>
+<button class="opt" data-i="1">B. 让所有权重都变大</button>
+<button class="opt" data-i="2">C. 自动增加特征</button>
+<button class="opt" data-i="3">D. 把模型变成非线性</button>
+<div class="fb"><b>答案：A。</b>L1 的惩罚项是绝对值，最优解容易落在坐标轴上，所以一部分权重正好为 0，相当于把那些特征删掉。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">5. 判断：逻辑回归是一种分类算法。</div>
+<button class="opt" data-i="0">A. 对</button>
+<button class="opt" data-i="1">B. 错</button>
+<div class="fb"><b>答案：对。</b>它叫“回归”是因为内部用了线性回归的形式，但输出经过 sigmoid 变成概率，最终做的是分类。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch4 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch5">
+<h2>第 5 章 支持向量机 SVM</h2>
+<p class="where">这章不要求你会推公式，但要懂“最大间隔”“支持向量”“核函数”“C 参数”这四个词。</p>
+
+<h3>先用一句话说清</h3>
+<p>两类点要分开，能画很多条线。SVM 不满足于“随便分开”，它要画<b>中间那条最宽的线</b>——离两边最近的点都尽量远。</p>
+<p>为什么追求最宽？因为线越宽，容错空间越大，新来的点稍微偏一点也不会越界。这比贴着某个点画一条线稳得多。</p>
+
+<h3>例题：一维直觉，先看懂“间隔”</h3>
+<p>正类点在 x₁ = 2、3；负类点在 x₁ = 0、1。显然分界线应该画在 1 和 2 之间，最合理的位置是 x₁ = 1.5。</p>
+<ul>
+<li>正类最近的点：x₁ = 2，到分界线距离 0.5；</li>
+<li>负类最近的点：x₁ = 1，到分界线距离 0.5；</li>
+<li>总间隔 = 0.5 + 0.5 = <b>1</b>。</li>
+</ul>
+<p>如果把线画在 x₁ = 1.2，正类最近点距离 0.8，负类最近点距离 0.2，总间隔还是 1，但一边宽一边窄——SVM 要的是两边一样宽，所以取正中间。</p>
+<p><b>支持向量</b>就是那些“离分界线最近、卡住间隔”的点。上面例子里 x₁ = 2 和 x₁ = 1 那两个点就是支持向量。删掉其他点，分界线不变；删掉支持向量，线就变了。</p>
+<div class="tip"><b>一句话记：</b>支持向量 = 离分界线最近、决定分界线位置的那几个点。SVM 的名字就是这么来的。</div>
+
+<h3>硬间隔、软间隔、C 参数</h3>
+<p>如果数据里有个别点怎么都分不开（噪声），硬要全分对，线会歪得很难看。所以 SVM 允许“少量点分错”，这叫<b>软间隔</b>。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>C 的取值</th><th>效果</th><th>风险</th></tr>
+<tr><td>C 很大</td><td>几乎不容忍分错，间隔窄</td><td>过拟合，对噪声敏感</td></tr>
+<tr><td>C 很小</td><td>允许较多点落在间隔内，间隔宽</td><td>欠拟合，可能分不干净</td></tr>
+</table>
+</div>
+
+<h3>线性分不开怎么办：核函数</h3>
+<p>有些数据在二维里怎么画直线都分不开（比如一圈红点包着一堆蓝点）。办法是<b>把它们映射到更高维</b>，在高维里就线性可分了。</p>
+<p>核函数的作用是：不真的算高维坐标，只算“高维里的内积”，省计算。常用：</p>
+<ul>
+<li><b>线性核：</b>数据本来就线性可分时用；</li>
+<li><b>多项式核：</b>处理有一定曲线边界的数据；</li>
+<li><b>RBF 核（高斯核）：</b>最常用，能处理很复杂的边界，参数 γ 控制“影响范围”。</li>
+</ul>
+
+<h3>SVM 的优缺点</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>优点</th><th>缺点</th></tr>
+<tr><td>间隔最大，泛化能力通常较好</td><td>数据量大时训练慢</td></tr>
+<tr><td>核函数能处理非线性</td><td><b>必须做特征缩放</b>，对量纲敏感</td></tr>
+<tr><td>支持向量少时模型简单</td><td>多分类要组合多个二分类器</td></tr>
+<tr><td>理论清晰，有间隔解释</td><td>参数 C、γ 不好调</td></tr>
+</table>
+</div>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>SVM 找的是<b>最大间隔</b>分界线，不是随便一条能分开的线。</li>
+<li>支持向量 = 离分界线最近、决定分界线的点。</li>
+<li>硬间隔要求全分对；软间隔允许少量错分。</li>
+<li>C 越大越不容忍错分，容易过拟合；C 越小间隔越宽，容易欠拟合。</li>
+<li>线性不可分时用核函数映射到高维，常用 RBF 核。</li>
+<li>SVM 靠距离，<b>必须特征缩放</b>。</li>
+</ol>
+
+<h3>第 5 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. SVM 的核心思想是</div>
+<button class="opt" data-i="0">A. 找一条能分开两类的线就行</button>
+<button class="opt" data-i="1">B. 找间隔最大的分界线</button>
+<button class="opt" data-i="2">C. 把两类点的平均值连起来</button>
+<button class="opt" data-i="3">D. 随机画很多线投票</button>
+<div class="fb"><b>答案：B。</b>能分开的线有很多，SVM 专门挑“离两边最近点都最远”的那条，也就是最大间隔。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">2. 支持向量指的是</div>
+<button class="opt" data-i="0">A. 离分界线最近、决定分界线位置的点</button>
+<button class="opt" data-i="1">B. 所有的训练样本</button>
+<button class="opt" data-i="2">C. 被分错的样本</button>
+<button class="opt" data-i="3">D. 特征数量最多的样本</button>
+<div class="fb"><b>答案：A。</b>只有卡在间隔边界上的那几个点会影响分界线，其他点删掉也不影响结果。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">3. C 参数取得很大，最可能出现</div>
+<button class="opt" data-i="0">A. 间隔变宽，欠拟合</button>
+<button class="opt" data-i="1">B. 模型直接变成线性回归</button>
+<button class="opt" data-i="2">C. 几乎不容忍错分，容易过拟合</button>
+<button class="opt" data-i="3">D. 训练速度变快</button>
+<div class="fb"><b>答案：C。</b>C 是“惩罚错分”的力度，越大越不容忍，间隔越窄，越容易贴着噪声画线。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. 数据在低维线性不可分时，SVM 通常怎么处理？</div>
+<button class="opt" data-i="0">A. 直接删除分不开的点</button>
+<button class="opt" data-i="1">B. 用核函数映射到高维，在高维里线性分开</button>
+<button class="opt" data-i="2">C. 改用线性回归</button>
+<button class="opt" data-i="3">D. 把所有特征加起来</button>
+<div class="fb"><b>答案：B。</b>核函数的作用就是“不显式计算高维坐标，只算高维内积”，RBF 核是最常用的一个。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">5. 判断：SVM 和 KNN 一样，需要做特征缩放。</div>
+<button class="opt" data-i="0">A. 对</button>
+<button class="opt" data-i="1">B. 错</button>
+<div class="fb"><b>答案：对。</b>SVM 的间隔计算依赖距离/内积，量纲大的特征会主导结果，所以必须缩放。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch5 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch6">
+<h2>第 6 章 贝叶斯模型</h2>
+<p class="where">这一章考“套公式 + 数频数”，计算不复杂，但要理解“先验、似然、后验”三个词。</p>
+
+<h3>先用一句话说清</h3>
+<p>你原来觉得某件事有多大可能（先验），现在看到一个新证据，于是更新判断（后验）。贝叶斯就是把这个“更新”过程写成公式。</p>
+<p>公式：</p>
+<div class="fml">P(A|B) = P(B|A) · P(A) / P(B)</div>
+<ul>
+<li>P(A)：先验——没看证据前，A 的概率；</li>
+<li>P(B|A)：似然——如果 A 成立，看到证据 B 的概率；</li>
+<li>P(A|B)：后验——看到证据 B 之后，A 的概率。</li>
+</ul>
+
+<h3>例题：晴天且高温，今天打不打球</h3>
+<p>历史 10 天：打球 6 天，不打球 4 天。其中：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>晴</th><th>阴</th><th>雨</th><th>高温</th><th>低温</th></tr>
+<tr><td>打球（6 天）</td><td>4</td><td>1</td><td>1</td><td>3</td><td>3</td></tr>
+<tr><td>不打（4 天）</td><td>1</td><td>1</td><td>2</td><td>1</td><td>3</td></tr>
+</table>
+</div>
+<p>现在来了一个新情况：<b>晴天、高温</b>。分别算“打球”和“不打球”的得分。</p>
+<p><b>打球这边：</b>先验 P(是) = 6/10 = 0.6；在打球的 6 天里，晴天 4 天，所以 P(晴|是) = 4/6 ≈ 0.667；高温 3 天，P(高|是) = 3/6 = 0.5。</p>
+<div class="fml">得分(是) = 0.6 × 0.667 × 0.5 ≈ <b>0.200</b></div>
+<p><b>不打球这边：</b>先验 P(否) = 4/10 = 0.4；P(晴|否) = 1/4 = 0.25；P(高|否) = 1/4 = 0.25。</p>
+<div class="fml">得分(否) = 0.4 × 0.25 × 0.25 = <b>0.025</b></div>
+<p>0.200 &gt; 0.025，所以判<b>打球</b>。如果要把得分变成真正的概率，就除以两者之和：0.200 / (0.200+0.025) ≈ 0.89，即“约 89% 的可能打球”。</p>
+<div class="tip"><b>为什么两个得分可以直接比：</b>分母 P(晴,高温) 对两类是同一个数，比较时可以约掉，所以只算分子就够了。这是朴素贝叶斯做题最快的办法。</div>
+
+<h3>“朴素”是什么意思</h3>
+<p>上面的算法假设：<b>各个特征之间相互独立</b>。所以 P(晴,高温|是) 可以直接拆成 P(晴|是) × P(高|是)。</p>
+<p>现实中“晴天”和“高温”显然相关，这个假设并不成立。但它简化了计算，而且效果常常还不错，所以叫“朴素贝叶斯”——明知假设朴素，还是用。</p>
+
+<h3>遇到 0 怎么办：拉普拉斯平滑</h3>
+<p>如果某个特征值在某一类里一次都没出现，条件概率就是 0，一乘整个得分都变 0，其他特征的信息全被抹掉。解决办法是给每个计数加 1（分子加 1，分母加类别数），叫拉普拉斯平滑。</p>
+
+<h3>贝叶斯的优缺点</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>优点</th><th>缺点</th></tr>
+<tr><td>计算快，小数据也能用</td><td>“特征独立”假设往往不成立</td></tr>
+<tr><td>适合文本分类（垃圾邮件、情感分析）</td><td>对特征的相关性敏感</td></tr>
+<tr><td>能给出概率，不只给类别</td><td>概率估计不一定很准</td></tr>
+</table>
+</div>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>贝叶斯公式：后验 = 似然 × 先验 / 证据。</li>
+<li>先验是没看证据前的判断，后验是看完证据后的判断。</li>
+<li>朴素贝叶斯假设特征之间相互独立，所以条件概率可以直接相乘。</li>
+<li>比较两类时，分母相同，只算分子（先验 × 各条件概率）就行。</li>
+<li>某个条件概率为 0 时用拉普拉斯平滑（计数加 1）。</li>
+<li>常用于文本分类，计算快是最大优点。</li>
+</ol>
+
+<h3>第 6 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. 贝叶斯公式里，“先验”指的是</div>
+<button class="opt" data-i="0">A. 看到证据之后的概率</button>
+<button class="opt" data-i="1">B. 没看证据之前，对某类的初始判断</button>
+<button class="opt" data-i="2">C. 证据本身出现的概率</button>
+<button class="opt" data-i="3">D. 模型参数的数量</button>
+<div class="fb"><b>答案：B。</b>先验 = 看证据前；后验 = 看证据后；似然 = 假设某类成立时，看到该证据的概率。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. 朴素贝叶斯“朴素”在哪里？</div>
+<button class="opt" data-i="0">A. 只用一个特征</button>
+<button class="opt" data-i="1">B. 只能做二分类</button>
+<button class="opt" data-i="2">C. 假设各个特征之间相互独立</button>
+<button class="opt" data-i="3">D. 不需要训练数据</button>
+<div class="fb"><b>答案：C。</b>“朴素”就是指那个不太现实的独立假设，它让联合概率可以直接拆成连乘，计算大大简化。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. 比较两个类别的后验概率时，为什么可以只算分子？</div>
+<button class="opt" data-i="0">A. 分母 P(证据) 对两类相同，可以约掉</button>
+<button class="opt" data-i="1">B. 分母总是 1</button>
+<button class="opt" data-i="2">C. 分子一定大于分母</button>
+<button class="opt" data-i="3">D. 先验总是相等</button>
+<div class="fb"><b>答案：A。</b>P(A|B) 和 P(Ā|B) 的分母都是 P(B)，比大小的时候不影响结果，所以只算“先验 × 似然”的乘积。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. 某个特征值在某一类里一次都没出现，直接算会导致</div>
+<button class="opt" data-i="0">A. 结果偏大</button>
+<button class="opt" data-i="1">B. 条件概率为 0，整个连乘变成 0</button>
+<button class="opt" data-i="2">C. 模型自动换一个特征</button>
+<button class="opt" data-i="3">D. 没有任何影响</button>
+<div class="fb"><b>答案：B。</b>这就是要用拉普拉斯平滑的原因：给每个计数加 1，避免 0 把其他特征的信息全抹掉。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">5. 朴素贝叶斯最典型的应用场景是</div>
+<button class="opt" data-i="0">A. 图像超分辨率</button>
+<button class="opt" data-i="1">B. 语音合成</button>
+<button class="opt" data-i="2">C. 文本分类，比如垃圾邮件识别</button>
+<button class="opt" data-i="3">D. 强化学习下棋</button>
+<div class="fb"><b>答案：C。</b>文本特征多、维度高，朴素贝叶斯的独立假设虽然不严谨，但计算快、效果够用，所以是文本分类的经典基线。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch6 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch7">
+<h2>第 7 章 聚类</h2>
+<p class="where">这章没有标签，机器自己分组。重点掌握 K-means 的四步循环和 K 的选择。</p>
+
+<h3>先用一句话说清</h3>
+<p>给你一筐混在一起的袜子，没人告诉你该怎么分，你会按颜色、长短自己配成几堆。聚类就是让机器做这件事：<b>没有答案，只按“像不像”把样本分成几组。</b></p>
+<p>最常用的算法叫 <b>K-means（K 均值）</b>：你先说分成 K 堆，它就反复调整，直到每堆内部尽量紧、堆与堆之间尽量远。</p>
+
+<h3>K-means 的四步循环</h3>
+<ol>
+<li><b>选 K 个初始中心</b>（可以随机挑 K 个样本，也可以指定）；</li>
+<li><b>分配：</b>每个样本算到 K 个中心的距离，归给最近的那个；</li>
+<li><b>重算中心：</b>每一堆里所有点的坐标取平均，得到新的中心；</li>
+<li><b>重复 2、3</b>，直到中心不再移动（或达到最大迭代次数）。</li>
+</ol>
+
+<h3>例题：6 个点，K=2，手算一轮</h3>
+<p>点：(1,1)、(2,1)、(4,3)、(5,4)、(1,2)、(5,3)。指定初始中心 C₁=(1,1)、C₂=(5,4)。</p>
+<p><b>第一轮分配</b>（算到两个中心的距离，谁近归谁）：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>点</th><th>到 C₁(1,1)</th><th>到 C₂(5,4)</th><th>归给</th></tr>
+<tr><td>(1,1)</td><td>0</td><td>5.00</td><td>C₁</td></tr>
+<tr><td>(2,1)</td><td>1.00</td><td>4.24</td><td>C₁</td></tr>
+<tr><td>(1,2)</td><td>1.00</td><td>4.47</td><td>C₁</td></tr>
+<tr><td>(4,3)</td><td>3.61</td><td>1.41</td><td>C₂</td></tr>
+<tr><td>(5,4)</td><td>5.00</td><td>0</td><td>C₂</td></tr>
+<tr><td>(5,3)</td><td>4.47</td><td>1.00</td><td>C₂</td></tr>
+</table>
+</div>
+<p><b>重算中心：</b>C₁ 堆是 (1,1)、(2,1)、(1,2)，平均得 (4/3, 4/3) ≈ (1.33, 1.33)；C₂ 堆是 (4,3)、(5,4)、(5,3)，平均得 (14/3, 10/3) ≈ (4.67, 3.33)。</p>
+<p>用新中心再分配一次，每个点归属不变 → 算法收敛，分组就是 {前三个} 和 {后三个}。</p>
+
+<h3>K 怎么选</h3>
+<ul>
+<li><b>肘部法：</b>K 从 1 试到 10，画“K—簇内误差平方和”的图，曲线拐弯那个点就是合适的 K；</li>
+<li><b>轮廓系数：</b>衡量“点和自己堆有多像、和别的堆有多不像”，值越接近 1 越好；</li>
+<li><b>业务经验：</b>比如用户分层，本来就想分高/中/低三档，那 K 就取 3。</li>
+</ul>
+
+<h3>K-means 的坑</h3>
+<ul>
+<li><b>对初始中心敏感：</b>初始选得不好，可能收敛到不同的结果。改进办法是 K-means++，让初始中心尽量分散；</li>
+<li><b>必须先定 K：</b>它不会自己决定分几堆；</li>
+<li><b>只能找“球状”的簇：</b>如果数据是弯月形、环形，K-means 分不好，要用 DBSCAN 这类密度算法；</li>
+<li><b>受量纲影响：</b>靠距离，所以要标准化。</li>
+</ul>
+
+<h3>其他聚类方法，混个脸熟</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>方法</th><th>思路</th><th>特点</th></tr>
+<tr><td>K-means</td><td>找 K 个中心，按距离分配</td><td>快，但要先定 K，只适合球状簇</td></tr>
+<tr><td>层次聚类</td><td>不断合并最近的两堆，形成树</td><td>不用先定 K，但计算量大</td></tr>
+<tr><td>DBSCAN</td><td>按密度连成片，稀疏区域算噪声</td><td>能找任意形状，能识别离群点</td></tr>
+</table>
+</div>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>聚类是无监督学习：没有标签，按相似度分组。</li>
+<li>K-means 四步：选中心 → 分配 → 重算中心 → 迭代到稳定。</li>
+<li>必须预先指定 K。</li>
+<li>K 的选择：肘部法、轮廓系数、业务经验。</li>
+<li>对初始中心敏感，对量纲敏感，只适合球状簇。</li>
+<li>任意形状、带噪声的数据，用 DBSCAN 更合适。</li>
+</ol>
+
+<h3>第 7 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. K-means 属于哪一类学习？</div>
+<button class="opt" data-i="0">A. 监督学习</button>
+<button class="opt" data-i="1">B. 无监督学习</button>
+<button class="opt" data-i="2">C. 强化学习</button>
+<button class="opt" data-i="3">D. 半监督学习</button>
+<div class="fb"><b>答案：B。</b>聚类没有标签，机器只按相似度分组，属于无监督学习。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. K-means 每一轮迭代做的事情是</div>
+<button class="opt" data-i="0">A. 增加一个新的簇</button>
+<button class="opt" data-i="1">B. 删除离群点</button>
+<button class="opt" data-i="2">C. 按最近中心分配样本，再重算每堆的中心</button>
+<button class="opt" data-i="3">D. 计算每个样本的标签</button>
+<div class="fb"><b>答案：C。</b>先分配、再重算中心，反复直到中心不再移动。这两步是 K-means 的核心循环。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. 用“肘部法”是在决定什么？</div>
+<button class="opt" data-i="0">A. K 取多少</button>
+<button class="opt" data-i="1">B. 用哪种距离</button>
+<button class="opt" data-i="2">C. 要不要标准化</button>
+<button class="opt" data-i="3">D. 迭代多少次</button>
+<div class="fb"><b>答案：A。</b>肘部法画“K 与簇内误差”的曲线，找拐点来确定 K。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. K-means 对下面哪个最敏感？</div>
+<button class="opt" data-i="0">A. 样本的排列顺序</button>
+<button class="opt" data-i="1">B. 初始中心的选择</button>
+<button class="opt" data-i="2">C. 特征的名字</button>
+<button class="opt" data-i="3">D. 数据的行数</button>
+<div class="fb"><b>答案：B。</b>初始中心不同，可能收敛到不同结果。K-means++ 就是为了让初始中心尽量分散。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">5. 数据是环形、弯月形，K-means 分不好，更适合用</div>
+<button class="opt" data-i="0">A. 线性回归</button>
+<button class="opt" data-i="1">B. 决策树</button>
+<button class="opt" data-i="2">C. DBSCAN</button>
+<button class="opt" data-i="3">D. 朴素贝叶斯</button>
+<div class="fb"><b>答案：C。</b>DBSCAN 按密度连片，能找出任意形状的簇，还能把稀疏区域的点标成噪声。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch7 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch8">
+<h2>第 8 章 主成分分析 PCA</h2>
+<p class="where">这章考“降维的思路 + 特征值解释方差比例”，不要求手算矩阵分解。</p>
+
+<h3>先用一句话说清</h3>
+<p>给一栋房子拍照，正面拍只能看到宽和高，侧面拍能看到深和高。数据也一样：<b>换一个角度看，可能用更少的维度就能把大部分信息保留下来。</b>PCA 就是自动帮你找“最好的那个角度”。</p>
+
+<h3>为什么要降维</h3>
+<ul>
+<li>特征太多，计算慢、容易过拟合；</li>
+<li>很多特征之间高度相关，信息重复；</li>
+<li>降到 2 维或 3 维可以画图，方便观察。</li>
+</ul>
+
+<h3>PCA 的步骤</h3>
+<ol>
+<li><b>标准化：</b>每个特征减均值、除以标准差（PCA 对量纲敏感）；</li>
+<li><b>算协方差矩阵：</b>描述特征之间怎么一起变化；</li>
+<li><b>求特征值和特征向量：</b>特征向量是方向（主成分），特征值是那个方向上的方差大小；</li>
+<li><b>按特征值从大到小排序，取前 k 个；</b></li>
+<li><b>把原数据投影到这 k 个方向上</b>，得到降维后的数据。</li>
+</ol>
+
+<h3>例题：看特征值，算保留了多少信息</h3>
+<p>某二维数据的协方差矩阵算出来是：</p>
+<div class="fml">
+[ 2.0 &nbsp;0.5 ]<br>
+[ 0.5 &nbsp;1.0 ]
+</div>
+<p>它的两个特征值是 <b>2.5</b> 和 <b>0.5</b>。特征值代表“这个主成分承载了多少方差”，总方差 = 2.5 + 0.5 = 3.0。</p>
+<div class="fml">第一主成分解释方差比例 = 2.5 / 3.0 ≈ <b>83.3%</b></div>
+<p>也就是说，只保留第一主成分，就留住了约 83% 的信息，维度从 2 降到 1。如果要求保留 90% 以上，那就得两个都留，降维没意义。</p>
+<div class="tip"><b>做题套路：</b>题目一般给几个特征值，让你算“前 k 个累计解释方差比例”。就是把前 k 个加起来除以总和，超过题目要求的阈值就停。</div>
+
+<h3>主成分到底是什么</h3>
+<p>第一主成分是“数据变化最大的方向”，第二主成分是“和第一主成分垂直、剩下的变化最大的方向”。它们彼此不相关，所以降维后特征之间没有冗余。</p>
+<p>注意：主成分是原来特征的<b>线性组合</b>，通常没有直观的业务含义。比如“第一主成分 = 0.7×身高 + 0.7×体重”，你很难说它具体代表什么。</p>
+
+<h3>PCA 的优缺点</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>优点</th><th>缺点</th></tr>
+<tr><td>减少特征、加快训练、防过拟合</td><td>主成分没有业务含义，可解释性差</td></tr>
+<tr><td>去掉特征间的相关性</td><td>标准化后原始量纲信息丢失</td></tr>
+<tr><td>可以降到 2~3 维做可视化</td><td>可能丢掉对分类有用但方差小的特征</td></tr>
+</table>
+</div>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>PCA 是无监督的降维方法，找方差最大的方向。</li>
+<li>步骤：标准化 → 协方差矩阵 → 特征值分解 → 取前 k 个 → 投影。</li>
+<li>特征值越大，那个主成分承载的信息越多。</li>
+<li>累计解释方差比例 = 前 k 个特征值之和 / 全部特征值之和。</li>
+<li>主成分是原特征的线性组合，通常不可解释。</li>
+<li>PCA 对量纲敏感，必须先标准化。</li>
+</ol>
+
+<h3>第 8 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. PCA 的主要目的是</div>
+<button class="opt" data-i="0">A. 给数据打标签</button>
+<button class="opt" data-i="1">B. 降维，用更少的特征保留大部分信息</button>
+<button class="opt" data-i="2">C. 把数据分成几堆</button>
+<button class="opt" data-i="3">D. 增加特征数量</button>
+<div class="fb"><b>答案：B。</b>PCA 找方差最大的几个方向，把高维数据投影到低维，尽量少丢信息。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. 两个特征值是 3 和 1，第一主成分解释方差比例是</div>
+<button class="opt" data-i="0">A. 25%</button>
+<button class="opt" data-i="1">B. 33%</button>
+<button class="opt" data-i="2">C. 75%</button>
+<button class="opt" data-i="3">D. 100%</button>
+<div class="fb"><b>答案：C。</b>3 / (3+1) = 75%。特征值占比就是解释方差比例。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. PCA 之前为什么通常要标准化？</div>
+<button class="opt" data-i="0">A. 它对量纲敏感，数值大的特征会主导方差</button>
+<button class="opt" data-i="1">B. 标准化能增加样本数量</button>
+<button class="opt" data-i="2">C. 不标准化就无法求特征值</button>
+<button class="opt" data-i="3">D. 标准化能自动选 K</button>
+<div class="fb"><b>答案：A。</b>PCA 找方差最大的方向，如果某个特征数值范围特别大，它会独占方差，主成分就变成它了。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. 关于主成分，说法正确的是</div>
+<button class="opt" data-i="0">A. 主成分就是原来的某一个特征</button>
+<button class="opt" data-i="1">B. 主成分是原特征的线性组合，通常没有直观业务含义</button>
+<button class="opt" data-i="2">C. 第一主成分方差最小</button>
+<button class="opt" data-i="3">D. 主成分之间高度相关</button>
+<div class="fb"><b>答案：B。</b>主成分是线性组合，可解释性差是 PCA 的主要缺点；第一主成分方差最大，主成分之间相互垂直、不相关。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">5. 判断：PCA 属于监督学习。</div>
+<button class="opt" data-i="0">A. 错</button>
+<button class="opt" data-i="1">B. 对</button>
+<div class="fb"><b>答案：错。</b>PCA 只用特征、不用标签，属于无监督学习（降维）。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch8 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch9">
+<h2>第 9 章 奇异值分解 SVD</h2>
+<p class="where">这章和 PCA 是亲戚：PCA 可以用 SVD 来算。重点理解“拆成三块、只留大的”。</p>
+
+<h3>先用一句话说清</h3>
+<p>SVD 把一个矩阵拆成三个矩阵相乘：<b>A = UΣVᵀ</b>。Σ 里是一串“奇异值”，从大到小排。奇异值大的部分承载主要信息，小的部分多半是噪声——把小的扔掉，就实现了压缩和降维。</p>
+
+<h3>三个矩阵分别是什么</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>矩阵</th><th>形状</th><th>含义</th></tr>
+<tr><td>U</td><td>m×r</td><td>左奇异向量，描述“行”方向的结构</td></tr>
+<tr><td>Σ</td><td>r×r（对角）</td><td>奇异值，从大到小，代表每个方向的重要程度</td></tr>
+<tr><td>Vᵀ</td><td>r×n</td><td>右奇异向量，描述“列”方向的结构</td></tr>
+</table>
+</div>
+<p>任何矩阵都能这样拆，不要求方阵、不要求对称——这是 SVD 比特征值分解更通用的地方。</p>
+
+<h3>例题：奇异值告诉你“留几个够”</h3>
+<p>某矩阵的三个奇异值是 5、3、1。总“能量”按平方和算：25 + 9 + 1 = 35。</p>
+<ul>
+<li>只留第 1 个：25/35 ≈ <b>71.4%</b>；</li>
+<li>留前 2 个：(25+9)/35 ≈ <b>97.1%</b>；</li>
+<li>三个全留：100%，等于没压缩。</li>
+</ul>
+<p>所以只保留前两个奇异值，就能用很少的数据近似原矩阵，损失不到 3%。这就是“截断 SVD”。</p>
+
+<h3>SVD 能干什么</h3>
+<ul>
+<li><b>降维：</b>和 PCA 一样，把高维数据压到低维；</li>
+<li><b>图像压缩：</b>一张图就是一个矩阵，只留前 k 个奇异值，图片会模糊一点但体积小很多；</li>
+<li><b>推荐系统：</b>用户—物品评分矩阵很稀疏，SVD 能补出“潜在偏好”；</li>
+<li><b>文本主题：</b>潜在语义分析（LSA）就是用 SVD 找词和文档的潜在主题。</li>
+</ul>
+
+<h3>SVD 和 PCA 的关系</h3>
+<p>PCA 要算协方差矩阵的特征值分解；实际实现时，常常直接对“中心化后的数据矩阵”做 SVD，因为数值上更稳。<b>所以你可以把 PCA 理解成 SVD 的一个应用场景。</b></p>
+<p>区别在于：PCA 只做降维，且要求先中心化；SVD 更通用，任何矩阵都能拆，不一定是数据矩阵。</p>
+
+<h3>回头看：这一章要记住的五句</h3>
+<ol>
+<li>SVD：A = UΣVᵀ，任何矩阵都能拆。</li>
+<li>奇异值从大到小排，大的承载主要信息。</li>
+<li>只保留前 k 个奇异值，就是截断 SVD，用于压缩和降维。</li>
+<li>应用：降维、图像压缩、推荐系统、文本主题。</li>
+<li>PCA 可以用 SVD 实现，两者是亲戚。</li>
+</ol>
+
+<h3>第 9 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. SVD 把矩阵分解成</div>
+<button class="opt" data-i="0">A. 两个矩阵相加</button>
+<button class="opt" data-i="1">B. 三个矩阵相乘 UΣVᵀ</button>
+<button class="opt" data-i="2">C. 一个矩阵的转置</button>
+<button class="opt" data-i="3">D. 四个矩阵相除</button>
+<div class="fb"><b>答案：B。</b>SVD 的标准形式就是 A = UΣVᵀ，中间 Σ 是对角矩阵，装奇异值。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. 奇异值的作用是</div>
+<button class="opt" data-i="0">A. 记录矩阵的行数</button>
+<button class="opt" data-i="1">B. 表示矩阵的转置</button>
+<button class="opt" data-i="2">C. 表示对应方向的重要程度，越大越重要</button>
+<button class="opt" data-i="3">D. 决定矩阵的颜色</button>
+<div class="fb"><b>答案：C。</b>奇异值按从大到小排，大的方向承载主要信息，小的往往是噪声。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. 奇异值是 4、2、1，只保留前两个，按平方和计算保留的能量比例约是</div>
+<button class="opt" data-i="0">A. 95%</button>
+<button class="opt" data-i="1">B. 86%</button>
+<button class="opt" data-i="2">C. 66%</button>
+<button class="opt" data-i="3">D. 100%</button>
+<div class="fb"><b>答案：A。</b>(4²+2²)/(4²+2²+1²) = (16+4)/21 = 20/21 ≈ 95%。能量按奇异值的平方算，不是直接相加。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">4. 下面哪个不是 SVD 的典型应用？</div>
+<button class="opt" data-i="0">A. 给数据打标签做分类</button>
+<button class="opt" data-i="1">B. 图像压缩</button>
+<button class="opt" data-i="2">C. 推荐系统</button>
+<button class="opt" data-i="3">D. 潜在语义分析</button>
+<div class="fb"><b>答案：A。</b>打标签是监督学习的事，SVD 是无监督的矩阵分解，不做分类。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">5. 判断：PCA 可以用 SVD 来实现。</div>
+<button class="opt" data-i="0">A. 错</button>
+<button class="opt" data-i="1">B. 对</button>
+<div class="fb"><b>答案：对。</b>对中心化后的数据矩阵做 SVD，右奇异向量就是 PCA 的主成分方向，数值上更稳定。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch9 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch10">
+<h2>第 10 章 集成学习</h2>
+<p class="where">这章考“Bagging 和 Boosting 的区别”，几乎每年都出。记住一句话：Bagging 并行降方差，Boosting 串行降偏差。</p>
+
+<h3>先用一句话说清</h3>
+<p>三个臭皮匠，顶个诸葛亮。单个模型总有短板，把很多个模型组合起来，让他们投票或加权，结果往往比任何一个单模型都稳。</p>
+
+<h3>两条路线：Bagging 和 Boosting</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>Bagging（装袋）</th><th>Boosting（提升）</th></tr>
+<tr><td>训练方式</td><td><b>并行</b>：每个模型独立训练</td><td><b>串行</b>：后一个专门修正前一个的错误</td></tr>
+<tr><td>数据</td><td>有放回抽样，每个模型拿到不同子集</td><td>全部数据，但错分样本权重逐渐加大</td></tr>
+<tr><td>主要作用</td><td>降低<b>方差</b>，防过拟合</td><td>降低<b>偏差</b>，提升拟合能力</td></tr>
+<tr><td>代表算法</td><td>随机森林</td><td>AdaBoost、GBDT、XGBoost</td></tr>
+<tr><td>组合方式</td><td>投票 / 平均</td><td>加权求和</td></tr>
+</table>
+</div>
+
+<h3>例题：三个弱分类器投票，为什么能变强</h3>
+<p>假设每个分类器只有 60% 的准确率，而且它们的错误互不相关。三个一起投票，多数同意才算对。至少两个对的概率：</p>
+<div class="fml">
+C(3,2)×0.6²×0.4 + 0.6³<br>
+= 3×0.36×0.4 + 0.216<br>
+= 0.432 + 0.216 = <b>0.648</b>
+</div>
+<p>集成后准确率约 64.8%，比单个 60% 高。这就是 Bagging 的直觉：<b>只要每个模型比瞎猜好一点，而且错误不总是一起犯，投票就能提升。</b></p>
+<p>但注意前提：模型之间要有差异。如果三个模型一模一样，投票等于没投。</p>
+
+<h3>随机森林：Bagging 的加强版</h3>
+<p>随机森林 = 很多棵决策树 + 两层随机：</p>
+<ol>
+<li><b>样本随机：</b>每棵树用有放回抽样得到的不同数据子集；</li>
+<li><b>特征随机：</b>每次分裂只从随机选的一部分特征里挑最优。</li>
+</ol>
+<p>两层随机让树与树之间差异更大，投票效果更好。它还能顺便给出“特征重要性”。</p>
+
+<h3>Boosting 的思路：盯着错题打</h3>
+<p>第一棵树分完，有些样本分错了。第二棵树就<b>给这些错分样本更大权重</b>，逼它重点学这些；第三棵继续修正前两棵的残差……最后把所有树加权加起来。</p>
+<p>所以 Boosting 是“串行”的，后一个依赖前一个。它的训练集拟合能力很强，但太贪心也容易过拟合，需要控制学习率和树的数量。</p>
+
+<h3>偏差与方差，一句话分清</h3>
+<ul>
+<li><b>偏差：</b>模型平均预测偏离真实值的程度，高偏差 = 欠拟合；</li>
+<li><b>方差：</b>换一批数据，模型结果波动多大，高方差 = 过拟合。</li>
+</ul>
+<p>Bagging 主要降方差，Boosting 主要降偏差。考试让你“选哪个方法解决过拟合”，一般答 Bagging / 随机森林。</p>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>集成学习 = 多个模型组合，比单模型稳。</li>
+<li>Bagging：并行、有放回抽样、投票/平均，降方差。</li>
+<li>Boosting：串行、关注错分样本、加权求和，降偏差。</li>
+<li>随机森林 = Bagging + 决策树 + 特征随机。</li>
+<li>AdaBoost、GBDT、XGBoost 都属于 Boosting。</li>
+<li>模型之间要有差异，集成才有效。</li>
+</ol>
+
+<h3>第 10 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="2">
+<div class="qq">1. 随机森林属于哪一类集成方法？</div>
+<button class="opt" data-i="0">A. Boosting</button>
+<button class="opt" data-i="1">B. 强化学习</button>
+<button class="opt" data-i="2">C. Bagging</button>
+<button class="opt" data-i="3">D. 聚类</button>
+<div class="fb"><b>答案：C。</b>随机森林是 Bagging 的代表：多棵决策树并行训练，最后投票。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">2. Bagging 主要通过什么降低方差？</div>
+<button class="opt" data-i="0">A. 有放回抽样训练多个模型，再投票/平均</button>
+<button class="opt" data-i="1">B. 串行修正前一个模型的错误</button>
+<button class="opt" data-i="2">C. 增加特征数量</button>
+<button class="opt" data-i="3">D. 减少训练轮数</button>
+<div class="fb"><b>答案：A。</b>每个模型看不同的数据子集，错误不完全相同，平均后波动变小。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">3. Boosting 的核心特点是</div>
+<button class="opt" data-i="0">A. 所有模型同时独立训练</button>
+<button class="opt" data-i="1">B. 串行训练，后面的模型重点修正前面的错误</button>
+<button class="opt" data-i="2">C. 只用一棵树</button>
+<button class="opt" data-i="3">D. 不需要标签</button>
+<div class="fb"><b>答案：B。</b>Boosting 给错分样本加权重，让后续模型专门攻克这些难点，所以是串行的。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">4. 下面哪个属于 Boosting 算法？</div>
+<button class="opt" data-i="0">A. 随机森林</button>
+<button class="opt" data-i="1">B. K-means</button>
+<button class="opt" data-i="2">C. XGBoost</button>
+<button class="opt" data-i="3">D. PCA</button>
+<div class="fb"><b>答案：C。</b>XGBoost、AdaBoost、GBDT 都是 Boosting；随机森林是 Bagging；K-means 和 PCA 是无监督方法。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">5. 模型过拟合比较严重，想用集成方法缓解，优先考虑</div>
+<button class="opt" data-i="0">A. Bagging / 随机森林，降方差</button>
+<button class="opt" data-i="1">B. Boosting，继续降低偏差</button>
+<button class="opt" data-i="2">C. 增加树的数量越多越好</button>
+<button class="opt" data-i="3">D. 去掉验证集</button>
+<div class="fb"><b>答案：A。</b>过拟合是高方差问题，Bagging 通过平均降低方差；Boosting 主要降偏差，用不好反而更容易过拟合。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch10 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch11">
+<h2>第 11 章 特征工程</h2>
+<p class="where">这章没有复杂算法，考的是“拿到脏数据怎么办”。题目很生活化，按常识判断即可。</p>
+
+<h3>先用一句话说清</h3>
+<p>模型只认数字，而且对数字的范围、分布很敏感。原始数据里有一堆问题：缺失、文字、量纲不统一、特征太多。特征工程就是<b>把原始数据收拾成模型能直接吃的样子</b>。</p>
+
+<h3>四个常见动作</h3>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#1e40af">1. 缺失值怎么处理</h4>
+<div class="tbl-wrap">
+<table>
+<tr><th>方法</th><th>做法</th><th>适用情况</th></tr>
+<tr><td>删除</td><td>删掉有缺失的行或列</td><td>缺失很少，或那一列基本没用</td></tr>
+<tr><td>均值/中位数填充</td><td>用这一列的均值（数值）或中位数补</td><td>数值特征，缺失不多</td></tr>
+<tr><td>众数填充</td><td>用出现最多的值补</td><td>类别特征</td></tr>
+<tr><td>模型预测填充</td><td>用其他特征训练一个模型来猜缺失值</td><td>缺失较多、其他特征相关性强</td></tr>
+</table>
+</div>
+<p>注意：填充用的均值/中位数，<b>只能用训练集算</b>，再套到验证集和测试集上。拿全体数据算均值再填充，就是数据泄露。</p>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#1e40af">2. 文字类别怎么变成数字</h4>
+<p><b>独热编码（One-Hot）：</b>一个特征有几种取值，就拆成几列 0/1。比如“颜色”有红、绿、蓝：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>原值</th><th>红</th><th>绿</th><th>蓝</th></tr>
+<tr><td>红</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>绿</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>蓝</td><td>0</td><td>0</td><td>1</td></tr>
+</table>
+</div>
+<p><b>标签编码：</b>直接编成 0、1、2。缺点是模型会以为“2 比 1 大”，所以只适合“有大小顺序”的类别（比如学历：小学&lt;中学&lt;大学）；无序类别用独热。</p>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#1e40af">3. 数值怎么缩放到同一量级</h4>
+<ul>
+<li><b>Min-Max 归一化：</b>(x − 最小值) / (最大值 − 最小值)，把数据压到 0~1。例：收入 3000、5000、10000，最小值 3000、最大值 10000，则 3000→0，5000→2/7≈0.29，10000→1。</li>
+<li><b>Z-score 标准化：</b>(x − 均值) / 标准差，变成均值 0、标准差 1。对异常值比 Min-Max 稳一些。</li>
+</ul>
+<p>KNN、SVM、PCA、神经网络都必须做；决策树、随机森林不需要。</p>
+
+<h4 style="font-size:15px;margin:16px 0 6px;color:#1e40af">4. 特征太多怎么选</h4>
+<ul>
+<li><b>过滤法：</b>按统计指标打分排序，比如相关系数、卡方、互信息，跟模型无关，快；</li>
+<li><b>包裹法：</b>用模型效果来试，比如递归特征消除，准但慢；</li>
+<li><b>嵌入法：</b>训练时自动选，比如 L1 正则化会把不重要的权重压成 0。</li>
+</ul>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>缺失值：删除、均值/中位数/众数填充、模型预测，填充统计量只能来自训练集。</li>
+<li>无序类别用独热编码，有序类别可以用标签编码。</li>
+<li>Min-Max 压到 0~1；Z-score 变成均值 0、标准差 1。</li>
+<li>靠距离/梯度的模型必须缩放；树模型不用。</li>
+<li>特征选择三条路：过滤法、包裹法、嵌入法。</li>
+<li>预处理一定要先切分数据，再在训练集上 fit，避免数据泄露。</li>
+</ol>
+
+<h3>第 11 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. “颜色”有红、绿、蓝三种取值，最适合的编码方式是</div>
+<button class="opt" data-i="0">A. 标签编码成 0、1、2</button>
+<button class="opt" data-i="1">B. 独热编码成三列 0/1</button>
+<button class="opt" data-i="2">C. 直接删除这一列</button>
+<button class="opt" data-i="3">D. 用平均值填充</button>
+<div class="fb"><b>答案：B。</b>颜色没有大小顺序，用 0/1/2 会让模型误以为蓝色比红色“大”，所以用独热。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. 收入 3000、5000、10000 做 Min-Max 归一化，5000 对应的值是</div>
+<button class="opt" data-i="0">A. 0.5</button>
+<button class="opt" data-i="1">B. 0.2</button>
+<button class="opt" data-i="2">C. 约 0.29</button>
+<button class="opt" data-i="3">D. 1</button>
+<div class="fb"><b>答案：C。</b>(5000−3000)/(10000−3000) = 2000/7000 ≈ 0.29。最小值 3000 变 0，最大值 10000 变 1。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. 填充缺失值用的均值，应该从哪部分数据算？</div>
+<button class="opt" data-i="0">A. 只用训练集</button>
+<button class="opt" data-i="1">B. 训练集 + 测试集一起</button>
+<button class="opt" data-i="2">C. 只用测试集</button>
+<button class="opt" data-i="3">D. 随便哪部分都行</button>
+<div class="fb"><b>答案：A。</b>用测试集算均值再填充，等于提前看了测试数据，属于数据泄露，评估结果会虚高。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. 下面哪种模型通常不需要特征缩放？</div>
+<button class="opt" data-i="0">A. KNN</button>
+<button class="opt" data-i="1">B. 随机森林</button>
+<button class="opt" data-i="2">C. SVM</button>
+<button class="opt" data-i="3">D. 神经网络</button>
+<div class="fb"><b>答案：B。</b>树模型按阈值切分，只看大小顺序，量纲不影响；KNN、SVM、神经网络靠距离或梯度，必须缩放。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">5. L1 正则化把不重要的特征权重压成 0，这属于哪种特征选择？</div>
+<button class="opt" data-i="0">A. 过滤法</button>
+<button class="opt" data-i="1">B. 包裹法</button>
+<button class="opt" data-i="2">C. 嵌入法</button>
+<button class="opt" data-i="3">D. 手动删除</button>
+<div class="fb"><b>答案：C。</b>在模型训练过程中自动完成选择，叫嵌入法。过滤法是先打分再筛，包裹法是用模型效果反复试。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch11 .qbox').forEach(function(box){
+  var ans = parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(box.getAttribute('data-done')) return;
+      box.setAttribute('data-done','1');
+      var pick = parseInt(btn.getAttribute('data-i'),10);
+      box.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if(parseInt(b.getAttribute('data-i'),10) === ans) b.classList.add('right');
+      });
+      if(pick !== ans) btn.classList.add('wrong');
+      box.querySelector('.fb').classList.add('show');
+    });
+  });
+});
+</script>
+
+</section>
+
+<section class="card" id="ch12">
+<h2>第 12 章 深度学习</h2>
+<p class="where">这章概念多、计算少，重点分清“激活函数、CNN、RNN、过拟合对策”这几块。</p>
+
+<h3>先用一句话说清</h3>
+<p>深度学习就是“很多层神经网络”。每一层把上一层的输出再做一次加权求和 + 激活，层层加工，最后输出结果。层数多了，就能自动学出很复杂的规律。</p>
+
+<h3>一个神经元在算什么</h3>
+<p>输入 x₁、x₂，各自乘权重 w₁、w₂，加上偏置 b，得到一个数 z，再过一个激活函数：</p>
+<div class="fml">z = w₁x₁ + w₂x₂ + b<br>a = f(z)</div>
+<p>没有激活函数的话，多少层叠起来都等价于一层线性变换，就白叠了。<b>激活函数的作用就是引入非线性。</b></p>
+
+<h3>三个常见激活函数</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>函数</th><th>输出范围</th><th>特点</th></tr>
+<tr><td>Sigmoid</td><td>0~1</td><td>适合输出概率；层数深了容易梯度消失</td></tr>
+<tr><td>Tanh</td><td>−1~1</td><td>以 0 为中心，比 sigmoid 好一点，但仍会梯度消失</td></tr>
+<tr><td><b>ReLU</b></td><td>0~+∞</td><td>小于 0 输出 0，大于 0 原样输出；计算快、缓解梯度消失，最常用</td></tr>
+</table>
+</div>
+
+<h3>训练是怎么进行的</h3>
+<ol>
+<li><b>前向传播：</b>数据从输入层一层层算到输出层，得到预测值；</li>
+<li><b>算损失：</b>预测值和真实值差多少（分类用交叉熵，回归用 MSE）；</li>
+<li><b>反向传播：</b>从输出往回算，每一层的参数对损失“负多大责任”（梯度）；</li>
+<li><b>梯度下降：</b>沿着梯度的反方向改参数，让损失变小；</li>
+<li><b>重复</b>很多轮（epoch），直到损失收敛。</li>
+</ol>
+<p>“学习率”控制每步走多大：太大容易跨过最低点，太小训练太慢。</p>
+
+<h3>两种专门处理特定数据的网络</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>网络</th><th>擅长什么</th><th>关键结构</th></tr>
+<tr><td><b>CNN</b> 卷积神经网络</td><td>图像</td><td>卷积层提取局部特征，池化层降尺寸，最后全连接分类</td></tr>
+<tr><td><b>RNN</b> 循环神经网络</td><td>时序数据：语音、文本</td><td>有“记忆”，上一步的输出会传回下一步</td></tr>
+<tr><td><b>LSTM</b></td><td>长序列</td><td>RNN 的改进，用门控解决长距离遗忘问题</td></tr>
+</table>
+</div>
+<p>CNN 的核心是“卷积核在图上滑动”，同一个卷积核扫全图，所以能识别“不管出现在哪个位置的同一特征”，参数也比全连接少很多。</p>
+
+<h3>深度网络过拟合了怎么办</h3>
+<ul>
+<li><b>Dropout：</b>训练时随机“关掉”一部分神经元，逼网络不依赖某几个节点；</li>
+<li><b>早停：</b>验证集损失开始上升就停止训练；</li>
+<li><b>数据增强：</b>把图片翻转、裁剪、变色，变相增加数据量；</li>
+<li><b>正则化：</b>L1/L2，惩罚过大的权重；</li>
+<li><b>减小模型：</b>减少层数或每层神经元数量。</li>
+</ul>
+
+<h3>回头总结：这一章要记住的六句</h3>
+<ol>
+<li>神经网络 = 多层“加权求和 + 激活函数”。</li>
+<li>激活函数引入非线性，最常用 ReLU。</li>
+<li>训练四步：前向传播 → 算损失 → 反向传播 → 梯度下降更新。</li>
+<li>CNN 适合图像，靠卷积和池化；RNN/LSTM 适合时序，靠“记忆”。</li>
+<li>过拟合对策：Dropout、早停、数据增强、正则化、减小模型。</li>
+<li>学习率太大不收敛，太小训练慢。</li>
+</ol>
+
+<h3>第 12 章刷题区</h3>
+<p class="where">点选项自动判分。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">1. 神经网络中激活函数的主要作用是</div>
+<button class="opt" data-i="0">A. 增加参数数量</button>
+<button class="opt" data-i="1">B. 引入非线性，让多层网络有意义</button>
+<button class="opt" data-i="2">C. 减少训练数据</button>
+<button class="opt" data-i="3">D. 代替损失函数</button>
+<div class="fb"><b>答案：B。</b>没有非线性，多层线性变换叠起来还是线性，深度就失去意义了。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">2. 目前最常用的激活函数是</div>
+<button class="opt" data-i="0">A. Sigmoid</button>
+<button class="opt" data-i="1">B. Tanh</button>
+<button class="opt" data-i="2">C. ReLU</button>
+<button class="opt" data-i="3">D. 阶跃函数</button>
+<div class="fb"><b>答案：C。</b>ReLU 计算简单，正区间梯度恒为 1，能缓解梯度消失，所以是默认选择。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">3. 处理图像最常用的网络结构是</div>
+<button class="opt" data-i="0">A. CNN 卷积神经网络</button>
+<button class="opt" data-i="1">B. RNN 循环神经网络</button>
+<button class="opt" data-i="2">C. 线性回归</button>
+<button class="opt" data-i="3">D. K-means</button>
+<div class="fb"><b>答案：A。</b>CNN 的卷积核能提取局部特征，适合图像；RNN 适合时序数据。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">4. Dropout 的作用是</div>
+<button class="opt" data-i="0">A. 增加网络层数</button>
+<button class="opt" data-i="1">B. 训练时随机关掉部分神经元，防止过拟合</button>
+<button class="opt" data-i="2">C. 加快数据读取</button>
+<button class="opt" data-i="3">D. 替代反向传播</button>
+<div class="fb"><b>答案：B。</b>每次训练随机丢弃一部分节点，逼网络学到更鲁棒的特征，不能只依赖某几个神经元。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">5. 学习率设得太大，最可能出现</div>
+<button class="opt" data-i="0">A. 训练变慢但一定收敛</button>
+<button class="opt" data-i="1">B. 模型参数全部变成 0</button>
+<button class="opt" data-i="2">C. 在最低点附近来回跳，甚至发散</button>
+<button class="opt" data-i="3">D. 自动变成决策树</button>
+<div class="fb"><b>答案：C。</b>步子太大会跨过最低点，损失来回震荡甚至越来越大。学习率太小则是收敛太慢。</div>
+</div>
+
+<script>
+document.querySelectorAll('#ch12 .qbox').forEach(function(box){
   var ans = parseInt(box.getAttribute('data-answer'),10);
   box.querySelectorAll('.opt').forEach(function(btn){
     btn.addEventListener('click', function(){
