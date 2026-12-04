@@ -47,7 +47,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:26px}
 <style id="sidebar-style">
 .layout,.mainarea{}
 @media(min-width:821px){body{padding-left:236px !important}}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(120% 52% at 50% 104%,rgba(59,130,246,.55) 0%,rgba(59,130,246,.16) 48%,rgba(0,0,0,0) 72%),linear-gradient(180deg,#10151d 0%,#141b26 58%,#182231 100%);padding:20px 12px 28px;overflow-y:auto;z-index:200;scrollbar-width:thin;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(120% 52% at var(--gx,84%) 106%,rgba(59,130,246,.55) 0%,rgba(59,130,246,.16) 48%,rgba(0,0,0,0) 72%),linear-gradient(180deg,#10151d 0%,#141b26 58%,#182231 100%);padding:20px 12px 28px;overflow-y:auto;z-index:200;scrollbar-width:thin;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
 .sidebar .logo span{display:block;font-size:11px;color:#7dd3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
@@ -129,6 +129,13 @@ html.compact header{padding:22px 16px 18px !important}
 html.compact header h1{font-size:22px !important}
 </style>
 <style id="sb-me-bottom">@media(min-width:821px){.sidebar{display:flex;flex-direction:column}.sidebar>*{flex:0 0 auto}.sidebar .me{margin-top:auto}}</style>
+<style id="sb-glow-anim">
+:root{--gx:84%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:84%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:76%}45%{--gx:95%}100%{--gx:82%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
 </head>
 <body>
 <div class="topstrip"><div class="crumb"><span>机器学习复习站</span> <em>&gt;</em> <b>实训</b></div></div>
