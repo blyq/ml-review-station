@@ -59,7 +59,7 @@ details .inner{padding:6px 16px 16px}
 .stepn{display:inline-block;background:#1d4ed8;color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:6px}
 
 .layout{display:flex;min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(120% 52% at var(--gx,84%) 106%,rgba(59,130,246,.55) 0%,rgba(59,130,246,.16) 48%,rgba(0,0,0,0) 72%),linear-gradient(180deg,#10151d 0%,#141b26 58%,#182231 100%);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(59,130,246,.62) 0%,rgba(59,130,246,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#10151d 0%,#141b26 58%,#182231 100%);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
 .sidebar .logo span{display:block;font-size:11px;color:#7dd3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
@@ -147,10 +147,10 @@ body{padding-left:0 !important}
 </style>
 <style id="sb-me-bottom">@media(min-width:821px){.sidebar{display:flex;flex-direction:column}.sidebar>*{flex:0 0 auto}.sidebar .me{margin-top:auto}}</style>
 <style id="sb-glow-anim">
-:root{--gx:84%}
-@property --gx{syntax:'<percentage>';inherits:false;initial-value:84%}
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
 .sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
-@keyframes sbGlow{0%{--gx:76%}45%{--gx:95%}100%{--gx:82%}}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
 @media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
 </style>
 </head>
