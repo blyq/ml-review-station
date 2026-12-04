@@ -531,92 +531,228 @@ cat /usr/local/dbtaobao/province_result/*</code></pre>
 <!-- ======================= 4 步骤三 ======================= -->
 <section class="card" id="step3">
   <h2><span class="no">三</span>步骤三：Hive、MySQL、HBase 数据互导</h2>
-  <p class="lead">标题里的「互导」实际做两件事：Hive → MySQL（Sqoop 导出，给可视化用），Hive → HBase（Hive 集成 HBase，做列式存储）。</p>
+  <p class="lead">这一步做两次迁移：先把 Hive 外部表对应的 HDFS 原始文件用 <code>sqoop export</code> 灌进 MySQL；再从 MySQL 造一张带唯一 <code>log_id</code> 的副本，用 <code>sqoop import</code> 写进 HBase。注意方向：export 是「出去」，import 是「进来」。</p>
 
-  <h3>4.1 先在 MySQL 建库建表</h3>
-<pre><span class="tag">bash</span><code>sudo service mysql start
-mysql -uroot -p          # 课程环境密码一般是 root 或 hadoop</code></pre>
-<pre><span class="tag">mysql</span><code>create database if not exists dbtaobao default charset utf8;
-use dbtaobao;
+  <h3>4.1 先看清数据流和实验边界</h3>
+<pre><span class="tag">数据流</span><code>Hive 外部表 dbtaobao.user_log
+        │ LOCATION
+        ▼
+HDFS：/dbtaobao/dataset/user_log
+        │ sqoop export
+        ▼
+MySQL：dblab.user_log
+        │ 创建带 log_id 的实验副本
+        ▼
+MySQL：dblab.user_log_hbase
+        │ sqoop import
+        ▼
+HBase：user_log，列族 info</code></pre>
+  <p><b>边界要说清楚：</b>Hive → MySQL 读的是 Hive 外部表对应的 <b>HDFS 原始文件</b>，不是先跑一条 Hive SQL 再把查询结果导出去。HBase 那一段则要求 ZooKeeper、HMaster、HRegionServer 都已经正常起来。</p>
 
--- 注意是反引号，字段全部用 varchar：Sqoop 导出时会把类型转成字符串
-CREATE TABLE `user_log`(
-  `user_id` varchar(20), `item_id` varchar(20), `cat_id` varchar(20),
-  `merchant_id` varchar(20), `brand_id` varchar(20), `month` varchar(6),
-  `day` varchar(6), `action` varchar(6), `age_range` varchar(6),
-  `gender` varchar(6), `province` varchar(20)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-exit;</code></pre>
-
-  <h3>4.2 Hive 建内表并灌数据</h3>
-  <p>Sqoop 导出要求源目录是 Hive 内表在 HDFS 上的仓库目录，所以先建一张内表把外部表数据搬进去。</p>
-<pre><span class="tag">hive</span><code>use dbtaobao;
-
-create table if not exists dbtaobao.inner_user_log(
-  user_id INT, item_id INT, cat_id INT, merchant_id INT, brand_id INT,
-  month STRING, day STRING, action INT, age_range INT, gender INT, province STRING
-)
-ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
-STORED AS TEXTFILE;
-
-INSERT OVERWRITE TABLE dbtaobao.inner_user_log select * from dbtaobao.user_log;
-
-select count(*) from inner_user_log;   -- 应为 10000</code></pre>
-
-  <h3>4.3 Sqoop 导出到 MySQL</h3>
-<pre><span class="tag">bash</span><code>cd /usr/local/sqoop
-bin/sqoop export \
-  --connect "jdbc:mysql://localhost:3306/dbtaobao?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false" \
-  --username root --password root \
-  --table user_log \
-  --export-dir /user/hive/warehouse/dbtaobao.db/inner_user_log \
-  --fields-terminated-by ',' \
-  --input-null-string '\\N' --input-null-non-string '\\N'</code></pre>
-
-  <p>参数逐个讲得出来就不会被问倒：</p>
+  <h3>4.2 环境与字段对照</h3>
   <table>
-    <thead><tr><th>参数</th><th>含义</th></tr></thead>
+    <thead><tr><th>项目</th><th>配置</th></tr></thead>
     <tbody>
-      <tr><td><code>export</code></td><td>方向是 Hive → 关系库，导入是 <code>import</code></td></tr>
-      <tr><td><code>--connect</code></td><td>目标 MySQL 的 JDBC 地址</td></tr>
-      <tr><td><code>--table</code></td><td>MySQL 里已经建好的目标表</td></tr>
-      <tr><td><code>--export-dir</code></td><td>Hive 内表在 HDFS 上的数据目录</td></tr>
-      <tr><td><code>--fields-terminated-by</code></td><td>源文件字段分隔符，必须和建表时一致</td></tr>
+      <tr><td>Hadoop</td><td>2.10.2</td></tr>
+      <tr><td>Sqoop</td><td>1.4.6</td></tr>
+      <tr><td>MySQL</td><td>8.0，Connector/J 8.0.33</td></tr>
+      <tr><td>Hive 源表</td><td><code>dbtaobao.user_log</code></td></tr>
+      <tr><td>HDFS 数据文件</td><td><code>/dbtaobao/dataset/user_log/small_user_log.csv</code></td></tr>
+      <tr><td>文件格式</td><td>英文逗号分隔、无表头、11 个字段</td></tr>
+      <tr><td>MySQL 目标</td><td><code>dblab.user_log</code></td></tr>
+      <tr><td>HBase 目标</td><td><code>user_log</code>，列族 <code>info</code></td></tr>
+      <tr><td>集群主机名</td><td><code>yiguodong01</code>、<code>yiguodong02</code></td></tr>
+    </tbody>
+  </table>
+  <p><b>换机器要改的地方：</b>命令里的 <code>yiguodong01</code> 是老师环境的 MySQL 主机名。你换到别的集群，把它换成 MySQL 实际的 IP 或主机名，并确认各计算节点能连上 3306。</p>
+
+  <table>
+    <thead><tr><th>字段</th><th>Hive 类型</th><th>MySQL 类型</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>user_id</td><td>int</td><td>INT</td><td>用户编号</td></tr>
+      <tr><td>item_id</td><td>int</td><td>INT</td><td>商品编号</td></tr>
+      <tr><td>cat_id</td><td>int</td><td>INT</td><td>商品类别编号</td></tr>
+      <tr><td>merchant_id</td><td>int</td><td>INT</td><td>商家编号</td></tr>
+      <tr><td>brand_id</td><td>int</td><td>INT</td><td>品牌编号</td></tr>
+      <tr><td>month</td><td>string</td><td>VARCHAR(20)</td><td>月份</td></tr>
+      <tr><td>day</td><td>string</td><td>VARCHAR(20)</td><td>日期</td></tr>
+      <tr><td>action</td><td>int</td><td>INT</td><td>用户行为类型</td></tr>
+      <tr><td>age_range</td><td>int</td><td>INT</td><td>年龄段</td></tr>
+      <tr><td>gender</td><td>int</td><td>INT</td><td>性别编码</td></tr>
+      <tr><td>province</td><td>string</td><td>VARCHAR(50)</td><td>省份</td></tr>
     </tbody>
   </table>
 
-  <h4>验证</h4>
-<pre><span class="tag">mysql</span><code>use dbtaobao;
-select count(*) from user_log;      -- 应为 10000
-select * from user_log limit 5;     -- 省份应为中文</code></pre>
+  <h3>4.3 实验前检查：三件事</h3>
+<pre><span class="tag">bash</span><code># 1) HDFS 不能处于安全模式
+hdfs dfsadmin -safemode get          # 期望：Safe mode is OFF
 
-  <h3>4.4 Hive → HBase</h3>
-<pre><span class="tag">bash</span><code>/usr/local/hbase/bin/start-hbase.sh
-/usr/local/hbase/bin/hbase shell</code></pre>
-<pre><span class="tag">hbase</span><code>create 'user_log','info'
-list
+# 2) Sqoop 活着，并且 lib 里有 MySQL 驱动（只要一个版本）
+sqoop version
+ls $SQOOP_HOME/lib/ | grep -i mysql
+
+# 3) Hive 源表和 HBase 进程
+hive -e "DESCRIBE dbtaobao.user_log;"
+hive -e "SHOW CREATE TABLE dbtaobao.user_log;"
+jps                                   # 应能看到 HMaster、HRegionServer、HQuorumPeer</code></pre>
+  <p><code>SHOW CREATE TABLE</code> 是为了看清 <code>LOCATION</code> 到底指向哪个目录——后面 <code>--export-dir</code> 要跟它一致。双节点 ZooKeeper 时，两台机器的 <code>HQuorumPeer</code> 都要在。</p>
+
+  <h3>4.4 第一阶段：Hive → MySQL</h3>
+  <p><b>原理：</b><code>sqoop export</code> 把 HDFS 目录里的文本按分隔符解析成一行行记录，再通过 JDBC 写进关系库。目标表必须<b>提前建好</b>，字段顺序、数量、类型要和源文件对得上。</p>
+
+<pre><span class="tag">bash</span><code>hdfs dfs -ls /dbtaobao/dataset/user_log
+hdfs dfs -cat /dbtaobao/dataset/user_log/* | head -n 5</code></pre>
+  <p>看到 <code>small_user_log.csv</code>、内容是逗号分隔的 11 列就对了。如果结尾冒一句 <code>cat: Unable to write to output stream</code>，那是 <code>head</code> 提前关管道导致的，不影响文件。</p>
+
+<pre><span class="tag">mysql</span><code>mysql -u root -p
+
+CREATE DATABASE IF NOT EXISTS dblab
+  DEFAULT CHARACTER SET utf8mb4;
+
+USE dblab;
+
+CREATE TABLE IF NOT EXISTS user_log (
+  user_id      INT,
+  item_id      INT,
+  cat_id       INT,
+  merchant_id  INT,
+  brand_id     INT,
+  `month`      VARCHAR(20),
+  `day`        VARCHAR(20),
+  action       INT,
+  age_range    INT,
+  gender       INT,
+  province     VARCHAR(50)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+DESCRIBE dblab.user_log;</code></pre>
+  <p><code>month</code> 和 <code>day</code> 必须加反引号，不然容易和 MySQL 的日期函数、关键字打架。这张表<b>不要随便给 user_id 加主键</b>——一个用户有多条行为日志，它不唯一。</p>
+
+<pre><span class="tag">bash</span><code>sqoop export \
+  --driver com.mysql.cj.jdbc.Driver \
+  --connect "jdbc:mysql://yiguodong01:3306/dblab?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8" \
+  --username sqoop \
+  -P \
+  --table user_log \
+  --export-dir /dbtaobao/dataset/user_log \
+  --input-fields-terminated-by ',' \
+  -m 1</code></pre>
+
+  <table>
+    <thead><tr><th>参数</th><th>干什么的</th></tr></thead>
+    <tbody>
+      <tr><td><code>export</code></td><td>方向是 HDFS → MySQL</td></tr>
+      <tr><td><code>--driver</code></td><td>MySQL 8 的驱动类，写 <code>com.mysql.cj.jdbc.Driver</code></td></tr>
+      <tr><td><code>--connect</code></td><td>JDBC 地址，三个参数缺一不可：关 SSL、指定时区、允许公钥检索</td></tr>
+      <tr><td><code>--table user_log</code></td><td>MySQL 里提前建好的目标表</td></tr>
+      <tr><td><code>--export-dir</code></td><td>Hive 外部表对应的 HDFS 数据目录</td></tr>
+      <tr><td><code>--input-fields-terminated-by ','</code></td><td>源文件按英文逗号切字段</td></tr>
+      <tr><td><code>-m 1</code></td><td>只开一个 Map，第一次跑方便排错</td></tr>
+      <tr><td><code>-P</code></td><td>交互式输密码，避免密码写进命令历史</td></tr>
+    </tbody>
+  </table>
+
+<pre><span class="tag">mysql</span><code>SELECT COUNT(*) AS total FROM dblab.user_log;
+SELECT * FROM dblab.user_log LIMIT 5;</code></pre>
+  <p>源文件没有表头、没有空行时，<b>HDFS 行数应该等于 MySQL 行数</b>，抽样内容的字段顺序也要一致。</p>
+  <div class="warn"><b>别把「重跑一次」当默认操作：</b>这张表没有主键或唯一约束，重复执行 <code>sqoop export</code> 会重复插入，行数直接翻倍。真要把测试数据清掉，先确认清楚清的是哪些行，别上来就 <code>truncate</code>。</div>
+
+  <h3>4.5 第二阶段：MySQL → HBase</h3>
+  <p><b>原理：</b><code>sqoop import</code> 把 MySQL 的每一行转成 HBase 的一次 Put：一行 HBase 对应一条记录，RowKey 由你指定的字段生成，其余字段塞进同一个列族，值按 UTF-8 字符串存。HBase 这条链路<b>不能用 <code>--direct</code></b>。</p>
+
+  <div class="danger"><b>为什么不能直接拿 user_id 当 RowKey：</b>同一个 user_id 在日志里有几十条行为记录。拿它当 RowKey，多条记录会写进同一行，后写覆盖先写，最后 HBase 行数明显少于 MySQL。正确做法是给每条日志一个唯一标识——这次用 <code>log_id</code>。如果源表本身有主键或验证过唯一的字段组合，也可以直接用，但「唯一」必须靠数据验证，不能靠字段名猜。</div>
+
+<pre><span class="tag">mysql</span><code>-- 只执行一次：造一张带自增 log_id 的实验副本，不动前面的 user_log
+CREATE TABLE dblab.user_log_hbase AS
+SELECT * FROM dblab.user_log;
+
+ALTER TABLE dblab.user_log_hbase
+  ADD COLUMN log_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;
+
+SELECT log_id, user_id, item_id, province
+FROM dblab.user_log_hbase
+LIMIT 5;</code></pre>
+
+<pre><span class="tag">hbase</span><code>hbase shell
+
+exists 'user_log'        # 返回 false 才建
+create 'user_log', 'info'
+describe 'user_log'
 exit</code></pre>
-<pre><span class="tag">hive</span><code>use dbtaobao;
 
-CREATE TABLE if not exists dbtaobao.hbase_user_log(
-  user_id INT, item_id INT, cat_id INT, merchant_id INT, brand_id INT,
-  month STRING, day STRING, action INT, age_range INT, gender INT, province STRING
-)
-STORED BY 'org.apache.hadoop.hive.hbase.HBaseStorageHandler'
-WITH SERDEPROPERTIES (
-  "hbase.columns.mapping" = ":key,info:item_id,info:cat_id,info:merchant_id,info:brand_id,info:month,info:day,info:action,info:age_range,info:gender,info:province"
-)
-TBLPROPERTIES ("hbase.table.name" = "user_log");
+<pre><span class="tag">bash</span><code>export HBASE_HOME=/usr/local/hbase
+export PATH=$HBASE_HOME/bin:$PATH
 
-INSERT OVERWRITE TABLE dbtaobao.hbase_user_log select * from dbtaobao.user_log;</code></pre>
-<pre><span class="tag">hbase</span><code>scan 'user_log', {LIMIT =&gt; 5}</code></pre>
+sqoop import \
+  --driver com.mysql.cj.jdbc.Driver \
+  --connect "jdbc:mysql://yiguodong01:3306/dblab?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8" \
+  --username sqoop \
+  -P \
+  --table user_log_hbase \
+  --hbase-table user_log \
+  --column-family info \
+  --hbase-row-key log_id \
+  -m 1</code></pre>
 
-  <div class="danger"><b>这一步最容易翻车的地方，也是老师最可能追问的点：</b>Hive 集成 HBase 时，<code>user_id</code> 被当成 rowkey。但同一个用户在日志里有几十条记录，rowkey 重复会导致<b>后写覆盖先写</b>，最后 HBase 里只剩一小部分行。正确做法是拼一个唯一 rowkey，例如 <code>user_id + item_id + month + day</code>，或者干脆用 <code>row_number()</code> 生成序号。演示时主动说出这个缺陷，比被问出来强得多。</div>
+  <table>
+    <thead><tr><th>参数</th><th>干什么的</th></tr></thead>
+    <tbody>
+      <tr><td><code>import</code></td><td>方向是 MySQL → HBase</td></tr>
+      <tr><td><code>--table user_log_hbase</code></td><td>带唯一 log_id 的 MySQL 源表</td></tr>
+      <tr><td><code>--hbase-table user_log</code></td><td>HBase 目标表</td></tr>
+      <tr><td><code>--column-family info</code></td><td>普通字段统一写进 info 列族</td></tr>
+      <tr><td><code>--hbase-row-key log_id</code></td><td>用唯一 log_id 当 RowKey</td></tr>
+      <tr><td><code>-m 1</code></td><td>一个 Map，数据量小的时候最稳</td></tr>
+    </tbody>
+  </table>
 
-  <div class="warn"><b>依赖报错的常见原因：</b>Hive 集成 HBase 需要 <code>hive-hbase-handler-2.3.9.jar</code> 在 Hive 的 lib 目录，同时 HBase 的 jar 要在 Hive 的 classpath 里。报 <code>ClassNotFoundException: HBaseStorageHandler</code> 就是没配好，见第 8 节。</div>
+<pre><span class="tag">hbase</span><code>scan 'user_log', {LIMIT =&gt; 5}
+count 'user_log'
+get 'user_log', '1'</code></pre>
+  <p>正常情况下能看到 <code>info:user_id</code>、<code>info:item_id</code>……一直到 <code>info:province</code>。<code>log_id</code> 被拿去当 RowKey 了，所以它<b>不一定</b>再出现在 info 列族里，这是对的。</p>
+  <p><b>判据：</b>MySQL <code>user_log_hbase</code> 的记录数 = HBase <code>user_log</code> 的行数。如果 HBase 行数明显偏少，第一反应就是查 RowKey 唯不唯一。</p>
 
-  <div class="stepbox"><input type="checkbox" data-step="s4"><label>MySQL 里查到 10000 行，HBase 里能 scan 出数据（并知道 rowkey 覆盖问题）</label></div>
+  <h3>4.6 报错对照表</h3>
+  <table>
+    <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td>Name node is in safe mode</td><td>HDFS 在安全模式</td><td>查 DataNode 和副本；必要时 <code>hdfs dfsadmin -safemode leave</code>，别格式化 NameNode</td></tr>
+      <tr><td>Public Key Retrieval is not allowed</td><td>MySQL 8 认证参数缺失</td><td>连接串加 <code>allowPublicKeyRetrieval=true</code></td></tr>
+      <tr><td>server time zone value ...</td><td>时区没识别</td><td>连接串加 <code>serverTimezone=Asia/Shanghai</code></td></tr>
+      <tr><td>Access denied for user</td><td>账号、密码或远程授权不对</td><td>检查 sqoop 账号授权、MySQL 监听地址、防火墙</td></tr>
+      <tr><td>No such file or directory</td><td>export-dir 写错</td><td>用 <code>SHOW CREATE TABLE</code> 看 Hive 表真实 LOCATION</td></tr>
+      <tr><td>数字字段转换失败</td><td>表头、分隔符或字段顺序错</td><td>对照源文件前几行和表结构</td></tr>
+      <tr><td>MySQL 记录重复</td><td>重复跑了 export</td><td>别直接重跑；按需清理明确的测试数据</td></tr>
+      <tr><td>KeeperErrorCode = ConnectionLoss</td><td>HBase 连不上 ZooKeeper</td><td>查两台 <code>HQuorumPeer</code>、2181 端口、HMaster 日志</td></tr>
+      <tr><td>HBase 表或列族不存在</td><td>没提前建表</td><td><code>create 'user_log', 'info'</code></td></tr>
+      <tr><td>HBase 行数偏少</td><td>RowKey 不唯一</td><td>改用 <code>log_id</code> 或验证过的唯一字段组合</td></tr>
+    </tbody>
+  </table>
+  <p><b>排错原则：</b>只盯第一个真正让任务失败的 ERROR，不要把满屏 WARN 都当故障。<code>SLF4J multiple bindings</code>、<code>HCAT_HOME</code> 没设这类提示，要看它跟当前任务有没有关系。</p>
+
+  <h3>4.7 一页速查</h3>
+<pre><span class="tag">bash</span><code># Hive → MySQL
+sqoop export \
+  --driver com.mysql.cj.jdbc.Driver \
+  --connect "jdbc:mysql://yiguodong01:3306/dblab?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8" \
+  --username sqoop -P \
+  --table user_log \
+  --export-dir /dbtaobao/dataset/user_log \
+  --input-fields-terminated-by ',' \
+  -m 1
+
+# MySQL → HBase
+sqoop import \
+  --driver com.mysql.cj.jdbc.Driver \
+  --connect "jdbc:mysql://yiguodong01:3306/dblab?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8" \
+  --username sqoop -P \
+  --table user_log_hbase \
+  --hbase-table user_log \
+  --column-family info \
+  --hbase-row-key log_id \
+  -m 1</code></pre>
+
+  <div class="stepbox"><input type="checkbox" data-step="s4"><label>MySQL 的 user_log 行数 = 源文件行数；HBase 行数 = user_log_hbase 行数，且能 scan 出 info 列族</label></div>
 </section>
 
 <!-- ======================= 5 步骤四 ======================= -->
@@ -831,7 +967,7 @@ chart.setOption({
       <tr><td>环境</td><td>MySQL 先起，因为 Hive 元数据在 MySQL；再起 HDFS 和 YARN；HBase 只在互导时用。</td></tr>
       <tr><td>步骤一</td><td>删表头、截取双11当天一万条，上传 HDFS，用外部表映射，这样原始数据不会被 Hive 管死。</td></tr>
       <tr><td>步骤二</td><td>PV 看流量，UV 看去重人数，action 分布看转化漏斗，省份排行给可视化喂数据。</td></tr>
-      <tr><td>步骤三</td><td>Sqoop 走 JDBC 把 Hive 内表目录导出成 MySQL 行；HBase 那条用 Hive 的 HBaseStorageHandler 直接写。</td></tr>
+      <tr><td>步骤三</td><td>Sqoop 走 JDBC 把 Hive 内表目录导出成 MySQL 行；HBase 那条是先在 MySQL 造带 log_id 的副本，再用 sqoop import 写进去，RowKey 用 log_id。</td></tr>
       <tr><td>步骤四</td><td>特征用年龄分段、性别、商家 id，标签是是否回头客，SVM 找最大间隔超平面。</td></tr>
       <tr><td>步骤五</td><td>R 通过 RMySQL 读 MySQL，ggplot 或 barplot 出图，前端场景可换 ECharts 地图。</td></tr>
     </tbody>
