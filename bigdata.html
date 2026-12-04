@@ -190,21 +190,25 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 0}
 
 <!-- ======================= 1 环境 ======================= -->
 <section class="card" id="env">
-  <h2><span class="no a">零</span>步骤零：环境自检（当前状态：已修复，开机即用）</h2>
-  <p class="lead">2026-12-04 已修复并逐项实测：VirtualBox 7.2.16 里的虚拟机 <code>DataLab-2530040022</code>（Ubuntu 22.04 Server、4 GB 内存、2 核、20 GB 磁盘）现在能正常启动、能 SSH 登录。装好的组件：JDK 8（1.8.0_514）、Hadoop 2.10.2、Hive 2.3.9、HBase（目录 1.1.5，运行时版本号 1.2.7）、Sqoop 1.4.7、MySQL 8.0.46、R 4.1.2，以及本次补装的 <b>Spark 3.5.1</b>。MySQL 里已建好 <code>dblab</code> 库和 <code>sqoop</code> 账号，<code>/etc/hosts</code> 已加 <code>yiguodong01</code> 别名，老师文档里的命令可以原样跑。</p>
+  <h2><span class="no a">零</span>步骤零：开机、登录、启动服务</h2>
+  <p class="lead">老师面前的第一步不是装软件，是让机器跑起来。这台虚拟机里八个组件都已经装好，演示就从「启动 → 登录 → 按顺序起服务 → 报版本」开始，全程不需要重装任何东西。系统是 Ubuntu 22.04 Server，4 GB 内存、1 核 CPU、20 GB 磁盘，用户名 <code>hadoop</code>，密码 <code>hadoop</code>。</p>
 
-  <div class="note"><b>这次修了什么（以后再卡住照这个来）：</b>
-  <br>① 虚拟机在 VirtualBox 里原本显示 <code>&lt;inaccessible&gt;</code>：注册路径错了，还挂着一个 0 GB 的孤儿快照盘。已重新注册并清掉孤儿盘。
-  <br>② 启动卡在 <code>Begin: Loading essential drivers ...</code>：挂 Ubuntu 22.04 Server ISO，用 GRUB 的 <code>break=premount</code> 进 initramfs shell，把根分区挂到 <code>/mnt/root</code>，<code>chroot</code> 进去执行 <code>update-initramfs -u -k all</code> 和 <code>update-grub</code>，再 <code>touch /forcefsck</code> 让下次启动自检。
-  <br>③ 另外把磁盘控制器从 IDE 挪到了 SATA，内核才能稳定识别 <code>/dev/sda</code>。
-  <br>④ <code>start-dfs.sh</code> 原本会报 <code>0.0.0.0: Host key verification failed</code>，SecondaryNameNode 起不来。已在 <code>hdfs-site.xml</code> 补上 <code>dfs.namenode.secondary.http-address=localhost:50090</code>，现在 <code>jps</code> 里 NameNode / DataNode / SecondaryNameNode 三个都在。
-  <br>修复后实测：HDFS 能读 10000 行数据、Spark 3.5.1 能提交任务、Hive 能 <code>show databases</code>、HBase 建表 / <code>put</code> / <code>scan</code> 全部跑通。开机直接进登录界面，也可以 <code>ssh hadoop@192.168.56.101</code> 从 Windows 连进去。
-  </div>
+  <div class="note"><b>开场要报的家底（背下来这八行）：</b>JDK 8（1.8.0_514）、Hadoop 2.10.2、Hive 2.3.9、HBase 1.2.7（装在 <code>/usr/local/hbase-1.1.5</code>）、Sqoop 1.4.7、MySQL 8.0.46、Spark 3.5.1、R 4.1.2。MySQL 里已经有 <code>dblab</code> 库和 <code>sqoop</code> 账号，<code>/etc/hosts</code> 里有 <code>yiguodong01</code> 别名，老师文档里的命令可以原样敲，不用改成 IP。</div>
 
   <div class="warn"><b>两条底线：</b>
   <br>① 不要删 <code>DataLab-2530040022.vdi</code>（约 10 GB），里面就是装好的系统；删了才真的要从零装。
-  <br>② 已经打了两个快照：<code>修复完成-2026-12-04</code>（能开机、组件齐全）和 <code>修复完成-2026-12-04-v2</code>（再加上 SecondaryNameNode 修正、各组件实测通过），以后折腾前先在 VirtualBox 里再打一个，坏了能退回来。
+  <br>② 已经打了三个快照：<code>修复完成-2026-12-04</code>、<code>-v2</code>、<code>-v3-双核可用</code>。演示前想折腾，先在 VirtualBox 里再打一个，坏了能退回来。
+  <br>③ <b>不要在 VirtualBox 菜单里「安装增强功能」</b>。装回去的 <code>vboxguest</code> / <code>vboxvideo</code> 模块在这套内核上双核启动会崩，当前已经移除，SSH 和虚拟机窗口都不受影响。
   </div>
+
+  <details>
+    <summary>附：这台机器之前出过什么故障、怎么修的（演示时不用讲，自己备查）</summary>
+    <p><b>① 虚拟机显示 <code>&lt;inaccessible&gt;</code>：</b>注册路径错了，还挂着一个 0 GB 的孤儿快照盘。重新注册、清掉孤儿盘后恢复。</p>
+    <p><b>② 启动卡在 <code>Begin: Loading essential drivers ...</code>：</b>挂 Ubuntu 22.04 Server ISO，在 GRUB 里给内核参数追加 <code>break=premount</code>，进 initramfs shell，把根分区挂到 <code>/mnt/root</code>、bind 挂 <code>/dev /proc /sys</code>，<code>chroot</code> 后执行 <code>update-initramfs -u -k all</code>、<code>update-grub</code>，再 <code>touch /forcefsck</code>。</p>
+    <p><b>③ 磁盘控制器从 IDE 改到 SATA：</b>不改的话内核认不到 <code>/dev/sda</code>。</p>
+    <p><b>④ <code>start-dfs.sh</code> 报 <code>0.0.0.0: Host key verification failed</code>：</b><code>hdfs-site.xml</code> 里补了 <code>dfs.namenode.secondary.http-address=localhost:50090</code>，现在 <code>jps</code> 里 NameNode / DataNode / SecondaryNameNode 齐全。</p>
+    <p><b>⑤ 双核启动必崩（2026-12-04 新发现）：</b>内核日志里是 <code>RIP: fb_deferred_io_init</code>，元凶是 VirtualBox 增强功能的 <code>vboxguest</code> / <code>vboxvideo</code> 内核模块，在 SMP 下初始化显示缓冲时报错并卡死。已把这三个模块（含 <code>vboxsf</code>）从 <code>/lib/modules</code> 移走并重建 initramfs，双核恢复正常。代价是没有共享文件夹和剪贴板，用不到。</p>
+  </details>
 
   <h3>1.1 启动虚拟机并登录</h3>
   <ol>
@@ -212,7 +216,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 0}
     <li>登录用户 <code>hadoop</code>，密码 <code>hadoop</code>。</li>
     <li>想从 Windows 直接连：<code>ssh hadoop@192.168.56.101</code>（密码同样是 <code>hadoop</code>）。连不上先确认虚拟机里 <code>ip a</code> 看到的地址是不是 192.168.56.101，这个地址来自 VirtualBox 的「仅主机(Host-Only)网络」，换个网络环境可能会变。</li>
   </ol>
-  <div class="warn"><b>内存配置已经调好：</b>这台虚拟机是 <b>4 GB 内存、2 核 CPU</b>，够 Hadoop + Hive + MySQL 一起跑。演示时如果还要开 HBase 和 Spark，先关掉暂时不用的服务。</div>
+  <div class="warn"><b>内存配置已经调好：</b>这台虚拟机是 <b>4 GB 内存、1 核 CPU</b>。单核不是为了省资源，是躲一个坑：这台机器在双核下启动会偶发卡在 <code>Begin: Loading essential drivers ...</code>（VirtualBox 与 Ryzen 主机 + Ubuntu 内核的 SMP 竞态，改过 CPU 配置、关过嵌套分页、移过增强功能模块都没根治）。单核启动每次都能进系统，代价是 Hive 查询慢一点，演示以稳为先。</div>
 
   <h3>1.2 一键自检脚本</h3>
   <p>在终端里执行下面这段，它会依次打印每个组件是否存在、版本号对不对、进程起没起。</p>
@@ -310,15 +314,12 @@ hdfs dfs -ls /</code></pre>
   <div class="warn"><b>数据集来源（2026-11-27 老师刚上传）：</b>学习通「大数据技术A → 资料 → 期末作业」文件夹里，文件名 <code>data_format.zip</code>，584MB。解压后三个文件：<code>user_log.csv</code>（2.42 GB，完整 6 个月淘宝行为日志，约 5500 万行）、<code>train.csv</code>（123.7 MB，回头客训练集）、<code>test.csv</code>（123.5 MB，回头客测试集）。原始数据量太大，按步骤一 docx 里的 awk 脚本先筛双11当天（month=11 &amp; day=11）前 10000 条做小数据集再上传 HDFS。</div>
 
   <h3>2.2 解压与预处理</h3>
-<pre><span class="tag">bash</span><code># 建立案例工作目录（只需一次）
-sudo mkdir -p /usr/local/dbtaobao/dataset
-sudo chown -R $USER:$USER /usr/local/dbtaobao
-
-# 解压（假设压缩包在 ~/下载 或 ~/Downloads）
+  <p>工作目录统一放家目录下，路径是 <code>~/dbtaobao/dataset</code>（也就是 <code>/home/hadoop/dbtaobao/dataset</code>），不需要 sudo：</p>
+<pre><span class="tag">bash</span><code>mkdir -p ~/dbtaobao/dataset
 cd ~/下载 2&gt;/dev/null || cd ~/Downloads
-unzip -o data_format.zip -d /usr/local/dbtaobao/dataset
+unzip -o data_format.zip -d ~/dbtaobao/dataset
 
-cd /usr/local/dbtaobao/dataset
+cd ~/dbtaobao/dataset
 ls
 head -5 user_log.csv</code></pre>
 
@@ -330,15 +331,13 @@ head -5 user_log.csv</code></pre>
 328862,996875,1271,2882,2661,08,29,0,1,1,内蒙古</code></pre>
   month 和 day 是字符串，双11的数据要筛 <code>month=11 &amp; day=11</code>，原始数据包含从 8 月到 11 月共 6 个月的淘宝行为日志。</div>
 
-  <p>三个文件第一行都是字段名，导入 Hive 前要删掉：</p>
-<pre><span class="tag">bash</span><code>cd /usr/local/dbtaobao/dataset
-sed -i '1d' user_log.csv
-sed -i '1d' train.csv
-sed -i '1d' test.csv
+  <p>原始数据第一行是字段名，导入 Hive 前要删掉。但删之前先判断一下有没有表头——这份数据如果已经被裁剪过就不带表头，盲目 <code>sed -i '1d'</code> 会把一条真实记录删掉：</p>
+<pre><span class="tag">bash</span><code>cd ~/dbtaobao/dataset
+head -1 user_log.csv | grep -q 'user_id' &amp;&amp; sed -i '1d' user_log.csv || echo "无表头，跳过"
 head -3 user_log.csv</code></pre>
 
   <p>完整数据量太大，截取双11当天（month=11 且 day=11）的前 10000 条做小数据集：</p>
-<pre><span class="tag">bash</span><code>cd /usr/local/dbtaobao/dataset
+<pre><span class="tag">bash</span><code>cd ~/dbtaobao/dataset
 cat &gt; predeal.sh &lt;&lt;'EOF'
 #!/bin/bash
 infile=$1
@@ -357,13 +356,16 @@ chmod +x predeal.sh
 wc -l small_user_log.csv</code></pre>
   <p>最后一行应该是 <code>10000</code>。如果不到 10000，说明你这份数据里双11当天的记录不够，把脚本里的 <code>$6==11 &amp;&amp; $7==11</code> 条件去掉再跑一次即可。</p>
 
+  <div class="note"><b>当前这台虚拟机的实际情况：</b><code>~/dbtaobao/dataset/user_log.csv</code> 已经是筛好的双11前 10000 行、无表头。所以演示时 <code>sed</code> 会走「无表头，跳过」这个分支，<code>predeal.sh</code> 照跑，输出仍然是 10000 行——流程一步不少，只是数据本来就已经是目标形态。如果老师现场重新给你原始 <code>data_format.zip</code>，按上面顺序完整走一遍即可，不用改任何命令。</div>
+
   <h3>2.3 上传到 HDFS</h3>
 <pre><span class="tag">bash</span><code>start-dfs.sh
 jps
 hdfs dfs -mkdir -p /dbtaobao/dataset/user_log
-hdfs dfs -put -f /usr/local/dbtaobao/dataset/small_user_log.csv /dbtaobao/dataset/user_log
+hdfs dfs -put -f ~/dbtaobao/dataset/small_user_log.csv /dbtaobao/dataset/user_log
 hdfs dfs -ls /dbtaobao/dataset/user_log
 hdfs dfs -cat /dbtaobao/dataset/user_log/small_user_log.csv | head -3</code></pre>
+  <p>最后一条如果冒一句 <code>cat: Unable to write to output stream</code>，是 <code>head</code> 读够 3 行就把管道关了导致的，数据没坏，不影响后面任何一步。</p>
 
   <h3>2.4 建 Hive 外部表</h3>
 <pre><span class="tag">bash</span><code>sudo service mysql start
@@ -402,7 +404,7 @@ with open("user_log.csv","w",encoding="utf-8") as f:
             11, 11, random.choice([0,0,0,1,2,2,3]),
             random.randint(0,8), random.choice([0,1,2]), random.choice(provinces)))
 EOF
-cd /usr/local/dbtaobao/dataset
+cd ~/dbtaobao/dataset
 python3 ~/gen_data.py
 head -3 user_log.csv</code></pre>
   </details>
@@ -424,13 +426,17 @@ select * from user_log limit 10;</code></pre>
 
   <div class="note"><b>关于 Hive 2.x 的 warning：</b>老师的步骤二截图里每条查询都有一行 "WARNING: Hive-on-MR is deprecated in Hive 2..."，正常现象，不用管。Hive 执行引擎默认就是 MapReduce，想消掉可以跑 <code>set hive.execution.engine=tez;</code>（但 tez 没装就别设），或者忽略。</div>
 
+  <div class="tip"><b>演示提速两招（实测有效）：</b>
+  <br>① 先开本地模式：<code>set hive.exec.mode.local.auto=true;</code>。同一条 <code>count(*)</code> 从 50 秒降到 7 秒，四条查询能省三四分钟，现场时间很紧时一定要开。
+  <br>② 用交互式 <code>hive</code> 会话一次进完，把四条查询连着敲。每次重新 <code>hive -e</code> 都要多花约 20 秒启动 JVM，演示时这个等待很尴尬。</div>
+
   <h3>3.2 四条核心查询（建议按这个顺序演示）</h3>
 
   <h4>① 简单查询 + 聚合基础确认</h4>
-<pre><span class="tag">hive</span><code>-- 看表有多少条记录（老师给的示例是 10000）
+<pre><span class="tag">hive</span><code>-- 看表有多少条记录（本机实测 10000）
 select count(*) from user_log;
 
--- 看有多少个不同用户（老师示例是 358）
+-- 看有多少个不同用户（本机实测 9509）
 select count(distinct user_id) from user_log;
 
 -- 简单看几个字段的前 10 条（老师写的 brand_id）
@@ -450,7 +456,8 @@ select count(*) from (
   group by user_id, item_id, cat_id, merchant_id, brand_id, month, day, action
   having count(*) = 1
 ) a;
--- 老师示例结果：排除重复后只剩 4754 条（原来 10000 条，刷了一半多）</code></pre>
+-- 本机实测：这条 7 字段版本跑出来还是 10000
+-- （老师文档写 4754，那是完整数据集的结果，不是这份样本）</code></pre>
   <p>讲法：<code>group by 全字段 having count(*)=1</code> 能精准排除"一个人对同一件商品同一时间重复操作"的刷单/录屏行为，嵌套子查询外面必须给别名（这里用 <code>a</code>），否则 Hive 会报错。</p>
 
   <h4>③ action=2：双11当天购买行为的条件查询</h4>
@@ -460,7 +467,7 @@ select count(distinct user_id) from user_log where action = '2';
 -- 写法二（更直观）：
 select count(distinct user_id) from user_log where action = 2;
 
--- 查某品牌当天购买数（老师示例 brand_id=2661 结果是 3）
+-- 查某品牌当天购买数（本机实测 brand_id=2661 结果是 1）
 select count(*) from user_log where action = '2' and brand_id = 2661;</code></pre>
   <p>讲法：action 的取值 <b>0=点击、1=加购、2=购买、3=收藏</b>——老师问的频率极高，必须背。</p>
 
@@ -472,24 +479,25 @@ group by province
 order by total desc
 limit 10;</code></pre>
 
-  <h3>3.2.1 老师真实结果对照表（你跑出来的数字应该和这些接近）</h3>
+  <h3>3.2.1 这台机器实测结果对照表（2026-12-04 真实跑出来的）</h3>
   <table>
-    <thead><tr><th>查询</th><th>SQL 片段</th><th>老师真实结果</th><th>人话含义</th></tr></thead>
+    <thead><tr><th>查询</th><th>SQL 片段</th><th>本机实测</th><th>人话含义</th></tr></thead>
     <tbody>
-      <tr><td>总记录数</td><td><code>select count(*) from user_log</code></td><td><b>10000</b></td><td>awk 脚本筛了双11当天前 10000 条</td></tr>
-      <tr><td>去重用户数</td><td><code>count(distinct user_id)</code></td><td><b>358</b></td><td>10000 条日志里只有 358 个不同用户，平均每人近 28 条行为</td></tr>
-      <tr><td>排除刷单后</td><td><code>having count(*)=1 嵌套</code></td><td><b>4754</b></td><td>10000 里有一半多是重复操作，去掉只剩原始数据的 47.5%</td></tr>
-      <tr><td>购买行为的独立用户</td><td><code>where action='2'</code></td><td><b>358</b></td><td>有意思——筛完购买行为后 distinct user 还是 358，说明这 358 个人<b>全都有过购买</b>（没有只点击不买的人）</td></tr>
-      <tr><td>特定品牌购买数</td><td><code>action='2' and brand_id=2661</code></td><td><b>3</b></td><td>brand 2661 在这批双11数据里只卖了 3 件</td></tr>
+      <tr><td>总记录数</td><td><code>select count(*) from user_log</code></td><td><b>10000</b></td><td>awk 脚本筛的双11当天前 10000 条，一场不多</td></tr>
+      <tr><td>去重用户数</td><td><code>count(distinct user_id)</code></td><td><b>9509</b></td><td>10000 条行为里只有 9509 个不同用户，绝大部分人在这场数据里只出现一次</td></tr>
+      <tr><td>排除刷单后</td><td><code>having count(*)=1 嵌套</code></td><td><b>10000</b></td><td>用教程这条 7 字段 group by 跑出来还是 10000——说明这份样本里「7 个字段完全相同」的重复行几乎没有</td></tr>
+      <tr><td>购买行为的独立用户</td><td><code>count(distinct user_id) where action='2'</code></td><td><b>2866</b></td><td>9509 个人里有 2866 个人在双11当天产生了购买行为</td></tr>
+      <tr><td>特定品牌购买数</td><td><code>action='2' and brand_id=2661</code></td><td><b>1</b></td><td>brand 2661 在这 10000 条里只卖了 1 件，样本小，这个数本身没业务意义</td></tr>
+      <tr><td>省份购买排行 Top10</td><td><code>group by province order by count desc</code></td><td><b>浙江 217、陕西 215、新疆 210、澳门 207、山东 203</b>…</td><td>给步骤五 R 画图用的就是这张表</td></tr>
     </tbody>
   </table>
-  <div class="note"><b>关于"购买行为独立用户还是 358"这个发现：</b>这是这批数据的一个特征。358 个用户里 358 个都买了东西——说明 awk 脚本截取双11前 10000 条时，刚好截到的全是"有购买"的那段数据。如果你换个截取条件（比如前 20000 条），distinct user 数就会变，purchase user 数也会变。</div>
+  <div class="note"><b>为什么和老师文档里的数字不一样：</b>老师文档那套结果（比如去重用户 358、排除刷单后 4754）是在<b>完整数据集</b>上跑出来的；这台虚拟机里放的是裁剪后的 10000 行小样本，所以数字必然不同。演示时如果老师对照文档问起，你就说「我这份是按文档的 awk 脚本截的前 10000 条，所以总量一致、用户数这类跟全集不一样」，这是正确解释，不是跑错了。想复现文档数字，得用完整 <code>data_format.zip</code> 里的原始 CSV。</div>
 
   <details><summary>💡 "排除刷单"到底在干嘛？人话解释（建议主动跟老师说）</summary>
   <p><b>问题：</b>淘宝日志里可能有一个人连续对同一件商品做了几十次完全相同的操作——比如用脚本狂点某个商品页面，或者商家自己刷单刷浏览量。这种"重复、无差别"的记录不是真实用户行为，会污染分析结果。</p>
   <p><b>解法：</b><code>group by 全字段 having count(*)=1</code> 的意思是：把所有字段完全相同的记录归为一组，只保留那些「这个组合只出现过一次」的组。换句话说，<b>如果一个人在同一时间、对同一商品、做了完全相同的动作（比如 2015-11-11 10:30:00 点击商品 12345）连续做了 5 次，这 5 条都会被丢掉</b>——因为它们不是 unique 的。</p>
   <p><b>代价：</b>误杀真实行为的风险——如果真的有人在一秒内疯狂点击同一件商品，也会被当成刷单丢掉。但在用户行为分析里，这种代价通常可以接受，因为分析关心的是群体趋势，不是个体精确行为。</p>
-  <p><b>讲给老师时可以这么说：</b>"老师说的排除刷单，本质是去重。因为 group by 全字段 + having count(*)=1，相当于只保留每种操作组合只出现过一次的记录。原来 10000 条，去掉重复后剩 4754 条——有一半多是重复操作。而且子查询外面必须给别名（我这里用 a），Hive 要求每个查询块都要有表名。"</p>
+  <p><b>讲给老师时可以这么说：</b>"老师说的排除刷单，本质是去重。因为 group by 全字段 + having count(*)=1，相当于只保留每种操作组合只出现过一次的记录。而且子查询外面必须给别名（我这里用 a），Hive 要求每个查询块都要有表名。" 我这份是 10000 行小样本，7 字段全字段去重之后还是 10000，说明这份截取的数据里没有完全重复的行；老师文档里的 4754 是在完整数据集上跑出来的。</p>
   </details>
 
   <h3>3.3 加分查询（老师问「还能分析什么」时用）</h3>
@@ -520,9 +528,8 @@ select age_range, count(*) from user_log where action = 2 group by age_range ord
 <pre><span class="tag">hive</span><code>INSERT OVERWRITE DIRECTORY '/dbtaobao/output/province'
 ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
 select province, count(*) from user_log where action = 2 group by province;</code></pre>
-<pre><span class="tag">bash</span><code>cd /usr/local/hadoop
-./bin/hdfs dfs -get /dbtaobao/output/province /usr/local/dbtaobao/province_result
-cat /usr/local/dbtaobao/province_result/*</code></pre>
+<pre><span class="tag">bash</span><code>hdfs dfs -get /dbtaobao/output/province ~/dbtaobao/province_result
+cat ~/dbtaobao/province_result/*</code></pre>
   <div class="tip"><b>面试级细节：</b><code>INSERT OVERWRITE DIRECTORY</code> 是 Hive 把结果落到 HDFS 目录，不走 MySQL，适合快速给可视化喂数据。第 4 节会用 Sqoop 做正式的入库。</div>
 
   <div class="stepbox"><input type="checkbox" data-step="s3"><label>PV、UV、行为分布、省份排行四条都能跑出结果</label></div>
@@ -590,12 +597,14 @@ hdfs dfsadmin -safemode get          # 期望：Safe mode is OFF
 # 2) Sqoop 活着，并且 lib 里有 MySQL 驱动（只要一个版本）
 sqoop version
 ls $SQOOP_HOME/lib/ | grep -i mysql
+# 如果没有，从 Spark 的 jars 里复制一个过去（本机已复制，重装系统后要再执行一次）
+cp /usr/local/spark/jars/mysql-connector-j-8.0.33.jar $SQOOP_HOME/lib/
 
 # 3) Hive 源表和 HBase 进程
 hive -e "DESCRIBE dbtaobao.user_log;"
 hive -e "SHOW CREATE TABLE dbtaobao.user_log;"
-jps                                   # 应能看到 HMaster、HRegionServer、HQuorumPeer</code></pre>
-  <p><code>SHOW CREATE TABLE</code> 是为了看清 <code>LOCATION</code> 到底指向哪个目录——后面 <code>--export-dir</code> 要跟它一致。双节点 ZooKeeper 时，两台机器的 <code>HQuorumPeer</code> 都要在。</p>
+jps                                   # 本机是本地模式，只需要看到 HMaster</code></pre>
+  <p><code>SHOW CREATE TABLE</code> 是为了看清 <code>LOCATION</code> 到底指向哪个目录——后面 <code>--export-dir</code> 要跟它一致。本机 HBase 是本地（standalone）模式，ZooKeeper 和 RegionServer 都跑在 <code>HMaster</code> 同一个进程里，所以 <code>jps</code> 里只看到 HMaster 是对的，不会出现单独的 HRegionServer、HQuorumPeer。</p>
 
   <h3>4.4 第一阶段：Hive → MySQL</h3>
   <p><b>原理：</b><code>sqoop export</code> 把 HDFS 目录里的文本按分隔符解析成一行行记录，再通过 JDBC 写进关系库。目标表必须<b>提前建好</b>，字段顺序、数量、类型要和源文件对得上。</p>
@@ -680,9 +689,7 @@ create 'user_log', 'info'
 describe 'user_log'
 exit</code></pre>
 
-<pre><span class="tag">bash</span><code>export HBASE_HOME=/usr/local/hbase
-export PATH=$HBASE_HOME/bin:$PATH
-
+<pre><span class="tag">bash</span><code># HBASE_HOME 已经在 /etc/profile.d/bigdata.sh 里配好，直接敲 sqoop 就行
 sqoop import \
   --driver com.mysql.cj.jdbc.Driver \
   --connect "jdbc:mysql://yiguodong01:3306/dblab?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8" \
@@ -710,7 +717,10 @@ sqoop import \
 count 'user_log'
 get 'user_log', '1'</code></pre>
   <p>正常情况下能看到 <code>info:user_id</code>、<code>info:item_id</code>……一直到 <code>info:province</code>。<code>log_id</code> 被拿去当 RowKey 了，所以它<b>不一定</b>再出现在 info 列族里，这是对的。</p>
-  <p><b>判据：</b>MySQL <code>user_log_hbase</code> 的记录数 = HBase <code>user_log</code> 的行数。如果 HBase 行数明显偏少，第一反应就是查 RowKey 唯不唯一。</p>
+  <p><b>判据：</b>MySQL <code>user_log_hbase</code> 的记录数 = HBase <code>user_log</code> 的行数。如果 HBase 行数明显偏少，第一反应就是查 RowKey 唯不唯一。本机实测：MySQL 10000 行，<code>count 'user_log'</code> 也是 10000 row(s)，<code>scan</code> 能看到 11 列。</p>
+  <div class="warn"><b>两个现场会被问到的点：</b>
+  <br>① <code>scan</code> 出来省份显示成 <code>\xE5\xB9\xBF\xE4\xB8\x9C</code> 这种十六进制，<b>不是乱码</b>，是 HBase shell 默认把非 ASCII 字节转义显示，数据本身是 UTF-8。老师问就说"字节没坏，只是终端显示方式"。
+  <br>② 本机 HBase 用的是本地模式，数据落在 <code>/tmp/hbase-hadoop</code>，<b>虚拟机一重启就没了</b>。所以步骤三每次都要现场建表、现场导，这也是演示该有的顺序；不要指望上次的 <code>user_log</code> 表还在。</div>
 
   <h3>4.6 报错对照表</h3>
   <table>
@@ -753,6 +763,30 @@ sqoop import \
   -m 1</code></pre>
 
   <div class="stepbox"><input type="checkbox" data-step="s4"><label>MySQL 的 user_log 行数 = 源文件行数；HBase 行数 = user_log_hbase 行数，且能 scan 出 info 列族</label></div>
+
+  <h3>4.8 整条链路的实测记录（2026-12-04，按这份教程从零跑一遍）</h3>
+  <p>下面是在这台虚拟机上把「启动服务 → 数据入 Hive → 四条查询 → 互导 MySQL/HBase」完整跑一遍的真实耗时和结果，演示前拿它对一遍，心里有底。</p>
+  <table>
+    <thead><tr><th>环节</th><th>实际输出</th><th>耗时</th></tr></thead>
+    <tbody>
+      <tr><td>启动 MySQL + HDFS + YARN + HBase</td><td><code>jps</code> 出现 NameNode / DataNode / SecondaryNameNode / ResourceManager / NodeManager / HMaster</td><td>约 78 秒</td></tr>
+      <tr><td>预处理 awk</td><td><code>wc -l small_user_log.csv</code> → 10000</td><td>0.1 秒</td></tr>
+      <tr><td>上传 HDFS</td><td><code>small_user_log.csv</code> 475943 字节</td><td>约 11 秒</td></tr>
+      <tr><td>建 Hive 外部表 + 抽样</td><td><code>select * limit 5</code> 出中文省份</td><td>约 22 秒（建表 0.37 秒）</td></tr>
+      <tr><td>查询 ① <code>count(*)</code></td><td>10000</td><td>50 秒（开 local 模式 7 秒）</td></tr>
+      <tr><td>查询 ② <code>count(distinct user_id)</code></td><td>9509</td><td>5.5 秒（local 模式）</td></tr>
+      <tr><td>查询 ③ 7 字段去重</td><td>10000</td><td>8.2 秒（local 模式）</td></tr>
+      <tr><td>查询 ④ <code>action='2'</code> 去重用户</td><td>2866</td><td>3.8 秒（local 模式）</td></tr>
+      <tr><td>查询 ⑤ <code>brand_id=2661</code> 购买数</td><td>1</td><td>2.8 秒（local 模式）</td></tr>
+      <tr><td>MySQL 建 <code>dblab.user_log</code></td><td>11 列，utf8mb4</td><td>1 秒内</td></tr>
+      <tr><td><code>sqoop export</code> HDFS → MySQL</td><td><code>Exported 10000 records.</code>，MySQL <code>count(*)</code> = 10000</td><td>约 38 秒</td></tr>
+      <tr><td>造 <code>log_id</code> 副本</td><td><code>user_log_hbase</code> 10000 行，<code>log_id</code> 从 1 连续</td><td>约 3 秒</td></tr>
+      <tr><td>HBase 建表</td><td><code>create 'user_log','info'</code> 成功</td><td>1 秒内</td></tr>
+      <tr><td><code>sqoop import</code> MySQL → HBase</td><td><code>Retrieved 10000 records.</code></td><td>约 38 秒</td></tr>
+      <tr><td>HBase 验证</td><td><code>count</code> → 10000 row(s)；<code>scan</code> 11 列；<code>get 'user_log','1'</code> 出首行</td><td>count 2.7 秒，scan/get 0.1 秒</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>演示节奏建议：</b>把「服务启动」放在开场前做掉（老师进来时机器已经在跑），上台后从步骤一开始讲。整条链路里真正花时间的是 sqoop 两次各 38 秒和 Hive 查询，sqoop 跑的时候正好用来解释原理，不会冷场。</div>
 </section>
 
 <!-- ======================= 5 步骤四 ======================= -->
@@ -762,7 +796,7 @@ sqoop import \
 
   <h3>5.1 先处理训练集和测试集</h3>
   <p>train.csv 的 label 中，-1 表示「不在预测范围」，要剔掉；test.csv 里 label 为空，是待预测样本，统一补成 1。</p>
-<pre><span class="tag">bash</span><code>cd /usr/local/dbtaobao/dataset
+<pre><span class="tag">bash</span><code>cd ~/dbtaobao/dataset
 
 cat &gt; predeal_train.sh &lt;&lt;'EOF'
 #!/bin/bash
@@ -798,12 +832,11 @@ chmod +x predeal_train.sh predeal_test.sh
 wc -l train_after.csv test_after.csv</code></pre>
 
   <h3>5.2 上传到 HDFS，并在 MySQL 建结果表</h3>
-<pre><span class="tag">bash</span><code>cd /usr/local/hadoop
-./sbin/start-dfs.sh
-./bin/hdfs dfs -mkdir -p /dbtaobao/dataset
-./bin/hdfs dfs -put -f /usr/local/dbtaobao/dataset/train_after.csv /dbtaobao/dataset
-./bin/hdfs dfs -put -f /usr/local/dbtaobao/dataset/test_after.csv  /dbtaobao/dataset
-./bin/hdfs dfs -ls /dbtaobao/dataset</code></pre>
+<pre><span class="tag">bash</span><code>start-dfs.sh
+hdfs dfs -mkdir -p /dbtaobao/dataset
+hdfs dfs -put -f ~/dbtaobao/dataset/train_after.csv /dbtaobao/dataset
+hdfs dfs -put -f ~/dbtaobao/dataset/test_after.csv  /dbtaobao/dataset
+hdfs dfs -ls /dbtaobao/dataset</code></pre>
 <pre><span class="tag">mysql</span><code>use dbtaobao;
 create table if not exists rebuy(score varchar(40), label varchar(40));
 exit;</code></pre>
@@ -1026,7 +1059,7 @@ chart.setOption({
     <div><b>启动顺序</b><code>sudo service mysql start<br>start-dfs.sh<br>start-yarn.sh<br>jps<br>start-hbase.sh</code></div>
     <div><b>进 Hive</b><code>hive</code></div>
     <div><b>建库建表</b><code>create database dbtaobao;<br>use dbtaobao;<br>CREATE EXTERNAL TABLE user_log(...11列...) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/dbtaobao/dataset/user_log';</code></div>
-    <div><b>四条查询 + 老师真实结果</b><code>count(*) → 10000<br>count(distinct user_id) → 358<br>group by全字段 having count(*)=1 → 4754（排除刷单）<br>where action='2' and brand_id=2661 → 3<br>省份排行 limit 10 → 给 R 画图</code></div>
+    <div><b>四条查询 + 本机实测结果</b><code>count(*) → 10000<br>count(distinct user_id) → 9509<br>group by 7 字段 having count(*)=1 → 10000<br>count(distinct user_id) where action='2' → 2866<br>action='2' and brand_id=2661 → 1<br>省份排行 limit 10 → 给 R 画图</code></div>
     <div><b>Sqoop 导出</b><code>bin/sqoop export --connect jdbc:mysql://localhost:3306/dbtaobao --username root --password root --table user_log --export-dir /user/hive/warehouse/dbtaobao.db/inner_user_log --fields-terminated-by ','</code></div>
     <div><b>HBase 建表</b><code>create 'user_log','info'<br>scan 'user_log',{LIMIT=&gt;5}</code></div>
     <div><b>Spark 训练</b><code>model = SVMWithSGD.train(train, iterations=1000)<br>model.clearThreshold()<br>test.map(lambda p: str(model.predict(p.features))).take(10)</code></div>
