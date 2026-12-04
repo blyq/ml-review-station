@@ -190,29 +190,27 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 0}
 
 <!-- ======================= 1 环境 ======================= -->
 <section class="card" id="env">
-  <h2><span class="no a">零</span>步骤零：环境自检（当前状态：虚拟机待重装）</h2>
-  <p class="lead">C 盘腾空间时把旧 VirtualBox Ubuntu 虚拟机（名称 <code>2530040022</code>，11.6 GB 磁盘、2 GB 内存）连同 Hadoop/Hive/HBase tarball 安装包一起删了。当前状态是<b>什么都没装</b>，需要先把虚拟机拉起来。</p>
+  <h2><span class="no a">零</span>步骤零：环境自检（当前状态：系统已装好，启动卡在 initramfs，待修复）</h2>
+  <p class="lead">2026-12-04 核查：VirtualBox 7.2.16 里虚拟机 <code>DataLab-2530040022</code> 还在（Ubuntu 22.04 Server、4 GB 内存、2 核、10 GB 磁盘），系统里已经装过 JDK 8、Hadoop 2.10.2、Hive 2.3.9、HBase 1.1.5、Sqoop 1.4.7、MySQL、Spark、R（11 月 27—28 日跑的 <code>setup_bigdata.sh</code> + <code>final_fix.sh</code>）。所以<b>不是“什么都没装”</b>。当前的实际问题是：上次异常关机后，启动卡在 <code>Begin: Loading essential drivers ...</code>，SSH 2222 不通，需要先修启动。</p>
 
-  <div class="note"><b>三条路，按你的情况选（2026-11-27 更新）：</b>
-  <br>① 重装 VirtualBox 虚拟机 + 装一遍 Hadoop/Hive/HBase/Sqoop/MySQL/Spark/R——约 4-6 小时，装完和原来一模一样，学习通资料区里有完整安装文档和 tarball（Hadoop 2.10.2、Hive 2.3.9、HBase 1.1.5、Sqoop 1.4.7）。
-  <br>② 用 WSL2（Windows Subsystem for Linux）装一套——更轻，Windows 里直接跑，不用开虚拟机。代价是 Hadoop 伪分布式在 WSL2 上偶尔会有网卡/hostname/端口问题。
-  <br>③ 直接在 Windows 原生装 Hadoop（用 winutils）——不推荐，坑特别多，不值得。
-  <br>我推荐 <b>① 重装 VirtualBox</b>，因为学习通里六份 docx 安装文档全是按 VirtualBox + Ubuntu 写的，你之前也是这个环境，遇到问题查文档最顺。
+  <div class="note"><b>按这个顺序处理，不要上来就重装：</b>
+  <br>① <b>先正常启动一次</b>：VirtualBox 管理器里选中 <code>DataLab-2530040022</code> → 启动。如果能进登录界面、<code>ssh -p 2222 hadoop@127.0.0.1</code> 能通，直接跳到 1.2 做自检，后面的步骤都不用看。
+  <br>② <b>卡在 initramfs</b>：挂 Ubuntu 22.04 Server ISO 进救援模式，先 <code>fsck -f /dev/sda2</code> 修文件系统，再 <code>chroot /mnt</code> 执行 <code>update-initramfs -u -k all</code> 和 <code>update-grub</code>。多数异常关机后的启动失败都能这样修回来。
+  <br>③ <b>修不好再重装</b>：学习通资料区有六份“步骤零”安装文档和 tarball，按文档重装约 4—6 小时。
   </div>
 
-  <div class="warn"><b>重装前先做这三件事：</b>
-  <br>① 确认 C 盘剩余空间够（装完至少需要 30 GB：虚拟机 15 GB + tarball 解压 10 GB + 预留快照 5 GB）。之前清理后剩约 54 GB，够。
-  <br>② 重新下 tarball（学习通资料区还有，或者你电脑里有没有备份的网盘/U盘？）。
-  <br>③ 如果嫌重装时间太长，考虑只装 Hadoop + Hive + MySQL（这是核心三件套），Spark 和 R 可以后面补，HBase 也在 Step 3 才用。
+  <div class="warn"><b>两条底线：</b>
+  <br>① 不要删 <code>DataLab-2530040022.vdi</code>（约 10 GB），里面就是装好的系统；删了才真的要从零装。
+  <br>② 动手前先在 VirtualBox 里给它做个快照，修坏了还能退回来。
   </div>
 
   <h3>1.1 启动虚拟机并登录</h3>
   <ol>
-    <li>打开 VirtualBox，启动你的 Ubuntu 虚拟机（如果是 WSL2 就 <code>wsl</code>）。</li>
-    <li>登录（课程统一用 <code>hadoop</code> 用户）。</li>
-    <li>打开终端：<code>Ctrl + Alt + T</code>。</li>
+    <li>打开 VirtualBox，选中 <code>DataLab-2530040022</code>，点“启动”。</li>
+    <li>登录用户是 <code>hadoop</code>（密码是装系统时设的那个）。</li>
+    <li>想从 Windows 直接连：<code>ssh -p 2222 hadoop@127.0.0.1</code>。注意 2222 不通通常不是端口被占，而是虚拟机根本没起来。</li>
   </ol>
-  <div class="warn"><b>内存配置建议：</b>Hadoop + Hive + HBase + Spark 同时开会很吃紧。虚拟机内存给 <b>4 GB</b>，CPU <b>2 核</b>；如果只有 2 GB，演示时只开当前步骤需要的服务（比如 Step 4 Spark 前 HBase 可以先关掉省内存）。</div>
+  <div class="warn"><b>内存配置已经调好：</b>这台虚拟机是 <b>4 GB 内存、2 核 CPU</b>，够 Hadoop + Hive + MySQL 一起跑。演示时如果还要开 HBase 和 Spark，先关掉暂时不用的服务。</div>
 
   <h3>1.2 一键自检脚本</h3>
   <p>在终端里执行下面这段，它会依次打印每个组件是否存在、版本号对不对、进程起没起。</p>
@@ -1109,7 +1107,7 @@ chart.setOption({
 <!-- ======================= B 快速路径 ======================= -->
 <section class="card" id="fast">
   <h2><span class="no g">B</span>时间不够时的快速路径（必跑 vs 可选）</h2>
-  <p class="lead">虚拟机重装好之后，按完整教程跑一遍约 2 小时。如果离考试只剩 30 分钟，按下面的优先级来。</p>
+  <p class="lead">虚拟机启动、SSH 能连上之后，按完整教程跑一遍约 2 小时。如果离考试只剩 30 分钟，按下面的优先级来。</p>
 
   <h3>必跑（老师 100% 会问/看）</h3>
   <table>
@@ -1132,8 +1130,8 @@ chart.setOption({
     </tbody>
   </table>
 
-  <h3>如果虚拟机还没装好</h3>
-  <div class="warn"><b>优先级：</b>先装 Hadoop + Hive + MySQL（这三个核心）。Spark 和 R 可以考试当天现场装（apt-get install 和 tarball 解压很快）。HBase 如果装不上，Step 3 里的 HBase 部分直接跳过，只跑 Sqoop → MySQL 那条。</div>
+  <h3>如果虚拟机起不来</h3>
+  <div class="warn"><b>优先级：</b>先按步骤零的救援模式修 initramfs；修不好再重装。重装时只装 Hadoop + Hive + MySQL 三个核心，Spark 和 R 可以考试当天现场补。HBase 如果装不上，Step 3 里的 HBase 部分直接跳过，只跑 Sqoop → MySQL 那条。</div>
 </section>
 
 <!-- ======================= C 挂科挂钩 ======================= -->
