@@ -207,6 +207,7 @@ body{padding-left:0 !important}
 <a href="#ch10">10 集成学习</a>
 <a href="#ch11">11 特征工程</a>
 <a href="#ch12">12 深度学习</a>
+<a href="#api">附录 代码 / 填空速查</a>
 <div class="grp">其他科目</div>
 <a href="or.html">管理运筹学</a>
 <a href="marx.html">马克思主义</a>
@@ -335,7 +336,19 @@ D. 测试集可以用来反复调参数</p>
 <li>模型太复杂容易过拟合，太简单容易欠拟合。</li>
 </ol>
 
-<h3>第 1 章刷题区</h3>
+<h3>第 1 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>图灵测试</b>：1950 年图灵提出。如果超过 <b>30%</b> 的测试者分不清屏幕后是人还是机器，就算通过。</li>
+<li><b>人工智能的研究内容</b>：知识表示、自动推理与搜索、机器学习与知识获取、知识处理系统、自然语言理解、计算机视觉、智能机器人、自动程序设计。</li>
+<li><b>产生式系统三要素</b>：综合数据库（工作存储器）、<b>规则库</b>、推理机。填空题就考这三个空。</li>
+<li><b>常用知识表示方法</b>：产生式规则、语义网络、框架、谓词逻辑、状态空间、本体。问“不属于”的，通常拿“流程图”“思维导图”来凑。</li>
+<li><b>AI 应用领域</b>：专家系统、自然语言处理、计算机视觉、语音识别、机器人、博弈、自动驾驶。不属于的常见干扰项是“操作系统进程调度”。</li>
+<li><b>机器学习按学习方式分</b>：监督（有标签）、无监督（无标签）、半监督（少量标签）、强化（靠奖励试错）。</li>
+<li><b>三要素</b>：数据、模型、算法（策略）。缺一个都训不出来。</li>
+<li><b>评价指标速览</b>：分类看准确率、精确率、召回率、F1、AUC；回归看 MSE、RMSE、MAE、R²。别把召回率安到回归头上。</li>
+</ul>
+
+  <h3>第 1 章刷题区</h3>
 <p class="where">点选项自动判分。想刷更多本章题，去 <a href="review.html">486 题库</a>，在题型/章节里选“机器学习概述”。</p>
 
 <div class="qbox" data-answer="2">
@@ -481,7 +494,20 @@ document.querySelectorAll('#ch1 .qbox').forEach(function(box){
 <li>没有训练过程，训练快、预测慢。</li>
 </ol>
 
-<h3>第 2 章刷题区</h3>
+<h3>第 2 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>KNN 中文全称</b>：K 近邻算法；英文 K-Nearest Neighbors。它属于<b>惰性学习</b>——没有显式训练过程，预测时才拿全部训练集算距离。</li>
+<li><b>K 太小</b>：只看最近几个邻居，容易被噪声带偏，<b>过拟合</b>；<b>K 太大</b>：把远处不同类的点也算进来，<b>欠拟合</b>。二分类常取奇数，避免平票。</li>
+<li><b>K 怎么选</b>：用交叉验证试一批 K，看验证集准确率，不是拍脑袋定。</li>
+<li><b>距离加权</b>：可以给邻居加权重 <code>1/d</code>，越近的话语权越大；<code>d=0</code> 要单独处理。</li>
+<li><b>KNN 也能做回归</b>：分类取多数票，回归取邻居的平均值。</li>
+<li><b>缺失值填补</b>：sklearn 的 <code>KNNImputer</code> 用邻居的均值补缺失值，这是“KNN 用于缺失值”那道题的答案。</li>
+<li><b>为什么要特征缩放</b>：KNN 靠距离，量纲大的特征会垄断距离。树模型不需要缩放，KNN、SVM、K-means、PCA 都需要。</li>
+<li><b>距离种类</b>：欧氏、曼哈顿、闵可夫斯基、余弦（文本常用）。</li>
+<li><b>复杂度</b>：暴力预测每个样本要跟 n 个训练点算 d 维距离，约 <code>O(n·d)</code>，大数据集很慢。</li>
+</ul>
+
+  <h3>第 2 章刷题区</h3>
 <p class="where">点选项自动判分。想刷更多本章题，去 <a href="review.html">考前急救</a> 里选“第 2 章”。</p>
 
 <div class="qbox" data-answer="1">
@@ -653,7 +679,20 @@ H(D|天气) = (2/7)×0 + (2/7)×0 + (3/7)×0.918 ≈ <b>0.393</b>
 <li>决策树<b>不需要特征缩放</b>，这是它和 KNN、SVM 的重要区别。</li>
 </ol>
 
-<h3>第 3 章刷题区</h3>
+<h3>第 3 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>结点三类</b>：根结点（第一个划分属性）、内部结点（属性测试）、<b>叶结点</b>（最终类别）。问“不包含哪种结点”，通常拿“输入结点/输出结点”来凑。</li>
+<li><b>三种划分指标</b>：信息增益（ID3）、信息增益率（C4.5）、基尼指数（CART）。</li>
+<li><b>熵</b>：衡量集合纯度，<code>Ent(D) = -Σ p_k log2 p_k</code>；越纯熵越小，全是同一类时为 0。</li>
+<li><b>信息增益</b> = 划分前的熵 − 划分后的条件熵；增益越大，这次划分越值。</li>
+<li><b>剪枝两类</b>：预剪枝（边建边停：限制最大深度、叶结点最小样本数、最小增益）；后剪枝（先长成完整的树再往回剪）。目的都是降复杂度、防过拟合。</li>
+<li><b>验证集在决策树里的用途</b>：调超参数、判断什么时候剪枝、选模型；<b>测试集只做最后评估</b>，不能拿来调参。</li>
+<li><b>优缺点</b>：可解释、不用归一化、能处理非线性；缺点是容易过拟合、对数据扰动敏感、连续值和缺失值处理麻烦。</li>
+<li><b>ID3 / C4.5 / CART 的对应关系</b>：ID3 用信息增益；C4.5 用<b>信息增益率</b>（修正信息增益偏爱取值多的属性的毛病）；CART 分类树用<b>基尼指数</b>，CART 回归树用<b>平方误差</b>。</li>
+<li><b>基尼系数</b>反映数据集的<b>不纯净程度</b>，越小越纯。</li>
+</ul>
+
+  <h3>第 3 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -783,7 +822,21 @@ w = 3 / 2 = <b>1.5</b>
 <li>“逻辑回归”是分类算法，不是回归算法——名字骗人。</li>
 </ol>
 
-<h3>第 4 章刷题区</h3>
+<h3>第 4 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>线性回归的损失</b>：均方误差 MSE；解析解（正规方程）<code>w=(XᵀX)⁻¹Xᵀy</code>，特征很多时用梯度下降。</li>
+<li><b>逻辑回归</b>：用 sigmoid 把线性输出压到 0—1，输出的是概率，阈值一般 0.5；<b>它是分类模型，不是回归</b>。损失是交叉熵。</li>
+<li><b>最大似然估计 MLE</b>：选一组参数，让“已经观测到的这批数据”出现概率最大。逻辑回归、朴素贝叶斯、LDA 都用它。</li>
+<li><b>LDA 线性判别分析</b>：监督方法，既能分类也能降维；目标是<b>类间散度尽量大、类内散度尽量小</b>。和 PCA 的区别是 PCA 不看标签。</li>
+<li><b>三种梯度下降</b>：BGD 每次用全部样本（稳但慢）、SGD 每次用 1 个样本（快但震荡）、mini-batch 每次一小批（折中）。</li>
+<li><b>回归和分类的评价别混</b>：回归用 MSE/RMSE/MAE/R²；分类用准确率/精确率/召回率/F1/AUC。所以“回归也看召回率”是错的。</li>
+<li><b>正则化</b>：L1（Lasso）会把部分权重压成 0，能做特征选择；L2（Ridge）让权重整体变小、更平滑。</li>
+<li><b>最小二乘法</b>：让<b>残差平方和</b>最小来求参数，这就是线性回归最常用的解法。</li>
+<li><b>Softmax 回归</b>：逻辑回归的多分类版，激活函数是 <b>Softmax</b>，输出各个类别的概率，加起来等于 1。</li>
+<li><b>RMSE 和 MAE 会手算</b>：<code>MAE = 平均(|真实−预测|)</code>；<code>RMSE = √(平均((真实−预测)²))</code>。先算误差，再取绝对值或平方，最后开方。</li>
+</ul>
+
+  <h3>第 4 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="0">
@@ -909,7 +962,19 @@ document.querySelectorAll('#ch4 .qbox').forEach(function(box){
 <li>SVM 靠距离，<b>必须特征缩放</b>。</li>
 </ol>
 
-<h3>第 5 章刷题区</h3>
+<h3>第 5 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>SVM 的目标</b>：在能分开的前提下，让<b>间隔最大</b>；真正决定分类面的只有<b>支持向量</b>。</li>
+<li><b>支持向量与 α</b>：对偶问题里，只有支持向量的拉格朗日乘子 <code>α &gt; 0</code>，其他样本 <code>α = 0</code>。</li>
+<li><b>为什么要核函数</b>：低维分不开时映射到高维；但直接算高维坐标计算量爆炸，<b>核技巧</b>用核函数直接算内积，避开显式映射。</li>
+<li><b>常见核</b>：线性核、多项式核、RBF（高斯）核、sigmoid 核。</li>
+<li><b>C 参数</b>：C 大→对错分容忍小、间隔窄、容易过拟合；C 小→容忍大、间隔宽、更稳。RBF 的 <code>γ</code> 越大越容易过拟合。</li>
+<li><b>复杂度</b>：训练大致 <code>O(n²)</code> 到 <code>O(n³)</code>，所以超大样本不适合用 SVM。</li>
+<li><b>SVM 是监督学习</b>，既能分类（SVC）也能回归（SVR）；说它“无监督”是错的。</li>
+<li><b>用 SVM 做文本分类的步骤</b>：文本清洗 → 分词 → 向量化（TF-IDF/词袋）→ 划分数据 → 训练 → 评估；“先聚类再分类”不属于标准步骤。</li>
+</ul>
+
+  <h3>第 5 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -1034,7 +1099,17 @@ document.querySelectorAll('#ch5 .qbox').forEach(function(box){
 <li>常用于文本分类，计算快是最大优点。</li>
 </ol>
 
-<h3>第 6 章刷题区</h3>
+<h3>第 6 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>生成模型 vs 判别模型</b>：朴素贝叶斯、隐马尔可夫是生成模型（学 P(x,y)）；逻辑回归、SVM、决策树是判别模型（直接学 P(y|x)）。</li>
+<li><b>三个概率</b>：先验 <code>P(C)</code>（没看数据前的判断）、似然 <code>P(x|C)</code>、后验 <code>P(C|x)</code>（看完数据后的判断）。后验 = 先验 × 似然 / 证据。</li>
+<li><b>朴素假设</b>：在给定类别的条件下，各个特征<b>相互独立</b>。这个假设很强，但实际效果常常不错。</li>
+<li><b>拉普拉斯平滑</b>：某个特征取值没出现过会导致概率 0，整个连乘变 0；做法是分子加 1、分母加类别数（或特征取值数）。</li>
+<li><b>三种变体</b>：GaussianNB（连续特征，假设正态）、MultinomialNB（词频计数，文本分类最常用）、BernoulliNB（只看词出现/不出现）。</li>
+<li><b>优点</b>：小样本也能用、高维文本快、可增量更新；<b>缺点</b>：特征独立假设太强、概率校准一般。</li>
+</ul>
+
+  <h3>第 6 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -1171,7 +1246,19 @@ document.querySelectorAll('#ch6 .qbox').forEach(function(box){
 <li>任意形状、带噪声的数据，用 DBSCAN 更合适。</li>
 </ol>
 
-<h3>第 7 章刷题区</h3>
+<h3>第 7 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>聚类和分类的根本区别</b>：聚类<b>没有标签</b>，分类有标签；聚类是“找结构”，分类是“对号入座”。</li>
+<li><b>K-means 基于距离</b>（原型聚类），不是基于密度；簇的个数 K 要人给，算法不会自动定。</li>
+<li><b>SSE</b>：簇内误差平方和（Sum of Squares due to Error），越小说明簇内越紧。</li>
+<li><b>轮廓系数</b>：<code>s = (b − a) / max(a, b)</code>，<code>a</code> 是凝聚度（到本簇其他点的平均距离），<code>b</code> 是分离度（到最近其他簇的平均距离）；范围 −1 到 1，越大越好。</li>
+<li><b>K 怎么定</b>：肘部法（看 SSE 拐点）、轮廓系数、业务经验。</li>
+<li><b>其他聚类</b>：DBSCAN（密度，能自动定簇数、能识别噪声）、层次聚类、高斯混合 GMM。</li>
+<li><b>影响聚类效果的因素</b>：距离度量、K 值、初始中心、数据量纲、数据分布。</li>
+<li><b>K-means 的坑</b>：对初始中心敏感（要多次随机初始化）、对离群点敏感、只适合近似球形簇。</li>
+</ul>
+
+  <h3>第 7 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -1298,7 +1385,17 @@ document.querySelectorAll('#ch7 .qbox').forEach(function(box){
 <li>PCA 对量纲敏感，必须先标准化。</li>
 </ol>
 
-<h3>第 8 章刷题区</h3>
+<h3>第 8 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>PCA 是无监督线性降维</b>：不看标签，找<b>方差最大</b>的方向作为第一主成分，之后的主成分与前面<b>相互正交</b>。</li>
+<li><b>保留几个主成分</b>：看<b>累计方差贡献率</b>，一般取到 85% 以上；sklearn 里看 <code>explained_variance_ratio_</code>。</li>
+<li><b>n_components 两种写法</b>：写整数表示保留几个主成分；写 0—1 的小数表示保留多少比例的方差。</li>
+<li><b>PCA 处理不了非线性</b>：它是线性方法。非线性降维用 KPCA、t-SNE、UMAP、自编码器。</li>
+<li><b>降维方法清单</b>：PCA、LDA（有监督）、SVD、t-SNE、UMAP、自编码器。</li>
+<li><b>用前要标准化</b>：PCA 按方差找方向，量纲大的特征会直接霸占第一主成分。</li>
+</ul>
+
+  <h3>第 8 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -1413,7 +1510,18 @@ document.querySelectorAll('#ch8 .qbox').forEach(function(box){
 <li>PCA 可以用 SVD 实现，两者是亲戚。</li>
 </ol>
 
-<h3>第 9 章刷题区</h3>
+<h3>第 9 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>任意 m×n 实矩阵都有 SVD</b>：<code>A = UΣVᵀ</code>，不要求方阵、不要求满秩。</li>
+<li><b>奇异值</b>：<code>σ_i = √(AᵀA 的特征值)</code>，一定<b>非负</b>，按从大到小排列。</li>
+<li><b>秩</b>：矩阵 A 的秩 = <b>非零奇异值的个数</b>。</li>
+<li><b>U 和 V 的含义</b>：U 的列是左奇异向量，构成列空间的正交基；V 的列是右奇异向量，构成行空间的正交基。</li>
+<li><b>截断 SVD</b>：只保留前 k 个奇异值，做降维、图像压缩、推荐系统（隐语义）。</li>
+<li><b>信息量</b>：奇异值越大，对应方向携带的信息越多；图像压缩本质是<b>低秩近似</b>。</li>
+<li><b>SVD 和 PCA</b>：对中心化后的数据做 SVD，右奇异向量就是 PCA 的主成分方向。</li>
+</ul>
+
+  <h3>第 9 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -1538,7 +1646,19 @@ C(3,2)×0.6²×0.4 + 0.6³<br>
 <li>模型之间要有差异，集成才有效。</li>
 </ol>
 
-<h3>第 10 章刷题区</h3>
+<h3>第 10 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>集成用弱学习器</b>：比随机猜略好即可，多个弱学习器组合成强学习器；“集成必须用强学习器”是错的。</li>
+<li><b>Bagging</b>：Bootstrap <b>有放回</b>抽样，每个基学习器拿到的样本量约 <b>63.2%</b>（<code>1−(1−1/n)^n → 1−e⁻¹</code>），基学习器<b>并行独立</b>训练，主要降<b>方差</b>。</li>
+<li><b>随机森林</b> = Bagging + 每次分裂随机选一部分特征，进一步降方差。</li>
+<li><b>Boosting</b>：<b>串行</b>，每一轮盯着上一轮错的分；主要降<b>偏差</b>。</li>
+<li><b>AdaBoost</b>：分错的样本下一轮<b>权重变大</b>，分对的权重变小；每个基学习器还有自己的话语权。</li>
+<li><b>Stacking</b>：把基学习器的输出当新特征，交给<b>元学习器（meta-learner）</b>汇总。</li>
+<li><b>常见库</b>：sklearn（Bagging、AdaBoost、GradientBoosting）、XGBoost、LightGBM、CatBoost。</li>
+<li><b>偏差和方差</b>：欠拟合是高偏差，过拟合是高方差；Bagging 治方差，Boosting 治偏差。</li>
+</ul>
+
+  <h3>第 10 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="2">
@@ -1664,7 +1784,18 @@ document.querySelectorAll('#ch10 .qbox').forEach(function(box){
 <li>预处理一定要先切分数据，再在训练集上 fit，避免数据泄露。</li>
 </ol>
 
-<h3>第 11 章刷题区</h3>
+<h3>第 11 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>独热编码</b>：英文 One-Hot Encoding。把类别转成 0/1 向量，能喂给模型，但维度高、稀疏，<b>体现不出词与词的相似度</b>。</li>
+<li><b>word2vec</b>：稠密词向量，能体现语义相关度；“one-hot 能体现相关度”是错的。</li>
+<li><b>特征选择三类</b>：过滤式 filter（方差、卡方、互信息，和模型无关）、包裹式 wrapper（RFE、前向/后向搜索，拿模型效果当评分）、嵌入式 embedded（L1/Lasso、树模型的特征重要性）。</li>
+<li><b>为什么要特征选择</b>：降维、减少过拟合、加快训练、去掉噪声和冗余。</li>
+<li><b>缺失值处理</b>：删除、均值/中位数/众数填补、KNN 填补、模型预测、加“是否缺失”指示列。</li>
+<li><b>特征缩放不是万能的</b>：KNN、SVM、K-means、PCA、神经网络需要；决策树、随机森林、XGBoost 不需要。</li>
+<li><b>两种缩放</b>：StandardScaler（减均值除标准差，z-score）、MinMaxScaler（压到 0—1）。</li>
+</ul>
+
+  <h3>第 11 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -1795,7 +1926,25 @@ document.querySelectorAll('#ch11 .qbox').forEach(function(box){
 <li>学习率太大不收敛，太小训练慢。</li>
 </ol>
 
-<h3>第 12 章刷题区</h3>
+<h3>第 12 章考点补遗：题库会考、正文没展开的</h3>
+<ul>
+<li><b>CNN 的典型组成</b>：卷积层、池化层、全连接层（每层后面接激活函数）。核心是局部连接、权值共享、池化降维。</li>
+<li><b>TensorFlow 是谁的</b>：<b>Google</b> 2015 年开源，不是苹果。它基于<b>数据流图</b>做大规模分布式数值计算。</li>
+<li><b>四个分布式组件</b>：Client（客户机）、Master（分布式主机）、Worker（工作服务）、Device（设备）。</li>
+<li><b>Session 和变量</b>：图定义好之后要在 <code>Session</code> 里运行；变量必须先初始化，会话结束后被销毁。</li>
+<li><b>基本运算函数</b>：<code>tf.add</code>、<code>tf.subtract</code>、<code>tf.multiply</code>、<code>tf.divide</code>；乘方用 <code>tf.pow(x, a)</code> 或 <code>x ** a</code>。</li>
+<li><b>Broadcasting</b>：中文叫<b>广播机制</b>，逻辑上扩展张量形状，需要时才真正复制，省内存。</li>
+<li><b>张量</b>：TensorFlow 里的数据单位，可以理解成多维数组；常量 <code>tf.constant</code>、变量 <code>tf.Variable</code>。</li>
+<li><b>常见激活</b>：sigmoid（0—1）、tanh（−1—1）、ReLU（负数归零，最常用）。</li>
+<li><b>过拟合怎么办</b>：Dropout、L1/L2 正则、早停、数据增强、BatchNorm。</li>
+<li><b>网络按拓扑结构分</b>：<b>层次型</b>结构和互联型结构；按信息传递方向分：<b>前馈网络</b>和<b>反馈网络</b>。CNN 属于前馈型。</li>
+<li><b>MLP（多层感知机）</b>三层：输入层、<b>隐藏层</b>、输出层。</li>
+<li><b>权值共享</b>：同一组卷积核在整张图上滑动复用，所以“一部分学到的特征也能用在另一部分上”。</li>
+<li><b>类型转换</b>：<code>tf.cast(x, dtype)</code>。</li>
+<li><b>取值两种写法等价</b>：<code>sess.run(a)</code> 和 <code>a.eval(session=sess)</code> 结果一样。</li>
+</ul>
+
+  <h3>第 12 章刷题区</h3>
 <p class="where">点选项自动判分。</p>
 
 <div class="qbox" data-answer="1">
@@ -1862,6 +2011,81 @@ document.querySelectorAll('#ch12 .qbox').forEach(function(box){
 });
 </script>
 
+</section>
+
+<section class="card" id="api">
+<h2>附录：题库代码补全与填空速查</h2>
+<p class="where">这一页不用从头读，考前扫一遍就行。题库里的“代码补全”和“填空”基本都在下面两页表里。</p>
+
+<h3>一、sklearn 常用 API（考填空就考这些名字）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>类别</th><th>名字</th><th>干什么 / 怎么记</th></tr>
+<tr><td rowspan="4">数据与调参</td><td><code>load_iris</code></td><td>加载鸢尾花数据集，load + 花名</td></tr>
+<tr><td><code>train_test_split</code></td><td>切分训练集 / 测试集</td></tr>
+<tr><td><code>cross_val_score</code></td><td>K 折交叉验证打分</td></tr>
+<tr><td><code>GridSearchCV</code></td><td>网格搜索 + 交叉验证调参</td></tr>
+<tr><td rowspan="2">KNN</td><td><code>KNeighborsClassifier</code></td><td>K 近邻分类器</td></tr>
+<tr><td><code>KNNImputer</code></td><td>用邻居均值填缺失值</td></tr>
+<tr><td rowspan="2">决策树</td><td><code>DecisionTreeClassifier</code></td><td>分类树</td></tr>
+<tr><td><code>DecisionTreeRegressor</code></td><td>回归树</td></tr>
+<tr><td rowspan="3">线性模型</td><td><code>LinearRegression</code></td><td>线性回归</td></tr>
+<tr><td><code>LogisticRegression</code></td><td>逻辑回归（其实是分类）</td></tr>
+<tr><td><code>Ridge</code></td><td>岭回归，带 L2 正则</td></tr>
+<tr><td rowspan="2">SVM</td><td><code>SVC</code></td><td>支持向量分类器</td></tr>
+<tr><td><code>SVR</code></td><td>支持向量回归</td></tr>
+<tr><td rowspan="2">贝叶斯</td><td><code>MultinomialNB</code></td><td>文本词频最常用</td></tr>
+<tr><td><code>GaussianNB</code></td><td>连续特征、假设正态</td></tr>
+<tr><td rowspan="2">聚类</td><td><code>KMeans</code></td><td>K 均值；簇标签看 <code>labels_</code></td></tr>
+<tr><td><code>DBSCAN</code></td><td>密度聚类，参数 <code>eps</code> 和 <code>min_samples</code>（minPts）</td></tr>
+<tr><td rowspan="2">降维</td><td><code>PCA</code></td><td>主成分；<code>n_components</code> 控制个数；贡献率看 <code>explained_variance_ratio_</code></td></tr>
+<tr><td><code>TruncatedSVD</code></td><td>截断 SVD，用于稀疏矩阵 / 推荐</td></tr>
+<tr><td rowspan="2">集成</td><td><code>RandomForestClassifier</code></td><td>随机森林分类</td></tr>
+<tr><td><code>AdaBoostClassifier</code></td><td>AdaBoost 分类</td></tr>
+<tr><td rowspan="3">预处理</td><td><code>StandardScaler</code></td><td>标准化（减均值除标准差）</td></tr>
+<tr><td><code>MinMaxScaler</code></td><td>压到 0—1</td></tr>
+<tr><td><code>OneHotEncoder</code></td><td>独热编码</td></tr>
+<tr><td rowspan="4">评估</td><td><code>accuracy_score</code></td><td>准确率</td></tr>
+<tr><td><code>confusion_matrix</code></td><td>混淆矩阵（TP/FP/FN/TN）</td></tr>
+<tr><td><code>mean_squared_error</code></td><td>均方误差 MSE</td></tr>
+<tr><td><code>silhouette_score</code></td><td>轮廓系数</td></tr>
+<tr><td rowspan="3">通用方法</td><td><code>fit</code></td><td>训练 / 拟合</td></tr>
+<tr><td><code>predict</code></td><td>预测</td></tr>
+<tr><td><code>score</code></td><td>模型自带评分（分类默认准确率）</td></tr>
+</table>
+</div>
+
+<h3>二、概念填空速查</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>题目问法</th><th>答案</th></tr>
+<tr><td>准确率公式的分母</td><td><code>TP + TN + FP + FN</code>（样本总数）</td></tr>
+<tr><td>决策树三种划分准则</td><td>信息增益、增益率、基尼系数</td></tr>
+<tr><td>决策树剪枝两类</td><td>预剪枝、后剪枝；预剪枝限制<b>最大</b>深度；后剪枝用<b>叶节点</b>替换子树</td></tr>
+<tr><td>C4.5 用什么改进信息增益</td><td><b>信息增益率</b></td></tr>
+<tr><td>CART 回归树的划分准则</td><td><b>平方误差</b></td></tr>
+<tr><td>线性回归最小化什么</td><td><b>残差平方和</b>（最小二乘法）</td></tr>
+<tr><td>逻辑回归的激活函数</td><td><b>Sigmoid</b>；多分类用 <b>Softmax</b></td></tr>
+<tr><td>SVM 映射到高维靠什么</td><td><b>核函数</b></td></tr>
+<tr><td>朴素贝叶斯的“朴素”</td><td><b>特征条件独立</b>假设</td></tr>
+<tr><td>贝叶斯公式里 P(A)</td><td><b>先验</b>概率</td></tr>
+<tr><td>K-means 要事先指定</td><td>簇个数 <b>K</b></td></tr>
+<tr><td>DBSCAN 两个核心参数</td><td><b>ε</b>（邻域半径）和 <b>minPts</b>（最小样本数）</td></tr>
+<tr><td>SSE 中文</td><td><b>误差平方和</b></td></tr>
+<tr><td>结合凝聚度和分离度的指标</td><td><b>轮廓系数</b></td></tr>
+<tr><td>PCA 找什么方向</td><td>方差<b>最大</b>的方向；主成分相互<b>正交</b></td></tr>
+<tr><td>SVD 分解式</td><td><code>A = U · Σ · Vᵀ</code>；秩 = 非零<b>奇异值</b>个数</td></tr>
+<tr><td>Bagging 每个基学习器拿多少样本</td><td>约 <b>63.2%</b></td></tr>
+<tr><td>Boosting 的另一半名字</td><td><b>Boosting</b>（Bagging 和 Boosting 是两大主流）</td></tr>
+<tr><td>独热编码英文</td><td><b>One-Hot</b> Encoding</td></tr>
+<tr><td>特征选择三类</td><td>过滤式、包裹式、<b>嵌入</b>式</td></tr>
+<tr><td>CNN 提取局部特征的操作</td><td><b>卷积</b>；组成：卷积层、池化层、<b>全连接</b>层</td></tr>
+<tr><td>神经网络按拓扑结构分</td><td><b>层次</b>型、互联型；按信息方向分：<b>前馈</b>、<b>反馈</b></td></tr>
+<tr><td>MLP 三层</td><td>输入层、<b>隐藏</b>层、输出层</td></tr>
+<tr><td>TensorFlow 类型转换</td><td><code>tf.cast</code></td></tr>
+<tr><td>Broadcasting 中文</td><td><b>广播机制</b>（按需自动扩展形状）</td></tr>
+</table>
+</div>
 </section>
 
 </main>
