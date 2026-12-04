@@ -44,11 +44,23 @@ main{max-width:860px;margin:0 auto;padding:18px}
 .prog .ring{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:10.5px;background:conic-gradient(#b91c1c 0deg,#fecaca 0deg);position:relative}
 .prog .ring i{position:absolute;inset:3px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#b91c1c}
 @media(max-width:820px){.ts-prog #progTxt{display:none}}
+.fbtn.on::before{content:"✓ "}
+.verdict{margin:2px 0 12px;padding:9px 14px;border-radius:9px;font-size:14.5px;font-weight:800}
+.verdict.ok{background:#f0fdf4;border:1px solid #86efac;color:#166534}
+.verdict.no{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b}
+.verdict span{font-weight:400;color:#475569;margin-left:8px;font-size:13px}
+.opt.right{border-width:2px}
+.opt.wrong{border-width:2px}
+.opt.miss{border:2px dashed #f59e0b;background:#fffbeb;color:#92400e}
+.tg{float:right;font-style:normal;font-size:11px;border-radius:5px;padding:1px 7px;margin-left:8px;font-weight:700}
+.tg.ok{background:#dcfce7;color:#166534}
+.tg.no{background:#fee2e2;color:#991b1b}
+.tg.miss{background:#fef3c7;color:#92400e}
 </style>
 <style id="sidebar-style">
 .layout,.mainarea{}
 @media(min-width:821px){body{padding-left:236px !important}}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:linear-gradient(180deg,#0b1220,#13213f 60%,#16294d);padding:20px 12px 28px;overflow-y:auto;z-index:200;scrollbar-width:thin;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:linear-gradient(180deg,#161d28 0%,#211c24 55%,#2a1a1f 100%);padding:20px 12px 28px;overflow-y:auto;z-index:200;scrollbar-width:thin;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
 .sidebar .logo span{display:block;font-size:11px;color:#7dd3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
@@ -163,7 +175,7 @@ html.compact header h1{font-size:22px !important}
 </div>
 <header>
 <h1>马克思主义 · 统一题库</h1>
-<p>精选题 49 + 习题集 152 + 题库 717，共 918 题 · 按来源、章节、题型筛选</p>
+<p>例题 + 习题集 201 + 题库 717，共 918 题 · 来源、章节、题型都可以多选叠加</p>
 </header>
 <main>
 <div class="filters">
@@ -171,106 +183,127 @@ html.compact header h1{font-size:22px !important}
 <div class="frow"><span>章节</span><div id="chF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
 <div class="frow"><span>题型</span><div id="typeF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
 </div>
-<div class="stat"><div>第 <b id="pos">0</b> / <b id="total">0</b> 题 · 已答 <b id="done">0</b> · 正确 <b id="ok">0</b></div><div><button class="btn ghost" onclick="resetAll()">清空记录</button></div></div>
+<div class="stat"><div>第 <b id="pos">0</b> / <b id="total">0</b> 题 · <span style="color:#94a3b8">当前筛选内</span> 已答 <b id="done">0</b> · 正确 <b id="ok">0</b></div><div><button class="btn ghost" onclick="resetAll()">清空记录</button></div></div>
 <div class="card" id="qcard"></div>
 <div class="actions"><button class="btn ghost" id="prevBtn" onclick="go(-1)">← 上一题</button><button class="btn pri" id="nextBtn" onclick="go(1)">下一题 →</button></div>
 </main>
 <script src="marx-all-bank.js"></script>
 <script>
 var DATA = window.MARX_ALL || [];
-var F = {src:'全部', ch:'全部', type:'全部'};
+DATA.forEach(function(q,i){ q._id = 'm' + i; });
+var F = {src:[], ch:[], type:[]};
 var list = [], idx = 0, picked = [], curKey = null;
 var store = {};
-try { store = JSON.parse(localStorage.getItem('marxAllProg') || '{}'); } catch (e) { store = {}; }
+try { store = JSON.parse(localStorage.getItem('marxAllProgV2') || '{}'); } catch (e) { store = {}; }
 var CHNAME = {0:'导论',1:'第一章',2:'第二章',3:'第三章'};
 var TYPENAME = {single:'单选',multi:'多选',judge:'判断'};
+var SRCNAME = {'精选':'例题','习题集':'习题集','题库':'题库'};
 
-function save(){ localStorage.setItem('marxAllProg', JSON.stringify(store)); }
+function save(){ localStorage.setItem('marxAllProgV2', JSON.stringify(store)); }
+function cur(){ return list[idx]; }
 
 function rebuild(){
   list = DATA.filter(function(q){
-    if(F.src !== '全部' && q.src !== F.src) return false;
-    if(F.ch !== '全部' && q.ch !== F.ch) return false;
-    if(F.type !== '全部' && q.type !== F.type) return false;
+    if(F.src.length){
+      var hit = F.src.indexOf(q.src) >= 0;
+      if(q.src === '精选' && F.src.indexOf('习题集') >= 0) hit = true;
+      if(!hit) return false;
+    }
+    if(F.ch.length && F.ch.indexOf(q.ch) < 0) return false;
+    if(F.type.length && F.type.indexOf(q.type) < 0) return false;
     return true;
   });
-  idx = 0;
+  idx = 0; curKey = null; picked = [];
   renderFilters();
   render();
 }
 
+function toggle(k, v){
+  if(v === '全部'){ F[k] = []; }
+  else {
+    var p = F[k].indexOf(v);
+    if(p >= 0) F[k].splice(p,1); else F[k].push(v);
+  }
+  rebuild();
+}
+
+function fbtn(k, v, label){
+  var on = (v === '全部') ? F[k].length === 0 : F[k].indexOf(v) >= 0;
+  var arg = (typeof v === 'number') ? v : JSON.stringify(v);
+  return '<button class="fbtn ' + (on ? 'on' : '') + '" onclick=\'toggle("' + k + '",' + arg + ')\'>' + label + '</button>';
+}
+
 function renderFilters(){
-  var srcs = ['全部','精选','习题集','题库'];
-  document.getElementById('srcF').innerHTML = srcs.map(function(s){
-    return '<button class="fbtn ' + (F.src===s?'on':'') + '" onclick="setF(\'src\',\'' + s + '\')">' + s + '</button>';
-  }).join('');
-  var chs = ['全部',0,1,2,3];
-  document.getElementById('chF').innerHTML = chs.map(function(c){
-    var label = c === '全部' ? '全部' : CHNAME[c];
-    return '<button class="fbtn ' + (F.ch===c?'on':'') + '" onclick="setF(\'ch\',' + (c==='全部' ? "'全部'" : c) + ')">' + label + '</button>';
-  }).join('');
-  var types = ['全部','single','multi','judge'];
-  document.getElementById('typeF').innerHTML = types.map(function(t){
-    var label = t === '全部' ? '全部' : TYPENAME[t];
-    return '<button class="fbtn ' + (F.type===t?'on':'') + '" onclick="setF(\'type\',\'' + t + '\')">' + label + '</button>';
-  }).join('');
+  document.getElementById('srcF').innerHTML =
+    fbtn('src','全部','全部') +
+    ['习题集','题库'].map(function(s){ return fbtn('src', s, s); }).join('');
+  document.getElementById('chF').innerHTML =
+    fbtn('ch','全部','全部') +
+    [0,1,2,3].map(function(c){ return fbtn('ch', c, CHNAME[c]); }).join('');
+  document.getElementById('typeF').innerHTML =
+    fbtn('type','全部','全部') +
+    ['single','multi','judge'].map(function(t){ return fbtn('type', t, TYPENAME[t]); }).join('');
 }
-
-function setF(k, v){
-  F[k] = v; rebuild();
-}
-
-function key(){ return 'q_' + F.src + '_' + F.ch + '_' + F.type + '_' + idx; }
 
 function render(){
-  document.getElementById('pos').textContent = list.length ? idx + 1 : 0;
-  document.getElementById('total').textContent = list.length;
+  var totalNow = list.length;
   var ok = 0, done = 0;
-  Object.keys(store).forEach(function(k){ done++; if(store[k].ok) ok++; });
+  list.forEach(function(q){ var r = store[q._id]; if(r){ done++; if(r.ok) ok++; } });
+  document.getElementById('pos').textContent = totalNow ? idx + 1 : 0;
+  document.getElementById('total').textContent = totalNow;
   document.getElementById('done').textContent = done;
   document.getElementById('ok').textContent = ok;
-  var totalAll = DATA.length || 1;
-  var pct = done / totalAll * 100;
+
+  var pct = totalNow ? done / totalNow * 100 : 0;
   var ring = document.getElementById('ring');
   if(ring) ring.style.background = 'conic-gradient(#b91c1c ' + (pct * 3.6).toFixed(1) + 'deg,#fecaca 0deg)';
   var rt = document.getElementById('ringTxt');
   if(rt) rt.textContent = (done > 0 ? Math.max(1, Math.round(pct)) : 0) + '%';
   var pt = document.getElementById('progTxt');
-  if(pt) pt.textContent = done + ' / ' + totalAll + ' 题';
+  if(pt) pt.textContent = done + ' / ' + totalNow + ' 题';
 
   var card = document.getElementById('qcard');
   if(!list.length){ card.innerHTML = '<div class="empty">这个筛选下没有题目，换一个条件试试。</div>'; return; }
-  var q = list[idx];
-  var k = key();
-  if(k !== curKey){ curKey = k; var rec0 = store[k]; picked = rec0 ? rec0.pick.slice() : []; }
-  var rec = store[k];
-  var html = '<div class="tagline"><em>' + q.src + '</em><em>' + CHNAME[q.ch] + '</em><em>' + TYPENAME[q.type] + '</em><span>题号 ' + (idx+1) + '</span></div>';
+  var q = cur();
+  if(q._id !== curKey){ curKey = q._id; var rec0 = store[q._id]; picked = rec0 ? rec0.pick.slice() : []; }
+  var rec = store[q._id];
+
+  var html = '<div class="tagline"><em>' + (SRCNAME[q.src]||q.src) + '</em><em>' + CHNAME[q.ch] + '</em><em>' + TYPENAME[q.type] + '</em><span>题号 ' + (idx+1) + '</span></div>';
   html += '<div class="qtext">' + q.q + '</div>';
+  if(rec){
+    var ansTxt = q.a.map(function(i){ return String.fromCharCode(65 + i); }).join('、');
+    html += '<div class="verdict ' + (rec.ok ? 'ok' : 'no') + '">' + (rec.ok ? '✓ 答对了' : '✗ 答错了') + '<span>正确答案：' + ansTxt + '</span></div>';
+  }
   q.o.forEach(function(text, i){
-    var cls = 'opt';
+    var cls = 'opt', tag = '';
     if(rec){
-      if(q.a.indexOf(i) >= 0) cls += ' right';
-      else if(picked.indexOf(i) >= 0) cls += ' wrong';
+      var isA = q.a.indexOf(i) >= 0, isP = picked.indexOf(i) >= 0;
+      if(isA && isP){ cls += ' right'; tag = '<em class="tg ok">✓ 已选对</em>'; }
+      else if(isA && !isP){
+        if(q.type === 'multi'){ cls += ' miss'; tag = '<em class="tg miss">! 漏选</em>'; }
+        else { cls += ' right'; tag = '<em class="tg ok">正确答案</em>'; }
+      }
+      else if(!isA && isP){ cls += ' wrong'; tag = '<em class="tg no">✗ 错选</em>'; }
     } else if(picked.indexOf(i) >= 0){
       cls += ' sel';
     }
-    html += '<button class="' + cls + '" onclick="pick(' + i + ')" ' + (rec ? 'disabled' : '') + '>' + String.fromCharCode(65 + i) + '. ' + text + '</button>';
+    html += '<button class="' + cls + '" onclick="pick(' + i + ')" ' + (rec ? 'disabled' : '') + '>' + String.fromCharCode(65 + i) + '. ' + text + tag + '</button>';
   });
   if(q.type === 'multi' && !rec){
     html += '<div class="actions"><button class="btn pri" onclick="submitMulti()">提交答案</button></div>';
   }
-  html += '<div class="fb ' + (rec ? 'show' : '') + '">' + (rec ? ('<b>' + (rec.ok ? '答对了。' : '答错了。') + '</b>正确答案：' + q.a.map(function(i){ return String.fromCharCode(65 + i); }).join('') + (q.e ? '<br>' + q.e : '')) : '') + '</div>';
+  html += '<div class="fb ' + (rec ? 'show' : '') + '">' + (rec ? ('<b>' + (rec.ok ? '答对了。' : '答错了。') + '</b>正确答案：' + q.a.map(function(i){ return String.fromCharCode(65 + i); }).join('、') + (q.e ? '<br>' + q.e : '')) : '') + '</div>';
   card.innerHTML = html;
   document.getElementById('prevBtn').disabled = idx === 0;
   document.getElementById('nextBtn').disabled = idx >= list.length - 1;
 }
 
 function pick(i){
-  if(store[key()]) return;
-  var q = list[idx];
+  var q = cur();
+  if(store[q._id]) return;
   if(q.type === 'multi'){
     var p = picked.indexOf(i);
-    if(p >= 0) picked.splice(p, 1); else picked.push(i);
+    if(p >= 0) picked.splice(p,1); else picked.push(i);
     render();
     return;
   }
@@ -284,10 +317,11 @@ function submitMulti(){
 }
 
 function finish(){
-  var q = list[idx];
+  var q = cur();
   var a = picked.slice().sort(function(x,y){return x-y;});
-  var ok = JSON.stringify(a) === JSON.stringify(q.a);
-  store[key()] = {pick: a, ok: ok};
+  var b = q.a.slice().sort(function(x,y){return x-y;});
+  var ok = JSON.stringify(a) === JSON.stringify(b);
+  store[q._id] = {pick: a, ok: ok};
   save();
   render();
 }
@@ -307,6 +341,18 @@ function resetAll(){
 
 document.getElementById('prevBtn').onclick = function(){ go(-1); };
 document.getElementById('nextBtn').onclick = function(){ go(1); };
+
+/* 支持从旧题库链接带 ?src=习题集 / ?src=题库 直接筛好 */
+(function(){
+  try{
+    var sp = new URLSearchParams(location.search);
+    var s = sp.get('src');
+    if(s === '精选') s = '习题集';
+    if(s && ['习题集','题库'].indexOf(s) >= 0) F.src = [s];
+    var c = sp.get('ch');
+    if(c !== null && ['0','1','2','3'].indexOf(c) >= 0) F.ch = [parseInt(c,10)];
+  }catch(e){}
+})();
 
 rebuild();
 </script>
