@@ -191,25 +191,26 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 0}
 <!-- ======================= 1 环境 ======================= -->
 <section class="card" id="env">
   <h2><span class="no a">零</span>步骤零：环境自检（当前状态：已修复，开机即用）</h2>
-  <p class="lead">2026-12-04 已修复并实测：VirtualBox 7.2.16 里的虚拟机 <code>DataLab-2530040022</code>（Ubuntu 22.04 Server、4 GB 内存、2 核、20 GB 磁盘）现在能正常启动、能 SSH 登录。装好的组件：JDK 8、Hadoop 2.10.2、Hive 2.3.9、HBase 1.1.5、Sqoop 1.4.7、MySQL 8.0.46、R 4.1.2，以及本次补装的 <b>Spark 3.5.1</b>。MySQL 里已建好 <code>dblab</code> 库和 <code>sqoop</code> 账号，<code>/etc/hosts</code> 已加 <code>yiguodong01</code> 别名，老师文档里的命令可以原样跑。</p>
+  <p class="lead">2026-12-04 已修复并逐项实测：VirtualBox 7.2.16 里的虚拟机 <code>DataLab-2530040022</code>（Ubuntu 22.04 Server、4 GB 内存、2 核、20 GB 磁盘）现在能正常启动、能 SSH 登录。装好的组件：JDK 8（1.8.0_514）、Hadoop 2.10.2、Hive 2.3.9、HBase（目录 1.1.5，运行时版本号 1.2.7）、Sqoop 1.4.7、MySQL 8.0.46、R 4.1.2，以及本次补装的 <b>Spark 3.5.1</b>。MySQL 里已建好 <code>dblab</code> 库和 <code>sqoop</code> 账号，<code>/etc/hosts</code> 已加 <code>yiguodong01</code> 别名，老师文档里的命令可以原样跑。</p>
 
   <div class="note"><b>这次修了什么（以后再卡住照这个来）：</b>
   <br>① 虚拟机在 VirtualBox 里原本显示 <code>&lt;inaccessible&gt;</code>：注册路径错了，还挂着一个 0 GB 的孤儿快照盘。已重新注册并清掉孤儿盘。
   <br>② 启动卡在 <code>Begin: Loading essential drivers ...</code>：挂 Ubuntu 22.04 Server ISO，用 GRUB 的 <code>break=premount</code> 进 initramfs shell，把根分区挂到 <code>/mnt/root</code>，<code>chroot</code> 进去执行 <code>update-initramfs -u -k all</code> 和 <code>update-grub</code>，再 <code>touch /forcefsck</code> 让下次启动自检。
   <br>③ 另外把磁盘控制器从 IDE 挪到了 SATA，内核才能稳定识别 <code>/dev/sda</code>。
-  <br>现在开机直接进登录界面，<code>ssh -p 2222 hadoop@127.0.0.1</code> 也可以连。
+  <br>④ <code>start-dfs.sh</code> 原本会报 <code>0.0.0.0: Host key verification failed</code>，SecondaryNameNode 起不来。已在 <code>hdfs-site.xml</code> 补上 <code>dfs.namenode.secondary.http-address=localhost:50090</code>，现在 <code>jps</code> 里 NameNode / DataNode / SecondaryNameNode 三个都在。
+  <br>修复后实测：HDFS 能读 10000 行数据、Spark 3.5.1 能提交任务、Hive 能 <code>show databases</code>、HBase 建表 / <code>put</code> / <code>scan</code> 全部跑通。开机直接进登录界面，也可以 <code>ssh hadoop@192.168.56.101</code> 从 Windows 连进去。
   </div>
 
   <div class="warn"><b>两条底线：</b>
   <br>① 不要删 <code>DataLab-2530040022.vdi</code>（约 10 GB），里面就是装好的系统；删了才真的要从零装。
-  <br>② 已经打了一个名为“修复完成-2026-12-04”的快照，折腾前先在 VirtualBox 里再打一个，坏了能退回来。
+  <br>② 已经打了两个快照：<code>修复完成-2026-12-04</code>（能开机、组件齐全）和 <code>修复完成-2026-12-04-v2</code>（再加上 SecondaryNameNode 修正、各组件实测通过），以后折腾前先在 VirtualBox 里再打一个，坏了能退回来。
   </div>
 
   <h3>1.1 启动虚拟机并登录</h3>
   <ol>
     <li>打开 VirtualBox，选中 <code>DataLab-2530040022</code>，点“启动”。</li>
     <li>登录用户 <code>hadoop</code>，密码 <code>hadoop</code>。</li>
-    <li>想从 Windows 直接连：<code>ssh -p 2222 hadoop@127.0.0.1</code>（密码同样是 <code>hadoop</code>）。2222 不通通常不是端口被占，而是虚拟机根本没起来。</li>
+    <li>想从 Windows 直接连：<code>ssh hadoop@192.168.56.101</code>（密码同样是 <code>hadoop</code>）。连不上先确认虚拟机里 <code>ip a</code> 看到的地址是不是 192.168.56.101，这个地址来自 VirtualBox 的「仅主机(Host-Only)网络」，换个网络环境可能会变。</li>
   </ol>
   <div class="warn"><b>内存配置已经调好：</b>这台虚拟机是 <b>4 GB 内存、2 核 CPU</b>，够 Hadoop + Hive + MySQL 一起跑。演示时如果还要开 HBase 和 Spark，先关掉暂时不用的服务。</div>
 
@@ -218,31 +219,31 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 0}
 <pre><span class="tag">bash</span><code>cat &gt; ~/check_env.sh &lt;&lt;'EOF'
 #!/bin/bash
 echo "========== 1. Java =========="
-java -version 2&gt;&amp;1 | head -2
+java -version 2&gt;&amp;1 | head -1
 echo "========== 2. Hadoop =========="
-ls -d /usr/local/hadoop* 2&gt;/dev/null
-/usr/local/hadoop/bin/hadoop version 2&gt;/dev/null | head -1
+echo "HADOOP_HOME=$HADOOP_HOME"
+hadoop version 2&gt;/dev/null | head -1
 echo "========== 3. Hive =========="
-ls -d /usr/local/hive* 2&gt;/dev/null
-/usr/local/hive/bin/hive --version 2&gt;/dev/null | head -1
+echo "HIVE_HOME=$HIVE_HOME"
+hive --version 2&gt;/dev/null | tail -1
 echo "========== 4. HBase =========="
-ls -d /usr/local/hbase* 2&gt;/dev/null
-/usr/local/hbase/bin/hbase version 2&gt;/dev/null | head -1
+echo "HBASE_HOME=$HBASE_HOME"
+hbase version 2&gt;/dev/null | grep -i "^HBase " | head -1
 echo "========== 5. Sqoop =========="
-ls -d /usr/local/sqoop* 2&gt;/dev/null
-/usr/local/sqoop/bin/sqoop version 2&gt;/dev/null | head -1
+echo "SQOOP_HOME=$SQOOP_HOME"
+sqoop version 2&gt;/dev/null | grep -i "Sqoop 1" | head -1
 echo "========== 6. MySQL =========="
 mysql --version
 service mysql status 2&gt;&amp;1 | head -2
 echo "========== 7. Spark =========="
-ls -d /usr/local/spark* 2&gt;/dev/null
-/usr/local/spark/bin/spark-submit --version 2&gt;&amp;1 | grep -i "version" | head -1
+echo "SPARK_HOME=$SPARK_HOME"
+spark-submit --version 2&gt;&amp;1 | grep -E "version 3" | head -1
 echo "========== 8. R =========="
 R --version 2&gt;/dev/null | head -1
 echo "========== 9. 当前进程 =========="
 jps
 echo "========== 10. 关键端口 =========="
-ss -lntp 2&gt;/dev/null | grep -E "3306|9083|10000|50070|9870|8088|16010" || echo "（服务未启动时端口为空，正常）"
+ss -lntp 2&gt;/dev/null | grep -E "3306|9083|10000|50070|9870|8088|16010|2181" || echo "（服务未启动时端口为空，正常）"
 EOF
 chmod +x ~/check_env.sh
 ./check_env.sh</code></pre>
@@ -251,13 +252,13 @@ chmod +x ~/check_env.sh
   <table>
     <thead><tr><th>检查项</th><th>正常表现</th><th>不正常怎么办</th></tr></thead>
     <tbody>
-      <tr><td>Java</td><td><code>1.8.0_162</code> 或相近 1.8</td><td>不是 1.8 就改 <code>/etc/profile</code> 里的 <code>JAVA_HOME</code></td></tr>
-      <tr><td>Hadoop</td><td><code>Hadoop 2.10.2</code></td><td>目录不在 <code>/usr/local/hadoop</code> 就在 <code>~/hadoop</code>，改路径即可</td></tr>
-      <tr><td>Hive</td><td><code>Hive 2.3.9</code></td><td>版本 1.2.1 也能用，但语法略有差别，优先用 2.3.9</td></tr>
-      <tr><td>HBase</td><td><code>1.1.5</code></td><td>缺失则按学习通 <code>步骤零-安装HBase.docx</code> 补装</td></tr>
-      <tr><td>Sqoop</td><td><code>1.4.7</code></td><td>缺失按 <code>步骤零-安装Sqoop.docx</code> 补装</td></tr>
-      <tr><td>MySQL</td><td>版本 5.7 / 8.0，状态 <code>active (running)</code></td><td>没起就 <code>sudo service mysql start</code></td></tr>
-      <tr><td>Spark</td><td><code>3.5.1</code>（已装在 <code>/usr/local/spark</code>）</td><td>MLlib 的 RDD 接口在 3.x 标记过时但仍可用，见第 5 节</td></tr>
+      <tr><td>Java</td><td><code>openjdk version "1.8.0_514"</code></td><td>不是 1.8 就改 <code>/etc/profile.d/bigdata.sh</code> 里的 <code>JAVA_HOME</code></td></tr>
+      <tr><td>Hadoop</td><td><code>Hadoop 2.10.2</code></td><td>目录是 <code>/usr/local/hadoop-2.10.2</code>，环境变量已配在 <code>/etc/profile.d/bigdata.sh</code></td></tr>
+      <tr><td>Hive</td><td><code>Hive 2.3.9</code></td><td>目录是 <code>/usr/local/apache-hive-2.3.9-bin</code></td></tr>
+      <tr><td>HBase</td><td><code>HBase 1.2.7</code>（目录名 1.1.5，版本号以运行结果为准）</td><td>目录是 <code>/usr/local/hbase-1.1.5</code></td></tr>
+      <tr><td>Sqoop</td><td><code>Sqoop 1.4.7</code></td><td>目录是 <code>/usr/local/sqoop</code>，启动时关于 HCatalog 的警告忽略即可</td></tr>
+      <tr><td>MySQL</td><td><code>mysql Ver 8.0.46</code>，状态 <code>active (running)</code></td><td>没起就 <code>sudo service mysql start</code></td></tr>
+      <tr><td>Spark</td><td><code>version 3.5.1</code>（已装在 <code>/usr/local/spark</code>）</td><td>MLlib 的 RDD 接口在 3.x 标记过时但仍可用，见第 5 节</td></tr>
       <tr><td>R</td><td><code>R version 4.x</code></td><td>没装就 <code>sudo apt-get install -y r-base</code></td></tr>
     </tbody>
   </table>
@@ -268,17 +269,19 @@ chmod +x ~/check_env.sh
 sudo service mysql start
 
 # 2) Hadoop（伪分布式：先 HDFS，再 YARN）
-/usr/local/hadoop/sbin/start-dfs.sh
-/usr/local/hadoop/sbin/start-yarn.sh
+start-dfs.sh
+start-yarn.sh
 
 # 3) 确认进程：应有 NameNode / DataNode / SecondaryNameNode / ResourceManager / NodeManager
 jps
 
 # 4) HBase（只有步骤三用到）
-/usr/local/hbase/bin/start-hbase.sh
+start-hbase.sh
 
 # 5) 验证 HDFS 可用
-/usr/local/hadoop/bin/hdfs dfs -ls /</code></pre>
+hdfs dfs -ls /</code></pre>
+
+  <div class="warn"><b>HBase 这一条别乱加命令：</b><code>start-hbase.sh</code> 自己会把 ZooKeeper 一起起起来，<b>不要</b>再手动执行 <code>hbase-daemon.sh start zookeeper</code>。手动起了 ZK 会占住 2181 端口，<code>start-hbase.sh</code> 的 ZK 只能改用 2182，然后 HMaster 会直接退出，日志里写 <code>Could not start ZK at requested port of 2181. ZK was started at port: 2182</code>。如果已经手动起过，先 <code>hbase-daemon.sh stop zookeeper</code> 再 <code>start-hbase.sh</code>。</div>
 
   <div class="tip"><b>演示小技巧：</b>把上面这段做成 <code>~/start_all.sh</code>，开机后一条命令起完，能省 5 分钟。老师看到你有准备脚本，印象分直接上去。</div>
 
@@ -355,18 +358,16 @@ wc -l small_user_log.csv</code></pre>
   <p>最后一行应该是 <code>10000</code>。如果不到 10000，说明你这份数据里双11当天的记录不够，把脚本里的 <code>$6==11 &amp;&amp; $7==11</code> 条件去掉再跑一次即可。</p>
 
   <h3>2.3 上传到 HDFS</h3>
-<pre><span class="tag">bash</span><code>cd /usr/local/hadoop
-./sbin/start-dfs.sh
+<pre><span class="tag">bash</span><code>start-dfs.sh
 jps
-./bin/hdfs dfs -mkdir -p /dbtaobao/dataset/user_log
-./bin/hdfs dfs -put -f /usr/local/dbtaobao/dataset/small_user_log.csv /dbtaobao/dataset/user_log
-./bin/hdfs dfs -ls /dbtaobao/dataset/user_log
-./bin/hdfs dfs -cat /dbtaobao/dataset/user_log/small_user_log.csv | head -3</code></pre>
+hdfs dfs -mkdir -p /dbtaobao/dataset/user_log
+hdfs dfs -put -f /usr/local/dbtaobao/dataset/small_user_log.csv /dbtaobao/dataset/user_log
+hdfs dfs -ls /dbtaobao/dataset/user_log
+hdfs dfs -cat /dbtaobao/dataset/user_log/small_user_log.csv | head -3</code></pre>
 
   <h3>2.4 建 Hive 外部表</h3>
 <pre><span class="tag">bash</span><code>sudo service mysql start
-cd /usr/local/hive
-./bin/hive</code></pre>
+hive</code></pre>
 <pre><span class="tag">hive</span><code>create database if not exists dbtaobao;
 use dbtaobao;
 
@@ -1006,6 +1007,9 @@ chart.setOption({
       <tr><td>MySQL 8 报 <code>Public Key Retrieval is not allowed</code></td><td>MySQL 8 认证插件</td><td>连接串加 <code>?allowPublicKeyRetrieval=true&amp;useSSL=false</code></td></tr>
       <tr><td>Hive 集成 HBase 报 <code>HBaseStorageHandler</code> 找不到</td><td>缺 hive-hbase-handler jar</td><td>把 <code>hive-hbase-handler-2.3.9.jar</code> 放进 Hive lib，并确认 HBase jar 在 classpath</td></tr>
       <tr><td><code>start-hbase.sh</code> 后 HMaster 立刻退出</td><td>与 Hadoop 版本不匹配或端口冲突</td><td>看 <code>logs/hbase-*-master-*.log</code>，常见是 HDFS 没起</td></tr>
+      <tr><td>HMaster 日志写 <code>Could not start ZK at requested port of 2181</code></td><td>先前手动起过独立 ZooKeeper，占住了 2181</td><td><code>hbase-daemon.sh stop zookeeper</code>，再只跑 <code>start-hbase.sh</code></td></tr>
+      <tr><td><code>hbase shell</code> 报 <code>The node /hbase is not in ZooKeeper</code></td><td>HMaster 没起来（ZK 起着但没 master）</td><td><code>jps</code> 看有没有 HMaster，没有就 <code>start-hbase.sh</code></td></tr>
+      <tr><td><code>start-dfs.sh</code> 报 <code>0.0.0.0: Host key verification failed</code></td><td>SecondaryNameNode 地址用了默认 0.0.0.0</td><td>已修：<code>hdfs-site.xml</code> 里配了 <code>dfs.namenode.secondary.http-address=localhost:50090</code></td></tr>
       <tr><td>pyspark 报 <code>No suitable driver</code></td><td>驱动没通过 --jars 传入</td><td>重开 pyspark 并带 <code>--jars</code> 和 <code>--driver-class-path</code></td></tr>
       <tr><td>Spark 写 MySQL 报时区错误</td><td>JDBC 时区未指定</td><td>URL 加 <code>?serverTimezone=Asia/Shanghai</code></td></tr>
       <tr><td><code>install.packages("RMySQL")</code> 编译失败</td><td>缺 libmysqlclient 开发包</td><td><code>sudo apt-get install -y libmysqlclient-dev</code>，或改用 RMariaDB</td></tr>
@@ -1019,8 +1023,8 @@ chart.setOption({
   <h2><span class="no g">九</span>一页速查卡（可打印）</h2>
   <p class="lead">考前最后十分钟看这一页。打印时用浏览器「打印 → 另存为 PDF」，侧栏和按钮会自动隐藏。</p>
   <div class="cheat">
-    <div><b>启动顺序</b><code>sudo service mysql start<br>/usr/local/hadoop/sbin/start-dfs.sh<br>/usr/local/hadoop/sbin/start-yarn.sh<br>jps<br>/usr/local/hbase/bin/start-hbase.sh</code></div>
-    <div><b>进 Hive</b><code>cd /usr/local/hive &amp;&amp; ./bin/hive</code></div>
+    <div><b>启动顺序</b><code>sudo service mysql start<br>start-dfs.sh<br>start-yarn.sh<br>jps<br>start-hbase.sh</code></div>
+    <div><b>进 Hive</b><code>hive</code></div>
     <div><b>建库建表</b><code>create database dbtaobao;<br>use dbtaobao;<br>CREATE EXTERNAL TABLE user_log(...11列...) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/dbtaobao/dataset/user_log';</code></div>
     <div><b>四条查询 + 老师真实结果</b><code>count(*) → 10000<br>count(distinct user_id) → 358<br>group by全字段 having count(*)=1 → 4754（排除刷单）<br>where action='2' and brand_id=2661 → 3<br>省份排行 limit 10 → 给 R 画图</code></div>
     <div><b>Sqoop 导出</b><code>bin/sqoop export --connect jdbc:mysql://localhost:3306/dbtaobao --username root --password root --table user_log --export-dir /user/hive/warehouse/dbtaobao.db/inner_user_log --fields-terminated-by ','</code></div>
