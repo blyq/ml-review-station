@@ -49,11 +49,13 @@ details .inner{padding:6px 16px 16px}
 .qbox .opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
 .qbox .fb{display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #dc2626;font-size:14px;color:#334155;line-height:1.8}
 .qbox .fb.show{display:block}
+.qbox .fb p{margin:0 0 7px}
+.qbox .fb p:last-child{margin:0}
 </style>
 <style id="sidebar-style">
 .layout,.mainarea{}
 @media(min-width:821px){body{padding-left:236px !important}}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:linear-gradient(180deg,#131822 0%,#2b1520 55%,#4a1622 100%);padding:20px 12px 28px;overflow-y:auto;z-index:200;scrollbar-width:thin;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(120% 52% at 50% 104%,rgba(220,38,38,.50) 0%,rgba(220,38,38,.14) 48%,rgba(0,0,0,0) 72%),linear-gradient(180deg,#10151d 0%,#1b1418 58%,#241419 100%);padding:20px 12px 28px;overflow-y:auto;z-index:200;scrollbar-width:thin;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
 .sidebar .logo span{display:block;font-size:11px;color:#7dd3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
@@ -371,44 +373,34 @@ html.compact header h1{font-size:22px !important}
 
 <h3>例题 + 刷题区</h3>
 <p class="where">点选项自动判分。想刷更多题，去 <a href="marx-quiz.html?ch=0">统一题库 · 导论（918 题）</a>，按来源、章节、题型筛选。</p>
-<div class="ex">
-<div class="qh">例题 1（单选）：马克思主义产生的阶级基础是</div>
-<p>A. 资本主义经济的发展　B. 无产阶级作为独立的政治力量登上历史舞台　C. 三大空想社会主义者的设想　D. 德国古典哲学</p>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：B。</b></p>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1（单选）：马克思主义产生的阶级基础是</div>
+<button class="opt" data-i="0">A. 资本主义经济的发展</button>
+<button class="opt" data-i="1">B. 无产阶级作为独立的政治力量登上历史舞台</button>
+<button class="opt" data-i="2">C. 三大空想社会主义者的设想</button>
+<button class="opt" data-i="3">D. 德国古典哲学</button>
+<div class="fb"><p><b>答案：B。</b></p>
 <p>A 是<b>经济社会条件</b>，不是阶级基础；C 是<b>理论来源</b>之一；D 也是理论来源。只有 B 说的是“无产阶级”这个阶级本身的力量，才叫阶级基础。</p>
-<p>这道题的坑在于：四个选项都是马克思主义产生的条件，但问的是“阶级基础”，只能选和无产阶级直接相关的那一项。</p>
-</div>
-</details>
+<p>这道题的坑在于：四个选项都是马克思主义产生的条件，但问的是“阶级基础”，只能选和无产阶级直接相关的那一项。</p></div>
 </div>
 
-<div class="ex">
-<div class="qh">例题 2（单选）：马克思把黑格尔的辩证法称为</div>
-<p>A. 基本内核　B. 合理内核　C. 精髓　D. 核心</p>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：B。</b>黑格尔的辩证法是“合理内核”，费尔巴哈的唯物主义是“基本内核”。这两个词是配套的，记的时候成对记：<b>黑格尔—辩证法—合理内核；费尔巴哈—唯物主义—基本内核。</b></p>
-<p>“精髓”一般指具体问题具体分析（马克思主义活的灵魂），不是用来形容黑格尔的。</p>
-</div>
-</details>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2（单选）：马克思把黑格尔的辩证法称为</div>
+<button class="opt" data-i="0">A. 基本内核</button>
+<button class="opt" data-i="1">B. 合理内核</button>
+<button class="opt" data-i="2">C. 精髓</button>
+<button class="opt" data-i="3">D. 核心</button>
+<div class="fb"><p><b>答案：B。</b>黑格尔的辩证法是“合理内核”，费尔巴哈的唯物主义是“基本内核”。这两个词是配套的，记的时候成对记：<b>黑格尔—辩证法—合理内核；费尔巴哈—唯物主义—基本内核。</b></p>
+<p>“精髓”一般指具体问题具体分析（马克思主义活的灵魂），不是用来形容黑格尔的。</p></div>
 </div>
 
-<div class="ex">
-<div class="qh">例题 3（判断）：马克思主义这一概念是马克思去世后才开始使用的。</div>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：错。</b>“马克思主义”这个词在马克思在世时就已经出现了：19 世纪 70 年代末，法国社会主义者的著作里已经广泛使用；1873 年巴枯宁还从贬义上攻击“马克思的理论”是“马克思主义”。马克思本人为此说过一句很有名的话——“我只知道我自己不是马克思主义者”。</p>
-<p>准确的说法是：这个词<strong>早就有人用</strong>，但作为对这一学说的<strong>正面称谓</strong>被各国工人政党普遍接受，是马克思逝世以后的事。所以题目说“才开始使用”是错的，说“才被正面使用、才流行起来”才是对的。</p>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 3（判断）：马克思主义这一概念是马克思去世后才开始使用的。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><p><b>答案：错。</b>“马克思主义”这个词在马克思在世时就已经出现了：19 世纪 70 年代末，法国社会主义者的著作里已经广泛使用；1873 年巴枯宁还从贬义上攻击“马克思的理论”是“马克思主义”。马克思本人为此说过一句很有名的话——“我只知道我自己不是马克思主义者”。</p>
+<p>准确的说法是：这个词<strong>早就有人用</strong>，但作为对这一学说的<strong>正面称谓</strong>被各国工人政党普遍接受，是马克思逝世以后的事。所以题目说“才开始使用”是错的，说“才被正面使用、才流行起来”才是对的。</p></div>
 </div>
-</details>
-</div>
-<h4 style="font-size:15px;margin:20px 0 8px;color:#991b1b">下面 5 道是自动判分的互动题</h4>
-
-
 <div class="qbox" data-answer="0">
 <div class="qq">1. 作为中国共产党和社会主义事业指导思想的马克思主义，指的是</div>
 <button class="opt" data-i="0">A. 包括马恩创立、列宁发展以及中国化成果的广义马克思主义</button>
@@ -576,30 +568,22 @@ html.compact header h1{font-size:22px !important}
 
 <h3>例题 + 刷题区</h3>
 <p class="where">点选项自动判分，选完会显示解析。更多题去 <a href="marx-quiz.html?ch=1">统一题库 · 第一章</a>。</p>
-<div class="ex">
-<div class="qh">例题 1（单选）：物质的唯一特性是</div>
-<p>A. 运动　B. 客观实在性　C. 可知性　D. 广延性</p>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：B。</b>物质的<b>唯一特性</b>是客观实在性；运动的地位是<b>根本属性和存在方式</b>。这两个说法考试反复设套，看到“唯一特性”就选客观实在性，看到“根本属性/存在方式”才选运动。</p>
-<p>C 可知性说的是意识能不能认识物质，不是物质的特性；D 广延性是空间的属性。</p>
-</div>
-</details>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1（单选）：物质的唯一特性是</div>
+<button class="opt" data-i="0">A. 运动</button>
+<button class="opt" data-i="1">B. 客观实在性</button>
+<button class="opt" data-i="2">C. 可知性</button>
+<button class="opt" data-i="3">D. 广延性</button>
+<div class="fb"><p><b>答案：B。</b>物质的<b>唯一特性</b>是客观实在性；运动的地位是<b>根本属性和存在方式</b>。这两个说法考试反复设套，看到“唯一特性”就选客观实在性，看到“根本属性/存在方式”才选运动。</p>
+<p>C 可知性说的是意识能不能认识物质，不是物质的特性；D 广延性是空间的属性。</p></div>
 </div>
 
-<div class="ex">
-<div class="qh">例题 2（判断）：意识是人脑分泌出来的特殊物质。</div>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：错。</b>这是庸俗唯物主义的观点。意识的本质是<b>人脑的机能和属性，是客观世界的主观映象</b>——它依赖人脑，但它本身不是物质，不能“分泌”出来装瓶子里。承认意识依赖物质，不等于把意识等同于物质。</p>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2（判断）：意识是人脑分泌出来的特殊物质。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><p><b>答案：错。</b>这是庸俗唯物主义的观点。意识的本质是<b>人脑的机能和属性，是客观世界的主观映象</b>——它依赖人脑，但它本身不是物质，不能“分泌”出来装瓶子里。承认意识依赖物质，不等于把意识等同于物质。</p></div>
 </div>
-</details>
-</div>
-<h4 style="font-size:15px;margin:20px 0 8px;color:#991b1b">下面 5 道是自动判分的互动题</h4>
-
-
 <div class="qbox" data-answer="2">
 <div class="qq">1. 哲学基本问题是</div>
 <button class="opt" data-i="0">A. 物质和运动的关系问题</button>
@@ -749,30 +733,23 @@ html.compact header h1{font-size:22px !important}
 
 <h3>例题 + 刷题区</h3>
 <p class="where">点选项自动判分，选完会显示解析。更多题去 <a href="marx-quiz.html?ch=1">统一题库 · 第一章（辩证法）</a>。</p>
-<div class="ex">
-<div class="qh">例题 1（单选）：“千里之堤，溃于蚁穴”体现的哲学道理是</div>
-<p>A. 矛盾双方相互转化　B. 量变是质变的必要准备　C. 否定之否定　D. 联系具有多样性</p>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：B。</b>蚁穴是很小的量变，堤坝崩溃是质变，小量变积累到突破度，就引起质变。A 说的是矛盾转化，C 说的是三个阶段，D 说的是联系的种类，都不贴合“小问题积累成大事故”。</p>
-</div>
-</details>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1（单选）：“千里之堤，溃于蚁穴”体现的哲学道理是</div>
+<button class="opt" data-i="0">A. 矛盾双方相互转化</button>
+<button class="opt" data-i="1">B. 量变是质变的必要准备</button>
+<button class="opt" data-i="2">C. 否定之否定</button>
+<button class="opt" data-i="3">D. 联系具有多样性</button>
+<div class="fb"><p><b>答案：B。</b>蚁穴是很小的量变，堤坝崩溃是质变，小量变积累到突破度，就引起质变。A 说的是矛盾转化，C 说的是三个阶段，D 说的是联系的种类，都不贴合“小问题积累成大事故”。</p></div>
 </div>
 
-<div class="ex">
-<div class="qh">例题 2（单选）：“一把钥匙开一把锁”体现的是</div>
-<p>A. 矛盾的普遍性　B. 矛盾的特殊性，要具体问题具体分析　C. 内因是变化的根据　D. 两点论和重点论统一</p>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：B。</b>不同的锁结构不同，对应的钥匙也不同，强调每个事物的矛盾有自己的特点，必须具体问题具体分析。若题干是“家家有本难念的经”，才偏向普遍性。</p>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2（单选）：“一把钥匙开一把锁”体现的是</div>
+<button class="opt" data-i="0">A. 矛盾的普遍性</button>
+<button class="opt" data-i="1">B. 矛盾的特殊性，要具体问题具体分析</button>
+<button class="opt" data-i="2">C. 内因是变化的根据</button>
+<button class="opt" data-i="3">D. 两点论和重点论统一</button>
+<div class="fb"><p><b>答案：B。</b>不同的锁结构不同，对应的钥匙也不同，强调每个事物的矛盾有自己的特点，必须具体问题具体分析。若题干是“家家有本难念的经”，才偏向普遍性。</p></div>
 </div>
-</details>
-</div>
-<h4 style="font-size:15px;margin:20px 0 8px;color:#991b1b">下面 5 道是自动判分的互动题</h4>
-
-
 <div class="qbox" data-answer="1">
 <div class="qq">1. 唯物辩证法的实质和核心是</div>
 <button class="opt" data-i="0">A. 质量互变规律</button>
@@ -918,29 +895,21 @@ html.compact header h1{font-size:22px !important}
 
 <h3>例题 + 刷题区</h3>
 <p class="where">点选项自动判分，选完会显示解析。更多题去 <a href="marx-quiz.html?ch=2">统一题库 · 第二章（认识论）</a>。</p>
-<div class="ex">
-<div class="qh">例题 1（单选）：实践是检验真理的唯一标准，这是因为</div>
-<p>A. 实践具有自觉能动性　B. 实践具有直接现实性　C. 实践具有社会历史性　D. 实践是认识的来源</p>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：B。</b>检验真理要让主观认识与客观实际对照，只有实践能把观念变成现实结果，这个“直接现实性”是其他特征替代不了的。A、C 是实践的特征但解释不了“检验”，D 说的是来源，不是标准。</p>
-</div>
-</details>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1（单选）：实践是检验真理的唯一标准，这是因为</div>
+<button class="opt" data-i="0">A. 实践具有自觉能动性</button>
+<button class="opt" data-i="1">B. 实践具有直接现实性</button>
+<button class="opt" data-i="2">C. 实践具有社会历史性</button>
+<button class="opt" data-i="3">D. 实践是认识的来源</button>
+<div class="fb"><p><b>答案：B。</b>检验真理要让主观认识与客观实际对照，只有实践能把观念变成现实结果，这个“直接现实性”是其他特征替代不了的。A、C 是实践的特征但解释不了“检验”，D 说的是来源，不是标准。</p></div>
 </div>
 
-<div class="ex">
-<div class="qh">例题 2（判断）：感性认识比理性认识更可靠，因为它直接来自客观事物。</div>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：错。</b>感性认识直接、具体，但只反映现象，可能是假象；理性认识虽然抽象，却把握本质和规律。二者是认识的不同阶段，不是“谁更可靠”的简单比较。正确说法是：理性认识依赖感性认识，感性认识有待上升为理性认识。</p>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2（判断）：感性认识比理性认识更可靠，因为它直接来自客观事物。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><p><b>答案：错。</b>感性认识直接、具体，但只反映现象，可能是假象；理性认识虽然抽象，却把握本质和规律。二者是认识的不同阶段，不是“谁更可靠”的简单比较。正确说法是：理性认识依赖感性认识，感性认识有待上升为理性认识。</p></div>
 </div>
-</details>
-</div>
-<h4 style="font-size:15px;margin:20px 0 8px;color:#991b1b">下面 5 道是自动判分的互动题</h4>
-
-
 <div class="qbox" data-answer="1">
 <div class="qq">1. 实践区别于认识的根本特点是</div>
 <button class="opt" data-i="0">A. 自觉能动性</button>
@@ -1091,29 +1060,21 @@ html.compact header h1{font-size:22px !important}
 
 <h3>例题 + 刷题区</h3>
 <p class="where">点选项自动判分，选完会显示解析。更多题去 <a href="marx-quiz.html?ch=3">统一题库 · 第三章（唯物史观）</a>。</p>
-<div class="ex">
-<div class="qh">例题 1（单选）：社会存在决定社会意识，最根本的表现在于</div>
-<p>A. 社会意识有相对独立性　B. 社会存在的变化决定社会意识的变化　C. 社会意识对社会存在有反作用　D. 社会意识具有历史继承性</p>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：B。</b>“决定”的落脚点是：社会存在变了，社会意识迟早跟着变。A、C、D 说的都是社会意识的相对独立性，不是“决定”的表现。</p>
-</div>
-</details>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1（单选）：社会存在决定社会意识，最根本的表现在于</div>
+<button class="opt" data-i="0">A. 社会意识有相对独立性</button>
+<button class="opt" data-i="1">B. 社会存在的变化决定社会意识的变化</button>
+<button class="opt" data-i="2">C. 社会意识对社会存在有反作用</button>
+<button class="opt" data-i="3">D. 社会意识具有历史继承性</button>
+<div class="fb"><p><b>答案：B。</b>“决定”的落脚点是：社会存在变了，社会意识迟早跟着变。A、C、D 说的都是社会意识的相对独立性，不是“决定”的表现。</p></div>
 </div>
 
-<div class="ex">
-<div class="qh">例题 2（判断）：生产关系越先进越好，所以可以超越生产力水平去变革生产关系。</div>
-<details>
-<summary>点开看答案与解析</summary>
-<div class="inner">
-<p><b>答案：错。</b>生产关系是否合适，不看它“先进不先进”，而看它<b>是否适合生产力状况</b>。超越生产力水平去拔高生产关系，反而会破坏生产力。这就是“生产关系一定要适合生产力状况”的规律。</p>
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2（判断）：生产关系越先进越好，所以可以超越生产力水平去变革生产关系。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><p><b>答案：错。</b>生产关系是否合适，不看它“先进不先进”，而看它<b>是否适合生产力状况</b>。超越生产力水平去拔高生产关系，反而会破坏生产力。这就是“生产关系一定要适合生产力状况”的规律。</p></div>
 </div>
-</details>
-</div>
-<h4 style="font-size:15px;margin:20px 0 8px;color:#991b1b">下面 5 道是自动判分的互动题</h4>
-
-
 <div class="qbox" data-answer="2">
 <div class="qq">1. 社会存在中最主要、最决定性的因素是</div>
 <button class="opt" data-i="0">A. 地理环境</button>
@@ -1167,11 +1128,11 @@ html.compact header h1{font-size:22px !important}
  var store={};
  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ store={}; }
  var boxes=[].slice.call(document.querySelectorAll('.qbox'));
+ function h32(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return Math.abs(h).toString(36); }
  boxes.forEach(function(box){
   var sec=box.closest('section[id]');
   var secId=sec?sec.id:'x';
-  var idxInSec=[].slice.call(sec.querySelectorAll('.qbox')).indexOf(box)+1;
-  var qid=secId+'-'+idxInSec;
+  var qid=secId+'-'+h32((box.querySelector('.qq')||box).textContent);
   box.setAttribute('data-qid',qid);
   var ans=parseInt(box.getAttribute('data-answer'),10);
   function apply(pick){
