@@ -190,25 +190,26 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 0}
 
 <!-- ======================= 1 环境 ======================= -->
 <section class="card" id="env">
-  <h2><span class="no a">零</span>步骤零：环境自检（当前状态：系统已装好，启动卡在 initramfs，待修复）</h2>
-  <p class="lead">2026-12-04 核查：VirtualBox 7.2.16 里虚拟机 <code>DataLab-2530040022</code> 还在（Ubuntu 22.04 Server、4 GB 内存、2 核、10 GB 磁盘），系统里已经装过 JDK 8、Hadoop 2.10.2、Hive 2.3.9、HBase 1.1.5、Sqoop 1.4.7、MySQL、Spark、R（11 月 27—28 日跑的 <code>setup_bigdata.sh</code> + <code>final_fix.sh</code>）。所以<b>不是“什么都没装”</b>。当前的实际问题是：上次异常关机后，启动卡在 <code>Begin: Loading essential drivers ...</code>，SSH 2222 不通，需要先修启动。</p>
+  <h2><span class="no a">零</span>步骤零：环境自检（当前状态：已修复，开机即用）</h2>
+  <p class="lead">2026-12-04 已修复并实测：VirtualBox 7.2.16 里的虚拟机 <code>DataLab-2530040022</code>（Ubuntu 22.04 Server、4 GB 内存、2 核、20 GB 磁盘）现在能正常启动、能 SSH 登录。装好的组件：JDK 8、Hadoop 2.10.2、Hive 2.3.9、HBase 1.1.5、Sqoop 1.4.7、MySQL 8.0.46、R 4.1.2，以及本次补装的 <b>Spark 3.5.1</b>。MySQL 里已建好 <code>dblab</code> 库和 <code>sqoop</code> 账号，<code>/etc/hosts</code> 已加 <code>yiguodong01</code> 别名，老师文档里的命令可以原样跑。</p>
 
-  <div class="note"><b>按这个顺序处理，不要上来就重装：</b>
-  <br>① <b>先正常启动一次</b>：VirtualBox 管理器里选中 <code>DataLab-2530040022</code> → 启动。如果能进登录界面、<code>ssh -p 2222 hadoop@127.0.0.1</code> 能通，直接跳到 1.2 做自检，后面的步骤都不用看。
-  <br>② <b>卡在 initramfs</b>：挂 Ubuntu 22.04 Server ISO 进救援模式，先 <code>fsck -f /dev/sda2</code> 修文件系统，再 <code>chroot /mnt</code> 执行 <code>update-initramfs -u -k all</code> 和 <code>update-grub</code>。多数异常关机后的启动失败都能这样修回来。
-  <br>③ <b>修不好再重装</b>：学习通资料区有六份“步骤零”安装文档和 tarball，按文档重装约 4—6 小时。
+  <div class="note"><b>这次修了什么（以后再卡住照这个来）：</b>
+  <br>① 虚拟机在 VirtualBox 里原本显示 <code>&lt;inaccessible&gt;</code>：注册路径错了，还挂着一个 0 GB 的孤儿快照盘。已重新注册并清掉孤儿盘。
+  <br>② 启动卡在 <code>Begin: Loading essential drivers ...</code>：挂 Ubuntu 22.04 Server ISO，用 GRUB 的 <code>break=premount</code> 进 initramfs shell，把根分区挂到 <code>/mnt/root</code>，<code>chroot</code> 进去执行 <code>update-initramfs -u -k all</code> 和 <code>update-grub</code>，再 <code>touch /forcefsck</code> 让下次启动自检。
+  <br>③ 另外把磁盘控制器从 IDE 挪到了 SATA，内核才能稳定识别 <code>/dev/sda</code>。
+  <br>现在开机直接进登录界面，<code>ssh -p 2222 hadoop@127.0.0.1</code> 也可以连。
   </div>
 
   <div class="warn"><b>两条底线：</b>
   <br>① 不要删 <code>DataLab-2530040022.vdi</code>（约 10 GB），里面就是装好的系统；删了才真的要从零装。
-  <br>② 动手前先在 VirtualBox 里给它做个快照，修坏了还能退回来。
+  <br>② 已经打了一个名为“修复完成-2026-12-04”的快照，折腾前先在 VirtualBox 里再打一个，坏了能退回来。
   </div>
 
   <h3>1.1 启动虚拟机并登录</h3>
   <ol>
     <li>打开 VirtualBox，选中 <code>DataLab-2530040022</code>，点“启动”。</li>
-    <li>登录用户是 <code>hadoop</code>（密码是装系统时设的那个）。</li>
-    <li>想从 Windows 直接连：<code>ssh -p 2222 hadoop@127.0.0.1</code>。注意 2222 不通通常不是端口被占，而是虚拟机根本没起来。</li>
+    <li>登录用户 <code>hadoop</code>，密码 <code>hadoop</code>。</li>
+    <li>想从 Windows 直接连：<code>ssh -p 2222 hadoop@127.0.0.1</code>（密码同样是 <code>hadoop</code>）。2222 不通通常不是端口被占，而是虚拟机根本没起来。</li>
   </ol>
   <div class="warn"><b>内存配置已经调好：</b>这台虚拟机是 <b>4 GB 内存、2 核 CPU</b>，够 Hadoop + Hive + MySQL 一起跑。演示时如果还要开 HBase 和 Spark，先关掉暂时不用的服务。</div>
 
@@ -256,7 +257,7 @@ chmod +x ~/check_env.sh
       <tr><td>HBase</td><td><code>1.1.5</code></td><td>缺失则按学习通 <code>步骤零-安装HBase.docx</code> 补装</td></tr>
       <tr><td>Sqoop</td><td><code>1.4.7</code></td><td>缺失按 <code>步骤零-安装Sqoop.docx</code> 补装</td></tr>
       <tr><td>MySQL</td><td>版本 5.7 / 8.0，状态 <code>active (running)</code></td><td>没起就 <code>sudo service mysql start</code></td></tr>
-      <tr><td>Spark</td><td><code>version 2.x</code> 或 <code>3.x</code></td><td>缺失则要补装，MLlib 接口 2.x 与 3.x 有差别，见第 5 节</td></tr>
+      <tr><td>Spark</td><td><code>3.5.1</code>（已装在 <code>/usr/local/spark</code>）</td><td>MLlib 的 RDD 接口在 3.x 标记过时但仍可用，见第 5 节</td></tr>
       <tr><td>R</td><td><code>R version 4.x</code></td><td>没装就 <code>sudo apt-get install -y r-base</code></td></tr>
     </tbody>
   </table>
@@ -807,15 +808,14 @@ create table if not exists rebuy(score varchar(40), label varchar(40));
 exit;</code></pre>
 
   <h3>5.3 启动 pyspark</h3>
-<pre><span class="tag">bash</span><code># 把 MySQL 驱动放进 Spark 的 jars 目录（只需一次）
+<pre><span class="tag">bash</span><code># MySQL 8 的驱动已经放好了（本次修复时补的）
 ls /usr/local/spark/jars | grep mysql
-# 如果没有，把 mysql-connector-java-5.1.xx-bin.jar 复制进去
-# sudo cp ~/Downloads/mysql-connector-java-5.1.37-bin.jar /usr/local/spark/jars/
+# 应该看到：mysql-connector-j-8.0.33.jar
 
 cd /usr/local/spark
 ./bin/pyspark \
-  --jars /usr/local/spark/jars/mysql-connector-java-5.1.37-bin.jar \
-  --driver-class-path /usr/local/spark/jars/mysql-connector-java-5.1.37-bin.jar</code></pre>
+  --jars /usr/local/spark/jars/mysql-connector-j-8.0.33.jar \
+  --driver-class-path /usr/local/spark/jars/mysql-connector-j-8.0.33.jar</code></pre>
 
   <h3>5.4 训练 SVM 模型</h3>
   <p>Spark MLlib 的 SVM 要 <code>LabeledPoint(label, features)</code>，特征是年龄分段、性别、商家 id 三个。user_id 只是标识，不参与建模。</p>
@@ -869,15 +869,15 @@ rows = test.map(lambda p: (str(model.predict(p.features)), str(p.label)))
 df = spark.createDataFrame(rows, ["score", "label"])
 
 df.write.mode("append").jdbc(
-    "jdbc:mysql://localhost:3306/dbtaobao?useSSL=false",
+    "jdbc:mysql://localhost:3306/dbtaobao?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true",
     "rebuy",
-    properties={"user": "root", "password": "root", "driver": "com.mysql.jdbc.Driver"}
+    properties={"user": "root", "password": "root", "driver": "com.mysql.cj.jdbc.Driver"}
 )</code></pre>
 <pre><span class="tag">mysql</span><code>use dbtaobao;
 select count(*) from rebuy;
 select * from rebuy limit 10;</code></pre>
 
-  <div class="warn"><b>Spark 3.x 的差别：</b>如果是 Spark 3，驱动类名要写 <code>com.mysql.cj.jdbc.Driver</code>，并且最好用 mysql-connector-java-8.x。写错会报 <code>No suitable driver</code>。演示前先在 pyspark 里 <code>spark.version</code> 看一眼。</div>
+  <div class="warn"><b>本机已装 Spark 3.5.1：</b>驱动类名用 <code>com.mysql.cj.jdbc.Driver</code>，连接串加 <code>serverTimezone</code> 和 <code>allowPublicKeyRetrieval</code>，驱动 jar 是 <code>mysql-connector-j-8.0.33.jar</code>。另外 <code>pyspark.mllib</code> 在 3.x 里已经标了“过时但仍可用”，跑 <code>SVMWithSGD</code> 会打一条 deprecated 警告，不影响演示；如果老师要求用新接口，就换成 <code>pyspark.ml.classification.LinearSVC</code>。</div>
 
   <div class="stepbox"><input type="checkbox" data-step="s5"><label>SVM 训练完成，能打印分数，结果成功写入 MySQL 的 rebuy 表</label></div>
 </section>
