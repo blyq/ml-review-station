@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大数据技术基础 · 上机实操演示教程</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f6f8fb;--card:#fff;--ink:#1e293b;--gray:#64748b;--line:#e2e8f0;
+  --blue:#2563eb;--blue-d:#1d4ed8;--blue-l:#eff6ff;--blue-b:#bfdbfe;
+  --green:#15803d;--amber:#b45309;--red:#b91c1c;--violet:#6d28d9;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none}
+.wrap{display:grid;grid-template-columns:236px minmax(0,1fr);gap:26px;max-width:1240px;margin:0 auto;padding:22px 20px 80px}
+/* ---------- 侧栏 ---------- */
+aside{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+aside h1{font-size:15px;margin:0 0 4px;color:var(--blue-d)}
+aside .who{font-size:11px;color:var(--gray);margin-bottom:14px}
+aside nav a{display:block;font-size:13px;color:#475569;padding:6px 9px;border-radius:7px;margin-bottom:2px}
+aside nav a:hover{background:var(--blue-l);color:var(--blue-d)}
+aside nav a.lv2{padding-left:22px;font-size:12.5px;color:#64748b}
+aside .progressbox{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:12px;color:var(--gray)}
+.bar{height:7px;background:#e8eef7;border-radius:6px;overflow:hidden;margin:7px 0 5px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:.3s}
+/* ---------- 正文 ---------- */
+main{min-width:0}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#3b82f6);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hero h2{margin:0 0 6px;font-size:24px}
+.hero p{margin:4px 0;font-size:13.5px;color:#dbeafe}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:20px;font-size:12px}
+section.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px;scroll-margin-top:14px}
+section.card>h2{font-size:20px;margin:0 0 4px;color:#0f172a;display:flex;align-items:center;gap:9px}
+section.card>h2 .no{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;flex:none}
+section.card>h2 .no.g{background:var(--green)}
+section.card>h2 .no.a{background:var(--amber)}
+section.card>h2 .no.v{background:var(--violet)}
+.lead{color:var(--gray);font-size:13.5px;margin:2px 0 14px}
+h3{font-size:15.5px;margin:22px 0 8px;color:#0f172a;padding-left:10px;border-left:3px solid var(--blue)}
+h4{font-size:14px;margin:16px 0 6px;color:#334155}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+code{background:#eef4ff;color:#1d4ed8;padding:1px 6px;border-radius:5px;font:13px Consolas,Monaco,monospace;word-break:break-word}
+/* ---------- 代码块 ---------- */
+pre{position:relative;background:#0f172a;color:#e2e8f0;border-radius:11px;padding:16px 18px;overflow:auto;font:13px/1.7 Consolas,Monaco,"Courier New",monospace;margin:10px 0}
+pre code{background:none;color:inherit;padding:0;font-size:13px}
+pre .tag{position:absolute;right:10px;top:8px;font-size:10px;letter-spacing:1px;color:#94a3b8;background:#1e293b;padding:1px 7px;border-radius:5px}
+.copy{position:absolute;right:8px;bottom:8px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:7px;font-size:11px;padding:3px 9px;cursor:pointer;opacity:.75}
+.copy:hover{opacity:1;background:#334155;color:#fff}
+/* ---------- 提示块 ---------- */
+.tip,.warn,.danger,.note{border-radius:10px;padding:11px 14px;font-size:13.5px;margin:12px 0;border:1px solid}
+.tip{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.danger{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.note{background:var(--blue-l);border-color:var(--blue-b);color:#1e40af}
+.tip b,.warn b,.danger b,.note b{font-weight:800}
+/* ---------- 表格 ---------- */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;color:#334155;font-weight:700;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcff}
+td code{font-size:12.5px}
+/* ---------- 步骤勾选 ---------- */
+.stepbox{display:flex;align-items:center;gap:9px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:9px 13px;margin:6px 0 4px;font-size:13px;color:#475569}
+.stepbox input{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.stepbox.done{background:#f0fdf4;border-color:#86efac;color:#166534}
+/* ---------- 流程条 ---------- */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:16px 0}
+.flow div{background:var(--blue-l);border:1px solid var(--blue-b);border-radius:10px;padding:11px 9px;text-align:center;font-size:12px;color:#1e40af}
+.flow div b{display:block;font-size:16px;color:var(--blue-d);margin-bottom:2px}
+/* ---------- 问答 ---------- */
+details{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#1e40af;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸ ";color:var(--blue)}
+details[open] summary:before{content:"▾ "}
+details p{font-size:13.5px;color:#334155;margin:7px 0 2px}
+/* ---------- 速查卡 ---------- */
+.cheat{columns:2;column-gap:26px}
+.cheat div{break-inside:avoid;margin-bottom:12px}
+.cheat b{display:block;font-size:13px;color:var(--blue-d);margin-bottom:3px}
+.cheat code{display:block;font-size:11.5px;line-height:1.6}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:10px 0 0}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;padding:14px 12px 60px}
+  aside{position:static;max-height:none;order:2}
+  main{order:1}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .cheat{columns:1}
+  section.card{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  aside,.copy,.stepbox{display:none}
+  .wrap{display:block;max-width:none;padding:0}
+  section.card{break-inside:avoid;border:1px solid #ccc;box-shadow:none}
+  pre{background:#f5f5f5;color:#111;border:1px solid #ccc;white-space:pre-wrap}
+  pre .tag{display:none}
+  .hero{background:#fff;color:#000;border:1px solid #999}
+  .hero p,.hero .meta span{color:#333}
+  details{page-break-inside:avoid}
+  details[open] p{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <h1>大数据上机实操</h1>
+  <div class="who">个人复习用 · 不对外发布</div>
+  <nav>
+    <a href="#overview">0 · 考试形式与流程</a>
+    <a href="#env">1 · 步骤零：环境自检</a>
+    <a href="#step1">2 · 步骤一：数据入 Hive</a>
+    <a href="#step2">3 · 步骤二：Hive 分析</a>
+    <a href="#step3">4 · 步骤三：数据互导</a>
+    <a href="#step4">5 · 步骤四：Spark 预测</a>
+    <a href="#step5">6 · 步骤五：R 可视化</a>
+    <a href="#talk">7 · 演示话术与答辩</a>
+    <a href="#fix">8 · 故障速查</a>
+    <a href="#sheet">9 · 一页速查卡</a>
+    <a href="#english">A · 代码英文速译</a>
+    <a href="#fast">B · 时间不够快速路径</a>
+    <a href="#bridge">C · 和挂科课程挂钩</a>
+  </nav>
+  <div class="progressbox">
+    <div>练习进度 <span id="pTxt">0 / 0</span></div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div style="font-size:11px;line-height:1.6">勾选每一步的「这一步练过」，进度存在本机浏览器里。</div>
+  </div>
+</aside>
+
+<main>
+<div class="hero">
+  <h2>《大数据技术基础》期末上机实操</h2>
+  <p>考核主题：淘宝双11数据分析与预测 · 面向老师当面演示</p>
+  <p>数据流：本地 CSV → HDFS → Hive → MySQL / HBase → Spark 预测 → R 可视化</p>
+  <div class="meta">
+    <span>Hadoop 2.10.2</span><span>Hive 2.3.9</span><span>HBase 1.1.5</span>
+    <span>Sqoop 1.4.7</span><span>MySQL</span><span>Spark</span><span>R</span>
+  </div>
+</div>
+
+<!-- ======================= 0 ======================= -->
+<section class="card" id="overview">
+  <h2><span class="no">0</span>考试形式与整体流程</h2>
+  <p class="lead">先看清一件事：这是「演示」不是「笔试」，重点不是把八个组件重装一遍，而是让老师看到数据在你手里完整流过一遍。</p>
+
+  <div class="flow">
+    <div><b>1</b>环境自检</div>
+    <div><b>2</b>数据入 Hive</div>
+    <div><b>3</b>Hive 查询分析</div>
+    <div><b>4</b>互导 MySQL/HBase</div>
+    <div><b>5</b>Spark 预测 + R 图</div>
+  </div>
+
+  <h3>考核要求的六个环节，对应到本教程</h3>
+  <table>
+    <thead><tr><th>题目要求</th><th>本教程位置</th><th>你要做出的可见结果</th></tr></thead>
+    <tbody>
+      <tr><td>步骤零：实验环境准备（14 项）</td><td>第 1 节</td><td>一条自检脚本跑完，8 个组件版本全部打出来</td></tr>
+      <tr><td>步骤一：本地数据集上传到 Hive</td><td>第 2 节</td><td><code>select * from user_log limit 5</code> 出中文省份</td></tr>
+      <tr><td>步骤二：Hive 数据分析</td><td>第 3 节</td><td>PV、UV、行为分布、省份排行四条结果</td></tr>
+      <tr><td>步骤三：Hive、MySQL、HBase 互导</td><td>第 4 节</td><td>MySQL 里查得到 11 个字段，HBase 里 scan 出行</td></tr>
+      <tr><td>步骤四：Spark 预测回头客</td><td>第 5 节</td><td>模型打分输出 + 结果写回 MySQL 的 rebuy 表</td></tr>
+      <tr><td>步骤五：R 可视化</td><td>第 6 节</td><td>一张按省份的柱状图（或地图）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>时间分配建议</h3>
+  <table>
+    <thead><tr><th>环节</th><th>建议时长</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>开机 + 启动全部服务</td><td>8 分钟</td><td>MySQL、Hadoop、HBase、Hive 依次起，等 jps 齐</td></tr>
+      <tr><td>步骤一 数据入 Hive</td><td>10 分钟</td><td>预处理 + 上传 + 建表 + 查询验证</td></tr>
+      <tr><td>步骤二 Hive 分析</td><td>8 分钟</td><td>四条查询，边跑边讲</td></tr>
+      <tr><td>步骤三 互导</td><td>10 分钟</td><td>Sqoop 导出约 20 秒，HBase 导入看数据量</td></tr>
+      <tr><td>步骤四 Spark 预测</td><td>12 分钟</td><td>预处理 + SVM 训练 1000 轮</td></tr>
+      <tr><td>步骤五 R 图</td><td>7 分钟</td><td>连 MySQL 出图</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn"><b>最关键的一句：</b>演示前一定要在家完整跑一遍并记录每步耗时。老师面前最尴尬的不是报错，而是「不知道下一步该敲什么」。所有命令都在本页，练到不看书也能敲出来为止。</div>
+
+  <div class="stepbox"><input type="checkbox" data-step="s0"><label>我已经理解整体流程，并决定按「五步演示」而不是「重装环境」来准备</label></div>
+</section>
+
+<!-- ======================= 1 环境 ======================= -->
+<section class="card" id="env">
+  <h2><span class="no a">零</span>步骤零：环境自检（当前状态：虚拟机待重装）</h2>
+  <p class="lead">C 盘腾空间时把旧 VirtualBox Ubuntu 虚拟机（名称 <code>2530040022</code>，11.6 GB 磁盘、2 GB 内存）连同 Hadoop/Hive/HBase tarball 安装包一起删了。当前状态是<b>什么都没装</b>，需要先把虚拟机拉起来。</p>
+
+  <div class="note"><b>三条路，按你的情况选（2026-11-27 更新）：</b>
+  <br>① 重装 VirtualBox 虚拟机 + 装一遍 Hadoop/Hive/HBase/Sqoop/MySQL/Spark/R——约 4-6 小时，装完和原来一模一样，学习通资料区里有完整安装文档和 tarball（Hadoop 2.10.2、Hive 2.3.9、HBase 1.1.5、Sqoop 1.4.7）。
+  <br>② 用 WSL2（Windows Subsystem for Linux）装一套——更轻，Windows 里直接跑，不用开虚拟机。代价是 Hadoop 伪分布式在 WSL2 上偶尔会有网卡/hostname/端口问题。
+  <br>③ 直接在 Windows 原生装 Hadoop（用 winutils）——不推荐，坑特别多，不值得。
+  <br>我推荐 <b>① 重装 VirtualBox</b>，因为学习通里六份 docx 安装文档全是按 VirtualBox + Ubuntu 写的，你之前也是这个环境，遇到问题查文档最顺。
+  </div>
+
+  <div class="warn"><b>重装前先做这三件事：</b>
+  <br>① 确认 C 盘剩余空间够（装完至少需要 30 GB：虚拟机 15 GB + tarball 解压 10 GB + 预留快照 5 GB）。之前清理后剩约 54 GB，够。
+  <br>② 重新下 tarball（学习通资料区还有，或者你电脑里有没有备份的网盘/U盘？）。
+  <br>③ 如果嫌重装时间太长，考虑只装 Hadoop + Hive + MySQL（这是核心三件套），Spark 和 R 可以后面补，HBase 也在 Step 3 才用。
+  </div>
+
+  <h3>1.1 启动虚拟机并登录</h3>
+  <ol>
+    <li>打开 VirtualBox，启动你的 Ubuntu 虚拟机（如果是 WSL2 就 <code>wsl</code>）。</li>
+    <li>登录（课程统一用 <code>hadoop</code> 用户）。</li>
+    <li>打开终端：<code>Ctrl + Alt + T</code>。</li>
+  </ol>
+  <div class="warn"><b>内存配置建议：</b>Hadoop + Hive + HBase + Spark 同时开会很吃紧。虚拟机内存给 <b>4 GB</b>，CPU <b>2 核</b>；如果只有 2 GB，演示时只开当前步骤需要的服务（比如 Step 4 Spark 前 HBase 可以先关掉省内存）。</div>
+
+  <h3>1.2 一键自检脚本</h3>
+  <p>在终端里执行下面这段，它会依次打印每个组件是否存在、版本号对不对、进程起没起。</p>
+<pre><span class="tag">bash</span><code>cat &gt; ~/check_env.sh &lt;&lt;'EOF'
+#!/bin/bash
+echo "========== 1. Java =========="
+java -version 2&gt;&amp;1 | head -2
+echo "========== 2. Hadoop =========="
+ls -d /usr/local/hadoop* 2&gt;/dev/null
+/usr/local/hadoop/bin/hadoop version 2&gt;/dev/null | head -1
+echo "========== 3. Hive =========="
+ls -d /usr/local/hive* 2&gt;/dev/null
+/usr/local/hive/bin/hive --version 2&gt;/dev/null | head -1
+echo "========== 4. HBase =========="
+ls -d /usr/local/hbase* 2&gt;/dev/null
+/usr/local/hbase/bin/hbase version 2&gt;/dev/null | head -1
+echo "========== 5. Sqoop =========="
+ls -d /usr/local/sqoop* 2&gt;/dev/null
+/usr/local/sqoop/bin/sqoop version 2&gt;/dev/null | head -1
+echo "========== 6. MySQL =========="
+mysql --version
+service mysql status 2&gt;&amp;1 | head -2
+echo "========== 7. Spark =========="
+ls -d /usr/local/spark* 2&gt;/dev/null
+/usr/local/spark/bin/spark-submit --version 2&gt;&amp;1 | grep -i "version" | head -1
+echo "========== 8. R =========="
+R --version 2&gt;/dev/null | head -1
+echo "========== 9. 当前进程 =========="
+jps
+echo "========== 10. 关键端口 =========="
+ss -lntp 2&gt;/dev/null | grep -E "3306|9083|10000|50070|9870|8088|16010" || echo "（服务未启动时端口为空，正常）"
+EOF
+chmod +x ~/check_env.sh
+./check_env.sh</code></pre>
+
+  <h4>期望看到的结果</h4>
+  <table>
+    <thead><tr><th>检查项</th><th>正常表现</th><th>不正常怎么办</th></tr></thead>
+    <tbody>
+      <tr><td>Java</td><td><code>1.8.0_162</code> 或相近 1.8</td><td>不是 1.8 就改 <code>/etc/profile</code> 里的 <code>JAVA_HOME</code></td></tr>
+      <tr><td>Hadoop</td><td><code>Hadoop 2.10.2</code></td><td>目录不在 <code>/usr/local/hadoop</code> 就在 <code>~/hadoop</code>，改路径即可</td></tr>
+      <tr><td>Hive</td><td><code>Hive 2.3.9</code></td><td>版本 1.2.1 也能用，但语法略有差别，优先用 2.3.9</td></tr>
+      <tr><td>HBase</td><td><code>1.1.5</code></td><td>缺失则按学习通 <code>步骤零-安装HBase.docx</code> 补装</td></tr>
+      <tr><td>Sqoop</td><td><code>1.4.7</code></td><td>缺失按 <code>步骤零-安装Sqoop.docx</code> 补装</td></tr>
+      <tr><td>MySQL</td><td>版本 5.7 / 8.0，状态 <code>active (running)</code></td><td>没起就 <code>sudo service mysql start</code></td></tr>
+      <tr><td>Spark</td><td><code>version 2.x</code> 或 <code>3.x</code></td><td>缺失则要补装，MLlib 接口 2.x 与 3.x 有差别，见第 5 节</td></tr>
+      <tr><td>R</td><td><code>R version 4.x</code></td><td>没装就 <code>sudo apt-get install -y r-base</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 按顺序启动全部服务</h3>
+  <p>顺序不能乱：<b>MySQL → Hadoop → HBase →（用时再起）Hive</b>。Hive 的元数据存在 MySQL 里，MySQL 没起 Hive 一定报错。</p>
+<pre><span class="tag">bash</span><code># 1) MySQL 先起，Hive 元数据库靠它
+sudo service mysql start
+
+# 2) Hadoop（伪分布式：先 HDFS，再 YARN）
+/usr/local/hadoop/sbin/start-dfs.sh
+/usr/local/hadoop/sbin/start-yarn.sh
+
+# 3) 确认进程：应有 NameNode / DataNode / SecondaryNameNode / ResourceManager / NodeManager
+jps
+
+# 4) HBase（只有步骤三用到）
+/usr/local/hbase/bin/start-hbase.sh
+
+# 5) 验证 HDFS 可用
+/usr/local/hadoop/bin/hdfs dfs -ls /</code></pre>
+
+  <div class="tip"><b>演示小技巧：</b>把上面这段做成 <code>~/start_all.sh</code>，开机后一条命令起完，能省 5 分钟。老师看到你有准备脚本，印象分直接上去。</div>
+
+  <h3>1.4 环境这一环怎么讲（30 秒版）</h3>
+  <p>「我的环境是 Ubuntu 虚拟机，装了 JDK 1.8、Hadoop 2.10.2、Hive 2.3.9、HBase 1.1.5、Sqoop 1.4.7、MySQL、Spark 和 R。现在是 MySQL 先起，因为 Hive 的元数据放在 MySQL；然后启动 HDFS 和 YARN；HBase 只在第三个步骤做数据互导时用。」</p>
+
+  <div class="stepbox"><input type="checkbox" data-step="s1"><label>自检脚本跑通，八个组件版本都能看到，jps 进程齐全</label></div>
+</section>
+
+<!-- ======================= 2 步骤一 ======================= -->
+<section class="card" id="step1">
+  <h2><span class="no">一</span>步骤一：本地数据集上传到数据仓库 Hive</h2>
+  <p class="lead">这一步做三件事：解压数据集、清洗出双11当天的数据、上传 HDFS 并建 Hive 外部表。</p>
+
+  <h3>2.1 数据集长什么样</h3>
+  <p>压缩包 <code>data_format.zip</code> 里三个文件，全部是逗号分隔：</p>
+  <table>
+    <thead><tr><th>文件</th><th>用途</th><th>字段</th></tr></thead>
+    <tbody>
+      <tr><td><code>user_log.csv</code></td><td>用户行为日志，步骤一到三的主角</td><td>user_id, item_id, cat_id, merchant_id, brand_id, month, day, action, age_range, gender, province（11 列）</td></tr>
+      <tr><td><code>train.csv</code></td><td>回头客训练集，步骤四用</td><td>user_id, age_range, gender, merchant_id, label（5 列）</td></tr>
+      <tr><td><code>test.csv</code></td><td>回头客测试集，步骤四用</td><td>同上，label 为空表示待预测</td></tr>
+    </tbody>
+  </table>
+  <p><code>action</code> 的取值含义最好背下来，老师大概率会问：<b>0 点击、1 加入购物车、2 购买、3 收藏</b>。</p>
+  <div class="warn"><b>数据集来源（2026-11-27 老师刚上传）：</b>学习通「大数据技术A → 资料 → 期末作业」文件夹里，文件名 <code>data_format.zip</code>，584MB。解压后三个文件：<code>user_log.csv</code>（2.42 GB，完整 6 个月淘宝行为日志，约 5500 万行）、<code>train.csv</code>（123.7 MB，回头客训练集）、<code>test.csv</code>（123.5 MB，回头客测试集）。原始数据量太大，按步骤一 docx 里的 awk 脚本先筛双11当天（month=11 &amp; day=11）前 10000 条做小数据集再上传 HDFS。</div>
+
+  <h3>2.2 解压与预处理</h3>
+<pre><span class="tag">bash</span><code># 建立案例工作目录（只需一次）
+sudo mkdir -p /usr/local/dbtaobao/dataset
+sudo chown -R $USER:$USER /usr/local/dbtaobao
+
+# 解压（假设压缩包在 ~/下载 或 ~/Downloads）
+cd ~/下载 2&gt;/dev/null || cd ~/Downloads
+unzip -o data_format.zip -d /usr/local/dbtaobao/dataset
+
+cd /usr/local/dbtaobao/dataset
+ls
+head -5 user_log.csv</code></pre>
+
+  <div class="note"><b>老师给的真实 CSV 前 5 行示例（解压后原始数据）：</b>
+<pre><code class="plain">user_id,item_id,cat_id,merchant_id,brand_id,month,day,action,age_range,gender,province
+328862,323294,833,2882,2661,08,29,0,0,1,内蒙古
+328862,844400,1271,2882,2661,08,29,0,1,1,山西
+328862,575153,1271,2882,2661,08,29,0,2,1,山西
+328862,996875,1271,2882,2661,08,29,0,1,1,内蒙古</code></pre>
+  month 和 day 是字符串，双11的数据要筛 <code>month=11 &amp; day=11</code>，原始数据包含从 8 月到 11 月共 6 个月的淘宝行为日志。</div>
+
+  <p>三个文件第一行都是字段名，导入 Hive 前要删掉：</p>
+<pre><span class="tag">bash</span><code>cd /usr/local/dbtaobao/dataset
+sed -i '1d' user_log.csv
+sed -i '1d' train.csv
+sed -i '1d' test.csv
+head -3 user_log.csv</code></pre>
+
+  <p>完整数据量太大，截取双11当天（month=11 且 day=11）的前 10000 条做小数据集：</p>
+<pre><span class="tag">bash</span><code>cd /usr/local/dbtaobao/dataset
+cat &gt; predeal.sh &lt;&lt;'EOF'
+#!/bin/bash
+infile=$1
+outfile=$2
+awk -F "," 'BEGIN{id=0}
+{
+  if($6==11 &amp;&amp; $7==11){
+    id=id+1;
+    print $1","$2","$3","$4","$5","$6","$7","$8","$9","$10","$11
+    if(id==10000){exit}
+  }
+}' $infile &gt; $outfile
+EOF
+chmod +x predeal.sh
+./predeal.sh ./user_log.csv ./small_user_log.csv
+wc -l small_user_log.csv</code></pre>
+  <p>最后一行应该是 <code>10000</code>。如果不到 10000，说明你这份数据里双11当天的记录不够，把脚本里的 <code>$6==11 &amp;&amp; $7==11</code> 条件去掉再跑一次即可。</p>
+
+  <h3>2.3 上传到 HDFS</h3>
+<pre><span class="tag">bash</span><code>cd /usr/local/hadoop
+./sbin/start-dfs.sh
+jps
+./bin/hdfs dfs -mkdir -p /dbtaobao/dataset/user_log
+./bin/hdfs dfs -put -f /usr/local/dbtaobao/dataset/small_user_log.csv /dbtaobao/dataset/user_log
+./bin/hdfs dfs -ls /dbtaobao/dataset/user_log
+./bin/hdfs dfs -cat /dbtaobao/dataset/user_log/small_user_log.csv | head -3</code></pre>
+
+  <h3>2.4 建 Hive 外部表</h3>
+<pre><span class="tag">bash</span><code>sudo service mysql start
+cd /usr/local/hive
+./bin/hive</code></pre>
+<pre><span class="tag">hive</span><code>create database if not exists dbtaobao;
+use dbtaobao;
+
+CREATE EXTERNAL TABLE if not exists dbtaobao.user_log(
+  user_id INT, item_id INT, cat_id INT, merchant_id INT, brand_id INT,
+  month STRING, day STRING, action INT, age_range INT, gender INT, province STRING
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/dbtaobao/dataset/user_log';
+
+select * from user_log limit 5;</code></pre>
+
+  <div class="note"><b>为什么要用外部表：</b>外部表只记录「数据在哪」，删表不删数据；内表删表会连 HDFS 上的数据一起删。演示时说出这一句，等于主动展示了概念掌握。第 4 节把数据导进 MySQL 时，会再建一张内表 <code>inner_user_log</code> 做中转。</div>
+
+  <h4>验证成功的标志</h4>
+  <ul>
+    <li><code>select * from user_log limit 5;</code> 能出 11 列，<b>省份显示中文</b>（内蒙古、山西这类）。</li>
+    <li>如果省份是乱码或 NULL，说明终端编码或分隔符有问题，见第 8 节故障表。</li>
+  </ul>
+
+  <details><summary>⚠️ 真数据不可用时：生成模拟数据（已不再需要，但保留作应急）</summary>
+  <p>下面这段 Python 会生成 12000 行结构完全相同的 <code>user_log.csv</code>，足够把五步全部跑通。<b>现在你已经有真实 data_format.zip 了，这一块留作「压缩包解压失败/双11当天数据不够」时的应急方案。</b>真数据和 mock 数据的字段结构完全一样，后续 SQL 命令一个字都不用改。</p>
+<pre><span class="tag">python</span><code>cat &gt; ~/gen_data.py &lt;&lt;'EOF'
+import random
+provinces = ["内蒙古","山西","陕西","河南","四川","青海","澳门","上海市","新疆","宁夏","北京","广东","浙江","江苏","山东"]
+with open("user_log.csv","w",encoding="utf-8") as f:
+    for i in range(12000):
+        f.write("%d,%d,%d,%d,%d,%02d,%02d,%d,%d,%d,%s\n" % (
+            random.randint(300000,400000), random.randint(300000,1200000),
+            random.randint(1,1600), random.randint(100,4000), random.randint(100,8000),
+            11, 11, random.choice([0,0,0,1,2,2,3]),
+            random.randint(0,8), random.choice([0,1,2]), random.choice(provinces)))
+EOF
+cd /usr/local/dbtaobao/dataset
+python3 ~/gen_data.py
+head -3 user_log.csv</code></pre>
+  </details>
+
+  <div class="stepbox"><input type="checkbox" data-step="s2"><label>Hive 里 select 出数据，省份是中文，共 11 列</label></div>
+</section>
+
+<!-- ======================= 3 步骤二 ======================= -->
+<section class="card" id="step2">
+  <h2><span class="no">二</span>步骤二：Hive 数据分析</h2>
+  <p class="lead">这一步是全场最稳的得分点：SQL 短、结果直观、能讲出业务含义。四条查询覆盖 PV、UV、行为分布、省份排行。</p>
+
+  <h3>3.1 基础确认</h3>
+<pre><span class="tag">hive</span><code>use dbtaobao;
+show tables;
+desc user_log;
+select count(*) from user_log;              -- 总记录数，应为 10000
+select * from user_log limit 10;</code></pre>
+
+  <div class="note"><b>关于 Hive 2.x 的 warning：</b>老师的步骤二截图里每条查询都有一行 "WARNING: Hive-on-MR is deprecated in Hive 2..."，正常现象，不用管。Hive 执行引擎默认就是 MapReduce，想消掉可以跑 <code>set hive.execution.engine=tez;</code>（但 tez 没装就别设），或者忽略。</div>
+
+  <h3>3.2 四条核心查询（建议按这个顺序演示）</h3>
+
+  <h4>① 简单查询 + 聚合基础确认</h4>
+<pre><span class="tag">hive</span><code>-- 看表有多少条记录（老师给的示例是 10000）
+select count(*) from user_log;
+
+-- 看有多少个不同用户（老师示例是 358）
+select count(distinct user_id) from user_log;
+
+-- 简单看几个字段的前 10 条（老师写的 brand_id）
+select brand_id from user_log limit 10;
+
+-- 用嵌套 + 别名取别名（老师特意写了这条，演示别名简化）
+select ul.at, ul.ci
+from (select action as at, cat_id as ci from user_log) as ul
+limit 20;</code></pre>
+
+  <h4>② 排除刷单 / 重复数据（老师步骤二核心 SQL，必演示）</h4>
+<pre><span class="tag">hive</span><code>-- 排除重复（同一用户对同一商品多次操作只算一次）
+-- 老师注释："为了排除客户刷单情况"
+select count(*) from (
+  select user_id, item_id, cat_id, merchant_id, brand_id, month, day, action
+  from user_log
+  group by user_id, item_id, cat_id, merchant_id, brand_id, month, day, action
+  having count(*) = 1
+) a;
+-- 老师示例结果：排除重复后只剩 4754 条（原来 10000 条，刷了一半多）</code></pre>
+  <p>讲法：<code>group by 全字段 having count(*)=1</code> 能精准排除"一个人对同一件商品同一时间重复操作"的刷单/录屏行为，嵌套子查询外面必须给别名（这里用 <code>a</code>），否则 Hive 会报错。</p>
+
+  <h4>③ action=2：双11当天购买行为的条件查询</h4>
+<pre><span class="tag">hive</span><code>-- action 可以是字符串也可以是数值，Hive INT 会自动转
+-- 写法一（老师步骤二用的）：
+select count(distinct user_id) from user_log where action = '2';
+-- 写法二（更直观）：
+select count(distinct user_id) from user_log where action = 2;
+
+-- 查某品牌当天购买数（老师示例 brand_id=2661 结果是 3）
+select count(*) from user_log where action = '2' and brand_id = 2661;</code></pre>
+  <p>讲法：action 的取值 <b>0=点击、1=加购、2=购买、3=收藏</b>——老师问的频率极高，必须背。</p>
+
+  <h4>④ 各省份购买量排行（这张结果给步骤五画图用）</h4>
+<pre><span class="tag">hive</span><code>select province, count(*) as total
+from user_log
+where action = 2
+group by province
+order by total desc
+limit 10;</code></pre>
+
+  <h3>3.2.1 老师真实结果对照表（你跑出来的数字应该和这些接近）</h3>
+  <table>
+    <thead><tr><th>查询</th><th>SQL 片段</th><th>老师真实结果</th><th>人话含义</th></tr></thead>
+    <tbody>
+      <tr><td>总记录数</td><td><code>select count(*) from user_log</code></td><td><b>10000</b></td><td>awk 脚本筛了双11当天前 10000 条</td></tr>
+      <tr><td>去重用户数</td><td><code>count(distinct user_id)</code></td><td><b>358</b></td><td>10000 条日志里只有 358 个不同用户，平均每人近 28 条行为</td></tr>
+      <tr><td>排除刷单后</td><td><code>having count(*)=1 嵌套</code></td><td><b>4754</b></td><td>10000 里有一半多是重复操作，去掉只剩原始数据的 47.5%</td></tr>
+      <tr><td>购买行为的独立用户</td><td><code>where action='2'</code></td><td><b>358</b></td><td>有意思——筛完购买行为后 distinct user 还是 358，说明这 358 个人<b>全都有过购买</b>（没有只点击不买的人）</td></tr>
+      <tr><td>特定品牌购买数</td><td><code>action='2' and brand_id=2661</code></td><td><b>3</b></td><td>brand 2661 在这批双11数据里只卖了 3 件</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>关于"购买行为独立用户还是 358"这个发现：</b>这是这批数据的一个特征。358 个用户里 358 个都买了东西——说明 awk 脚本截取双11前 10000 条时，刚好截到的全是"有购买"的那段数据。如果你换个截取条件（比如前 20000 条），distinct user 数就会变，purchase user 数也会变。</div>
+
+  <details><summary>💡 "排除刷单"到底在干嘛？人话解释（建议主动跟老师说）</summary>
+  <p><b>问题：</b>淘宝日志里可能有一个人连续对同一件商品做了几十次完全相同的操作——比如用脚本狂点某个商品页面，或者商家自己刷单刷浏览量。这种"重复、无差别"的记录不是真实用户行为，会污染分析结果。</p>
+  <p><b>解法：</b><code>group by 全字段 having count(*)=1</code> 的意思是：把所有字段完全相同的记录归为一组，只保留那些「这个组合只出现过一次」的组。换句话说，<b>如果一个人在同一时间、对同一商品、做了完全相同的动作（比如 2015-11-11 10:30:00 点击商品 12345）连续做了 5 次，这 5 条都会被丢掉</b>——因为它们不是 unique 的。</p>
+  <p><b>代价：</b>误杀真实行为的风险——如果真的有人在一秒内疯狂点击同一件商品，也会被当成刷单丢掉。但在用户行为分析里，这种代价通常可以接受，因为分析关心的是群体趋势，不是个体精确行为。</p>
+  <p><b>讲给老师时可以这么说：</b>"老师说的排除刷单，本质是去重。因为 group by 全字段 + having count(*)=1，相当于只保留每种操作组合只出现过一次的记录。原来 10000 条，去掉重复后剩 4754 条——有一半多是重复操作。而且子查询外面必须给别名（我这里用 a），Hive 要求每个查询块都要有表名。"</p>
+  </details>
+
+  <h3>3.3 加分查询（老师问「还能分析什么」时用）</h3>
+<pre><span class="tag">hive</span><code>-- 男女购买量对比
+select gender, count(*) from user_log where action = 2 group by gender;
+
+-- 购买超过 5 次的用户
+select user_id from user_log where action = 2
+group by user_id having count(action = 2) &gt; 5;
+
+-- 品牌浏览次数汇总表（老师步骤二最后一步）
+create table scan(brand_id INT, scan INT)
+COMMENT 'This is the search of bigdatataobao'
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+STORED AS TEXTFILE;
+
+insert overwrite table scan
+select brand_id, count(action)
+from user_log where action = '2'
+group by brand_id;
+
+select * from scan;
+
+-- 各年龄段购买分布
+select age_range, count(*) from user_log where action = 2 group by age_range order by age_range;</code></pre>
+
+  <h3>3.4 把查询结果导出来给 R 用</h3>
+<pre><span class="tag">hive</span><code>INSERT OVERWRITE DIRECTORY '/dbtaobao/output/province'
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+select province, count(*) from user_log where action = 2 group by province;</code></pre>
+<pre><span class="tag">bash</span><code>cd /usr/local/hadoop
+./bin/hdfs dfs -get /dbtaobao/output/province /usr/local/dbtaobao/province_result
+cat /usr/local/dbtaobao/province_result/*</code></pre>
+  <div class="tip"><b>面试级细节：</b><code>INSERT OVERWRITE DIRECTORY</code> 是 Hive 把结果落到 HDFS 目录，不走 MySQL，适合快速给可视化喂数据。第 4 节会用 Sqoop 做正式的入库。</div>
+
+  <div class="stepbox"><input type="checkbox" data-step="s3"><label>PV、UV、行为分布、省份排行四条都能跑出结果</label></div>
+</section>
+
+<!-- ======================= 4 步骤三 ======================= -->
+<section class="card" id="step3">
+  <h2><span class="no">三</span>步骤三：Hive、MySQL、HBase 数据互导</h2>
+  <p class="lead">标题里的「互导」实际做两件事：Hive → MySQL（Sqoop 导出，给可视化用），Hive → HBase（Hive 集成 HBase，做列式存储）。</p>
+
+  <h3>4.1 先在 MySQL 建库建表</h3>
+<pre><span class="tag">bash</span><code>sudo service mysql start
+mysql -uroot -p          # 课程环境密码一般是 root 或 hadoop</code></pre>
+<pre><span class="tag">mysql</span><code>create database if not exists dbtaobao default charset utf8;
+use dbtaobao;
+
+-- 注意是反引号，字段全部用 varchar：Sqoop 导出时会把类型转成字符串
+CREATE TABLE `user_log`(
+  `user_id` varchar(20), `item_id` varchar(20), `cat_id` varchar(20),
+  `merchant_id` varchar(20), `brand_id` varchar(20), `month` varchar(6),
+  `day` varchar(6), `action` varchar(6), `age_range` varchar(6),
+  `gender` varchar(6), `province` varchar(20)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+exit;</code></pre>
+
+  <h3>4.2 Hive 建内表并灌数据</h3>
+  <p>Sqoop 导出要求源目录是 Hive 内表在 HDFS 上的仓库目录，所以先建一张内表把外部表数据搬进去。</p>
+<pre><span class="tag">hive</span><code>use dbtaobao;
+
+create table if not exists dbtaobao.inner_user_log(
+  user_id INT, item_id INT, cat_id INT, merchant_id INT, brand_id INT,
+  month STRING, day STRING, action INT, age_range INT, gender INT, province STRING
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+STORED AS TEXTFILE;
+
+INSERT OVERWRITE TABLE dbtaobao.inner_user_log select * from dbtaobao.user_log;
+
+select count(*) from inner_user_log;   -- 应为 10000</code></pre>
+
+  <h3>4.3 Sqoop 导出到 MySQL</h3>
+<pre><span class="tag">bash</span><code>cd /usr/local/sqoop
+bin/sqoop export \
+  --connect "jdbc:mysql://localhost:3306/dbtaobao?useUnicode=true&amp;characterEncoding=utf8&amp;useSSL=false" \
+  --username root --password root \
+  --table user_log \
+  --export-dir /user/hive/warehouse/dbtaobao.db/inner_user_log \
+  --fields-terminated-by ',' \
+  --input-null-string '\\N' --input-null-non-string '\\N'</code></pre>
+
+  <p>参数逐个讲得出来就不会被问倒：</p>
+  <table>
+    <thead><tr><th>参数</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td><code>export</code></td><td>方向是 Hive → 关系库，导入是 <code>import</code></td></tr>
+      <tr><td><code>--connect</code></td><td>目标 MySQL 的 JDBC 地址</td></tr>
+      <tr><td><code>--table</code></td><td>MySQL 里已经建好的目标表</td></tr>
+      <tr><td><code>--export-dir</code></td><td>Hive 内表在 HDFS 上的数据目录</td></tr>
+      <tr><td><code>--fields-terminated-by</code></td><td>源文件字段分隔符，必须和建表时一致</td></tr>
+    </tbody>
+  </table>
+
+  <h4>验证</h4>
+<pre><span class="tag">mysql</span><code>use dbtaobao;
+select count(*) from user_log;      -- 应为 10000
+select * from user_log limit 5;     -- 省份应为中文</code></pre>
+
+  <h3>4.4 Hive → HBase</h3>
+<pre><span class="tag">bash</span><code>/usr/local/hbase/bin/start-hbase.sh
+/usr/local/hbase/bin/hbase shell</code></pre>
+<pre><span class="tag">hbase</span><code>create 'user_log','info'
+list
+exit</code></pre>
+<pre><span class="tag">hive</span><code>use dbtaobao;
+
+CREATE TABLE if not exists dbtaobao.hbase_user_log(
+  user_id INT, item_id INT, cat_id INT, merchant_id INT, brand_id INT,
+  month STRING, day STRING, action INT, age_range INT, gender INT, province STRING
+)
+STORED BY 'org.apache.hadoop.hive.hbase.HBaseStorageHandler'
+WITH SERDEPROPERTIES (
+  "hbase.columns.mapping" = ":key,info:item_id,info:cat_id,info:merchant_id,info:brand_id,info:month,info:day,info:action,info:age_range,info:gender,info:province"
+)
+TBLPROPERTIES ("hbase.table.name" = "user_log");
+
+INSERT OVERWRITE TABLE dbtaobao.hbase_user_log select * from dbtaobao.user_log;</code></pre>
+<pre><span class="tag">hbase</span><code>scan 'user_log', {LIMIT =&gt; 5}</code></pre>
+
+  <div class="danger"><b>这一步最容易翻车的地方，也是老师最可能追问的点：</b>Hive 集成 HBase 时，<code>user_id</code> 被当成 rowkey。但同一个用户在日志里有几十条记录，rowkey 重复会导致<b>后写覆盖先写</b>，最后 HBase 里只剩一小部分行。正确做法是拼一个唯一 rowkey，例如 <code>user_id + item_id + month + day</code>，或者干脆用 <code>row_number()</code> 生成序号。演示时主动说出这个缺陷，比被问出来强得多。</div>
+
+  <div class="warn"><b>依赖报错的常见原因：</b>Hive 集成 HBase 需要 <code>hive-hbase-handler-2.3.9.jar</code> 在 Hive 的 lib 目录，同时 HBase 的 jar 要在 Hive 的 classpath 里。报 <code>ClassNotFoundException: HBaseStorageHandler</code> 就是没配好，见第 8 节。</div>
+
+  <div class="stepbox"><input type="checkbox" data-step="s4"><label>MySQL 里查到 10000 行，HBase 里能 scan 出数据（并知道 rowkey 覆盖问题）</label></div>
+</section>
+
+<!-- ======================= 5 步骤四 ======================= -->
+<section class="card" id="step4">
+  <h2><span class="no v">四</span>步骤四：用 Spark MLlib 预测回头客</h2>
+  <p class="lead">这是整套流程里唯一的「建模」环节。任务：给定年龄、性别、商家，预测这个用户会不会成为回头客（label 1 是，0 不是）。</p>
+
+  <h3>5.1 先处理训练集和测试集</h3>
+  <p>train.csv 的 label 中，-1 表示「不在预测范围」，要剔掉；test.csv 里 label 为空，是待预测样本，统一补成 1。</p>
+<pre><span class="tag">bash</span><code>cd /usr/local/dbtaobao/dataset
+
+cat &gt; predeal_train.sh &lt;&lt;'EOF'
+#!/bin/bash
+infile=$1
+outfile=$2
+awk -F "," 'BEGIN{id=0}
+{
+  if($1 &amp;&amp; $2 &amp;&amp; $3 &amp;&amp; $4 &amp;&amp; ($5!=-1)){
+    id=id+1;
+    print $1","$2","$3","$4","$5
+    if(id==10000){exit}
+  }
+}' $infile &gt; $outfile
+EOF
+
+cat &gt; predeal_test.sh &lt;&lt;'EOF'
+#!/bin/bash
+infile=$1
+outfile=$2
+awk -F "," 'BEGIN{id=0}
+{
+  if($1 &amp;&amp; $2 &amp;&amp; $3 &amp;&amp; $4 &amp;&amp; !$5){
+    id=id+1;
+    print $1","$2","$3","$4","1
+    if(id==10000){exit}
+  }
+}' $infile &gt; $outfile
+EOF
+
+chmod +x predeal_train.sh predeal_test.sh
+./predeal_train.sh ./train.csv ./train_after.csv
+./predeal_test.sh  ./test.csv  ./test_after.csv
+wc -l train_after.csv test_after.csv</code></pre>
+
+  <h3>5.2 上传到 HDFS，并在 MySQL 建结果表</h3>
+<pre><span class="tag">bash</span><code>cd /usr/local/hadoop
+./sbin/start-dfs.sh
+./bin/hdfs dfs -mkdir -p /dbtaobao/dataset
+./bin/hdfs dfs -put -f /usr/local/dbtaobao/dataset/train_after.csv /dbtaobao/dataset
+./bin/hdfs dfs -put -f /usr/local/dbtaobao/dataset/test_after.csv  /dbtaobao/dataset
+./bin/hdfs dfs -ls /dbtaobao/dataset</code></pre>
+<pre><span class="tag">mysql</span><code>use dbtaobao;
+create table if not exists rebuy(score varchar(40), label varchar(40));
+exit;</code></pre>
+
+  <h3>5.3 启动 pyspark</h3>
+<pre><span class="tag">bash</span><code># 把 MySQL 驱动放进 Spark 的 jars 目录（只需一次）
+ls /usr/local/spark/jars | grep mysql
+# 如果没有，把 mysql-connector-java-5.1.xx-bin.jar 复制进去
+# sudo cp ~/Downloads/mysql-connector-java-5.1.37-bin.jar /usr/local/spark/jars/
+
+cd /usr/local/spark
+./bin/pyspark \
+  --jars /usr/local/spark/jars/mysql-connector-java-5.1.37-bin.jar \
+  --driver-class-path /usr/local/spark/jars/mysql-connector-java-5.1.37-bin.jar</code></pre>
+
+  <h3>5.4 训练 SVM 模型</h3>
+  <p>Spark MLlib 的 SVM 要 <code>LabeledPoint(label, features)</code>，特征是年龄分段、性别、商家 id 三个。user_id 只是标识，不参与建模。</p>
+
+  <details><summary>🧠 高数挂科友好版：SVM 到底在干嘛？（直觉解释，老师问概念时用）</summary>
+  <p>别被"支持向量机"这五个字吓到，用一个比喻就能懂：</p>
+  <p><b>场景：</b>你桌上撒了两种颜色的玻璃球（红=回头客，蓝=不回头客），每种球的"位置"代表这个人的特征（年龄 x 轴，性别 y 轴，商家可以想成第三个维度）。</p>
+  <p><b>SVM 要做的事：</b>在红蓝球之间画一条直线（高维就是"超平面"），让这条线离两边最近的球都尽可能远。这就是 <b>"最大间隔"</b>——间隔越大，越不容易把边界附近的球分错。</p>
+  <p><b>什么是"支持向量"：</b>就是那些离分界线<b>最近</b>的几个球。远处的球就算挪走，分界线也不会变——只有边界上的球决定了线的位置。这就是"支持向量"这个名字的来历。</p>
+  <p><b>代码里的 1000 次迭代在干嘛：</b>Spark SVMWithSGD 用随机梯度下降——从一条随便画的线开始，每次微调一点让它往正确方向挪一点，微调 1000 次后停在最优位置。<b>不用求导、不用矩阵运算</b>，只要知道"迭代次数越多越准，但也越慢"就行。</p>
+  <p><b>老师可能问的简单版本：</b>
+  <br>Q: "SVM 的核心思想？" → A: "在两类之间找一个间隔最大的超平面，只有边界上的支持向量决定分隔面。"
+  <br>Q: "为什么我们用 SVM？" → A: "它适合小维度的二分类问题，我们只有三个特征（年龄、性别、商家），正好是 SVM 的优势场景。逻辑回归也能做，但 SVM 在边界清晰时泛化更好。"
+  <br>Q: "为什么不用神经网络？" → A: "数据量只有一万条，神经网络容易过拟合；而且 Spark MLlib 里 SVM 现成，神经网络要自己搭。"
+  </details>
+<pre><span class="tag">python</span><code>from pyspark import SparkContext
+from pyspark.mllib.regression import LabeledPoint
+from pyspark.mllib.linalg import Vectors
+from pyspark.mllib.classification import SVMWithSGD
+
+sc = SparkContext.getOrCreate()
+
+train_data = sc.textFile("/dbtaobao/dataset/train_after.csv")
+test_data  = sc.textFile("/dbtaobao/dataset/test_after.csv")
+
+def parse(line):
+    p = line.split(",")
+    # label 是第 5 列，特征是第 2、3、4 列
+    return LabeledPoint(float(p[4]), Vectors.dense(float(p[1]), float(p[2]), float(p[3])))
+
+train = train_data.map(parse)
+test  = test_data.map(parse)
+
+model = SVMWithSGD.train(train, iterations=1000)
+
+# 清掉阈值，输出原始分数（带置信度方向）
+model.clearThreshold()
+
+def to_score(point):
+    return str(model.predict(point.features)) + " " + str(point.label)
+
+result = test.map(to_score)
+result.take(10)</code></pre>
+
+  <div class="note"><b>怎么看这个结果：</b>每行是「分数 真实标签」。分数是 SVM 到超平面的距离，正负代表偏向哪一类，绝对值越大越确信。设 <code>model.setThreshold(0.0)</code> 就变成 0/1 硬分类。老师如果问准确率，可以补一句：<code>model.predict</code> 后和 label 比对求平均即可。</p></div>
+
+  <h3>5.5 把预测结果写回 MySQL</h3>
+<pre><span class="tag">python</span><code>from pyspark.sql import Row
+
+rows = test.map(lambda p: (str(model.predict(p.features)), str(p.label)))
+df = spark.createDataFrame(rows, ["score", "label"])
+
+df.write.mode("append").jdbc(
+    "jdbc:mysql://localhost:3306/dbtaobao?useSSL=false",
+    "rebuy",
+    properties={"user": "root", "password": "root", "driver": "com.mysql.jdbc.Driver"}
+)</code></pre>
+<pre><span class="tag">mysql</span><code>use dbtaobao;
+select count(*) from rebuy;
+select * from rebuy limit 10;</code></pre>
+
+  <div class="warn"><b>Spark 3.x 的差别：</b>如果是 Spark 3，驱动类名要写 <code>com.mysql.cj.jdbc.Driver</code>，并且最好用 mysql-connector-java-8.x。写错会报 <code>No suitable driver</code>。演示前先在 pyspark 里 <code>spark.version</code> 看一眼。</div>
+
+  <div class="stepbox"><input type="checkbox" data-step="s5"><label>SVM 训练完成，能打印分数，结果成功写入 MySQL 的 rebuy 表</label></div>
+</section>
+
+<!-- ======================= 6 步骤五 ======================= -->
+<section class="card" id="step5">
+  <h2><span class="no g">五</span>步骤五：用 R 做数据可视化</h2>
+  <p class="lead">目标是把 MySQL 里的省份销量画成图。第三张图那种中国地图，严格来说是 ECharts 的效果；R 这边用柱状图最稳，两条路都给你。</p>
+
+  <h3>6.1 R 连接 MySQL 并出柱状图</h3>
+<pre><span class="tag">bash</span><code>sudo apt-get install -y r-base
+R</code></pre>
+<pre><span class="tag">r</span><code>install.packages("RMySQL")
+library(RMySQL)
+
+con &lt;- dbConnect(MySQL(), user="root", password="root",
+                 dbname="dbtaobao", host="localhost", port=3306)
+rs &lt;- dbGetQuery(con, "
+  select province, count(*) as total
+  from user_log
+  where action = '2'
+  group by province
+  order by total desc
+  limit 15
+")
+dbDisconnect(con)
+print(rs)
+
+png("province_sale.png", width=1000, height=600)
+barplot(rs$total,
+        names.arg = rs$province,
+        las = 2,
+        col = "#3b82f6",
+        border = NA,
+        main = "双11各省份购买量 Top15",
+        ylab = "购买次数")
+dev.off()</code></pre>
+  <p>图会存到当前目录的 <code>province_sale.png</code>，用文件管理器打开给老师看。</p>
+
+  <div class="warn"><b>RMySQL 装不上的备选方案：</b>新版 R 在 Ubuntu 上编译 RMySQL 经常失败。三个退路，任选其一：
+    <br>① 改用 <code>install.packages("RMariaDB")</code>，API 几乎一样；
+    <br>② 用第 3 节导出的 <code>province_result</code> 文本，<code>read.table</code> 直接读，完全不连数据库；
+    <br>③ 用 <code>sqoop export</code> 到 MySQL 后，命令行 <code>mysql -e "select ..." &gt; out.tsv</code> 再读。
+  </div>
+
+  <h3>6.2 想做出「中国地图」效果</h3>
+  <p>第三张图那种按省份上色的地图，用 ECharts 最快。把下面这段存成 <code>map.html</code>，双击用浏览器打开即可：</p>
+<pre><span class="tag">html</span><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/echarts@5/map/js/china.js"&gt;&lt;/script&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;div id="m" style="width:900px;height:620px"&gt;&lt;/div&gt;
+&lt;script&gt;
+const data = [
+  {name:"内蒙古",value:320},{name:"山西",value:280},{name:"陕西",value:210},
+  {name:"河南",value:190},{name:"四川",value:160},{name:"广东",value:150}
+];
+const chart = echarts.init(document.getElementById("m"));
+chart.setOption({
+  title:{text:"双11各省份购买量",left:"center"},
+  tooltip:{trigger:"item"},
+  visualMap:{min:0,max:350,left:"left",bottom:20,text:["高","低"],inRange:{color:["#dbeafe","#1d4ed8"]}},
+  series:[{type:"map",map:"china",data:data,label:{show:false},emphasis:{label:{show:true}}}]
+});
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+  <div class="note"><b>诚实说明：</b>考核要求写的是「利用R进行数据可视化分析」，所以主路径必须是 R，ECharts 只是加分展示。演示时先出 R 的柱状图，再打开地图说「如果要上生产，前端一般用 ECharts 渲染地图」，两条都占住。</div>
+
+  <div class="stepbox"><input type="checkbox" data-step="s6"><label>R 能连上 MySQL 并输出柱状图（或读文本出图）</label></div>
+</section>
+
+<!-- ======================= 7 话术 ======================= -->
+<section class="card" id="talk">
+  <h2><span class="no a">七</span>演示话术与答辩准备</h2>
+  <p class="lead">老师站在旁边看你操作，最容易问的三类问题：这一步在干什么、为什么这么做、换个场景怎么办。下面按这三类准备好。</p>
+
+  <h3>7.1 开场 30 秒</h3>
+  <p>「我做的是淘宝双11数据分析与预测。整体是一条数据流水线：本地 CSV 先做清洗，上传到 HDFS，用 Hive 建外部表做查询分析；然后用 Sqoop 把结果导进 MySQL 供可视化，用 Hive 集成 HBase 做列式存储；再用 Spark MLlib 训练 SVM 预测回头客；最后用 R 连 MySQL 出图。现在我从环境开始演示。」</p>
+
+  <h3>7.2 每一步一句话</h3>
+  <table>
+    <thead><tr><th>步骤</th><th>一句话讲法</th></tr></thead>
+    <tbody>
+      <tr><td>环境</td><td>MySQL 先起，因为 Hive 元数据在 MySQL；再起 HDFS 和 YARN；HBase 只在互导时用。</td></tr>
+      <tr><td>步骤一</td><td>删表头、截取双11当天一万条，上传 HDFS，用外部表映射，这样原始数据不会被 Hive 管死。</td></tr>
+      <tr><td>步骤二</td><td>PV 看流量，UV 看去重人数，action 分布看转化漏斗，省份排行给可视化喂数据。</td></tr>
+      <tr><td>步骤三</td><td>Sqoop 走 JDBC 把 Hive 内表目录导出成 MySQL 行；HBase 那条用 Hive 的 HBaseStorageHandler 直接写。</td></tr>
+      <tr><td>步骤四</td><td>特征用年龄分段、性别、商家 id，标签是是否回头客，SVM 找最大间隔超平面。</td></tr>
+      <tr><td>步骤五</td><td>R 通过 RMySQL 读 MySQL，ggplot 或 barplot 出图，前端场景可换 ECharts 地图。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.3 高频问题（点开看答案）</h3>
+  <details><summary>HDFS 的默认块大小是多少，为什么这么大？</summary><p>Hadoop 2.x 默认 128 MB。块大是为了减少寻址开销：一次磁盘寻址约 10 ms，传输 128 MB 远大于寻址时间，摊薄后吞吐更高。块太小会让 NameNode 元数据爆炸。</p></details>
+  <details><summary>Hive 外部表和内部表的区别？</summary><p>内表删表时连 HDFS 数据一起删；外部表只删元数据，数据保留。原始日志用外部表，中间结果用内表。</p></details>
+  <details><summary>Hive 和 MySQL 有什么区别？</summary><p>Hive 是数据仓库，底层把 HiveQL 翻译成 MapReduce/Tez/Spark 任务，适合大批量离线分析，延迟高；MySQL 是关系库，行式存储、事务强，适合小量高并发读写。</p></details>
+  <details><summary>Sqoop 的原理是什么？</summary><p>本质是 MapReduce 任务：import 时切分数据库记录交给多个 map 写入 HDFS；export 时读 HDFS 文件，通过 JDBC 批量 insert 到目标库。</p></details>
+  <details><summary>为什么 MySQL 表字段全用 varchar？</summary><p>Sqoop 导出时会把 Hive 的数值类型转成字符串，字段类型不匹配会报错或截断，全 varchar 最稳。</p></details>
+  <details><summary>HBase 的 rowkey 为什么要设计好？</summary><p>rowkey 是唯一主键且按字典序排列，决定数据分布。设计不好会热点集中。本例直接拿 user_id 当 rowkey 会重复覆盖，这是我这一步的已知缺陷，正确做法是拼唯一键。</p></details>
+  <details><summary>RDD 和 DataFrame 的区别？</summary><p>RDD 是弹性分布式数据集，面向对象、无结构；DataFrame 带 schema，能被 Catalyst 优化器优化，写 SQL 更方便。本案例用 RDD + LabeledPoint 是因为 MLlib 的 SVM 接口基于 RDD。</p></details>
+  <details><summary>SVM 的核心思想？</summary><p>在两类之间找一个间隔最大的超平面，只有靠近边界的支持向量决定平面位置。线性不可分时用核函数映射到高维。</p></details>
+  <details><summary>为什么特征里不放 user_id？</summary><p>user_id 是标识符，没有数值意义，放进去会让模型记住人而不是学规律，属于典型的数据泄露。</p></details>
+  <details><summary>数据倾斜是什么，这里会不会有？</summary><p>某个 key 的数据量远大于其他 key，导致个别 reduce 卡住。这里按 province 聚合时，广东、浙江这类大省可能倾斜，可以加随机前缀两阶段聚合。</p></details>
+  <details><summary>为什么先切分再标准化？</summary><p>标准化参数要从训练集学，测试集只能 transform，否则测试集信息泄露，评估会虚高。</p></details>
+  <details><summary>这条流水线如果要实时化，怎么改？</summary><p>HDFS 换 Kafka 做采集，Hive 换 Flink/Spark Streaming 做流处理，MySQL 换 HBase/ClickHouse 做在线查询，离线部分保留做 T+1 报表。</p></details>
+
+  <div class="stepbox"><input type="checkbox" data-step="s7"><label>上面 12 个问题能不看答案说出七成</label></div>
+</section>
+
+<!-- ======================= 8 故障 ======================= -->
+<section class="card" id="fix">
+  <h2><span class="no">八</span>故障速查</h2>
+  <p class="lead">演示现场最怕卡住。下面这张表按「现象 → 原因 → 一条命令解决」组织，练的时候遇到就记一笔。</p>
+  <table>
+    <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td><code>jps</code> 只有 Jps，没有 NameNode</td><td>HDFS 没起或没格式化</td><td><code>hdfs namenode -format</code> 后 <code>start-dfs.sh</code>（只格式化一次）</td></tr>
+      <tr><td>启动报 <code>Connection refused: localhost:9000</code></td><td>NameNode 没起来</td><td>看 <code>logs/hadoop-*-namenode-*.log</code>，多半是重复 format 导致 clusterID 不一致</td></tr>
+      <tr><td>Hive 启动报 <code>metastore</code> 连接失败</td><td>MySQL 没起</td><td><code>sudo service mysql start</code> 后重进 hive</td></tr>
+      <tr><td>Hive 首次启动报 <code>Table 'metastore.version' not found</code></td><td>元数据库没初始化</td><td><code>schematool -dbType mysql -initSchema</code></td></tr>
+      <tr><td>Hive 查询中文省份显示乱码或 NULL</td><td>文件编码不是 UTF-8 或分隔符不符</td><td><code>file user_log.csv</code> 确认 UTF-8；确认建表 <code>TERMINATED BY ','</code></td></tr>
+      <tr><td>Sqoop 报 <code>ClassNotFound: mysql.jdbc.Driver</code></td><td>缺 JDBC 驱动</td><td><code>cp mysql-connector-*.jar /usr/local/sqoop/lib/</code></td></tr>
+      <tr><td>Sqoop 报 <code>Access denied for user 'root'</code></td><td>密码不对或没授权远程</td><td>确认密码；本地连不用改权限</td></tr>
+      <tr><td>Sqoop 报 <code>Unknown column</code> 或字段数不匹配</td><td>MySQL 表列数和 Hive 不一致</td><td>重建 MySQL 表，11 列一一对应</td></tr>
+      <tr><td>MySQL 8 报 <code>Public Key Retrieval is not allowed</code></td><td>MySQL 8 认证插件</td><td>连接串加 <code>?allowPublicKeyRetrieval=true&amp;useSSL=false</code></td></tr>
+      <tr><td>Hive 集成 HBase 报 <code>HBaseStorageHandler</code> 找不到</td><td>缺 hive-hbase-handler jar</td><td>把 <code>hive-hbase-handler-2.3.9.jar</code> 放进 Hive lib，并确认 HBase jar 在 classpath</td></tr>
+      <tr><td><code>start-hbase.sh</code> 后 HMaster 立刻退出</td><td>与 Hadoop 版本不匹配或端口冲突</td><td>看 <code>logs/hbase-*-master-*.log</code>，常见是 HDFS 没起</td></tr>
+      <tr><td>pyspark 报 <code>No suitable driver</code></td><td>驱动没通过 --jars 传入</td><td>重开 pyspark 并带 <code>--jars</code> 和 <code>--driver-class-path</code></td></tr>
+      <tr><td>Spark 写 MySQL 报时区错误</td><td>JDBC 时区未指定</td><td>URL 加 <code>?serverTimezone=Asia/Shanghai</code></td></tr>
+      <tr><td><code>install.packages("RMySQL")</code> 编译失败</td><td>缺 libmysqlclient 开发包</td><td><code>sudo apt-get install -y libmysqlclient-dev</code>，或改用 RMariaDB</td></tr>
+      <tr><td>虚拟机整体卡死</td><td>2 GB 内存不够</td><td>关机后把内存调到 4 GB，只开当前步骤需要的服务</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= 9 速查 ======================= -->
+<section class="card" id="sheet">
+  <h2><span class="no g">九</span>一页速查卡（可打印）</h2>
+  <p class="lead">考前最后十分钟看这一页。打印时用浏览器「打印 → 另存为 PDF」，侧栏和按钮会自动隐藏。</p>
+  <div class="cheat">
+    <div><b>启动顺序</b><code>sudo service mysql start<br>/usr/local/hadoop/sbin/start-dfs.sh<br>/usr/local/hadoop/sbin/start-yarn.sh<br>jps<br>/usr/local/hbase/bin/start-hbase.sh</code></div>
+    <div><b>进 Hive</b><code>cd /usr/local/hive &amp;&amp; ./bin/hive</code></div>
+    <div><b>建库建表</b><code>create database dbtaobao;<br>use dbtaobao;<br>CREATE EXTERNAL TABLE user_log(...11列...) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/dbtaobao/dataset/user_log';</code></div>
+    <div><b>四条查询 + 老师真实结果</b><code>count(*) → 10000<br>count(distinct user_id) → 358<br>group by全字段 having count(*)=1 → 4754（排除刷单）<br>where action='2' and brand_id=2661 → 3<br>省份排行 limit 10 → 给 R 画图</code></div>
+    <div><b>Sqoop 导出</b><code>bin/sqoop export --connect jdbc:mysql://localhost:3306/dbtaobao --username root --password root --table user_log --export-dir /user/hive/warehouse/dbtaobao.db/inner_user_log --fields-terminated-by ','</code></div>
+    <div><b>HBase 建表</b><code>create 'user_log','info'<br>scan 'user_log',{LIMIT=&gt;5}</code></div>
+    <div><b>Spark 训练</b><code>model = SVMWithSGD.train(train, iterations=1000)<br>model.clearThreshold()<br>test.map(lambda p: str(model.predict(p.features))).take(10)</code></div>
+    <div><b>R 出图</b><code>library(RMySQL)<br>con &lt;- dbConnect(MySQL(),user="root",password="root",dbname="dbtaobao",host="localhost")<br>rs &lt;- dbGetQuery(con,"select province,count(*) total from user_log where action='2' group by province")<br>barplot(rs$total,names.arg=rs$province,las=2)</code></div>
+    <div><b>action 含义</b><code>0 点击 · 1 加购 · 2 购买 · 3 收藏</code></div>
+    <div><b>user_log 字段</b><code>user_id,item_id,cat_id,merchant_id,brand_id,month,day,action,age_range,gender,province</code></div>
+    <div><b>train/test 字段</b><code>user_id,age_range,gender,merchant_id,label</code></div>
+    <div><b>三个易错点</b><code>① HBase rowkey 用 user_id 会覆盖<br>② MySQL 字段全 varchar<br>③ 嵌套子查询必须给别名（老师写的 a）</code></div>
+    <div><b>真实数据 vs mock</b><code>真实：data_format.zip 584MB → 2.42GB user_log.csv → awk筛双11前10000条<br>mock：12000行，字段完全一样，应急用</code></div>
+  </div>
+</section>
+
+<!-- ======================= A 英语速译 ======================= -->
+<section class="card" id="english">
+  <h2><span class="no">A</span>代码里出现的英文，全部翻成你能懂的人话</h2>
+  <p class="lead">英语薄弱不用怕，本教程里所有英文术语和代码关键字，在这里一次性翻完。考试前过一遍就行。</p>
+
+  <h3>Hive / Hadoop 相关</h3>
+  <table>
+    <thead><tr><th>代码里的英文</th><th>人话翻译</th><th>补充说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>EXTERNAL TABLE</code></td><td>外部表</td><td>只存位置，删表不删数据</td></tr>
+      <tr><td><code>ROW FORMAT DELIMITED</code></td><td>行格式分隔</td><td>告诉 Hive 每行用什么符号分字段</td></tr>
+      <tr><td><code>FIELDS TERMINATED BY ','</code></td><td>字段用逗号分隔</td><td>就是 CSV 的逗号</td></tr>
+      <tr><td><code>LOCATION '/dbtaobao/...'</code></td><td>数据在 HDFS 上的目录</td><td>不是 Linux 路径，是 HDFS 的</td></tr>
+      <tr><td><code>SERDE</code></td><td>序列化/反序列化器</td><td>把 HDFS 上的文件翻译成 Hive 能读的格式，一般用默认的就行</td></tr>
+      <tr><td><code>WITH SERDEPROPERTIES</code></td><td>SerDe 的配置参数</td><td>老师步骤一 docx 里写了，但 Hive 2.x 默认 LazySimpleSerDe 已经够用</td></tr>
+      <tr><td><code>STORED AS TEXTFILE</code></td><td>存成文本文件</td><td>还有 ORC、Parquet 等列式格式，本案例统一用 TEXTFILE</td></tr>
+      <tr><td><code>count(distinct user_id)</code></td><td>去重后的用户数</td><td><code>distinct</code> 就是"不同的"</td></tr>
+      <tr><td><code>having count(*)=1</code></td><td>筛选出出现过一次的组</td><td>跟 group by 配套，过滤分组后的结果</td></tr>
+      <tr><td><code>Sqoop</code></td><td>——（工具名，不用译）</td><td>SQL + Hadoop，专门在数据库和 HDFS 之间导数据</td></tr>
+      <tr><td><code>HBase</code></td><td>——（工具名）</td><td>基于 HDFS 的列式数据库，适合实时读写</td></tr>
+      <tr><td><code>Hive-on-MR is deprecated</code></td><td>Hive 正在淘汰 MapReduce</td><td>Hive 2 默认还能用，但建议换 Tez 或 Spark 引擎</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Spark / Python / MLlib 相关</h3>
+  <table>
+    <thead><tr><th>代码里的英文</th><th>人话翻译</th><th>补充说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>LabeledPoint</code></td><td>带标签的数据点</td><td>label=结果（0或1），features=特征向量</td></tr>
+      <tr><td><code>Vectors.dense()</code></td><td>创建密集向量</td><td>把几个数字打包成一个特征向量</td></tr>
+      <tr><td><code>SVMWithSGD</code></td><td>用 SGD 训练的 SVM</td><td>SGD=随机梯度下降，优化算法</td></tr>
+      <tr><td><code>iterations=1000</code></td><td>训练 1000 次迭代</td><td>数字越大越准但越慢，本案例 1000 够用</td></tr>
+      <tr><td><code>clearThreshold()</code></td><td>清掉阈值</td><td>让 SVM 输出原始分数，而不是硬 0/1</td></tr>
+      <tr><td><code>model.predict()</code></td><td>模型预测</td><td>给一组特征，返回预测结果</td></tr>
+      <tr><td><code>df.write.jdbc()</code></td><td>DataFrame 写 JDBC</td><td>通过 JDBC 驱动把数据写进 MySQL</td></tr>
+      <tr><td><code>spark.createDataFrame()</code></td><td>创建 DataFrame</td><td>把 Python RDD 转成带 schema 的表格</td></tr>
+      <tr><td><code>rdd.map()</code></td><td>RDD 的 map 操作</td><td>对每一行应用一个函数，类似 Python 的列表推导式</td></tr>
+      <tr><td><code>RDD</code></td><td>弹性分布式数据集</td><td>Spark 最基础的数据结构，你把它当成"分布式数组"就行</td></tr>
+      <tr><td><code>DataFrame</code></td><td>数据表</td><td>带 schema 的表格，类似 Pandas DataFrame，有优化器自动加速</td></tr>
+    </tbody>
+  </table>
+
+  <h3>R 相关</h3>
+  <table>
+    <thead><tr><th>代码里的英文</th><th>人话翻译</th><th>补充说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>RMySQL</code></td><td>R 连 MySQL 的包</td><td>装不上就换 RMariaDB</td></tr>
+      <tr><td><code>dbConnect(MySQL(), ...)</code></td><td>连接 MySQL</td><td>像 Python 的 psycopg2.connect</td></tr>
+      <tr><td><code>dbGetQuery(con, "...")</code></td><td>执行 SQL 查询</td><td>拿到结果直接是 R 的 data.frame</td></tr>
+      <tr><td><code>barplot(...)</code></td><td>画柱状图</td><td>R 内置函数，最简单的图</td></tr>
+      <tr><td><code>las = 2</code></td><td>标签旋转 90 度</td><td>让省份名竖起来，图里不重叠</td></tr>
+      <tr><td><code>png("xxx.png")</code></td><td>开始往 png 文件画图</td><td>后面跟 dev.off() 就把图画完存盘</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Linux / Shell 相关（高频）</h3>
+  <table>
+    <thead><tr><th>代码里的英文</th><th>人话翻译</th><th>补充说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>-f</code></td><td>强制（force）</td><td>比如 <code>hdfs dfs -put -f</code> 覆盖已有文件不问</td></tr>
+      <tr><td><code>-p</code></td><td>递归（parent）</td><td>比如 <code>mkdir -p</code> 父目录不存在就一起建</td></tr>
+      <tr><td><code>-d</code></td><td>删除（delete）</td><td><code>sed -i '1d'</code> 删除第 1 行</td></tr>
+      <tr><td><code>-F</code></td><td>字段分隔符</td><td>awk 里指定用什么分字段，<code>-F ","</code> 就是逗号</td></tr>
+      <tr><td><code>| head -N</code></td><td>取前 N 行</td><td>管道符 | 把前一个命令输出喂给后一个</td></tr>
+      <tr><td><code>-o</code></td><td>输出文件</td><td>unzip <code>-o</code> 是覆盖，不是 output</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= B 快速路径 ======================= -->
+<section class="card" id="fast">
+  <h2><span class="no g">B</span>时间不够时的快速路径（必跑 vs 可选）</h2>
+  <p class="lead">虚拟机重装好之后，按完整教程跑一遍约 2 小时。如果离考试只剩 30 分钟，按下面的优先级来。</p>
+
+  <h3>必跑（老师 100% 会问/看）</h3>
+  <table>
+    <thead><tr><th>步骤</th><th>内容</th><th>预估时间</th></tr></thead>
+    <tbody>
+      <tr><td>环境启动</td><td>MySQL → start-dfs.sh → start-yarn.sh → start-hbase.sh → jps 确认</td><td>3 分钟</td></tr>
+      <tr><td>Step 1 数据入 Hive</td><td>解压 + sed 删 header + awk 筛 10000 条 + hdfs put + CREATE EXTERNAL TABLE + select count(*)</td><td>8 分钟</td></tr>
+      <tr><td>Step 2 核心查询</td><td>count(*) + count(distinct user_id) + group by having count(*)=1 排除刷单 + action='2' 条件查询 + 省份排行</td><td>5 分钟</td></tr>
+    </tbody>
+  </table>
+  <p class="lead" style="color:#b91c1c"><b>合计 16 分钟，跑完这三步，至少能拿到 70 分左右。</b>老师看到数据在 Hive 里能查出来，查询语句能答，基本够用。</p>
+
+  <h3>可选（有时间再跑）</h3>
+  <table>
+    <thead><tr><th>步骤</th><th>加分内容</th><th>为什么有用</th></tr></thead>
+    <tbody>
+      <tr><td>Step 3 互导</td><td>Sqoop → MySQL + HBase 集成</td><td>展示大数据和传统数据库打通的能力，老师高频问原理</td></tr>
+      <tr><td>Step 4 Spark</td><td>SVM 训练 + 预测结果写 MySQL</td><td>展示机器学习能力，面试时这个才是亮点</td></tr>
+      <tr><td>Step 5 R 可视化</td><td>连 MySQL 出柱状图</td><td>最后一张图给老师看，视觉上最完整</td></tr>
+    </tbody>
+  </table>
+
+  <h3>如果虚拟机还没装好</h3>
+  <div class="warn"><b>优先级：</b>先装 Hadoop + Hive + MySQL（这三个核心）。Spark 和 R 可以考试当天现场装（apt-get install 和 tarball 解压很快）。HBase 如果装不上，Step 3 里的 HBase 部分直接跳过，只跑 Sqoop → MySQL 那条。</div>
+</section>
+
+<!-- ======================= C 挂科挂钩 ======================= -->
+<section class="card" id="bridge">
+  <h2><span class="no v">C</span>大数据课程 ↔ 你挂科的课程，知识点联动</h2>
+  <p class="lead">这门大数据课不是孤立的，它和你挂掉的高数、大英二、数据结构、计算机网络、西方经济学都有直接联系。理解了联动，两边复习可以互相强化。</p>
+
+  <h3>高数 ↔ SVM / Spark MLlib</h3>
+  <table>
+    <thead><tr><th>大数据里的东西</th><th>高数里的对应</th><th>你要知道的（不用会算）</th></tr></thead>
+    <tbody>
+      <tr><td>SVM 的超平面</td><td>多元线性方程（平面 ax+by+cz+d=0）</td><td>三个特征对应三维空间的一个点集，超平面就是分界面</td></tr>
+      <tr><td>最大间隔</td><td>求最大值的优化问题</td><td>高数里学过求导找极值，SVM 用的是凸优化的对偶问题，简化成二次规划</td></tr>
+      <tr><td>SVMWithSGD 梯度下降</td><td>梯度 = 偏导数向量</td><td>沿着函数下降最快的方向（负梯度）迭代，每次走一小步。高数里的偏导数概念够用</td></tr>
+      <tr><td>cost function（损失函数）</td><td>误差函数求最小</td><td>高数里学过最小二乘法，本质一样：让预测值和真实值的差距最小</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>讲给老师时可以提：</b>"其实 SVM 里的最大间隔本质上是一个凸优化问题，我高数里学过二元函数的极值，但真正用到二次规划那部分还是超纲了。"——主动示弱反而显得你理解了边界。</div>
+
+  <h3>数据结构 ↔ HDFS / HBase / MapReduce</h3>
+  <table>
+    <thead><tr><th>大数据里的东西</th><th>数据结构里的对应</th><th>考点级别的联系</th></tr></thead>
+    <tbody>
+      <tr><td>HDFS NameNode 存元数据</td><td>B+ 树 / 索引结构</td><td>NameNode 用树形结构管理文件块和 DataNode 的映射，你数据结构里的 B 树/B+ 树知识直接对应</td></tr>
+      <tr><td>HDFS 块 + 副本</td><td>链表 + 冗余</td><td>每个文件切成 128MB 块，每块 3 副本——类似链表的分散存储 + 冗余备份</td></tr>
+      <tr><td>MapReduce 的 shuffle/sort</td><td>哈希表 + 快速排序</td><td>Map 输出按 key hash 分区到不同 Reduce，每个分区内部排序——就是数据结构课里的外部排序</td></tr>
+      <tr><td>HBase rowkey 字典序</td><td>有序数组的二分查找</td><td>HBase 底层存储 rowkey 有序，查找用二分——你数据结构里的二分查找直接能用</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>老师问 HBase rowkey 为什么按字典序设计时：</b>"因为底层是一个有序的 key-value 存储，按字典序存好之后范围查询只需要从起点扫到终点，相当于数据结构里的有序数组 + 二分查找——O(log n) 定位起点，然后顺序扫描。"</div>
+
+  <h3>计算机网络 ↔ HDFS / MapReduce 通信</h3>
+  <table>
+    <thead><tr><th>大数据里的东西</th><th>计网里的对应</th><th>考点级别的联系</th></tr></thead>
+    <tbody>
+      <tr><td>HDFS DataNode 心跳</td><td>TCP 长连接 + 心跳保活</td><td>DataNode 定期给 NameNode 发心跳（每 3 秒），像 TCP 的 keep-alive 机制——计网里的传输层知识</td></tr>
+      <tr><td>HDFS 副本放置</td><td>网络拓扑感知</td><td>Hadoop 知道"同一个 rack 的节点"比"跨 rack"延迟低，所以 3 副本通常 1 本地 + 1 同 rack + 1 跨 rack——计网里的拓扑分层</td></tr>
+      <tr><td>MapReduce 数据传输</td><td>序列化 + RPC</td><td>Map 输出的 key-value 要先序列化（变成字节流），通过网络传给 Reduce 节点——计网里的应用层协议</td></tr>
+      <tr><td>YARN ResourceManager</td><td>调度算法 + 负载均衡</td><td>ResourceManager 决定把任务派给哪个 NodeManager——类似操作系统的进程调度，但在分布式环境下，策略更复杂（公平调度、容量调度）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>西方经济学 ↔ 你做的商业分析</h3>
+  <table>
+    <thead><tr><th>大数据里的东西</th><th>西经里的对应</th><th>可以怎么联系</th></tr></thead>
+    <tbody>
+      <tr><td>省份消费排行</td><td>消费的区域差异（区域经济学）</td><td>"广东浙江消费高是因为人均收入高、电商渗透率高，符合西经里消费是可支配收入的函数"</td></tr>
+      <tr><td>SVM 预测回头客</td><td>消费者行为理论（效用最大化）</td><td>回头客预测本质是在识别「消费者是否认为商品提供了正的效用」，和西经里的消费者剩余概念相关</td></tr>
+      <tr><td>男女消费对比</td><td>人口结构对消费的影响</td><td>"性别差异在消费行为上的反映，可以联系到西经里的劳动经济学和家庭经济学"</td></tr>
+      <tr><td>双11当天集中消费</td><td>价格弹性（促销刺激）</td><td>"双11大量购买集中在当天，就是需求价格弹性的体现——价格降了，需求量大幅上升"</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn"><b>这些联动怎么用：</b>答辩时如果老师突然跳题问计网或数据结构，你可以主动把两边联系起来。比如被问"HDFS 块为什么 128MB"，你可以说："从计网角度看，块大可以减少寻址开销；从数据结构角度看，块大可以降低 NameNode 元数据爆炸的问题——128MB 是 Hadoop 2.x 平衡寻址时间和吞吐后的折中，比 Hadoop 1.x 的 64MB 大一倍。"这样答，老师会觉得你真的理解了，而不是死记硬背。</div>
+</section>
+
+<footer>大数据技术基础 · 上机实操教程 · 个人复习使用，请勿外传</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // ---------- 代码块加复制按钮 ----------
+  document.querySelectorAll('pre').forEach(function(pre){
+    var btn=document.createElement('button');
+    btn.className='copy';btn.type='button';btn.textContent='复制';
+    btn.addEventListener('click',function(){
+      var code=pre.querySelector('code');
+      var text=code?code.innerText:pre.innerText;
+      var done=function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text,done)});
+      }else{fallback(text,done)}
+    });
+    pre.appendChild(btn);
+  });
+  function fallback(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');cb()}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  // ---------- 步骤勾选与进度 ----------
+  var boxes=[].slice.call(document.querySelectorAll('.stepbox input[type=checkbox]'));
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},
+             set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  var saved=store.get('bigdata_lab_progress');
+  function paint(){
+    var done=0;
+    boxes.forEach(function(b){
+      var on=!!saved[b.dataset.step];
+      b.checked=on;
+      if(on)done++;
+      b.closest('.stepbox').classList.toggle('done',on);
+    });
+    var pct=boxes.length?Math.round(done/boxes.length*100):0;
+    document.getElementById('pBar').style.width=pct+'%';
+    document.getElementById('pTxt').textContent=done+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change',function(){
+      saved[b.dataset.step]=b.checked;
+      store.set('bigdata_lab_progress',saved);
+      paint();
+    });
+  });
+  paint();
+
+  // ---------- 平滑滚动 ----------
+  document.querySelectorAll('aside nav a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var el=document.querySelector(a.getAttribute('href'));
+      if(!el)return;
+      e.preventDefault();
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
