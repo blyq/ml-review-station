@@ -13,10 +13,10 @@ p{margin:0 0 16px;font-size:14px;color:#475569}
 a{display:inline-block;background:#b91c1c;color:#fff;text-decoration:none;border-radius:9px;padding:9px 20px;font-size:15px;font-weight:700}
 </style>
 <style id="safe-area-fix">
-html{height:100%}
-body{min-height:100vh}
+html{height:100%;background:#fbfafb;overscroll-behavior:none}
+body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 @media (min-width: 821px){
-  .sidebar{height:100vh !important; bottom:auto !important; padding-bottom:110px !important}
+  .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
 }
 @supports (padding: max(0px)){
   @media (max-width: 900px){

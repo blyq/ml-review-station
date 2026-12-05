@@ -150,10 +150,10 @@ html.compact header h1{font-size:22px !important}
 @media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
 </style>
 <style id="safe-area-fix">
-html{height:100%}
-body{min-height:100vh}
+html{height:100%;background:#fbfafb;overscroll-behavior:none}
+body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 @media (min-width: 821px){
-  .sidebar{height:100vh !important; bottom:auto !important; padding-bottom:110px !important}
+  .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
 }
 @supports (padding: max(0px)){
   @media (max-width: 900px){
