@@ -7,55 +7,55 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(170deg,#f7fbff 0%,#eaf2ff 55%,#f4f9ff 100%);color:#1e293b;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:70px}
-header{background:linear-gradient(135deg,#134e4a,#0d9488 55%,#14b8a6);color:#fff;padding:30px 20px 26px;text-align:center;box-shadow:0 8px 26px rgba(13,148,136,.25)}
+header{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#f97316);color:#fff;padding:30px 20px 26px;text-align:center;box-shadow:0 8px 26px rgba(234,88,12,.25)}
 header h1{margin:0 0 8px;font-size:27px;letter-spacing:1px}
-header p{margin:0;font-size:14px;opacity:.95}
+header p{margin:0;font-size:14px;color:#fff}
 .badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
 main{max-width:940px;margin:0 auto;padding:26px 18px}
-section.card{background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(13,148,136,.07);scroll-margin-top:110px}
-section.card>h2{margin:0 0 4px;font-size:22px;color:#0f766e}
+section.card{background:#fff;border:1px solid #ffedd5;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(234,88,12,.07);scroll-margin-top:110px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#c2410c}
 .where{font-size:12.5px;color:#64748b;margin:0 0 16px}
-h3{font-size:17px;margin:26px 0 10px;color:#0f172a;border-left:4px solid #2dd4bf;padding-left:10px}
+h3{font-size:17px;margin:26px 0 10px;color:#0f172a;border-left:4px solid #fb923c;padding-left:10px}
 p,li{font-size:15px;color:#334155}
 ul,ol{padding-left:22px;margin:8px 0}
 li{margin:6px 0}
 table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
-th,td{border:1px solid #ccfbf1;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#f0fdfa;color:#115e59;font-weight:600}
-.fml{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #0d9488;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:"Cambria Math",Consolas,Georgia,serif;font-size:15px;line-height:1.9;overflow-x:auto;white-space:pre}
+th,td{border:1px solid #ffedd5;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#fff7ed;color:#9a3412;font-weight:600}
+.fml{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #ea580c;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:"Cambria Math",Consolas,Georgia,serif;font-size:15px;line-height:1.9;overflow-x:auto;white-space:pre}
 .tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
 .pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
 .ex{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:16px 0}
 .ex .qh{font-weight:700;color:#0f172a;font-size:15.5px;margin-bottom:8px}
-details{border:1px solid #ccfbf1;border-radius:12px;margin:12px 0;background:#fcfffe;overflow:hidden}
-details>summary{cursor:pointer;padding:11px 15px;font-weight:700;color:#0f766e;background:#f0fdfa;font-size:14.5px;list-style:none}
+details{border:1px solid #ffedd5;border-radius:12px;margin:12px 0;background:#fcfffe;overflow:hidden}
+details>summary{cursor:pointer;padding:11px 15px;font-weight:700;color:#c2410c;background:#fff7ed;font-size:14.5px;list-style:none}
 details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:"▸ ";color:#2dd4bf}
+details>summary::before{content:"▸ ";color:#fb923c}
 details[open]>summary::before{content:"▾ "}
 details .inner{padding:6px 16px 16px}
-.qbox{border:1px solid #ccfbf1;border-radius:12px;padding:16px 18px;margin:14px 0;background:#fff}
+.qbox{border:1px solid #ffedd5;border-radius:12px;padding:16px 18px;margin:14px 0;background:#fff}
 .qbox .qq{font-weight:700;color:#0f172a;font-size:15.5px;margin-bottom:10px;line-height:1.7;white-space:pre-wrap}
-.qbox .opt{display:block;width:100%;text-align:left;border:1px solid #ccfbf1;background:#f8fffe;color:#1e293b;border-radius:9px;padding:10px 14px;font-size:14.5px;margin:7px 0;cursor:pointer;font-family:inherit;line-height:1.6}
-.qbox .opt:hover{border-color:#5eead4;background:#f0fdfa}
+.qbox .opt{display:block;width:100%;text-align:left;border:1px solid #ffedd5;background:#fffbf5;color:#1e293b;border-radius:9px;padding:10px 14px;font-size:14.5px;margin:7px 0;cursor:pointer;font-family:inherit;line-height:1.6}
+.qbox .opt:hover{border-color:#fdba74;background:#fff7ed}
 .qbox .opt:disabled{cursor:default}
 .qbox .opt.right{border-color:#22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
 .qbox .opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
-.qbox .fb{display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #0d9488;font-size:14px;color:#334155;line-height:1.8}
+.qbox .fb{display:none;margin-top:10px;padding:10px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #ea580c;font-size:14px;color:#334155;line-height:1.8}
 .qbox .fb.show{display:block}
 .qbox .fill{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px 12px;font-size:14px;font-family:inherit}
-.qbox .ck{margin-top:8px;background:#0d9488;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13.5px;cursor:pointer;font-family:inherit}
-.chnav{position:sticky;top:60px;z-index:70;display:flex;gap:6px;align-items:center;background:#042f2e;padding:7px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #134e4a}
+.qbox .ck{margin-top:8px;background:#ea580c;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.chnav{position:sticky;top:60px;z-index:70;display:flex;gap:6px;align-items:center;background:#431407;padding:7px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #7c2d12}
 .chnav::-webkit-scrollbar{display:none}
-.chnav a{flex:0 0 auto;color:#99f6e4;text-decoration:none;font-size:12.5px;padding:5px 10px;border-radius:7px;white-space:nowrap;border:1px solid transparent;opacity:.8}
-.chnav a:hover{background:#115e59;color:#fff;opacity:1}
-.chnav a.on{background:#0d9488;color:#fff;border-color:#14b8a6;font-weight:700;opacity:1}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(13,148,136,.62) 0%,rgba(13,148,136,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#04211f,#062b28 58%,#08302c);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.chnav a{flex:0 0 auto;color:#fed7aa;text-decoration:none;font-size:12.5px;padding:5px 10px;border-radius:7px;white-space:nowrap;border:1px solid transparent;opacity:.8}
+.chnav a:hover{background:#9a3412;color:#fff;opacity:1}
+.chnav a.on{background:#ea580c;color:#fff;border-color:#f97316;font-weight:700;opacity:1}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(234,88,12,.62) 0%,rgba(234,88,12,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#431407,#4a1a08 58%,#521f0a);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
-.sidebar .logo span{display:block;font-size:11px;color:#5eead4;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .logo span{display:block;font-size:11px;color:#fdba74;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
 .sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
-.sidebar a:hover{background:rgba(13,148,136,.25);color:#fff}
-.sidebar a.on{background:#0d9488;color:#fff;font-weight:700}
+.sidebar a:hover{background:rgba(234,88,12,.25);color:#fff}
+.sidebar a.on{background:#ea580c;color:#fff;font-weight:700}
 @media(max-width:820px){
  .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
  .sidebar::-webkit-scrollbar{display:none}
@@ -103,7 +103,8 @@ details .inner{padding:6px 16px 16px}
  <a href="la.html">线性代数</a>
 </aside>
 <div class="chnav" id="chnav">
- <a href="#ch1" class="on">1 基本概念</a>
+ <a href="#ch0" class="on">0 先认词</a>
+ <a href="#ch1">1 基本概念</a>
  <a href="#ch2">2 随机变量</a>
  <a href="#ch3">3 多维随机变量</a>
  <a href="#ch4">4 数字特征</a>
@@ -120,72 +121,117 @@ details .inner{padding:6px 16px 16px}
 </header>
 <main>
 
+<section class="card" id="ch0">
+<h2>第 0 章 开讲之前：先把这些词翻译成人话</h2>
+<p class="where">这一章不考试，但后面每一章都会用到这里的词</p>
+
+<p>如果高数没学好，先说一句实话：这门课<b>真正用到的数学只有小学的加乘除，加上一个「面积」</b>。所有看起来吓人的积分，在这门课里都可以当成「求一块图形的面积」，我会一处一处告诉你面积怎么找。先把下面这些词认下来。</p>
+
+<h3>0.1 随机、样本空间、事件</h3>
+<p><b>随机</b>就是「结果事先说不准」。掷骰子前你不知道是几，这就是随机。</p>
+<p><b>样本空间</b>就是「所有可能结果的清单」。掷一颗骰子，清单是 {1,2,3,4,5,6}。就这一件事。</p>
+<p><b>事件</b>就是「你关心的那部分结果」。比如「掷出偶数」，对应的就是 {2,4,6} 这三项。</p>
+<p>所以后面说「事件 A 发生」，翻译过来就是「结果落在 A 这个清单里」。</p>
+
+<h3>0.2 概率：一个 0 到 1 之间的数</h3>
+<p>概率就是「这件事发生的可能性有多大」，用 0 到 1 表示。0 是不可能，1 是必然，0.5 是一半一半。</p>
+<p>最简单的算法（古典概型）：<b>你关心的结果有几个 ÷ 总共有几个</b>。掷骰子掷出偶数的概率 = 3 个偶数 ÷ 6 个结果 = 1/2。</p>
+
+<h3>0.3 随机变量：把结果翻译成数字</h3>
+<p>「掷出正面记 1，反面记 0」——这一步就是把结果翻译成数字。翻译完得到的那个东西，叫<b>随机变量</b>，通常用 X 表示。</p>
+<p>为什么要翻译？因为数字能算加减乘除、能求平均，文字不能。整门课就是在研究「翻译成数字之后，这些数字怎么分布、平均是多少、波动多大」。</p>
+
+<h3>0.4 分布、分布函数、密度</h3>
+<p><b>分布</b>就是「每个数字出现的可能性有多大」的一张清单。</p>
+<p>掷一次硬币，X 取 0 的概率 0.5，取 1 的概率 0.5，这份清单就是它的分布。</p>
+<p><b>分布函数</b> F(x) 是另一个说法：<b>X 不超过 x 的概率</b>。比如 F(1) 就是「X ≤ 1 的概率」。它像一个累计进度条。</p>
+<p><b>密度</b>只对连续型（比如身高、寿命这种可以取小数的）用。它不能直接当概率用，<b>要在图上取一块面积才是概率</b>。这就是为什么这门课离不开积分。</p>
+
+<h3>0.5 积分 = 求面积（重点，专门给你解释）</h3>
+<p>你高数挂了，所以这里不用任何积分技巧，只记住一句话：</p>
+<div class="fml">∫ 某条曲线 dx  =  这条曲线和横轴之间围出来的面积</div>
+<p>举个最小的例子：从 0 到 1，曲线是 y = x。这块图形是一个直角三角形，底 1、高 1，面积 = 1×1÷2 = 1/2。所以</p>
+<div class="fml">∫₀¹ x dx = 1/2</div>
+<p>就这么回事。考试里让你算的，基本都能拆成三角形、矩形，或者用「总面积必须等于 1」反推一个未知数。真遇到算不出的，题目一定会给你提示或者只考列式。</p>
+
+<h3>0.6 期望和方差：平均与波动</h3>
+<p><b>期望</b>就是加权平均。掷骰子的期望 = (1+2+3+4+5+6)/6 = 3.5。注意它可以是小数，不是「一定会出现的数」。</p>
+<p><b>方差</b>衡量「离平均值有多散」。大家都差不多 → 方差小；有人特别高有人特别矮 → 方差大。</p>
+
+<h3>0.7 独立、互斥</h3>
+<p><b>互斥</b>：两件事不能同时发生。掷骰子「出 1」和「出 2」互斥。</p>
+<p><b>独立</b>：一件事发生不影响另一件的概率。掷两次骰子，第一次的结果不影响第二次。</p>
+<p>这两个词完全不是一回事，考试最爱在这里挖坑：<b>互斥且都有可能出现的事件，一定不独立</b>。</p>
+
+<div class="tip">
+<b>存进脑子：</b><br>
+样本空间 = 所有结果清单；事件 = 你关心的那部分；<br>
+概率 = 0 到 1 的可能性；<br>
+随机变量 = 把结果翻译成数字；<br>
+分布 = 每个数字的可能性清单；<br>
+密度 = 画成曲线，面积才是概率；<br>
+积分 = 求面积，不是高数技巧；<br>
+期望 = 加权平均，方差 = 波动大小。
+</div>
+</section>
+
 <section class="card" id="ch1">
 <h2>第 1 章 概率论的基本概念</h2>
-<p class="where">真题分值：判断 4–6 分 + 选择 3 分 + 填空 3 分，是整张卷子的地基</p>
+<p class="where">真题：判断 4–6 分 + 选择 3 分 + 填空 3 分，是全部题型的地基</p>
 
-<h3>1.1 把事件翻译成集合</h3>
-<p>随机试验的所有可能结果组成样本空间 Ω。随机事件就是 Ω 的子集。所有事件运算本质上都是集合运算：</p>
-<table>
-<tr><th>语言</th><th>集合写法</th><th>含义</th></tr>
-<tr><td>A 与 B 至少一个发生</td><td>A∪B</td><td>并集</td></tr>
-<tr><td>A 与 B 同时发生</td><td>AB 或 A∩B</td><td>交集</td></tr>
-<tr><td>A 发生而 B 不发生</td><td>A-B = AB̄</td><td>差集</td></tr>
-<tr><td>A、B 都不发生</td><td>Ā B̄</td><td>注意不是 Ā∪B̄</td></tr>
-<tr><td>A 不发生</td><td>Ā</td><td>对立事件</td></tr>
-</table>
-<div class="pit">“都不发生”是交集，“至少一个不发生”才是并集。真题选择题就考这一句：A、B、C 都不发生 = ĀB̄C̄。</div>
-<p>两条常用公式：</p>
-<div class="fml">P(A∪B) = P(A) + P(B) - P(AB)
-P(A-B) = P(A) - P(AB)</div>
-<p>当 B ⊂ A 时，P(A-B) = P(A) - P(B)，这是真题判断题的正确命题。</p>
+<h3>1.1 事件就是集合，画圈就懂</h3>
+<p>把「事件」想成纸上的圈。A 是一个圈，B 是另一个圈：</p>
+<ul>
+<li>两个圈重叠的部分 = A 和 B 同时发生，写作 AB；</li>
+<li>两个圈合起来 = 至少一个发生，写作 A∪B；</li>
+<li>A 圈里但不在 B 圈里 = A 发生而 B 不发生，写作 A-B；</li>
+<li>A 圈外面的全部 = A 不发生，写作 Ā。</li>
+</ul>
+<div class="pit">「A、B 都不发生」是<b>两个圈的外面同时成立</b>，写作 ĀB̄（交集）。而 Ā∪B̄ 是「至少有一个不发生」，意思不同。真题就考这一句。</div>
+<p>一条常用公式，画图就能看出来：</p>
+<div class="fml">P(A∪B) = P(A) + P(B) - P(AB)</div>
+<p>因为两圈相加时，重叠部分被算了两次，要减掉一次。</p>
 
-<h3>1.2 古典概型：数数就行</h3>
-<div class="fml">P(A) = A 包含的基本事件数 / 总基本事件数</div>
-<p>适用条件：样本空间有限、每个基本事件等可能。摸球、抽签、掷骰子、随机取数都属于这一类。</p>
+<h3>1.2 数数就能算的概率</h3>
+<p>总共几种结果、你关心几种，相除即可。摸球、抽签、掷骰子都这么算。</p>
 <div class="ex">
-<div class="qh">例：袋中 5 白 3 黑，任取 2 个，求恰有 1 个黑球的概率。</div>
-<p>总数 C(8,2)=28；满足条件的是“1 黑 1 白”= C(3,1)×C(5,1)=15。</p>
-<p>P = 15/28。</p>
+<div class="qh">例：袋里 5 个白球 3 个黑球，任取 2 个，恰好 1 个黑球的概率？</div>
+<p>总共取法：从 8 个里取 2 个，共 28 种。</p>
+<p>符合条件的取法：1 个黑（3 选 1，3 种）× 1 个白（5 选 1，5 种）= 15 种。</p>
+<p>概率 = 15/28。</p>
 </div>
 
-<h3>1.3 条件概率与乘法公式</h3>
-<div class="fml">P(B|A) = P(AB)/P(A)      （P(A) > 0）
-P(AB) = P(A)P(B|A) = P(B)P(A|B)</div>
-<p>条件概率就是“把样本空间缩小到 A 里面”再算比例。</p>
+<h3>1.3 条件概率：已知一件事发生了，再算另一件</h3>
+<p>「已知 A 发生，B 的概率」记作 P(B|A)。做法就是<b>把样本空间缩小到 A 里面</b>再算比例。</p>
+<div class="fml">P(B|A) = P(AB) / P(A)</div>
 <div class="ex">
 <div class="qh">真题：P(A)=1/2，P(B)=1/3，P(B|A)=2/3，求 P(A|B)。</div>
-<p><b>第一步：</b>由乘法公式 P(AB)=P(B|A)P(A)=(2/3)×(1/2)=1/3。</p>
-<p><b>第二步：</b>P(A|B)=P(AB)/P(B)=(1/3)/(1/3)=1。</p>
+<p><b>第一步：</b>由乘法公式 P(AB) = P(B|A)×P(A) = (2/3)×(1/2) = 1/3。</p>
+<p><b>第二步：</b>P(A|B) = P(AB) ÷ P(B) = (1/3) ÷ (1/3) = 1。</p>
 </div>
 
-<h3>1.4 全概率公式与贝叶斯公式</h3>
-<p>全概率公式用于“按原因分组求结果”；贝叶斯公式用于“已知结果反推原因”。</p>
-<div class="fml">全概率：P(B) = Σ P(Aᵢ)P(B|Aᵢ)
-贝叶斯：P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ) / Σ P(Aⱼ)P(B|Aⱼ)</div>
+<h3>1.4 全概率与贝叶斯：一个正着算，一个倒着推</h3>
+<p>想象三个工厂都给你供货，你要算「随便拿一件是次品的概率」——这就是全概率：<b>按来源分组，各自算完再加起来</b>。</p>
+<div class="fml">P(次品) = P(甲)×P(次品|甲) + P(乙)×P(次品|乙) + P(丙)×P(次品|丙)</div>
+<p>反过来，如果已经知道拿到的是次品，问「它大概率来自哪个厂」——这就是贝叶斯：<b>用结果倒推原因</b>。</p>
 <div class="ex">
-<div class="qh">例：三个工厂供货，甲占 5/10、乙 3/10、丙 2/10，废品率分别 0.1、0.2、0.3。任取一件，求取到正品的概率。</div>
-<p>取到废品的概率 = 0.5×0.1 + 0.3×0.2 + 0.2×0.3 = 0.05+0.06+0.06 = 0.17。</p>
-<p>所以取到正品 = 1 - 0.17 = 0.83。</p>
-<p>如果问“已知取到废品，它来自甲厂的概率”，就用贝叶斯：0.05/0.17 ≈ 0.294。</p>
+<div class="qh">例：甲供 5/10、乙 3/10、丙 2/10，次品率分别 0.1、0.2、0.3。求拿到次品的概率；已知是次品，求来自甲的概率。</div>
+<p>次品概率 = 0.5×0.1 + 0.3×0.2 + 0.2×0.3 = 0.05+0.06+0.06 = 0.17。</p>
+<p>来自甲的概率 = 0.05 ÷ 0.17 ≈ 0.294。</p>
 </div>
 
-<h3>1.5 独立性：最容易和互斥搞混</h3>
-<div class="fml">A、B 独立 ⟺ P(AB) = P(A)P(B) ⟺ P(B|A) = P(B)</div>
-<p>独立是“一个发生不影响另一个的概率”；互斥是“不能同时发生”。两者完全不同：</p>
-<ul>
-<li>互斥且 P(A)&gt;0、P(B)&gt;0 时，一定<b>不独立</b>（因为 P(AB)=0 ≠ P(A)P(B)）；</li>
-<li>独立的事件通常可以同时发生。</li>
-</ul>
-<p>独立的常用推论：A 与 B 独立 ⟹ A 与 B̄ 独立 ⟹ Ā 与 B̄ 独立。真题判断题就考这一条。</p>
+<h3>1.5 独立：千万别和互斥搞混</h3>
+<div class="fml">A、B 独立 ⟺ P(AB) = P(A) × P(B)</div>
+<p>独立是「互不影响」；互斥是「不能同时发生」。互斥的两个人根本不可能同时出现，怎么可能「互不影响」？所以<b>互斥且都有可能发生时，一定不独立</b>。</p>
+<p>常用推论：A 与 B 独立，则 A 与 B̄ 也独立。真题判断题原题。</p>
 
 <h3>1.6 本章结论卡</h3>
 <div class="tip">
-① 事件运算先翻译成集合；<br>
-② 古典概型数数，几何概型算面积；<br>
-③ 条件概率 = 缩小样本空间；乘法公式反过来用；<br>
+① 事件画圈，交并差补一目了然；<br>
+② 古典概型就是数数相除；<br>
+③ 条件概率 = 缩小范围再算比例；<br>
 ④ 全概率由因求果，贝叶斯由果推因；<br>
-⑤ 独立看乘积，互斥看交集为空，别混。
+⑤ 独立看乘积，互斥看不能同时发生。
 </div>
 
 <h3>1.7 本章刷题</h3>
@@ -194,71 +240,69 @@ P(AB) = P(A)P(B|A) = P(B)P(A|B)</div>
 
 <section class="card" id="ch2">
 <h2>第 2 章 随机变量及其分布</h2>
-<p class="where">真题分值：判断 2 分 + 选择 3 分 + 填空 3 分 + 计算 12 分，必有一道密度函数题</p>
+<p class="where">真题：判断 2 分 + 选择 3 分 + 填空 3 分 + 一道 12 分密度题</p>
 
-<h3>2.1 分布函数：一个函数管所有概率</h3>
-<div class="fml">F(x) = P{X ≤ x}</div>
-<p>三条性质：单调不减、右连续、F(-∞)=0、F(+∞)=1。任何区间概率都能用它算：</p>
+<h3>2.1 分布函数：一个累计进度条</h3>
+<p>F(x) 的意思就是「X 不超过 x 的概率」。它一定满足：越往右越大（不会倒退）、最左边是 0、最右边是 1。</p>
 <div class="fml">P{a < X ≤ b} = F(b) - F(a)</div>
-<div class="pit">分布函数只保证右连续，不保证连续。离散型是阶梯状，连续型才是连续曲线。真题判断题说“F(x) 一定连续”就是错的。</div>
+<p>就是「到 b 为止的进度」减去「到 a 为止的进度」。</p>
+<div class="pit">分布函数只保证「右连续」（从右边靠近时数值接得上），<b>不保证处处连续</b>。掷骰子的分布函数就是一段一段的台阶。真题判断题说「F(x) 一定连续」是错的。</div>
 
-<h3>2.2 离散型：分布律</h3>
-<p>离散型用表格列出每个取值和对应概率，所有概率之和为 1。</p>
+<h3>2.2 离散型：一张概率清单</h3>
+<p>离散型就是「只能取几个分开的值」，比如掷骰子只能 1 到 6。它的分布就是一张表，所有概率加起来必须等于 1。</p>
 <table>
-<tr><th>分布</th><th>分布律</th><th>E</th><th>D</th></tr>
-<tr><td>0-1 分布</td><td>P{X=1}=p，P{X=0}=1-p</td><td>p</td><td>p(1-p)</td></tr>
-<tr><td>二项 B(n,p)</td><td>C(n,k)pᵏ(1-p)^(n-k)</td><td>np</td><td>np(1-p)</td></tr>
-<tr><td>泊松 P(λ)</td><td>e^(-λ)λᵏ/k!</td><td>λ</td><td>λ</td></tr>
-<tr><td>几何 G(p)</td><td>(1-p)^(k-1)p</td><td>1/p</td><td>(1-p)/p²</td></tr>
+<tr><th>名字</th><th>场景</th><th>期望</th><th>方差</th></tr>
+<tr><td>0-1 分布</td><td>做一次，成或败</td><td>p</td><td>p(1-p)</td></tr>
+<tr><td>二项分布</td><td>做 n 次，成功几次</td><td>np</td><td>np(1-p)</td></tr>
+<tr><td>泊松分布</td><td>一段时间内来了几个（电话、事故）</td><td>λ</td><td>λ</td></tr>
 </table>
 <div class="ex">
-<div class="qh">真题：X 的分布律为 X=0,1,2 对应 P=1/4,1/2,1/4，求 P{0≤X≤1}。</div>
-<p>P{X=0}+P{X=1}=1/4+1/2=3/4。离散型求区间概率就是把落在区间里的点概率加起来。</p>
+<div class="qh">真题：X 取 0、1、2 的概率分别是 1/4、1/2、1/4，求 P{0≤X≤1}。</div>
+<p>就是把落在 0 到 1 之间的概率加起来：1/4 + 1/2 = 3/4。</p>
 </div>
-<div class="pit">泊松分布 P{X≤1} = e^(-λ)(1+λ)，不是 1-e^(-λ)。1-e^(-λ) 是 P{X≥1}。真题判断题就挖这个坑。</div>
+<div class="pit">泊松分布里 P{X≤1} = e^(-λ) + λe^(-λ)，不是 1-e^(-λ)。1-e^(-λ) 是 P{X≥1}，一个「小于等于」，一个「大于等于」，就差在这里。</div>
 
-<h3>2.3 连续型：密度函数</h3>
-<div class="fml">P{a < X ≤ b} = ∫ₐᵇ f(x)dx
-∫(-∞,+∞) f(x)dx = 1（归一性）</div>
-<p>连续型变量取单个值的概率为 0，所以端点是开是闭不影响结果。</p>
+<h3>2.3 连续型：概率 = 面积</h3>
+<p>身高、寿命这种可以取小数的，用密度曲线描述。<b>某一段的概率 = 曲线在那一段下面围出的面积</b>。</p>
+<p>所以有一条铁律：整条曲线下面的总面积必须等于 1（因为总概率是 1）。这条规律叫「归一性」，是求未知参数最常用的方程。</p>
 <div class="ex">
 <div class="qh">真题：f(x)=x（0≤x&lt;1），ax+b（1≤x≤2），其他为 0，求 a、b。</div>
-<p><b>第一步：用归一性。</b>∫₀¹x dx + ∫₁²(ax+b)dx = 1，即 1/2 + 3a/2 + b = 1，得 3a/2 + b = 1/2。</p>
-<p><b>第二步：用分布函数连续性。</b>F(x) 在 x=1 处连续，左右两段积分相等：∫₀¹x dx = 1/2，而右段在 x=1 处的累积值为 0，得 a/2 + b = 1/2。</p>
-<p><b>第三步：联立求解。</b>两式相减得 a = 0，代回得 b = 1/2。即 f(x)=1/2（1≤x≤2）。</p>
+<p><b>第一步：总面积 = 1。</b>0 到 1 那段是三角形，面积 1/2。1 到 2 那段是梯形，面积是 (a×1+b + a×2+b)/2 = (3a+2b)/2。加起来：1/2 + 3a/2 + b = 1，即 3a/2 + b = 1/2。</p>
+<p><b>第二步：分布函数在 x=1 处要接得上。</b>0 到 1 累计到 1 时已经是 1/2，右边那段在 x=1 处不能凭空跳，得 a/2 + b = 1/2。</p>
+<p><b>第三步：两式相减。</b>得 a = 0，代回得 b = 1/2。</p>
 </div>
 
-<h3>2.4 三大连续分布</h3>
+<h3>2.4 三个连续分布，认脸就行</h3>
 <table>
-<tr><th>分布</th><th>密度</th><th>E</th><th>D</th></tr>
-<tr><td>均匀 U(a,b)</td><td>1/(b-a)，a≤x≤b</td><td>(a+b)/2</td><td>(b-a)²/12</td></tr>
-<tr><td>指数 E(λ)</td><td>λe^(-λx)，x&gt;0</td><td>1/λ</td><td>1/λ²</td></tr>
-<tr><td>正态 N(μ,σ²)</td><td>(1/√(2π)σ)e^(-(x-μ)²/2σ²)</td><td>μ</td><td>σ²</td></tr>
+<tr><th>名字</th><th>长什么样</th><th>期望</th><th>方差</th></tr>
+<tr><td>均匀分布</td><td>一段区间里平平的，每处一样高</td><td>(a+b)/2</td><td>(b-a)²/12</td></tr>
+<tr><td>指数分布</td><td>从 0 开始往右越来越低</td><td>1/λ</td><td>1/λ²</td></tr>
+<tr><td>正态分布</td><td>中间高两边低的钟形</td><td>μ</td><td>σ²</td></tr>
 </table>
-<p>指数分布的无记忆性：</p>
-<div class="fml">P{X > s+t | X > s} = P{X > t}</div>
+<p>指数分布有个「无记忆性」：一个元件已经用了 5 年，它再撑 3 年的概率，和全新元件撑 3 年一样。旧的不一定更坏。</p>
 <div class="ex">
-<div class="qh">真题：X~E(1/200)，求使用寿命超过 200 小时的概率。</div>
-<p>P{X&gt;200}=e^(-200/200)=e^(-1)。5 个独立元件至少一个在 200 小时内损坏 = 1-(e^(-1))⁵ = 1-e^(-5)。</p>
+<div class="qh">真题：寿命 X 服从参数 1/200 的指数分布，求超过 200 小时的概率。</div>
+<p>指数分布超过 t 的概率 = e^(-t/λ 的倒数形式)，直接代入：e^(-200/200) = e^(-1)。</p>
+<p>5 个元件至少坏一个 = 1 - 全部都不坏 = 1 - (e^(-1))⁵ = 1 - e^(-5)。</p>
 </div>
-<p>正态分布的标准化：X~N(μ,σ²) 时，Z=(X-μ)/σ ~ N(0,1)，查表都用 Z。</p>
+<p>正态分布算概率要「标准化」：把 X 变成 (X-μ)/σ，再查标准正态表。表不用背，题目会给 Φ 的值。</p>
 
-<h3>2.5 随机变量函数的分布</h3>
-<p>已知 X 的分布，求 Y=g(X) 的分布。通用三步：</p>
+<h3>2.5 已知 X 的分布，求 Y = 某个函数</h3>
+<p>三步走，不需要任何技巧：</p>
 <ol>
-<li>写 F_Y(y)=P{g(X)≤y}；</li>
-<li>解不等式，化成 X 落在某个区间的概率；</li>
-<li>对 y 求导得 f_Y(y)。</li>
+<li>写出「Y ≤ y」是什么意思，翻译成「X 落在某个范围」；</li>
+<li>用 X 的分布算出这个范围的面积（概率）；</li>
+<li>对 y 求导，得到 Y 的密度。</li>
 </ol>
-<p>若 g 单调可导，也可直接用公式：f_Y(y)=f_X(h(y))|h'(y)|，其中 h 是 g 的反函数。</p>
+<p>如果函数是单调的，也可以套现成公式，但先掌握这三步最稳。</p>
 
 <h3>2.6 本章结论卡</h3>
 <div class="tip">
-① 分布函数四性质，右连续不是连续；<br>
-② 离散加概率，连续积密度；<br>
-③ 二项 np、np(1-p)，泊松 λ、λ，均匀、指数、正态公式必背；<br>
-④ 指数无记忆，正态要标准化；<br>
-⑤ 求函数分布：先分布函数，再求导。
+① 分布函数是累计进度条，右连续不等于连续；<br>
+② 离散加概率，连续算面积；<br>
+③ 总面积必须等于 1，这是求参数的第一方程；<br>
+④ 二项 np、泊松 λ、指数 1/λ、正态 μ 和 σ²，必须背；<br>
+⑤ 求函数分布：先翻译成 X 的范围，再算面积。
 </div>
 
 <h3>2.7 本章刷题</h3>
@@ -267,57 +311,54 @@ P(AB) = P(A)P(B|A) = P(B)P(A|B)</div>
 
 <section class="card" id="ch3">
 <h2>第 3 章 多维随机变量及其分布</h2>
-<p class="where">真题分值：填空 3 分 + 计算 12 分，二维密度与协方差是重点</p>
+<p class="where">真题：填空 3 分 + 一道 12 分二维密度题</p>
 
-<h3>3.1 联合分布与边缘分布</h3>
-<p>二维随机变量 (X,Y) 的联合分布函数 F(x,y)=P{X≤x,Y≤y}。连续型有联合密度 f(x,y)，满足二重积分等于 1。</p>
-<p>边缘分布就是“只关心一个变量”，把另一个积掉：</p>
-<div class="fml">f_X(x) = ∫ f(x,y) dy
-f_Y(y) = ∫ f(x,y) dx</div>
-<p>离散型则把联合分布表按行、按列求和。</p>
+<h3>3.1 两个变量一起看</h3>
+<p>同时关心 X 和 Y。比如一个人的身高和体重，两个都要看。</p>
+<p><b>联合分布</b>就是「两个同时落在某范围」的概率；<b>边缘分布</b>就是「只看其中一个」。</p>
+<p>从联合求边缘，就是把另一个变量「积掉」（连续型）或者「加起来」（离散型）。用人话说：<b>不看这个变量了，把它所有的可能性合并掉</b>。</p>
+<div class="fml">f_X(x) = ∫ f(x,y) dy     固定 x，把 y 的所有情况加起来</div>
 
-<h3>3.2 独立性</h3>
-<div class="fml">X、Y 独立 ⟺ f(x,y) = f_X(x)·f_Y(y)
-              ⟺ F(x,y) = F_X(x)·F_Y(y)
-              ⟺ pᵢⱼ = pᵢ·pⱼ（离散型）</div>
-<p>判断独立的标准做法：先求两个边缘密度，再乘起来和联合密度比较。注意定义域也要一致。</p>
+<h3>3.2 独立：联合 = 边缘相乘</h3>
+<div class="fml">X、Y 独立 ⟺ f(x,y) = f_X(x) × f_Y(y)</div>
+<p>判断独立的标准动作：先分别求出两个边缘，乘起来，和联合比较。相等就独立。</p>
 
-<h3>3.3 二维均匀分布：算面积</h3>
-<p>若 (X,Y) 在区域 D 上均匀分布，则对任意子区域 D₁：</p>
-<div class="fml">P{(X,Y) ∈ D₁} = D₁ 的面积 / D 的面积</div>
+<h3>3.3 二维均匀：还是算面积</h3>
+<p>如果一个点在一个区域里「完全随机地落」，那落在某个小区域的概率 = <b>小区域面积 ÷ 总面积</b>。和掷飞镖扎中某个格子的概率一样。</p>
 <div class="ex">
-<div class="qh">真题：X、Y 独立且都服从 U(0,1)，求 P{X+Y&lt;1}。</div>
-<p>样本区域是单位正方形，面积 1。满足 x+y&lt;1 的是左下角三角形，面积 1/2。所以概率 = 1/2。</p>
+<div class="qh">真题：X、Y 独立，都服从 0 到 1 的均匀分布，求 P{X+Y&lt;1}。</div>
+<p>所有可能的点在 1×1 的正方形里，总面积 1。</p>
+<p>满足 x+y&lt;1 的部分是左下角那个三角形，面积 1/2。</p>
+<p>所以概率 = 1/2。画个图就出来了，不用算积分。</p>
 </div>
 
-<h3>3.4 二维密度计算：真题解法</h3>
+<h3>3.4 二维密度题的固定流程</h3>
 <div class="ex">
-<div class="qh">真题：f(x,y)=kxy（0≤x≤y≤1），求 k、边缘密度、判断独立性。</div>
-<p><b>第一步：归一性定 k。</b></p>
-<div class="fml">∫₀¹ ∫₀^y kxy dx dy = k∫₀¹ y·(y²/2)dy = k/8 = 1  ⟹  k = 8</div>
-<p><b>第二步：求 f_X。</b>固定 x，y 从 x 到 1：</p>
-<div class="fml">f_X(x) = ∫ₓ¹ 8xy dy = 8x·(1-x²)/2 = 4x(1-x²)，0≤x≤1</div>
-<p><b>第三步：判断独立。</b>同理可求 f_Y(y)=4y³。f_X(x)f_Y(y) ≠ 8xy，所以不独立。</p>
+<div class="qh">真题：f(x,y)=kxy（0≤x≤y≤1），求 k、X 的边缘密度、判断独立。</div>
+<p><b>第一步：总面积 = 1。</b>区域是「y = x 上方、y = 1 下方」的三角形。算出来总面积是 k/8，所以 k = 8。</p>
+<p><b>第二步：求 f_X。</b>固定 x，y 从 x 到 1 变化，把 y 那部分加起来：</p>
+<div class="fml">f_X(x) = ∫ₓ¹ 8xy dy = 4x(1-x²)，0≤x≤1</div>
+<p><b>第三步：判断独立。</b>同理 f_Y(y) = 4y³。两者相乘 ≠ 8xy，所以不独立。</p>
 </div>
-<div class="tip">画图！二维积分的上下限全部来自区域 D 的形状。0≤x≤y≤1 就是“y=x 上方的三角形”。</div>
+<div class="tip">做这类题第一件事永远是<b>画图</b>：0≤x≤y≤1 就是「y=x 这条斜线上方的三角形」。积分上下限全从图上读。</div>
 
-<h3>3.5 协方差的计算套路</h3>
-<div class="fml">cov(X,Y) = E(XY) - E(X)E(Y)
-E(XY) = ∫∫ xy·f(x,y) dxdy</div>
+<h3>3.5 协方差：两个变量是不是一起动</h3>
+<p>协方差为正，说明一个变大另一个也倾向变大；为负，说明一个变大另一个倾向变小；接近 0，说明没啥线性联动。</p>
+<div class="fml">cov(X,Y) = E(XY) - E(X)×E(Y)</div>
 <div class="ex">
 <div class="qh">真题：f(x,y)=x+y（0&lt;x&lt;1，0&lt;y&lt;1），求 cov(X,Y)。</div>
-<p>E(X)=∫₀¹∫₀¹ x(x+y)dydx = ∫₀¹(x²+x/2)dx = 1/3+1/4 = 7/12。由对称性 E(Y)=7/12。</p>
-<p>E(XY)=∫₀¹∫₀¹ xy(x+y)dydx = ∫₀¹(x²/2+x/3)dx = 1/6+1/6 = 1/3。</p>
-<p>cov = 1/3 - (7/12)² = 48/144 - 49/144 = -1/144。</p>
+<p>算出来 E(X)=E(Y)=7/12，E(XY)=1/3。</p>
+<p>cov = 1/3 - (7/12)² = -1/144。</p>
+<p>负的，说明 X 大时 Y 倾向小（在这个联合分布里确实如此）。</p>
 </div>
 
 <h3>3.6 本章结论卡</h3>
 <div class="tip">
-① 联合密度二重积分等于 1；<br>
-② 边缘密度就是把另一个变量积掉；<br>
-③ 独立看“联合 = 边缘之积”；<br>
+① 联合是「两个一起」，边缘是「只看一个」；<br>
+② 求边缘就是积掉另一个变量；<br>
+③ 独立 ⟺ 联合 = 边缘之积；<br>
 ④ 二维均匀算面积；<br>
-⑤ cov = E(XY) - E(X)E(Y)，E(XY) 要算二重积分。
+⑤ cov = E(XY) - E(X)E(Y)。
 </div>
 
 <h3>3.7 本章刷题</h3>
@@ -326,61 +367,61 @@ E(XY) = ∫∫ xy·f(x,y) dxdy</div>
 
 <section class="card" id="ch4">
 <h2>第 4 章 随机变量的数字特征</h2>
-<p class="where">真题分值：判断 4 分 + 选择 3 分 + 填空 3 分，公式辨析题集中在这里</p>
+<p class="where">真题：判断 4 分 + 选择 3 分 + 填空 3 分，全是公式辨析</p>
 
-<h3>4.1 期望：加权平均</h3>
-<div class="fml">离散型：E(X) = Σ xᵢpᵢ
-连续型：E(X) = ∫ x·f(x)dx</div>
-<p>期望的性质，注意哪些无条件成立：</p>
-<div class="fml">E(aX+b) = aE(X) + b
-E(X+Y) = E(X) + E(Y)          （无条件成立）
-E(XY) = E(X)E(Y)              （仅当独立/不相关）</div>
+<h3>4.1 期望：加权平均，不是「一定会出现的值」</h3>
+<div class="fml">离散型：E(X) = 每个取值 × 它的概率，全部加起来
+连续型：E(X) = 曲线下 x 乘 f(x) 的面积</div>
+<p>期望的两条性质，注意哪条无条件成立：</p>
+<div class="fml">E(aX+b) = aE(X) + b          无条件
+E(X+Y) = E(X) + E(Y)         无条件
+E(XY) = E(X)E(Y)             只有独立/不相关时</div>
 
-<h3>4.2 方差：波动大小</h3>
-<div class="fml">D(X) = E(X²) - [E(X)]²
-D(aX+b) = a²D(X)
-D(X±Y) = D(X) + D(Y) ± 2cov(X,Y)</div>
-<p>X、Y 独立时 cov=0，所以 D(X±Y)=D(X)+D(Y)，加减都一样。</p>
+<h3>4.2 方差：离平均有多散</h3>
+<div class="fml">D(X) = E(X²) - [E(X)]²</div>
+<p>这个公式是必用的：只要题目给了 E(X) 和 E(X²)，直接减。</p>
+<p>方差的性质，注意「系数要平方、常数不影响」：</p>
+<div class="fml">D(aX+b) = a²D(X)              加常数不改变波动
+D(X±Y) = D(X) + D(Y) ± 2cov   独立时最后一项为 0</div>
 <div class="ex">
-<div class="qh">真题：X~U(0,6)，Y~N(1,3)，独立，Z=3X-2Y，求 D(Z)。</div>
-<p>D(X)=(6-0)²/12=3，D(Y)=3。</p>
-<p>D(Z)=9D(X)+4D(Y)=9×3+4×3=39。</p>
+<div class="qh">真题：X~均匀(0,6)，Y~正态(1,3)，独立，Z = 3X - 2Y，求 D(Z)。</div>
+<p>均匀分布的方差 = (6-0)²/12 = 3；正态的方差就是第二个参数 3。</p>
+<p>D(Z) = 9×3 + 4×3 = 27 + 12 = 39。</p>
 </div>
-<div class="pit">真题判断题：D(aX+bY+c)=a²D(X)+b²D(Y)+c 是错的，常数 c 不进入方差。正确写法没有 +c。</div>
+<div class="pit">真题判断题写「D(aX+bY+c) = a²D(X)+b²D(Y)+c」是错的——常数 c 不加进方差，方差是「波动」，整体平移不影响波动。</div>
 
 <h3>4.3 协方差与相关系数</h3>
 <div class="fml">cov(X,Y) = E(XY) - E(X)E(Y)
-ρ_XY = cov(X,Y) / (σ_X σ_Y)，  |ρ| ≤ 1</div>
-<p>三条关系必须分清：</p>
+ρ = cov ÷ (两个标准差相乘)，范围 -1 到 1</div>
+<p>三条关系，考试反复考：</p>
 <ul>
-<li>独立 ⟹ 不相关（cov=0）；</li>
-<li>不相关 ⇏ 独立（只能说明没有线性关系）；</li>
-<li>二维正态是唯一例外：ρ=0 ⟺ 独立。</li>
+<li>独立 → 一定不相关（cov = 0）；</li>
+<li>不相关 → 不一定独立（只能说明没有线性关系）；</li>
+<li>二维正态是唯一例外：ρ = 0 就等于独立。</li>
 </ul>
 <div class="ex">
-<div class="qh">真题：E(XY)=E(X)E(Y)，能否推出 X、Y 独立？</div>
-<p>不能。E(XY)=E(X)E(Y) 等价于 cov=0，只说明不相关。反例：X~U(-1,1)，Y=X²，E(XY)=E(X³)=0=E(X)E(Y)，但 Y 完全由 X 决定，显然不独立。</p>
+<div class="qh">真题：E(XY) = E(X)E(Y)，能否推出 X、Y 独立？</div>
+<p>不能。这只说明 cov = 0，即不相关。反例：X 在 -1 到 1 均匀取，Y = X²。Y 完全由 X 决定，肯定不独立，但 E(XY) 和 E(X)E(Y) 都是 0。</p>
 </div>
 
-<h3>4.4 常见分布的数字特征（必背表）</h3>
+<h3>4.4 常见分布的期望方差表（必须背）</h3>
 <table>
-<tr><th>分布</th><th>E(X)</th><th>D(X)</th></tr>
+<tr><th>分布</th><th>期望</th><th>方差</th></tr>
 <tr><td>0-1(p)</td><td>p</td><td>p(1-p)</td></tr>
-<tr><td>二项 B(n,p)</td><td>np</td><td>np(1-p)</td></tr>
-<tr><td>泊松 P(λ)</td><td>λ</td><td>λ</td></tr>
-<tr><td>几何 G(p)</td><td>1/p</td><td>(1-p)/p²</td></tr>
-<tr><td>均匀 U(a,b)</td><td>(a+b)/2</td><td>(b-a)²/12</td></tr>
-<tr><td>指数 E(λ)</td><td>1/λ</td><td>1/λ²</td></tr>
-<tr><td>正态 N(μ,σ²)</td><td>μ</td><td>σ²</td></tr>
+<tr><td>二项(n,p)</td><td>np</td><td>np(1-p)</td></tr>
+<tr><td>泊松(λ)</td><td>λ</td><td>λ</td></tr>
+<tr><td>均匀(a,b)</td><td>(a+b)/2</td><td>(b-a)²/12</td></tr>
+<tr><td>指数(λ)</td><td>1/λ</td><td>1/λ²</td></tr>
+<tr><td>正态(μ,σ²)</td><td>μ</td><td>σ²</td></tr>
 </table>
 
 <h3>4.5 本章结论卡</h3>
 <div class="tip">
-① E 有线性性，D 只对系数平方；<br>
-② D(X)=E(X²)-[E(X)]²，求二阶矩必用；<br>
-③ 独立 ⟹ 不相关，反之不成立；<br>
-④ 常见分布 E、D 表必须背下来；<br>
-⑤ D(X±Y) 加还是减，只看协方差符号。
+① 期望可加，方差只对系数平方；<br>
+② E(X²) = D(X) + [E(X)]²，求二阶矩必用；<br>
+③ 独立一定不相关，反之不成立；<br>
+④ 六个分布的期望方差要背；<br>
+⑤ D(X±Y) 是加还是减，只看协方差符号。
 </div>
 
 <h3>4.6 本章刷题</h3>
@@ -389,46 +430,44 @@ D(X±Y) = D(X) + D(Y) ± 2cov(X,Y)</div>
 
 <section class="card" id="ch5">
 <h2>第 5 章 大数定律与中心极限定理</h2>
-<p class="where">真题分值：判断 2 分 + 计算 12 分，中心极限定理必考一道应用题</p>
+<p class="where">真题：判断 2 分 + 一道 12 分应用题</p>
 
-<h3>5.1 切比雪夫不等式</h3>
-<div class="fml">P{|X - E(X)| ≥ ε} ≤ D(X)/ε²</div>
-<p>它不需要知道分布，只给一个上界。真题里用来判断“某个概率不超过多少”。</p>
+<h3>5.1 大数定律：样本多了，平均就稳</h3>
+<p>掷 10 次骰子，平均可能很怪；掷 10 万次，平均一定接近 3.5。这就是大数定律——<b>次数够多，平均值会稳定到期望附近</b>。</p>
+<p>它解释了为什么「频率可以当概率用」：抛硬币次数越多，正面比例越接近 0.5。</p>
+
+<h3>5.2 切比雪夫不等式：给一个上限</h3>
+<div class="fml">P{|X - 期望| ≥ ε} ≤ 方差 / ε²</div>
+<p>它不需要知道分布，只告诉你「跑偏的概率不会超过这个数」。考试基本是直接代公式。</p>
 <div class="ex">
 <div class="qh">真题：E(X)=2，D(X)=2，求 P{|X-2|≥2} 的上界。</div>
-<p>直接代入：D(X)/ε² = 2/4 = 1/2。所以该概率 ≤ 1/2。</p>
+<p>直接代：2 ÷ 2² = 2/4 = 1/2。所以这个概率不超过 1/2。</p>
 </div>
 
-<h3>5.2 大数定律</h3>
-<ul>
-<li><b>伯努利大数定律：</b>n 次独立重复试验中，频率依概率收敛于概率。</li>
-<li><b>辛钦大数定律：</b>独立同分布、期望存在，样本均值依概率收敛于期望。</li>
-</ul>
-<p>一句话：样本足够多，平均值就会稳定在期望附近。</p>
-
-<h3>5.3 中心极限定理：考试的主战场</h3>
-<p>独立同分布、方差存在时，n 个随机变量之和标准化后近似服从 N(0,1)：</p>
-<div class="fml">ΣXᵢ ≈ N(nμ, nσ²)
-(ΣXᵢ - nμ) / (√n σ) ≈ N(0,1)</div>
+<h3>5.3 中心极限定理：和会变成钟形</h3>
+<p>这是整章的主角。它说：<b>大量独立的东西加起来，不管每个原本长什么样，总和都近似服从正态分布</b>。</p>
+<div class="fml">总和 ≈ 正态( n×μ , n×σ² )
+标准化：(总和 - nμ) ÷ (√n × σ) ≈ 标准正态</div>
+<p>做题三步：算总和的均值和标准差 → 把题里的数字标准化 → 查表。</p>
 <div class="ex">
-<div class="qh">真题：100 次轰炸，每次命中数期望 2、方差 1.69，求总数在 180 到 220 之间的概率。</div>
-<p><b>第一步：</b>总和均值 = 100×2 = 200，标准差 = √(100×1.69) = 13。</p>
-<p><b>第二步：标准化上下限。</b>(180-200)/13 = -1.54，(220-200)/13 = 1.54。</p>
-<p><b>第三步：查表。</b>P = Φ(1.54) - Φ(-1.54) = 2Φ(1.54) - 1。</p>
+<div class="qh">真题：轰 100 次，每次命中数期望 2、方差 1.69，求总数在 180 到 220 之间的概率。</div>
+<p><b>第一步：</b>总均值 = 100×2 = 200，总标准差 = √(100×1.69) = 13。</p>
+<p><b>第二步：</b>(180-200)/13 = -1.54，(220-200)/13 = 1.54。</p>
+<p><b>第三步：</b>P = Φ(1.54) - Φ(-1.54) = 2Φ(1.54) - 1。</p>
 </div>
 <div class="ex">
-<div class="qh">真题：5000 个零件，单个重量 E=0.5kg、σ=0.1kg，总重超过 2510kg 的概率。</div>
-<p>均值 2500，标准差 √5000×0.1 ≈ 7.07。标准化 (2510-2500)/7.07 ≈ 1.414 = √2。</p>
-<p>P = 1 - Φ(√2) ≈ 0.079。</p>
+<div class="qh">真题：5000 个零件，单个重 0.5kg，标准差 0.1kg，总重超过 2510kg 的概率。</div>
+<p>总均值 2500，总标准差 √5000×0.1 ≈ 7.07。</p>
+<p>(2510-2500)/7.07 ≈ 1.414 = √2。所以概率 = 1 - Φ(√2) ≈ 0.079。</p>
 </div>
 
 <h3>5.4 本章结论卡</h3>
 <div class="tip">
 ① 切比雪夫给上界，不需要分布；<br>
-② 大数定律讲依概率收敛，中心极限定理讲依分布收敛；<br>
-③ 和近似正态，均值 nμ、方差 nσ²；<br>
-④ 标准化公式：(和 - nμ)/(√nσ)；<br>
-⑤ 二项分布的正态近似就是棣莫弗-拉普拉斯定理。
+② 大数定律：平均稳定到期望；<br>
+③ 中心极限定理：和近似正态，均值 nμ、方差 nσ²；<br>
+④ 标准化 =（值 - 均值）÷ 标准差；<br>
+⑤ 二项分布的正态近似也是它。
 </div>
 
 <h3>5.5 本章刷题</h3>
@@ -437,40 +476,40 @@ D(X±Y) = D(X) + D(Y) ± 2cov(X,Y)</div>
 
 <section class="card" id="ch6">
 <h2>第 6 章 数理统计的基本概念</h2>
-<p class="where">真题分值：选择 3 分 + 填空 3 分，抽样分布是参数估计的前置</p>
+<p class="where">真题：选择 3 分 + 填空 3 分</p>
 
-<h3>6.1 总体、样本、统计量</h3>
-<p>总体是研究对象的全体，样本是从总体中独立抽取的 n 个个体。简单随机样本要求：相互独立，且每个都与总体同分布。</p>
-<p>统计量是样本的函数，且<b>不能含未知参数</b>。两个最常用的统计量：</p>
-<div class="fml">样本均值 X̄ = (X₁+…+Xₙ)/n
-样本方差 S² = 1/(n-1) Σ(Xᵢ-X̄)²</div>
-<div class="pit">样本方差分母是 n-1，不是 n。除以 n-1 才能保证 E(S²)=σ²（无偏）。</div>
+<h3>6.1 总体和样本：想知道一锅汤的味道</h3>
+<p><b>总体</b>是全部对象（一整锅汤）；<b>样本</b>是抽出来尝的几勺。我们只能看样本，然后推断总体。</p>
+<p><b>统计量</b>就是「用样本算出来的数」，比如样本平均。规定它不能含未知参数，否则算不出来。</p>
+<div class="fml">样本均值 X̄ = 所有样本相加 ÷ n
+样本方差 S² = 每个数与均值的差的平方和 ÷ (n-1)</div>
+<div class="pit">样本方差分母是 <b>n-1</b> 不是 n。除以 n-1 才是总体方差的无偏估计，这是死规定，记住就行。</div>
 
-<h3>6.2 三大抽样分布</h3>
+<h3>6.2 三个抽样分布：认名字就够</h3>
 <table>
-<tr><th>分布</th><th>构造</th><th>典型用途</th></tr>
-<tr><td>χ²(n)</td><td>n 个独立标准正态的平方和</td><td>方差的推断</td></tr>
-<tr><td>t(n)</td><td>标准正态 / √(χ²(n)/n)</td><td>σ 未知时均值的推断</td></tr>
-<tr><td>F(n₁,n₂)</td><td>(χ²(n₁)/n₁) / (χ²(n₂)/n₂)</td><td>两个方差之比的推断</td></tr>
+<tr><th>名字</th><th>怎么来的</th><th>用在哪</th></tr>
+<tr><td>卡方 χ²</td><td>几个标准正态平方加起来</td><td>推断方差</td></tr>
+<tr><td>t 分布</td><td>标准正态 ÷ 卡方的开方</td><td>σ 未知时推断均值</td></tr>
+<tr><td>F 分布</td><td>两个卡方各除自由度再相除</td><td>比较两个方差</td></tr>
 </table>
 
-<h3>6.3 正态总体的抽样分布（必背）</h3>
-<div class="fml">X̄ ~ N(μ, σ²/n)
+<h3>6.3 正态总体的三条结论（必背）</h3>
+<div class="fml">样本均值 X̄ ~ 正态( μ , σ²/n )
 (n-1)S² / σ² ~ χ²(n-1)
-(X̄ - μ) / (S/√n) ~ t(n-1)
-X̄ 与 S² 相互独立</div>
+(X̄ - μ) / (S/√n) ~ t(n-1)</div>
+<p>第一条最常用：<b>样本均值的方差 = 总体方差 ÷ n</b>，样本越多，均值越稳。</p>
 <div class="ex">
-<div class="qh">例：X₁,…,X₁₀ 来自 N(μ,4)，求 D(X̄)。</div>
-<p>D(X̄)=σ²/n=4/10=0.4。</p>
+<div class="qh">例：10 个样本来自方差为 4 的正态总体，求样本均值的方差。</div>
+<p>4 ÷ 10 = 0.4。</p>
 </div>
 
 <h3>6.4 本章结论卡</h3>
 <div class="tip">
-① 统计量不能含未知参数；<br>
-② S² 分母 n-1，是无偏估计；<br>
-③ 正态总体：X̄~N(μ,σ²/n)，(n-1)S²/σ²~χ²(n-1)；<br>
-④ X̄ 与 S² 独立；<br>
-⑤ t 分布自由度趋于无穷时趋近标准正态。
+① 统计量不含未知参数；<br>
+② S² 分母 n-1，无偏；<br>
+③ X̄ 的方差是 σ²/n；<br>
+④ 卡方管方差、t 管均值、F 管两个方差之比；<br>
+⑤ 正态总体下 X̄ 与 S² 独立。
 </div>
 
 <h3>6.5 本章刷题</h3>
@@ -479,62 +518,56 @@ X̄ 与 S² 相互独立</div>
 
 <section class="card" id="ch7">
 <h2>第 7 章 参数估计</h2>
-<p class="where">真题分值：计算 10–12 分，矩估计与极大似然是必考</p>
+<p class="where">真题：一道 10–12 分计算题，矩估计与极大似然必考</p>
 
-<h3>7.1 矩估计</h3>
-<p>用样本矩代替总体矩，解出参数。步骤：</p>
+<h3>7.1 矩估计：让「样本平均」等于「理论平均」</h3>
+<p>思路特别朴素：理论上的平均值是多少（含未知参数），就让样本算出来的平均值等于它，解出参数。</p>
+<div class="ex">
+<div class="qh">例：X 在 0 到 θ 上均匀分布，求 θ 的矩估计。</div>
+<p>均匀分布的期望是 (0+θ)/2 = θ/2。</p>
+<p>令 θ/2 = 样本均值 X̄，得 θ 的估计 = 2X̄。</p>
+</div>
+
+<h3>7.2 极大似然：哪种参数最容易出现这批数据</h3>
+<p>思想：已经抽到了这批样本，那就选「让这批样本最可能出现」的那个参数值。</p>
+<p>操作四步：</p>
 <ol>
-<li>算总体期望 E(X)（含参数）；</li>
-<li>令 E(X) = X̄；</li>
-<li>解方程得参数估计。</li>
+<li>把每个样本的概率密度乘起来（叫似然函数）；</li>
+<li>取对数（把连乘变连加，好算）；</li>
+<li>对参数求导，令导数为 0；</li>
+<li>解出参数。</li>
 </ol>
 <div class="ex">
-<div class="qh">例：X~U(0,θ)，求 θ 的矩估计。</div>
-<p>E(X)=θ/2。令 θ/2 = X̄，得 θ̂ = 2X̄。</p>
-</div>
-<div class="ex">
-<div class="qh">例：X~P(λ)，求 λ 的矩估计。</div>
-<p>E(X)=λ，所以 λ̂ = X̄。</p>
+<div class="qh">例：X 服从参数 λ 的指数分布，求 λ 的极大似然估计。</div>
+<p>似然函数 = λⁿ × e^(-λ×样本和)。</p>
+<p>取对数：n×lnλ - λ×样本和。</p>
+<p>求导：n/λ - 样本和 = 0，得 λ 的估计 = n ÷ 样本和 = 1 ÷ 样本均值。</p>
 </div>
 
-<h3>7.2 极大似然估计</h3>
-<p>思想：哪个参数值能让“当前这批样本”出现的概率最大，就选它。步骤：</p>
-<ol>
-<li>写似然函数 L(θ)=Πf(xᵢ;θ)（离散型用 Πp(xᵢ;θ)）；</li>
-<li>取对数 lnL(θ)，把连乘变连加；</li>
-<li>对 θ 求导，令导数为 0，解出 θ̂。</li>
-</ol>
-<div class="ex">
-<div class="qh">例：X~E(λ)，求 λ 的极大似然估计。</div>
-<p>L(λ)=Πλe^(-λxᵢ)=λⁿe^(-λΣxᵢ)。</p>
-<p>lnL = nlnλ - λΣxᵢ。求导：n/λ - Σxᵢ = 0，得 λ̂ = n/Σxᵢ = 1/X̄。</p>
-<p>和矩估计结果一致（指数分布的特殊性）。</p>
-</div>
-
-<h3>7.3 估计量的评价标准</h3>
+<h3>7.3 怎么评价一个估计好不好</h3>
 <table>
-<tr><th>标准</th><th>含义</th><th>判定</th></tr>
-<tr><td>无偏性</td><td>平均来看不偏</td><td>E(θ̂)=θ</td></tr>
-<tr><td>有效性</td><td>波动更小</td><td>两个无偏估计比方差</td></tr>
-<tr><td>一致性</td><td>样本越多越准</td><td>依概率收敛于 θ</td></tr>
+<tr><th>标准</th><th>人话</th><th>怎么判断</th></tr>
+<tr><td>无偏</td><td>平均下来不偏</td><td>估计量的期望 = 真值</td></tr>
+<tr><td>有效</td><td>波动更小</td><td>两个都无偏时，方差小的更好</td></tr>
+<tr><td>一致</td><td>样本越多越准</td><td>样本趋于无穷时收敛到真值</td></tr>
 </table>
-<p>S² 是 σ² 的无偏估计；样本二阶中心矩 1/nΣ(Xᵢ-X̄)² 是有偏的。</p>
+<p>S² 是方差的无偏估计；除以 n 的那个版本（样本二阶中心矩）不是。</p>
 
-<h3>7.4 区间估计</h3>
+<h3>7.4 区间估计：给一个范围而不是一个点</h3>
+<p>点估计只给一个数，不太可靠；区间估计给「大概在这个范围里」，并说明把握有多大。</p>
 <div class="fml">置信区间 = 点估计 ± 分位数 × 标准误</div>
-<p>正态总体均值 μ 的置信区间：</p>
 <ul>
-<li>σ 已知：X̄ ± u_{α/2} · σ/√n（用标准正态分位数）；</li>
-<li>σ 未知：X̄ ± t_{α/2}(n-1) · S/√n（用 t 分位数）。</li>
+<li>σ 已知：用标准正态的分位数；</li>
+<li>σ 未知：用 t 分布的分位数，标准误里用样本标准差 S。</li>
 </ul>
-<div class="pit">置信度 95% 不等于“参数落在区间内的概率是 95%”。参数是固定的，区间是随机的；正确理解是“反复抽样构造的区间中约 95% 覆盖参数”。</div>
+<div class="pit">「95% 置信区间」不是说「参数有 95% 的概率在里面」（参数是固定的，不是随机的）。正确理解是：反复抽样、每次都构造一个区间，大约 95% 的区间会盖住真值。</div>
 
 <h3>7.5 本章结论卡</h3>
 <div class="tip">
-① 矩估计：期望等于样本均值；<br>
-② 极大似然：似然函数取对数再求导；<br>
+① 矩估计：理论期望 = 样本均值；<br>
+② 极大似然：似然取对数再求导；<br>
 ③ 无偏看期望，有效看方差，一致看极限；<br>
-④ σ 已知用 u，未知用 t；<br>
+④ σ 已知用正态分位数，未知用 t；<br>
 ⑤ 置信度越高，区间越宽。
 </div>
 
@@ -600,7 +633,7 @@ X̄ 与 S² 相互独立</div>
   var y=window.scrollY+140, cur=0;
   secs.forEach(function(s,i){ if(s.offsetTop<=y) cur=i; });
   links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
-  if(badge) badge.textContent='第 '+(cur+1)+' / 7 章';
+  if(badge) badge.textContent='第 '+(cur+1)+' / '+secs.length+' 章';
  }
  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 })();
