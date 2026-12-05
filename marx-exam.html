@@ -172,7 +172,7 @@ html.compact header h1{font-size:22px !important}
 @media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
 </style>
 <style id="safe-area-fix">
-html{height:100%;background:#fbfafb;overscroll-behavior:none}
+html{background:#fbfafb;overscroll-behavior:none}
 body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 @media (min-width: 821px){
   .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
@@ -183,6 +183,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
     .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
   }
 }
+.topstrip{position:fixed !important;top:0 !important;z-index:9999 !important;transform:translateZ(0)}
 #tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
 </style>
 </head>
