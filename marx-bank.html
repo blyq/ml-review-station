@@ -24,6 +24,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
     .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
   }
 }
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 55%,#ffffff 100%);pointer-events:none;z-index:9998}
 </style>
 </head>
 <body>
@@ -33,5 +34,6 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <a href="marx-quiz.html?src=%E9%A2%98%E5%BA%93">马上去统一题库</a>
 </div>
 <script>location.replace('marx-quiz.html?src='+encodeURIComponent('题库'));</script>
+<div id="tabbitfade"></div>
 </body>
 </html>
