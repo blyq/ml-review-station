@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>视口诊断</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f5;font:15px/1.7 -apple-system,"Microsoft YaHei",sans-serif;color:#111}
+.box{background:#fff;margin:12px;padding:14px 16px;border-radius:12px;border:1px solid #ddd}
+h1{font-size:18px;margin:16px 14px 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{border-bottom:1px solid #eee;padding:7px 4px}
+td:first-child{color:#666;width:46%}
+b{font-family:Consolas,monospace;font-size:15px;color:#b91c1c}
+.note{font-size:12.5px;color:#666;margin:8px 14px 0;line-height:1.7}
+.probe{position:fixed;left:0;right:0;bottom:0;height:60px;background:linear-gradient(180deg,#fca5a5,#b91c1c);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:9999;border-top:3px solid #000}
+.probe span{text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.pad{height:80vh}
+</style>
+</head>
+<body>
+<h1>视口诊断</h1>
+<div class="note">页面底部有一条 60px 高的红色探针，它固定贴在网页的可视区底部。请截图整屏，我要看两件事：① 红色探针有没有被底栏挡住；② 下面的数字。</div>
+<div class="box">
+<table id="t"></table>
+</div>
+<div class="pad"></div>
+<div class="box" style="margin-bottom:120px">
+<p>如果你往下滚动，红色探针应该始终贴在网页底部不动。</p>
+</div>
+<div class="probe"><span>红色探针 60px</span></div>
+<script>
+function px(v){ return v === null || v === undefined ? '不支持' : Math.round(v * 100) / 100 + ' px'; }
+var probe = document.createElement('div');
+probe.style.cssText = 'position:fixed;top:0;left:0;height:100lvh;width:1px;visibility:hidden';
+document.body.appendChild(probe);
+var lvh = probe.getBoundingClientRect().height;
+probe.style.height = '100vh';
+var vh = probe.getBoundingClientRect().height;
+probe.style.height = '100dvh';
+var dvh = probe.getBoundingClientRect().height;
+probe.remove();
+
+var rows = [
+  ['window.innerHeight', px(window.innerHeight)],
+  ['documentElement.clientHeight', px(document.documentElement.clientHeight)],
+  ['visualViewport.height', px(window.visualViewport ? window.visualViewport.height : null)],
+  ['screen.height', px(screen.height)],
+  ['screen.availHeight', px(screen.availHeight)],
+  ['window.outerHeight', px(window.outerHeight)],
+  ['devicePixelRatio', window.devicePixelRatio],
+  ['100vh 实际值', px(vh)],
+  ['100lvh 实际值', px(lvh)],
+  ['100dvh 实际值', px(dvh)],
+  ['探针距视口底', '0 px'],
+  ['UA', navigator.userAgent.slice(0, 90)]
+];
+document.getElementById('t').innerHTML = rows.map(function(r){
+  return '<tr><td>' + r[0] + '</td><td><b>' + r[1] + '</b></td></tr>';
+}).join('');
+</script>
+</body>
+</html>
