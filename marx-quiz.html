@@ -161,7 +161,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
     .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
   }
 }
-#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 55%,#ffffff 100%);pointer-events:none;z-index:9998}
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
 </style>
 </head>
 <body>
@@ -462,5 +462,31 @@ rebuild();
 })();
 </script>
 <div id="tabbitfade"></div>
+<script>
+(function(){
+  var el = document.getElementById('tabbitfade');
+  if(!el) return;
+  function show(v){ el.style.opacity = v ? '1' : '0'; }
+  if('IntersectionObserver' in window){
+    var s = document.createElement('div');
+    s.style.cssText = 'height:1px;width:1px;margin-top:-1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(s);
+    new IntersectionObserver(function(es){ show(es[0].isIntersecting); }, {threshold:0, rootMargin:'0px 0px 2px 0px'}).observe(s);
+  } else {
+    var upd = function(){
+      var d = document.documentElement;
+      var y = window.pageYOffset || d.scrollTop || 0;
+      var vh = window.innerHeight || d.clientHeight;
+      var sh = Math.max(d.scrollHeight, document.body.scrollHeight);
+      show((y + vh) >= (sh - 4) || sh <= vh + 2);
+    };
+    window.addEventListener('scroll', upd, false);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+
+
 </body>
 </html>
