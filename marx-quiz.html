@@ -217,7 +217,7 @@ var F = {src:[], ch:[], type:[]};
 var list = [], idx = 0, picked = [], curKey = null;
 var store = {};
 try { store = JSON.parse(localStorage.getItem('marxAllProgV2') || '{}'); } catch (e) { store = {}; }
-var CHNAME = {0:'导论',1:'第一章',2:'第二章',3:'第三章'};
+var CHNAME = {0:'导论',1:'物质性',2:'辩证法',3:'认识论',4:'唯物史观'};
 var TYPENAME = {single:'单选',multi:'多选',judge:'判断'};
 var SRCNAME = {'精选':'例题','习题集':'习题集','题库':'题库'};
 
@@ -261,7 +261,7 @@ function renderFilters(){
     ['习题集','题库'].map(function(s){ return fbtn('src', s, s); }).join('');
   document.getElementById('chF').innerHTML =
     fbtn('ch','全部','全部') +
-    [0,1,2,3].map(function(c){ return fbtn('ch', c, CHNAME[c]); }).join('');
+    [0,1,2,3,4].map(function(c){ return fbtn('ch', c, CHNAME[c]); }).join('');
   document.getElementById('typeF').innerHTML =
     fbtn('type','全部','全部') +
     ['single','multi','judge'].map(function(t){ return fbtn('type', t, TYPENAME[t]); }).join('');
@@ -380,7 +380,7 @@ document.getElementById('nextBtn').onclick = function(){ go(1); };
     if(s === '精选') s = '习题集';
     if(s && ['习题集','题库'].indexOf(s) >= 0) F.src = [s];
     var c = sp.get('ch');
-    if(c !== null && ['0','1','2','3'].indexOf(c) >= 0) F.ch = [parseInt(c,10)];
+    if(c !== null && ['0','1','2','3','4'].indexOf(c) >= 0) F.ch = [parseInt(c,10)];
   }catch(e){}
 })();
 
