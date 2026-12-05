@@ -14,11 +14,14 @@ a{display:inline-block;background:#b91c1c;color:#fff;text-decoration:none;border
 </style>
 <style id="safe-area-fix">
 html{height:100%}
-body{min-height:100dvh}
+body{min-height:100vh}
+@media (min-width: 821px){
+  .sidebar{height:100vh !important; bottom:auto !important; padding-bottom:110px !important}
+}
 @supports (padding: max(0px)){
   @media (max-width: 900px){
     body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
-    .sidebar{padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
   }
 }
 </style>

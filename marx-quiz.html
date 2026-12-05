@@ -151,11 +151,14 @@ html.compact header h1{font-size:22px !important}
 </style>
 <style id="safe-area-fix">
 html{height:100%}
-body{min-height:100dvh}
+body{min-height:100vh}
+@media (min-width: 821px){
+  .sidebar{height:100vh !important; bottom:auto !important; padding-bottom:110px !important}
+}
 @supports (padding: max(0px)){
   @media (max-width: 900px){
     body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
-    .sidebar{padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
   }
 }
 </style>
@@ -312,7 +315,13 @@ function render(){
   html += '<div class="fb ' + (rec ? 'show' : '') + '">' + (rec ? ('<b>' + (rec.ok ? '答对了。' : '答错了。') + '</b>正确答案：' + q.a.map(function(i){ return String.fromCharCode(65 + i); }).join('、') + (q.e ? '<br>' + q.e : '')) : '') + '</div>';
   card.innerHTML = html;
   document.getElementById('prevBtn').disabled = idx === 0;
-  document.getElementById('nextBtn').disabled = idx >= list.length - 1;
+  var nb = document.getElementById('nextBtn');
+  nb.disabled = idx >= list.length - 1;
+  nb.textContent = idx >= list.length - 1 ? '已是最后一题' : '下一题 →';
+  if(done === totalNow && totalNow > 0){
+    var pt2 = document.getElementById('progTxt');
+    if(pt2) pt2.textContent = done + ' / ' + totalNow + ' 题 · 这一组已全部答完';
+  }
 }
 
 function pick(i){
@@ -345,6 +354,8 @@ function finish(){
 
 function go(d){
   if(idx + d < 0 || idx + d >= list.length) return;
+  var q0 = cur();
+  if(d > 0 && q0 && q0.type === 'multi' && !store[q0._id] && picked.length){ finish(); }
   idx += d;
   render();
 }
