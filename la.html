@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线性代数 · 期末复习站</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#f8fbff,#e8f1ff);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--toph:60px;--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(37,99,235,.62) 0%,rgba(37,99,235,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#0b1220,#101a2b 58%,#131f33);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#93c5fd;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(37,99,235,.22);color:#fff}
+.sidebar a.on{background:#2563eb;color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:880px;margin:0 auto;padding:30px 18px 40px}
+h1{text-align:center;font-size:30px;margin:0 0 8px;color:#1d4ed8}
+.sub{text-align:center;color:#64748b;margin:0 0 34px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+a.card{display:block;background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:28px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(30,64,175,.06);transition:.18s;border-top:5px solid #3b82f6}
+a.card:nth-child(2){border-top-color:#0ea5e9}
+a.card:nth-child(3){border-top-color:#6366f1}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(30,64,175,.14);border-color:#93c5fd}
+.num{font-size:12px;color:#3b82f6;font-weight:700;letter-spacing:2px}
+a.card h2{font-size:21px;margin:8px 0 12px}
+a.card p{color:#64748b;font-size:14px;margin:0 0 16px}
+ul{margin:0;padding-left:18px;color:#475569;font-size:13px}
+li{margin:4px 0}
+.go{display:inline-block;margin-top:20px;color:#fff;background:#2563eb;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
+.info{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px 24px;margin-top:24px;font-size:14px;color:#475569;line-height:1.9}
+.info b{color:#1e40af}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <b>线性代数</b></div>
+ <div class="ts-badge">5 章 · 102 题</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">线性代数<span>期末复习站</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="la.html" class="on">线性代数主页</a>
+ <div class="grp">导航</div>
+ <a href="la-deep.html">逐章精讲</a>
+ <a href="la-quiz.html">题库刷题</a>
+ <div class="grp">其他科目</div>
+ <a href="ml.html">机器学习</a>
+ <a href="or.html">管理运筹学</a>
+ <a href="marx.html">马克思主义</a>
+ <a href="prob.html">概率论与数理统计</a>
+</aside>
+<main>
+<h1>线性代数期末复习站</h1>
+<p class="sub">闭卷 · 填空 18 + 单选 15 + 计算 60 + 证明 7 · 五章全覆盖</p>
+<div class="grid">
+<a class="card" href="la-deep.html">
+<div class="num">PART 01 · 零基础入口</div>
+<h2>逐章精讲</h2>
+<p>五章从“这东西到底在干嘛”讲起，每章配真题拆解，讲完立刻做本章题。</p>
+<ul>
+<li>行列式、矩阵、线性方程组、特征值、二次型</li>
+<li>每题按步骤拆开，不跳步</li>
+<li>章末自动抽 5 题练手，答案点开才显示</li>
+</ul>
+<span class="go">从第 1 章开始 →</span>
+</a>
+<a class="card" href="la-quiz.html">
+<div class="num">PART 02</div>
+<h2>题库刷题</h2>
+<p>102 道题，按章、按题型筛选，答错自动进错题本，进度存在本机。</p>
+<ul>
+<li>单选 / 判断 / 填空三种题型</li>
+<li>覆盖两套期末真题的全部考点</li>
+<li>支持“只看错题”和随机模式</li>
+</ul>
+<span class="go">开始刷题 →</span>
+</a>
+<a class="card" href="#kaoshi">
+<div class="num">PART 03</div>
+<h2>考试结构</h2>
+<p>先知道卷子长什么样，再决定复习顺序。</p>
+<ul>
+<li>填空 9 题 × 2 分 = 18 分</li>
+<li>单选 5 题 × 3 分 = 15 分</li>
+<li>计算 6 题 × 10 分 = 60 分</li>
+<li>证明 1 题 = 7 分</li>
+</ul>
+<span class="go">看详细结构 →</span>
+</a>
+</div>
+
+<div class="info" id="kaoshi">
+<b>这场考试到底考什么</b><br>
+按 2025-2026 学年两套真题（2025 级金融专业卷、全校本科卷）归纳，题型固定为填空、单选、计算、证明四段。<br>
+<b>填空</b>集中在：行列式性质与符号、伴随矩阵行列式、特征值求和求积、齐次方程组有非零解的条件、矩阵的逆与多项式。<br>
+<b>单选</b>集中在：矩阵乘法合法性、相似矩阵性质、向量组线性相关性、不能对角化的判定。<br>
+<b>计算</b>必考：四阶行列式、矩阵方程求 B、非齐次方程组通解、向量组极大无关组、矩阵对角化、二次型化标准形与正定判定。<br>
+<b>证明</b>只考一类：向量组线性无关的证明（βᵢ = αᵢ + λᵢα₄ 型）。<br>
+<b>复习顺序建议：</b>先第 3 章（线性方程组，占分最多）→ 第 4 章（对角化）→ 第 1 章（行列式，最容易拿分）→ 第 2 章（矩阵）→ 第 5 章（二次型）。
+</div>
+<footer>线性代数复习站 · 内容按两套期末真题与学习通章节整理 · 离线可用</footer>
+</main>
+</body>
+</html>

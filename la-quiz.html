@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线性代数 · 题库刷题</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#f7fbff,#eaf2ff 60%,#f4f9ff);color:#1e293b;font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:80px}
+:root{--toph:60px;--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(37,99,235,.62) 0%,rgba(37,99,235,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#0b1220,#101a2b 58%,#131f33);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#93c5fd;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(37,99,235,.22);color:#fff}
+.sidebar a.on{background:#2563eb;color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:900px;margin:0 auto;padding:22px 18px}
+h1{font-size:24px;margin:0 0 4px;color:#1d4ed8}
+.sub{color:#64748b;font-size:13.5px;margin:0 0 18px}
+.panel{background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:16px 18px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,58,138,.06)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row .lb{font-size:12.5px;color:#64748b;min-width:44px}
+.chip{border:1px solid #dbeafe;background:#f8fbff;color:#334155;border-radius:20px;padding:5px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#93c5fd}
+.chip.on{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:700}
+.bar{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22c55e);width:0;transition:.3s}
+.stat{font-size:12.5px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.btn{background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn.gray{background:#f1f5f9;color:#475569}
+.qcard{background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:18px 20px;box-shadow:0 4px 16px rgba(30,58,138,.05)}
+.qmeta{font-size:12px;color:#94a3b8;margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap}
+.qmeta .tag{background:#eff6ff;color:#1d4ed8;border-radius:6px;padding:1px 8px}
+.qq{font-weight:700;font-size:16px;line-height:1.75;margin-bottom:12px;color:#0f172a;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;border:1px solid #dbeafe;background:#f8fbff;color:#1e293b;border-radius:10px;padding:11px 14px;font-size:14.5px;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.6}
+.opt:hover{border-color:#93c5fd;background:#eff6ff}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
+.opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
+.fill{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:14.5px;font-family:inherit}
+.fb{display:none;margin-top:12px;padding:12px 15px;border-radius:10px;background:#f8fafc;border-left:4px solid #3b82f6;font-size:14px;line-height:1.85}
+.fb.show{display:block}
+.fb.ok{border-left-color:#22c55e;background:#f0fdf4}
+.fb.no{border-left-color:#ef4444;background:#fef2f2}
+.navq{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.empty{text-align:center;color:#94a3b8;padding:40px 0;font-size:14px}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <span>线性代数</span> <em>&gt;</em> <b>题库刷题</b></div>
+ <div class="ts-badge" id="tsBadge">已答 0 / 0</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">线性代数<span>题库刷题</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="la.html">线性代数主页</a>
+ <div class="grp">导航</div>
+ <a href="la-deep.html">逐章精讲</a>
+ <a href="la-quiz.html" class="on">题库刷题</a>
+ <div class="grp">其他科目</div>
+ <a href="ml.html">机器学习</a>
+ <a href="or.html">管理运筹学</a>
+ <a href="marx.html">马克思主义</a>
+ <a href="prob.html">概率论与数理统计</a>
+</aside>
+<main>
+<h1>线性代数题库</h1>
+<p class="sub">102 道题 · 单选 / 判断 / 填空 · 按章筛选 · 答错自动进错题本 · 进度存在本机</p>
+
+<div class="panel">
+ <div class="row"><span class="lb">章节</span><div id="chChips" class="row" style="margin:0"></div></div>
+ <div class="row"><span class="lb">题型</span><div id="typeChips" class="row" style="margin:0"></div></div>
+ <div class="row"><span class="lb">模式</span>
+  <button class="chip on" id="modeAll">顺序</button>
+  <button class="chip" id="modeWrong">只看错题</button>
+  <button class="chip" id="modeRand">随机</button>
+ </div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="stat"><span id="statText">—</span><button class="btn gray" id="resetBtn">清空记录</button></div>
+</div>
+
+<div id="qhost"></div>
+<div class="navq" id="navq" style="display:none">
+ <button class="btn gray" id="prevBtn">← 上一题</button>
+ <button class="btn" id="nextBtn">下一题 →</button>
+</div>
+</main>
+<script src="la-bank.js"></script>
+<script>
+(function(){
+ var B=window.LA_BANK; if(!B){document.getElementById('qhost').innerHTML='<div class="empty">题库加载失败</div>';return;}
+ var Q=B.quiz.map(function(q,i){q._i=i;return q;});
+ var answered={}; try{answered=JSON.parse(localStorage.getItem('la_answered')||'{}')||{};}catch(e){answered={};}
+ var wrong={}; try{wrong=JSON.parse(localStorage.getItem('la_wrong')||'{}')||{};}catch(e){wrong={};}
+ var curCh='全部', curType='全部', curMode='all', list=[], idx=0;
+
+ function save(){localStorage.setItem('la_answered',JSON.stringify(answered));localStorage.setItem('la_wrong',JSON.stringify(wrong));}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+ var chChips=document.getElementById('chChips');
+ var c0=document.createElement('button');c0.className='chip on';c0.textContent='全部';c0.onclick=function(){curCh='全部';paintChips();build();};chChips.appendChild(c0);
+ B.chapters.forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c.n+' '+c.name;b.onclick=function(){curCh=c.n;paintChips();build();};chChips.appendChild(b);});
+ function paintChips(){[].forEach.call(chChips.children,function(b,i){b.classList.toggle('on',(i===0&&curCh==='全部')||(i>0&&curCh===B.chapters[i-1].n));});}
+
+ var tc=document.getElementById('typeChips');
+ ['全部','单选','判断','填空'].forEach(function(t){var b=document.createElement('button');b.className='chip'+(t==='全部'?' on':'');b.textContent=t;b.onclick=function(){curType=t;[].forEach.call(tc.children,function(x){x.classList.toggle('on',x.textContent===t);});build();};tc.appendChild(b);});
+
+ document.getElementById('modeAll').onclick=function(){curMode='all';paintMode();build();};
+ document.getElementById('modeWrong').onclick=function(){curMode='wrong';paintMode();build();};
+ document.getElementById('modeRand').onclick=function(){curMode='rand';paintMode();build();};
+ function paintMode(){document.getElementById('modeAll').classList.toggle('on',curMode==='all');document.getElementById('modeWrong').classList.toggle('on',curMode==='wrong');document.getElementById('modeRand').classList.toggle('on',curMode==='rand');}
+
+ document.getElementById('resetBtn').onclick=function(){if(!confirm('确定清空本科目全部答题记录？'))return;answered={};wrong={};save();build();};
+
+ function build(){
+  list=Q.filter(function(q){
+   if(curCh!=='全部'&&q.ch!==curCh)return false;
+   if(curType!=='全部'&&q.type!==curType)return false;
+   if(curMode==='wrong'&&!wrong[q._i])return false;
+   return true;
+  });
+  if(curMode==='rand')list=list.sort(function(){return Math.random()-.5;});
+  idx=0; render(); updateBar();
+ }
+ function updateBar(){
+  var done=Object.keys(answered).length,total=Q.length,pct=total?Math.round(done/total*100):0;
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('statText').textContent='总进度 '+done+' / '+total+'（'+pct+'%）· 当前筛选 '+list.length+' 题 · 错题本 '+Object.keys(wrong).length+' 题';
+  document.getElementById('tsBadge').textContent='已答 '+done+' / '+total;
+ }
+ function render(){
+  var host=document.getElementById('qhost'), nav=document.getElementById('navq');
+  if(!list.length){host.innerHTML='<div class="empty">当前筛选下没有题目。换个章节或关掉“只看错题”。</div>';nav.style.display='none';return;}
+  if(idx<0)idx=0; if(idx>=list.length)idx=list.length-1;
+  var q=list[idx], done=answered[q._i];
+  var html='<div class="qcard"><div class="qmeta"><span class="tag">第 '+q.ch+' 章</span><span class="tag">'+q.type+'</span><span>第 '+(idx+1)+' / '+list.length+' 题</span>'+(wrong[q._i]?'<span style="color:#ef4444">在错题本</span>':'')+'</div>';
+  html+='<div class="qq">'+esc(q.q)+'</div>';
+  if(q.type==='填空'){
+   html+='<input class="fill" id="fillIn" placeholder="输入答案后按回车或点提交" value="">';
+   html+='<button class="btn" id="fillBtn" style="margin-top:10px">提交</button>';
+  }else{
+   q.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>';});
+  }
+  html+='<div class="fb" id="fb"></div></div>';
+  host.innerHTML=html;
+  var fb=document.getElementById('fb');
+  function settle(ok,pick){
+   answered[q._i]=ok;
+   if(ok)delete wrong[q._i]; else wrong[q._i]=1;
+   save(); updateBar();
+   fb.className='fb show '+(ok?'ok':'no');
+   var ansTxt=q.type==='填空'?('<b>'+esc(q.ans)+'</b>'):('<b>'+String.fromCharCode(65+q.a)+'</b>');
+   fb.innerHTML=(ok?'✅ 答对了。':'❌ 正确答案：'+ansTxt+'。')+'<br>'+esc(q.e);
+   if(q.type==='填空'){var fi=document.getElementById('fillIn'),fb2=document.getElementById('fillBtn');if(fi)fi.disabled=true;if(fb2)fb2.disabled=true;}
+   else{[].forEach.call(host.querySelectorAll('.opt'),function(b,bi){b.disabled=true;if(bi===q.a)b.classList.add('right');else if(bi===pick)b.classList.add('wrong');});}
+   var card=host.querySelector('.qmeta'); if(card&&!ok){var s=document.createElement('span');s.style.color='#ef4444';s.textContent='已加入错题本';card.appendChild(s);}
+  }
+  if(q.type==='填空'){
+   var inp=document.getElementById('fillIn'),btn=document.getElementById('fillBtn');
+   function go(){var v=inp.value.trim().replace(/\s+/g,'').toLowerCase();var a=String(q.ans).replace(/\s+/g,'').toLowerCase();settle(v===a,null);}
+   btn.onclick=go; inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  }else{
+   [].forEach.call(host.querySelectorAll('.opt'),function(b){b.onclick=function(){settle(parseInt(b.dataset.i)===q.a,parseInt(b.dataset.i));};});
+  }
+  if(done!==undefined){
+   if(q.type==='填空'){
+    var fi=document.getElementById('fillIn'),fb2=document.getElementById('fillBtn');
+    if(fi){fi.disabled=true;fi.value=done?'（已答对）':'（已答错）';}
+    if(fb2)fb2.disabled=true;
+    fb.className='fb show '+(done?'ok':'no');
+    fb.innerHTML=(done?'✅ 你之前做对了。':'❌ 你之前做错了。正确答案：<b>'+esc(q.ans)+'</b>。')+'<br>'+esc(q.e);
+   }else{
+    [].forEach.call(host.querySelectorAll('.opt'),function(b,bi){b.disabled=true;if(bi===q.a)b.classList.add('right');});
+    fb.className='fb show '+(done?'ok':'no');
+    fb.innerHTML=(done?'✅ 你之前做对了。':'❌ 你之前做错了。正确答案：<b>'+String.fromCharCode(65+q.a)+'</b>。')+'<br>'+esc(q.e);
+   }
+  }
+  var nav=document.getElementById('navq');nav.style.display=list.length>1?'flex':'none';
+ }
+ document.getElementById('prevBtn').onclick=function(){if(idx>0){idx--;render();window.scrollTo({top:0,behavior:'smooth'});}};
+ document.getElementById('nextBtn').onclick=function(){if(idx<list.length-1){idx++;render();window.scrollTo({top:0,behavior:'smooth'});}};
+ document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowLeft')document.getElementById('prevBtn').click();
+  if(e.key==='ArrowRight')document.getElementById('nextBtn').click();
+ });
+ build();
+})();
+</script>
+</body>
+</html>

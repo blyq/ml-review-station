@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概率论与数理统计 · 期末复习站</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#f6fffd,#e6f7f4);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--toph:60px;--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(13,148,136,.62) 0%,rgba(13,148,136,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#04211f,#062b28 58%,#08302c);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#5eead4;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(13,148,136,.25);color:#fff}
+.sidebar a.on{background:#0d9488;color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:880px;margin:0 auto;padding:30px 18px 40px}
+h1{text-align:center;font-size:30px;margin:0 0 8px;color:#0f766e}
+.sub{text-align:center;color:#64748b;margin:0 0 34px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+a.card{display:block;background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:28px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(13,148,136,.07);transition:.18s;border-top:5px solid #0d9488}
+a.card:nth-child(2){border-top-color:#14b8a6}
+a.card:nth-child(3){border-top-color:#0f766e}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(13,148,136,.16);border-color:#5eead4}
+.num{font-size:12px;color:#0d9488;font-weight:700;letter-spacing:2px}
+a.card h2{font-size:21px;margin:8px 0 12px}
+a.card p{color:#64748b;font-size:14px;margin:0 0 16px}
+ul{margin:0;padding-left:18px;color:#475569;font-size:13px}
+li{margin:4px 0}
+.go{display:inline-block;margin-top:20px;color:#fff;background:#0d9488;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
+.info{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px 24px;margin-top:24px;font-size:14px;color:#475569;line-height:1.9}
+.info b{color:#115e59}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <b>概率论与数理统计</b></div>
+ <div class="ts-badge">7 章 · 133 题</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">概率论与数理统计<span>期末复习站</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="prob.html" class="on">概率论主页</a>
+ <div class="grp">导航</div>
+ <a href="prob-deep.html">逐章精讲</a>
+ <a href="prob-quiz.html">题库刷题</a>
+ <div class="grp">其他科目</div>
+ <a href="ml.html">机器学习</a>
+ <a href="or.html">管理运筹学</a>
+ <a href="marx.html">马克思主义</a>
+ <a href="la.html">线性代数</a>
+</aside>
+<main>
+<h1>概率论与数理统计复习站</h1>
+<p class="sub">闭卷 · 判断 + 选择 + 填空 + 计算 · 七章全覆盖</p>
+<div class="grid">
+<a class="card" href="prob-deep.html">
+<div class="num">PART 01 · 零基础入口</div>
+<h2>逐章精讲</h2>
+<p>七章从“它在解决什么问题”讲起，每章配真题拆解，讲完立刻做本章题。</p>
+<ul>
+<li>基本概念、随机变量、多维随机变量、数字特征</li>
+<li>大数定律与中心极限定理、数理统计、参数估计</li>
+<li>章末自动抽 5 题练手，答案点开才显示</li>
+</ul>
+<span class="go">从第 1 章开始 →</span>
+</a>
+<a class="card" href="prob-quiz.html">
+<div class="num">PART 02</div>
+<h2>题库刷题</h2>
+<p>133 道题，按章、按题型筛选，答错自动进错题本，进度存在本机。</p>
+<ul>
+<li>单选 / 判断两种题型</li>
+<li>覆盖两套期末真题的全部考点</li>
+<li>支持“只看错题”和随机模式</li>
+</ul>
+<span class="go">开始刷题 →</span>
+</a>
+<a class="card" href="#kaoshi">
+<div class="num">PART 03</div>
+<h2>考试结构</h2>
+<p>先知道卷子长什么样，再决定复习顺序。</p>
+<ul>
+<li>判断 5–8 题，每题 2 分</li>
+<li>单选 5 题，每题 3 分</li>
+<li>填空 5 题，每题 3 分</li>
+<li>计算 5 题，共 60 分左右</li>
+</ul>
+<span class="go">看详细结构 →</span>
+</a>
+</div>
+
+<div class="info" id="kaoshi">
+<b>这场考试到底考什么</b><br>
+按 2025-2026 学年两套真题（24 级各专业卷、2025-2026-2 卷）归纳，题型为判断、选择、填空、计算四段。<br>
+<b>判断</b>集中在：概率为 0 与不可能事件、互斥与独立、E(XY)=E(X)E(Y) 能否推独立、分布函数是否连续、二维正态边缘分布、期望是否一定存在。<br>
+<b>选择</b>集中在：事件表示（都不发生）、分布函数性质、独立时的方差公式、指数分布无记忆性、边缘分布与独立性。<br>
+<b>填空</b>集中在：条件概率与乘法公式、几何概型面积、泊松/二项/正态的期望方差、密度归一化。<br>
+<b>计算</b>必考：全概率与贝叶斯、一维密度定参数并求分布函数、二维联合密度求边缘与独立性、协方差、中心极限定理近似计算。<br>
+<b>复习顺序建议：</b>第 1 章（基本概念，判断选择都靠它）→ 第 4 章（数字特征，公式最密）→ 第 2、3 章（分布与二维）→ 第 5 章（中心极限定理）→ 第 6、7 章（统计与估计）。
+</div>
+<footer>概率论与数理统计复习站 · 内容按两套期末真题与学习通七章目录整理 · 离线可用</footer>
+</main>
+</body>
+</html>
