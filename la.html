@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>线性代数 · 期末复习站</title>
 <style>
 *{box-sizing:border-box}
@@ -53,6 +53,16 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
 .sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
 @keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
 @media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+<style id="safe-area-fix">
+html{height:100%}
+body{min-height:100dvh}
+@supports (padding: max(0px)){
+  @media (max-width: 900px){
+    body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important}
+  }
+}
 </style>
 </head>
 <body>

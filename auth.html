@@ -3,10 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <title>登录 / 注册 · 机器学习复习站</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/vendor/supabase.js"></script>
 <style id="sb-me-bottom">@media(min-width:821px){.sidebar{display:flex;flex-direction:column}.sidebar>*{flex:0 0 auto}.sidebar .me{margin-top:auto}}</style>
+<style id="safe-area-fix">
+html{height:100%}
+body{min-height:100dvh}
+@supports (padding: max(0px)){
+  @media (max-width: 900px){
+    body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important}
+  }
+}
+</style>
 </head>
 <body class="auth-body">
 
