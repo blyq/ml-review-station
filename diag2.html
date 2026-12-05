@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>底部归属测试</title>
+<style>
+html,body{height:100%;margin:0;background:#ff0000 !important}
+#green{position:fixed;left:0;right:0;bottom:0;height:120px;background:rgba(0,255,0,.65);z-index:1}
+#info{position:fixed;left:0;right:0;top:38%;text-align:center;font:700 34px/1.6 -apple-system,"Microsoft YaHei",sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.35);z-index:2}
+#info small{display:block;font-size:20px;font-weight:500;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="green"></div>
+<div id="info">红色 = 网页背景<small id="nums"></small></div>
+<script>
+document.getElementById('nums').textContent =
+  'innerHeight ' + innerHeight + ' / screen ' + screen.height + ' / 100vh ' +
+  (function(){var d=document.createElement('div');d.style.cssText='position:fixed;height:100vh;width:1px;visibility:hidden';document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();return h;})();
+</script>
+</body>
+</html>
