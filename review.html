@@ -421,18 +421,17 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <!-- ========== 错题本 ========== -->
 <section class="page" id="wrong">
  <h2>🔖 错题本</h2>
- <p class="sub">做错的题自动存这里（保存在本机浏览器，关掉也在）。重做对了就自动移除。</p>
+ <p class="sub">做错的题自动存这里（保存在本机浏览器，关掉也在）。答对不会移出，每题都记累计错次，重置进度也清不掉。</p>
  <div class="row" style="margin-bottom:16px">
-  <span class="tag r" id="wrongCount">0 题</span>
+  <span class="tag r" id="wrongCount">0 道 · 累计错 0 次</span>
   <button class="btn sm" onclick="practiceWrong()">重练全部错题</button>
-  <button class="btn gray sm" onclick="clearWrong()">清空</button>
  </div>
  <div id="wrongList"></div>
 </section>
 </main>
 
 <footer>
- 数据来源：湖南工商大学「人工智能与机器学习」课程资料区 · 张平老师上传的习题答案与课件 &nbsp;|&nbsp; 仅供个人复习使用
+ 数据来源：湖南工商大学「人工智能与机器学习」课程资料区 · 课程习题与课件 &nbsp;|&nbsp; 仅供个人复习使用
 </footer>
 <div class="modal" id="cheatModal" onclick="if(event.target===this)closeCheat()">
  <div class="box">
@@ -563,7 +562,22 @@ const QUIZ=[{"ch":1,"type":"单选","q":"机器学习最主要的特征是：","
    ========================================================= */
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ml_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('ml_'+k,JSON.stringify(v))}};
-let answered=store.get('answered',{}), wrongList=store.get('wrong',[]);
+let answered=store.get('answered',{});
+/* 错题本独立存档 ml_wrongBookV1：只记错、只加次数，答对不移出，清空进度也不动它 */
+let wrongBook={};
+try{wrongBook=JSON.parse(localStorage.getItem('ml_wrongBookV1')||'{}')||{}}catch(e){wrongBook={}}
+function saveWrong(){localStorage.setItem('ml_wrongBookV1',JSON.stringify(wrongBook))}
+function wrongStats(){const ks=Object.keys(wrongBook);let sum=0;ks.forEach(k=>sum+=(wrongBook[k].n||1));return{n:ks.length,sum}}
+/* 旧版错题数组（答对即删）迁移成计次存档，只迁一次 */
+(function(){
+ try{
+  const old=JSON.parse(localStorage.getItem('ml_wrong')||'[]');
+  if(Array.isArray(old)&&old.length&&!Object.keys(wrongBook).length){
+   old.forEach(i=>{wrongBook[i]={n:1,t:Date.now()}});
+   saveWrong();
+  }
+ }catch(e){}
+})();
 const migrated=[];
 Object.entries(answered).forEach(([i,v])=>{
  const q=QUIZ[i];if(!q||!v)return;
@@ -581,9 +595,7 @@ Object.entries(answered).forEach(([i,v])=>{
  answered[i]={pick,ok,text:typeof pick==='string'?pick:undefined};migrated.push(+i);
 });
 if(migrated.length){
- wrongList=wrongList.filter(i=>!migrated.includes(i));
- wrongList=[...new Set([...wrongList,...migrated.filter(i=>!answered[i].ok)])];
- store.set('answered',answered);store.set('wrong',wrongList);
+ store.set('answered',answered);
 }
 let curType='全部', curChap='全部', qList=[], qIdx=0, qAnswered={};
 let exam={questions:[],answers:{},time:0,timer:null,idx:0,submitted:false};
@@ -668,7 +680,7 @@ function filtered(){
 }
 function shuffleQuiz(){window.__shuffle=true;qList=filtered().sort(()=>Math.random()-.5);qIdx=0;renderQuiz();toast('已打乱顺序')}
 function sortQuiz(){window.__shuffle=false;qIdx=0;renderQuiz();toast('已按题型排序')}
-function resetQuiz(){answered={};qAnswered={};store.set('answered',answered);renderQuiz();updateProgress();toast('进度已重置')}
+function resetQuiz(){if(!confirm('重置答题进度？\n（错题本不受影响，每道错题做错的次数都会保留）'))return;answered={};qAnswered={};store.set('answered',answered);renderQuiz();updateProgress();toast('进度已重置，错题本保留')}
 function renderQuiz(){
  renderFilters(); if(!window.__shuffle)qList=filtered();
  if(!qList.length){$('#quizBox').innerHTML='<div class="empty">该筛选下暂无题目</div>';return}
@@ -736,8 +748,9 @@ function normMatch(raw,ans){
 function finish(q,ok,pick){
  answered[q._i]={pick,ok,text:typeof pick==='string'?pick:undefined};
  store.set('answered',answered);
- if(!ok&&!wrongList.includes(q._i)){wrongList.push(q._i);store.set('wrong',wrongList)}
- if(ok&&wrongList.includes(q._i)){wrongList=wrongList.filter(i=>i!==q._i);store.set('wrong',wrongList)}
+ if(!ok){
+  const w=wrongBook[q._i]||{n:0};w.n=(w.n||0)+1;w.t=Date.now();wrongBook[q._i]=w;saveWrong();
+ }
  renderQuiz();
  if(qIdx<qList.length-1){
   clearTimeout(finish._t);
@@ -811,7 +824,8 @@ function submitExam(){
   okMap[q._i]=ok;
  });
  const ids=exam.questions.map(q=>q._i).filter(i=>!okMap[i]);
- wrongList=[...new Set([...wrongList,...ids])];store.set('wrong',wrongList);
+ ids.forEach(i=>{const w=wrongBook[i]||{n:0};w.n=(w.n||0)+1;w.t=Date.now();wrongBook[i]=w});
+ saveWrong();
  const pct=Math.round(score/exam.questions.length*100);
  $('#examRun').style.display='none';$('#examResult').style.display='';
  $('#examResult').innerHTML=`<div class="card" style="text-align:center;padding:36px">
@@ -829,15 +843,16 @@ function submitExam(){
    错题本
    ========================================================= */
 function renderWrong(){
- const n=wrongList.length;$('#wrongCount').textContent=n+' 题';
- if(!n){$('#wrongList').innerHTML='<div class="card empty"><div class="big">✨</div>错题本是空的——要么还没做题，要么全对了</div>';return}
- $('#wrongList').innerHTML=wrongList.map(i=>{const q=QUIZ[i];return `<div class="wrongitem"><div class="t">[${q.type}] 第${q.ch}章 · ${q.q}</div><div class="a">正确答案：<b>${correctText(q)}</b><br>${q.e}</div><div style="margin-top:8px"><button class="btn gray sm" onclick="removeWrong(${i})">已掌握，移除</button></div></div>`}).join('');
+ const st=wrongStats();$('#wrongCount').textContent=st.n+' 道 · 累计错 '+st.sum+' 次';
+ if(!st.n){$('#wrongList').innerHTML='<div class="card empty"><div class="big">✨</div>错题本还是空的，先去刷题吧。</div>';return}
+ const ids=Object.keys(wrongBook).sort((a,b)=>(wrongBook[b].n||1)-(wrongBook[a].n||1));
+ $('#wrongList').innerHTML=ids.map(i=>{const q=QUIZ[i];if(!q)return '';const n=wrongBook[i].n||1;return `<div class="wrongitem"><div class="t">[${q.type}] 第${q.ch}章 · ${q.q} <span class="tag r">错 ${n} 次</span></div><div class="a">正确答案：<b>${correctText(q)}</b><br>${q.e}</div></div>`}).join('');
 }
-function removeWrong(i){wrongList=wrongList.filter(x=>x!==i);store.set('wrong',wrongList);renderWrong();toast('已移除')}
-function clearWrong(){if(wrongList.length&&confirm('确定清空全部错题？')){wrongList=[];store.set('wrong',wrongList);renderWrong()}}
 function practiceWrong(){
- if(!wrongList.length)return;
- qList=QUIZ.map((q,i)=>({...q,_i:i})).filter(q=>wrongList.includes(q._i));qIdx=0;
+ const ids=Object.keys(wrongBook);
+ if(!ids.length)return;
+ qList=QUIZ.map((q,i)=>({...q,_i:i})).filter(q=>ids.includes(String(q._i)));qIdx=0;
+ window.__shuffle=true; /* 防止 renderQuiz 把重练列表覆盖回全量 */
  curType='全部';curChap='全部';renderFilters();go('quiz');toast('正在重练错题：'+qList.length+'题');
 }
 /* 初始化 */

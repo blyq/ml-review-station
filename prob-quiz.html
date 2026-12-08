@@ -103,7 +103,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </aside>
 <main>
 <h1>概率论与数理统计题库</h1>
-<p class="sub">133 道题 · 单选 / 判断 · 按章筛选 · 答错自动进错题本 · 进度存在本机</p>
+<p class="sub">133 道题 · 单选 / 判断 · 按章筛选 · 答错自动进错题本并记错次，答对不移出 · 进度存在本机</p>
 
 <div class="panel">
  <div class="row"><span class="lb">章节</span><div id="chChips" class="row" style="margin:0"></div></div>
@@ -130,9 +130,12 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  var Q=B.quiz.map(function(q,i){q._i=i;return q;});
  var answered={},wrong={};
  try{answered=JSON.parse(localStorage.getItem('prob_answered')||'{}')||{};}catch(e){}
- try{wrong=JSON.parse(localStorage.getItem('prob_wrong')||'{}')||{};}catch(e){}
+ /* 错题本独立存档 prob_wrongV1：只记错、只加次数，答对不移出，清空进度也不动它 */
+ try{wrong=JSON.parse(localStorage.getItem('prob_wrongV1')||'{}')||{};}catch(e){}
+ (function(){try{var old=JSON.parse(localStorage.getItem('prob_wrong')||'{}')||{};var ks=Object.keys(old);if(ks.length&&!Object.keys(wrong).length){ks.forEach(function(k){wrong[k]={n:1,t:Date.now()};});localStorage.setItem('prob_wrongV1',JSON.stringify(wrong));}}catch(e){}})();
  var curCh='全部',curType='全部',curMode='all',list=[],idx=0;
- function save(){localStorage.setItem('prob_answered',JSON.stringify(answered));localStorage.setItem('prob_wrong',JSON.stringify(wrong));}
+ function save(){localStorage.setItem('prob_answered',JSON.stringify(answered));}
+ function saveWrong(){localStorage.setItem('prob_wrongV1',JSON.stringify(wrong));}
  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
  var chChips=document.getElementById('chChips');
  var c0=document.createElement('button');c0.className='chip on';c0.textContent='全部';c0.onclick=function(){curCh='全部';paintCh();build();};chChips.appendChild(c0);
@@ -144,7 +147,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  document.getElementById('modeWrong').onclick=function(){curMode='wrong';paintMode();build();};
  document.getElementById('modeRand').onclick=function(){curMode='rand';paintMode();build();};
  function paintMode(){document.getElementById('modeAll').classList.toggle('on',curMode==='all');document.getElementById('modeWrong').classList.toggle('on',curMode==='wrong');document.getElementById('modeRand').classList.toggle('on',curMode==='rand');}
- document.getElementById('resetBtn').onclick=function(){if(!confirm('确定清空本科目全部答题记录？'))return;answered={};wrong={};save();build();};
+ document.getElementById('resetBtn').onclick=function(){if(!confirm('确定清空本科目全部答题记录？\n（错题本不受影响，每道错题做错的次数都会保留）'))return;answered={};save();build();};
  function build(){
   list=Q.filter(function(q){
    if(curCh!=='全部'&&q.ch!==curCh)return false;
@@ -153,12 +156,14 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    return true;
   });
   if(curMode==='rand')list=list.sort(function(){return Math.random()-.5;});
+  if(curMode==='wrong')list=list.sort(function(a,b){return (wrong[b._i].n||1)-(wrong[a._i].n||1);});
   idx=0;render();updateBar();
  }
  function updateBar(){
   var done=Object.keys(answered).length,total=Q.length,pct=total?Math.round(done/total*100):0;
   document.getElementById('bar').style.width=pct+'%';
-  document.getElementById('statText').textContent='总进度 '+done+' / '+total+'（'+pct+'%）· 当前筛选 '+list.length+' 题 · 错题本 '+Object.keys(wrong).length+' 题';
+  var wk=Object.keys(wrong),wsum=0;wk.forEach(function(k){wsum+=(wrong[k].n||1);});
+  document.getElementById('statText').innerHTML='总进度 '+done+' / '+total+'（'+pct+'%）· 当前筛选 '+list.length+' 题 · <span style="color:#b91c1c">错题 '+wk.length+' 道 / 累计错 '+wsum+' 次</span>';
   document.getElementById('tsBadge').textContent='已答 '+done+' / '+total;
  }
  function render(){
@@ -166,7 +171,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   if(!list.length){host.innerHTML='<div class="empty">当前筛选下没有题目。换个章节或关掉“只看错题”。</div>';nav.style.display='none';return;}
   if(idx<0)idx=0; if(idx>=list.length)idx=list.length-1;
   var q=list[idx],done=answered[q._i];
-  var html='<div class="qcard"><div class="qmeta"><span class="tag">第 '+q.ch+' 章</span><span class="tag">'+q.type+'</span><span>第 '+(idx+1)+' / '+list.length+' 题</span>'+(wrong[q._i]?'<span style="color:#ef4444">在错题本</span>':'')+'</div>';
+  var html='<div class="qcard"><div class="qmeta"><span class="tag">第 '+q.ch+' 章</span><span class="tag">'+q.type+'</span><span>第 '+(idx+1)+' / '+list.length+' 题</span>'+(wrong[q._i]?'<span style="color:#b91c1c;font-weight:700">错 '+(wrong[q._i].n||1)+' 次</span>':'')+'</div>';
   html+='<div class="qq">'+esc(q.q)+'</div>';
   q.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>';});
   html+='<div class="fb" id="fb"></div></div>';
@@ -175,7 +180,9 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   var ans=q.a;
   [].forEach.call(host.querySelectorAll('.opt'),function(b){b.onclick=function(){
    var pick=parseInt(b.dataset.i),ok=pick===ans;
-   answered[q._i]=ok; if(ok)delete wrong[q._i]; else wrong[q._i]=1; save(); updateBar();
+   answered[q._i]=ok;
+   if(!ok){var w=wrong[q._i]||{n:0};w.n=(w.n||0)+1;w.t=Date.now();wrong[q._i]=w;saveWrong();}
+   save(); updateBar();
    [].forEach.call(host.querySelectorAll('.opt'),function(x,xi){x.disabled=true;if(xi===ans)x.classList.add('right');else if(xi===pick)x.classList.add('wrong');});
    fb.className='fb show '+(ok?'ok':'no');
    fb.innerHTML=(ok?'✅ 答对了。':'❌ 正确答案：<b>'+String.fromCharCode(65+ans)+'</b>。')+'<br>'+esc(q.e);
@@ -190,6 +197,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  document.getElementById('prevBtn').onclick=function(){if(idx>0){idx--;render();window.scrollTo({top:0,behavior:'smooth'});}};
  document.getElementById('nextBtn').onclick=function(){if(idx<list.length-1){idx++;render();window.scrollTo({top:0,behavior:'smooth'});}};
  document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')document.getElementById('prevBtn').click();if(e.key==='ArrowRight')document.getElementById('nextBtn').click();});
+ try{var _ch=parseInt(new URLSearchParams(location.search).get('ch'),10);if(_ch){curCh=_ch;paintCh();}}catch(e){}
  build();
 })();
 </script>
