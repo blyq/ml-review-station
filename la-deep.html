@@ -23,7 +23,7 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;backgroun
 th,td{border:1px solid #ede9fe;padding:8px 10px;text-align:left;vertical-align:top}
 th{background:#f5f3ff;color:#5b21b6;font-weight:600}
 .tbl-wrap{overflow-x:auto}
-.fml{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #8b5cf6;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:"Cambria Math",Consolas,Georgia,serif;font-size:15px;line-height:1.9;overflow-x:auto;white-space:pre}
+.fml{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #8b5cf6;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:Consolas,"SF Mono",Menlo,"Courier New","Noto Sans Mono",monospace;font-size:14.5px;line-height:1.9;overflow-x:auto;white-space:pre;tab-size:4}
 .tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
 .pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
 .ex{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:16px 0}
@@ -148,8 +148,10 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 
 <h3>1.1 先算三个具体数字，建立手感</h3>
 <p>这一章的主角叫行列式。说白了，它就是从一个方方正正的表格里，按固定规则算出来的一个数。先别管定义，跟着算两遍就懂：</p>
-<div class="fml">| 3  1 |              | 5  2 |
-| 2  4 | = 3×4-1×2 = 10     | 1  3 | = 5×3-2×1 = 13</div>
+<div class="fml">| 3  1 |
+| 2  4 | = 3×4 − 1×2 = 10</div>
+<div class="fml">| 5  2 |
+| 1  3 | = 5×3 − 2×1 = 13</div>
 <p>就是「左上乘右下，减去右上乘左下」。你已经在算了，这就是二阶行列式。</p>
 <p>三阶（3 行 3 列）稍微长一点，但规则还是「对角线方向相乘再相减」，叫对角线法则。考试不会让你手算太复杂的三阶，一般是给你数字整齐的。</p>
 <div class="pit">对角线法则只对二阶、三阶有效。四阶以上用它必错，要用第 1.4 节的「化三角形」或「展开」。</div>
@@ -269,8 +271,11 @@ B(2 行 2 列) × A(2 行 1 列)  →  2 = 2，可以乘，结果是 2 行 1 列
 
 <h3>2.2 逆矩阵：怎么求</h3>
 <p>逆矩阵你可以当成矩阵的「倒数」。3 的倒数是 1/3，因为 3×1/3=1；矩阵 A 乘上它的逆矩阵，会得到一个叫单位矩阵 E 的东西——左上到右下一条斜线全是 1、其余全是 0，相当于数字里的「1」。二阶有固定公式，直接套：</p>
-<div class="fml">A = | a  b |     A⁻¹ = 1/(ad-bc) × |  d  -b |
-    | c  d |                        | -c   a |</div>
+<div class="fml">A = | a  b |
+    | c  d |</div>
+<div class="fml">A⁻¹ = 1/(ad-bc) ×
+|  d  -b |
+| -c   a |</div>
 <p>口诀：<b>主对角线两个数互换位置，副对角线两个数变号，最后整体除以行列式。</b></p>
 <div class="ex">
 <div class="qh">例：A = |1 2; 3 4|，求 A⁻¹。</div>
@@ -436,8 +441,9 @@ r(PA) = r(A)，P 可逆时            乘可逆矩阵不改变秩</div>
 <h3>4.1 用一组具体数字走一遍</h3>
 <p>这一章的主角叫特征值：把矩阵想成一台机器，箭头塞进去会被转向、拉长或压短，某些特殊方向只变长度不变方向，那个倍数就是特征值。先不用记定义，跟着算：</p>
 <p>A = |2 1; 1 2|。我要找一个箭头 (x, y) 和一个倍数 λ，使得 A 作用上去之后，方向不变、长度变成 λ 倍：</p>
-<div class="fml">A × |x| = λ × |x|
-    |y|       |y|</div>
+<div class="fml">A·x = λ·x，其中 x =
+| x |
+| y |</div>
 <p>把左边算出来，两边相等，整理后得到一个关于 x、y 的方程组。要让这个方程组有非零解，它的行列式必须为 0：</p>
 <div class="fml">| 2-λ   1  |
 |  1   2-λ | = (2-λ)² - 1 = 0</div>

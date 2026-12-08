@@ -133,7 +133,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  /* 错题本独立存档 prob_wrongV1：只记错、只加次数，答对不移出，清空进度也不动它 */
  try{wrong=JSON.parse(localStorage.getItem('prob_wrongV1')||'{}')||{};}catch(e){}
  (function(){try{var old=JSON.parse(localStorage.getItem('prob_wrong')||'{}')||{};var ks=Object.keys(old);if(ks.length&&!Object.keys(wrong).length){ks.forEach(function(k){wrong[k]={n:1,t:Date.now()};});localStorage.setItem('prob_wrongV1',JSON.stringify(wrong));}}catch(e){}})();
- var curCh='全部',curType='全部',curMode='all',list=[],idx=0;
+ var curCh='全部',curType='全部',curMode='all',list=[],idx=0,autoT=null;
  function save(){localStorage.setItem('prob_answered',JSON.stringify(answered));}
  function saveWrong(){localStorage.setItem('prob_wrongV1',JSON.stringify(wrong));}
  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -167,6 +167,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   document.getElementById('tsBadge').textContent='已答 '+done+' / '+total;
  }
  function render(){
+  if(autoT){clearTimeout(autoT);autoT=null;}
   var host=document.getElementById('qhost'),nav=document.getElementById('navq');
   if(!list.length){host.innerHTML='<div class="empty">当前筛选下没有题目。换个章节或关掉“只看错题”。</div>';nav.style.display='none';return;}
   if(idx<0)idx=0; if(idx>=list.length)idx=list.length-1;
@@ -186,7 +187,16 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    [].forEach.call(host.querySelectorAll('.opt'),function(x,xi){x.disabled=true;if(xi===ans)x.classList.add('right');else if(xi===pick)x.classList.add('wrong');});
    fb.className='fb show '+(ok?'ok':'no');
    fb.innerHTML=(ok?'✅ 答对了。':'❌ 正确答案：<b>'+String.fromCharCode(65+ans)+'</b>。')+'<br>'+esc(q.e);
+   if(ok&&idx<list.length-1)armAuto(fb);
   };});
+  function armAuto(fb){
+   var box=document.createElement('div');
+   box.style.cssText='margin-top:9px;font-size:12.5px;color:#64748b';
+   box.innerHTML='3 秒后自动下一题 · <button class="btn gray" style="padding:2px 10px;font-size:12px">取消</button>';
+   fb.appendChild(box);
+   autoT=setTimeout(function(){autoT=null;if(idx<list.length-1){idx++;render();window.scrollTo({top:0,behavior:'smooth'});}},3000);
+   box.querySelector('button').onclick=function(){if(autoT){clearTimeout(autoT);autoT=null;}box.textContent='已取消自动跳转';};
+  }
   if(done!==undefined){
    [].forEach.call(host.querySelectorAll('.opt'),function(x,xi){x.disabled=true;if(xi===ans)x.classList.add('right');});
    fb.className='fb show '+(done?'ok':'no');

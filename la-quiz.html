@@ -133,7 +133,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  /* 错题本独立存档 la_wrongV1：只记错、只加次数，答对不移出，清空进度也不动它 */
  var wrong={}; try{wrong=JSON.parse(localStorage.getItem('la_wrongV1')||'{}')||{};}catch(e){wrong={};}
  (function(){try{var old=JSON.parse(localStorage.getItem('la_wrong')||'{}')||{};var ks=Object.keys(old);if(ks.length&&!Object.keys(wrong).length){ks.forEach(function(k){wrong[k]={n:1,t:Date.now()};});localStorage.setItem('la_wrongV1',JSON.stringify(wrong));}}catch(e){}})();
- var curCh='全部', curType='全部', curMode='all', list=[], idx=0;
+ var curCh='全部', curType='全部', curMode='all', list=[], idx=0, autoT=null;
 
  function save(){localStorage.setItem('la_answered',JSON.stringify(answered));}
  function saveWrong(){localStorage.setItem('la_wrongV1',JSON.stringify(wrong));}
@@ -173,6 +173,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   document.getElementById('tsBadge').textContent='已答 '+done+' / '+total;
  }
  function render(){
+  if(autoT){clearTimeout(autoT);autoT=null;}
   var host=document.getElementById('qhost'), nav=document.getElementById('navq');
   if(!list.length){host.innerHTML='<div class="empty">当前筛选下没有题目。换个章节或关掉“只看错题”。</div>';nav.style.display='none';return;}
   if(idx<0)idx=0; if(idx>=list.length)idx=list.length-1;
@@ -198,6 +199,15 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    if(q.type==='填空'){var fi=document.getElementById('fillIn'),fb2=document.getElementById('fillBtn');if(fi)fi.disabled=true;if(fb2)fb2.disabled=true;}
    else{[].forEach.call(host.querySelectorAll('.opt'),function(b,bi){b.disabled=true;if(bi===q.a)b.classList.add('right');else if(bi===pick)b.classList.add('wrong');});}
    var card=host.querySelector('.qmeta'); if(card&&!ok){var s=document.createElement('span');s.style.color='#b91c1c';s.style.fontWeight='700';s.textContent='已记错 '+(wrong[q._i].n||1)+' 次';card.appendChild(s);}
+   if(ok&&idx<list.length-1) armAuto(fb);
+  }
+  function armAuto(fb){
+   var box=document.createElement('div');
+   box.style.cssText='margin-top:9px;font-size:12.5px;color:#64748b';
+   box.innerHTML='3 秒后自动下一题 · <button class="btn gray" style="padding:2px 10px;font-size:12px">取消</button>';
+   fb.appendChild(box);
+   autoT=setTimeout(function(){autoT=null;if(idx<list.length-1){idx++;render();window.scrollTo({top:0,behavior:'smooth'});}},3000);
+   box.querySelector('button').onclick=function(){if(autoT){clearTimeout(autoT);autoT=null;}box.textContent='已取消自动跳转';};
   }
   if(q.type==='填空'){
    var inp=document.getElementById('fillIn'),btn=document.getElementById('fillBtn');

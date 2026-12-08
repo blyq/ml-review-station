@@ -682,6 +682,7 @@ function shuffleQuiz(){window.__shuffle=true;qList=filtered().sort(()=>Math.rand
 function sortQuiz(){window.__shuffle=false;qIdx=0;renderQuiz();toast('已按题型排序')}
 function resetQuiz(){if(!confirm('重置答题进度？\n（错题本不受影响，每道错题做错的次数都会保留）'))return;answered={};qAnswered={};store.set('answered',answered);renderQuiz();updateProgress();toast('进度已重置，错题本保留')}
 function renderQuiz(){
+ if(finish._t){clearInterval(finish._t);finish._t=null;}
  renderFilters(); if(!window.__shuffle)qList=filtered();
  if(!qList.length){$('#quizBox').innerHTML='<div class="empty">该筛选下暂无题目</div>';return}
  if(qIdx>=qList.length)qIdx=0;
@@ -703,9 +704,9 @@ function renderQuiz(){
   <div class="qmeta"><span class="tag ${q.type==='代码补全'?'p':''}">${q.type}</span><span class="tag g">第${q.ch}章 ${CHAPTERS[q.ch-1].name}</span>${done?`<span class="tag ${done.ok?'g':'r'}">${done.ok?'✓ 已答对':'✗ 已答错'}</span>`:''}</div>
   <div class="qtitle">${q.q}</div>${body}
   <div class="expl ${done?'show '+ (done.ok?'ok':'no'):''}" id="expl"><b>${done?(done.ok?'✓ 回答正确':'✗ 回答错误，正确答案：'+correctText(q)):'解析'}</b>${q.e}</div>
-  <div id="autoJumpBox" style="display:${done&&qIdx<qList.length-1?'':'none'};margin:10px 0 0;font-size:12px;color:var(--gray);position:relative;height:18px">
+  <div id="autoJumpBox" style="display:${done&&done.ok&&qIdx<qList.length-1?'':'none'};margin:10px 0 0;font-size:12px;color:var(--gray);position:relative;height:18px">
     <div id="autoBar" style="position:absolute;left:0;top:0;height:100%;width:0%;background:var(--p,linear-gradient(90deg,#7c3aed,#2563eb));opacity:.15;border-radius:4px"></div>
-    <div style="position:absolute;left:0;top:0;line-height:18px;padding-left:4px"><span id="autoText">5s 后自动跳下一题</span></div>
+    <div style="position:absolute;left:0;top:0;line-height:18px;padding-left:4px"><span id="autoText">3s 后自动跳下一题</span></div>
     <button id="autoCancel" class="btn ghost sm" onclick="cancelAuto()" style="float:right;display:none;padding:2px 10px">取消跳转</button>
   </div>
   <div class="qfoot"><button class="btn ghost sm" onclick="showExpl()">${done?'收起/查看':'查看'}解析</button><span style="font-size:12px;color:var(--gray)">已做 ${Object.keys(answered).length} / ${QUIZ.length}</span></div>`;
@@ -752,14 +753,16 @@ function finish(q,ok,pick){
   const w=wrongBook[q._i]||{n:0};w.n=(w.n||0)+1;w.t=Date.now();wrongBook[q._i]=w;saveWrong();
  }
  renderQuiz();
- if(qIdx<qList.length-1){
+ if(ok&&qIdx<qList.length-1){
   clearTimeout(finish._t);
-  let left=5,cancel=$('#autoCancel'),bar=$('#autoBar');
+  let left=3,cancel=$('#autoCancel'),bar=$('#autoBar'),txt=$('#autoText');
   cancel&&(cancel.style.display='');
   bar&&(bar.style.width='100%');
+  txt&&(txt.textContent=left+'s 后自动跳下一题');
   finish._t=setInterval(()=>{
    left--;
-   bar&&(bar.style.width=(left*20)+'%');
+   bar&&(bar.style.width=(left*100/3)+'%');
+   txt&&(txt.textContent=Math.max(left,0)+'s 后自动跳下一题');
    if(left<=0){
     clearInterval(finish._t);finish._t=null;
     cancel&&(cancel.style.display='none');
@@ -768,8 +771,8 @@ function finish(q,ok,pick){
   },1000);
  }
 }
-function cancelAuto(){ if(finish._t){clearInterval(finish._t);finish._t=null;$('#autoCancel').style.display='none';$('#autoBar').style.width='0%';toast('已取消自动跳转')} }
-function qMove(d){const n=qIdx+d;if(n>=0&&n<qList.length){qIdx=n;renderQuiz()}}
+function cancelAuto(){ if(finish._t){clearInterval(finish._t);finish._t=null;$('#autoCancel').style.display='none';$('#autoBar').style.width='0%';var t=$('#autoText');if(t)t.textContent='已取消自动跳转';toast('已取消自动跳转')} }
+function qMove(d){if(finish._t){clearInterval(finish._t);finish._t=null;}const n=qIdx+d;if(n>=0&&n<qList.length){qIdx=n;renderQuiz()}}
 /* =========================================================
    模拟考试
    ========================================================= */
