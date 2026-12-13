@@ -22,14 +22,12 @@ code{font-family:Consolas,"Courier New",monospace;background:#edf3fc;color:#174a
 pre{margin:0;padding:16px;overflow:auto;background:var(--code);color:#e7edf7;border-radius:10px;font:13px/1.75 Consolas,"Courier New",monospace;white-space:pre;tab-size:2}
 pre code{background:none;color:inherit;padding:0;font:inherit;word-break:normal}
 .copy{position:absolute;right:8px;top:8px;border:1px solid #405069;background:#1d293b;color:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:12px}
-.ok,.expect,.note,.what,.fix{border-radius:9px;padding:10px 13px;margin:10px 0;font-size:14px}
+.ok,.expect,.note,.what{border-radius:9px;padding:10px 13px;margin:10px 0;font-size:14px}
 .ok{background:#eaf8f0;color:#12613f;border:1px solid #b9e6ce;font-weight:700}
 .expect{background:#f0f6ff;color:#244d83;border-left:4px solid var(--blue)}
 .note{background:#fff8e8;color:#76520b;border-left:4px solid #d99b24}
 .what{background:#f6f8fb;color:#334155;border-left:4px solid #94a3b8}
 .what b{color:#0f172a}
-.fix{background:#fdf3f3;color:#7f1d1d;border-left:4px solid #dc2626}
-.fix code{background:#fbe4e4;color:#991b1b}
 .what code,.expect code{background:#e6edf8}
 .kbd{display:inline-block;background:#e2e8f0;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0 6px;font:12px Consolas,monospace;color:#1e293b;white-space:nowrap}
 .tag{display:inline-block;background:#1d4ed8;color:#fff;font-size:12px;padding:1px 8px;border-radius:5px;margin-right:7px;vertical-align:2px}
@@ -37,7 +35,25 @@ table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{bor
 td code{font-size:12.5px}
 .checklist li{list-style:none;position:relative;padding-left:27px}.checklist li:before{content:"";position:absolute;left:2px;top:9px;width:12px;height:12px;border:2px solid #7b91b2;border-radius:3px}
 .footer{color:var(--muted);text-align:center;font-size:13px}
-@media(max-width:600px){main{padding:12px 10px 40px}header,section,.checklist{padding:17px 15px;border-radius:11px}h1{font-size:22px}h2{font-size:19px}pre{font-size:12px;padding:14px 12px}.copy{top:6px;right:6px}table{display:block;overflow:auto;white-space:nowrap}}
+/* 我打错了 按钮 */
+.fixbtn{display:inline-flex;align-items:center;gap:6px;margin:4px 0 14px;background:#fff;color:#dc2626;border:1.5px dashed #f87171;border-radius:8px;padding:7px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.fixbtn:hover{background:#dc2626;color:#fff;border-style:solid}
+.fixsrc{display:none}
+/* 悬浮窗 */
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:999;padding:18px;overflow:auto}
+.modal.open{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{background:#fff;border-radius:14px;max-width:720px;width:100%;margin:36px 0;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(-12px);opacity:.6}to{transform:none;opacity:1}}
+.modal-head{background:#dc2626;color:#fff;padding:13px 20px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-close{background:rgba(255,255,255,.18);border:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;border-radius:6px;padding:2px 9px}
+.modal-close:hover{background:rgba(255,255,255,.35)}
+.modal-body{padding:16px 20px 6px;font-size:14px;line-height:1.85;max-height:58vh;overflow:auto}
+.modal-body b{color:#b91c1c}
+.modal-body code{background:#fdecec;color:#991b1b}
+.modal-body ul{padding-left:22px}
+.modal-foot{background:#f8fafc;border-top:1px solid #e2e8f0;padding:12px 20px;font-size:13px;color:#475569;line-height:1.9}
+.modal-foot a{font-weight:700}
+@media(max-width:600px){main{padding:12px 10px 40px}header,section,.checklist{padding:17px 15px;border-radius:11px}h1{font-size:22px}h2{font-size:19px}pre{font-size:12px;padding:14px 12px}.copy{top:6px;right:6px}table{display:block;overflow:auto;white-space:nowrap}.modal-body{max-height:52vh}}
 </style>
 </head>
 <body>
@@ -52,13 +68,13 @@ td code{font-size:12.5px}
 <h2>步骤清单</h2>
 <ol>
 <li><a href="#start">开始前：启动虚拟机与服务</a></li>
-<li><a href="#basics">第 0 步：手打命令的规则与打错怎么删</a></li>
 <li><a href="#step1">步骤一：本地数据集上传到 Hive</a></li>
 <li><a href="#step2">步骤二：Hive 数据分析</a></li>
 <li><a href="#step3">步骤三：Hive、MySQL、HBase 数据互导</a></li>
 <li><a href="#step4">步骤四：Spark MLlib 预测回头客</a></li>
 <li><a href="#step5">步骤五：R 数据可视化</a></li>
 <li><a href="#final">最终结果核对</a></li>
+<li><a href="#basics">附录：手打命令的通用规则</a></li>
 </ol>
 </nav>
 
@@ -76,50 +92,14 @@ start-dfs.sh
 start-yarn.sh
 jps</code></pre></div>
 <div class="expect"><code>jps</code> 应看到 NameNode、DataNode、SecondaryNameNode、ResourceManager、NodeManager。HBase 到步骤三再启动。</div>
-<div class="fix"><b>打错了怎么办：</b>这几条都是独立的短命令，哪条错了就单独重打那条，不影响其他的。<code>sudo</code> 会要密码，输入时屏幕不显示字符，正常。</div>
-</section>
+<button class="fixbtn" data-key="k0" data-title="开始前 · 启动服务">我打错了</button>
+<div class="fixsrc" id="k0">
+<p><b>1. 输入 sudo 密码时屏幕不动</b> —— 正常。Linux 输密码不显示星号，你盲打完直接回车就行。</p>
+<p><b>2. 提示 <code>command not found</code>（找不到命令）</b> —— 说明第一句 <code>source /etc/profile.d/bigdata.sh</code> 没执行成功，或者你新开了一个终端窗口。重新打这一句，再打后面的。</p>
+<p><b>3. <code>jps</code> 只列出很少几个进程</b> —— 先把这条单独重跑：<code>start-dfs.sh</code>，等 10 秒再 <code>jps</code>。还不行就重启虚拟机。</p>
+<p><b>4. 某一条打错了想删</b> —— 这几条都是独立短命令，哪条错了就单独重打那条，不影响其他几条。</p>
+</div>
 
-<section id="basics">
-<h2>第 0 步：手打命令的规则与打错怎么删</h2>
-<p>这一节只讲一件事：手打的时候，回车、退格、取消，分别该按什么。先看完再往下做，能省掉后面一大半的返工。</p>
-
-<h3>0.1 每一行之间用什么切换</h3>
-<p><b>回车上（Enter）键，不是空格。</b>空格会把两行拼成一条命令，直接报错。</p>
-<table>
-<tr><th>代码块的样子</th><th>你怎么打</th></tr>
-<tr><td>普通的一行命令，比如 <code>hdfs dfs -ls /dbtaobao</code></td><td>打完这一行，按一次回车</td></tr>
-<tr><td>行尾有反斜杠 <code>\</code> 的，比如 <code>sqoop export \</code></td><td>那个反斜杠也要打出来，然后回车，终端会自动跳到下一行接着写。整段打完才算一条命令</td></tr>
-<tr><td>以 <code>&lt;&lt;'EOF'</code> 结尾的那种大块</td><td>第一行打完回车，后面每一行打完回车，最后单独打一个 <code>EOF</code> 再回车</td></tr>
-</table>
-
-<h3>0.2 打错了，怎么删</h3>
-<p>按错误的严重程度分四种，从轻到重：</p>
-<table>
-<tr><th>情况</th><th>按键</th><th>效果</th></tr>
-<tr><td>最后几个字母打错</td><td><span class="kbd">Backspace</span></td><td>删掉光标前一个字符，跟 Word 一样</td></tr>
-<tr><td>这一行基本全错了</td><td><span class="kbd">Ctrl</span>+<span class="kbd">U</span></td><td>把光标前的整行内容一次清空，不用一直按退格</td></tr>
-<tr><td>已经按了回车，命令开始跑了，但你想停</td><td><span class="kbd">Ctrl</span>+<span class="kbd">C</span></td><td>强行中断当前命令。不会弄坏文件，是安全的“取消”</td></tr>
-<tr><td>想重新打上一条命令</td><td><span class="kbd">↑</span></td><td>把上一条命令调出来，你可以改完再回车，不用整条重打</td></tr>
-</table>
-<div class="note"><span class="kbd">Ctrl</span>+<span class="kbd">C</span> 是最常用的救命键。只要终端卡住、或者你发现命令打错了正在跑，先按它，回到带 <code>$</code> 的提示符再重来。</div>
-
-<h3>0.3 卡在一个 <code>&gt;</code> 符号上，退不出来</h3>
-<p>如果你看到提示符变成了一个单独的 <code>&gt;</code>，左边没有用户名和路径，说明终端在等你把一条没写完的命令补完（多半是 <code>&lt;&lt;'EOF'</code> 那种大块没打 <code>EOF</code>）。</p>
-<div class="what"><b>处理办法：</b>按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>，回到正常的 <code>taoyuhan2530040022@...:~$</code> 提示符。<b>不要在那个 <code>&gt;</code> 下面继续乱打</b>，你打的东西会被塞进文件里。</div>
-
-<h3>0.4 文件内容写坏了，怎么推倒重来</h3>
-<p>如果某个 <code>.sh</code> 或 <code>.hql</code> 文件内容乱了（比如把命令本身打进了文件、少了几行、多了重复内容），<b>不要试图在文件里改</b>，直接删掉重建最快：</p>
-<div class="code"><button class="copy">复制</button><pre><code>rm -f predeal.sh</code></pre></div>
-<div class="what"><b>这段做什么：</b>删掉当前目录下的 <code>predeal.sh</code>。要删多个就空格隔开，例如 <code>rm -f predeal.sh predeal_train.sh</code>。</div>
-<div class="expect">删完不会有任何提示，直接就回到提示符。想看文件还在不在，用 <code>ls</code>。</div>
-<div class="fix"><b>注意：</b><code>rm</code> 删除不会进回收站，删了就没了。所以只删你自己刚建的那几个练习文件，别对着别的路径用。</div>
-<p>删完重新执行对应那一块就行。想先看看文件里现在是什么内容，用这个：</p>
-<div class="code"><button class="copy">复制</button><pre><code>cat predeal.sh</code></pre></div>
-<div class="what"><b>这段做什么：</b>把文件内容原样打印到屏幕上，用来核对有没有打错、有没有多出不该出现的行。按 <code>q</code> 退出（如果内容长到分页）。</div>
-
-<h3>0.5 怎么确认自己没打错一个命令</h3>
-<p>每条命令打完、<b>还没按回车之前</b>，可以按 <span class="kbd">Ctrl</span>+<span class="kbd">A</span> 跳行首、<span class="kbd">Ctrl</span>+<span class="kbd">E</span> 跳行尾，配合方向键检查一遍。回车之后再发现的错，就按 <span class="kbd">↑</span> 调回来改。</p>
-<div class="note"><b>关于粘贴：</b>Ubuntu 终端里粘贴不是 <code>Ctrl+V</code>，是 <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">V</span>，或者右键选“粘贴”。不过你既然要手打，这条当备用即可。</div>
 </section>
 
 <section id="step1">
@@ -130,7 +110,13 @@ jps</code></pre></div>
 <div class="code"><button class="copy">复制</button><pre><code>mkdir -p ~/dbtaobao/dataset
 cd ~/dbtaobao/dataset</code></pre></div>
 <div class="expect">打完之后，提示符里的路径应该变成 <code>~/dbtaobao/dataset</code>。这两条是独立命令，各敲一次回车。</div>
-<div class="fix"><b>打错了怎么办：</b>如果提示 <code>cd: 没有那个文件或目录</code>，说明第一条没执行成功。先打 <code>cd ~</code> 回主目录，再重新打这两条。也可以打 <code>pwd</code> 确认自己现在在哪。</div>
+<button class="fixbtn" data-key="k1-1" data-title="1-1 建目录并进入">我打错了</button>
+<div class="fixsrc" id="k1-1">
+<p><b>1. 提示 <code>cd: 没有那个文件或目录</code></b> —— 说明第一条 <code>mkdir</code> 没成功。先打 <code>cd ~</code> 回主目录，再把这两条重新打一遍。</p>
+<p><b>2. 不确定自己在哪个目录</b> —— 打 <code>pwd</code>，它会打印你当前所在的完整路径。</p>
+<p><b>3. 提示目录已存在</b> —— 不用管。<code>mkdir -p</code> 里的 <code>-p</code> 就是“已存在也不报错”的意思。</p>
+<p><b>4. 把两条粘成一条了</b> —— 两行之间必须有回车隔开，粘成一行会变成 <code>mkdir -p ~/dbtaobao/datasetcd ~/dbtaobao/dataset</code> 这种废命令。按 <span class="kbd">Ctrl</span>+<span class="kbd">U</span> 清空重打。</p>
+</div>
 
 <h3><span class="tag">1-2</span>从 HDFS 取出原始数据文件</h3>
 <div class="what"><b>这段做什么：</b>把 HDFS 里那份全量原始数据 (<code>user_log_full/user_log.csv</code>) 下载到当前目录。外面的 <code>if</code> 是判断：如果本地已经有这个文件，就跳过不重复下载。</div>
@@ -138,7 +124,13 @@ cd ~/dbtaobao/dataset</code></pre></div>
   hdfs dfs -get /dbtaobao/dataset/user_log_full/user_log.csv ./user_log.csv
 fi</code></pre></div>
 <div class="expect">执行完打 <code>ls -lh user_log.csv</code>，应该能看到一个大约 2.4GB 的文件。这一步会比较久，等提示符回来再继续。</div>
-<div class="fix"><b>打错了怎么办：</b>这段 <code>if ... then ... fi</code> 是一条完整语句，<b>必须三行连在一起打完才回车</b>。如果你打到一半就回车，终端会显示 <code>&gt;</code> 等你补完，这时候要么把剩下两行补上，要么按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 取消重来。如果报 <code>No such file or directory</code>，先执行 <code>hdfs dfs -ls /dbtaobao/dataset</code> 看清楚里面到底叫什么名字。</div>
+<button class="fixbtn" data-key="k1-2" data-title="1-2 取原始数据">我打错了</button>
+<div class="fixsrc" id="k1-2">
+<p><b>1. 卡在一个单独的 <code>&gt;</code> 符号上</b> —— 说明这条 <code>if</code> 语句没打完就回车了。按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 退出，重新把三行一起打完再回车。三行必须连着，缺 <code>then</code> 或 <code>fi</code> 都不行。</p>
+<p><b>2. 提示 <code>No such file or directory</code></b> —— HDFS 里的路径名字对不上。先打 <code>hdfs dfs -ls /dbtaobao/dataset</code> 看清楚里面到底叫什么，再照着改。</p>
+<p><b>3. 提示 <code>Connection refused</code></b> —— HDFS 没启动，回到“开始前”那一段重新执行启动命令。</p>
+<p><b>4. 方括号里打错了</b> —— <code>[ ! -f user_log.csv ]</code> 里面，感叹号前、<code>-f</code> 前后、方括号内侧都<b>必须有空格</b>，少一个空格就报语法错误。</p>
+</div>
 
 <h3><span class="tag">1-3</span>写筛选脚本 predeal.sh</h3>
 <div class="what"><b>这段做什么：</b>生成一个小脚本，作用是“只保留 month=11 且 day=11 的行（也就是双 11 当天），凑够 10000 条就停”，并把这些行写到另一个文件里。<b>注意第一行是命令，不是文件内容。</b>打完第一行回车后会出现 <code>&gt;</code>，从那时起你打的所有东西都会写进文件，直到你单独打一行 <code>EOF</code>。</div>
@@ -173,14 +165,29 @@ EOF</code></pre></div>
 <tr><td><code>}</code> 和 <code>}' "$infile" &gt; "$outfile"</code></td><td>收尾：把结果写成输出文件</td></tr>
 <tr><td><code>EOF</code></td><td><b>结束标记。</b>必须单独一行、顶格、大写，打完回车文件才真正生成</td></tr>
 </table>
-<div class="fix"><b>打错了怎么办：这是最容易出事的一块。</b>在 <code>&gt;</code> 下面，<b>已经回车过的行是改不了的</b>，按退格只能改当前这一行。所以一旦发现前面某行打错，唯一正确的做法是：<span class="kbd">Ctrl</span>+<span class="kbd">C</span> 退出 → <code>rm -f predeal.sh</code> 删掉 → 整块重新打一遍。<br><br>另外注意：<b><code>cat &gt; predeal.sh &lt;&lt;'EOF'</code> 这一行只能在最开头打一次。</b>如果你在 <code>&gt;</code> 下面又把它打了一遍，它就会变成文件正文，脚本直接废掉（这就是最常见的错误）。<br><br>打完用 <code>cat predeal.sh</code> 检查，文件里应该<b>只有一份</b>内容，且不包含 <code>cat &gt;</code> 这一行。</div>
+<button class="fixbtn" data-key="k1-3" data-title="1-3 写筛选脚本">我打错了</button>
+<div class="fixsrc" id="k1-3">
+<p><b>这是全篇最容易出错的一块，重点看。</b></p>
+<p><b>1. 最典型的错误：在 <code>&gt;</code> 下面又打了一遍 <code>cat &gt; predeal.sh &lt;&lt;'EOF'</code></b> —— 那一行是命令，只在最开头打一次。在 <code>&gt;</code> 下面再打，它就会变成文件正文，整个脚本直接废掉。表现是：<code>cat predeal.sh</code> 一看，文件里有两份内容，中间夹着一行 <code>cat &gt;</code>。</p>
+<p><b>2. 发现前面某一行打错了</b> —— 在 <code>&gt;</code> 下面<b>已经回车过的行是改不了的</b>，按退格只能改当前这一行。唯一正确的做法：<span class="kbd">Ctrl</span>+<span class="kbd">C</span> → <code>rm -f predeal.sh</code> → 整块重新打。</p>
+<p><b>3. 打完要检查</b> —— 打 <code>cat predeal.sh</code>，确认里面只有一份内容、没有 <code>cat &gt;</code> 这行、最后一行是 <code>EOF</code> 之后的正常提示符。</p>
+<p><b>4. 漏了 <code>EOF</code></b> —— 终端会一直停在 <code>&gt;</code>，你后面打的任何命令都会被吞进文件里。按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>，删掉文件重来。</p>
+<p><b>5. 引号打成了中文引号</b> —— <code>"</code> 和 <code>'</code> 都必须是英文的。中文引号会让 awk 报语法错误。</p>
+</div>
 
 <h3><span class="tag">1-4</span>给脚本加执行权限并运行</h3>
 <div class="what"><b>这段做什么：</b>第一句 <code>chmod +x</code> 是给脚本加上“可执行”权限，不加就运行不了；第二句是真正运行它，把大文件筛成小文件。</div>
 <div class="code"><button class="copy">复制</button><pre><code>chmod +x predeal.sh
 ./predeal.sh ./user_log.csv ./small_user_log.csv</code></pre></div>
 <div class="expect">顺利的话没有任何输出，直接回到提示符。这一步要扫描 2.4GB 数据，需要等一会儿。</div>
-<div class="fix"><b>打错了怎么办：</b>如果提示 <code>找不到命令 "chomd"</code>，就是把 <code>chmod</code> 的字母顺序打反了，重新打 <code>chmod +x predeal.sh</code> 即可。<br>如果提示 <code>权限不够</code>，说明 chmod 没成功；如果提示 <code>没有那个文件或目录</code>，说明 <code>./</code> 后面的文件名打错了，先 <code>ls</code> 看一眼。<br>如果报一堆 <code>awk: 语法错误</code>，说明 1-3 的文件内容坏了，回到 1-3 删掉重写。</div>
+<button class="fixbtn" data-key="k1-4" data-title="1-4 加权限并运行">我打错了</button>
+<div class="fixsrc" id="k1-4">
+<p><b>1. 提示“找不到命令 chomd”</b> —— 就是把 <code>chmod</code> 的字母顺序打反了（m 和 o 颠倒）。重新打 <code>chmod +x predeal.sh</code>。</p>
+<p><b>2. 提示“权限不够”</b> —— chmod 没成功。先确认文件名没打错：<code>ls -l predeal.sh</code>，权限那一栏应该出现 <code>x</code>。</p>
+<p><b>3. 提示“没有那个文件或目录”</b> —— <code>./</code> 后面的文件名打错了。先 <code>ls</code> 看一眼当前目录有什么。</p>
+<p><b>4. 报一堆 <code>awk: 语法错误</code></b> —— 说明 1-3 的文件内容坏了，回到 1-3 删掉重写。</p>
+<p><b>5. 运行了半天没反应</b> —— 正常，它在扫 2.4GB 数据。看硬盘灯或者等提示符回来。想强行停就 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>。</p>
+</div>
 
 <h3><span class="tag">1-5</span>检查筛选结果对不对</h3>
 <div class="what"><b>这段做什么：</b>三条检查。第一条数行数；第二条专门统计“列数不是 11、或者不是双 11”的坏行有多少；第三条看前 3 行长什么样。</div>
@@ -188,7 +195,13 @@ EOF</code></pre></div>
 awk -F, 'NF!=11 || $6!=11 || $7!=11 {bad++} END{print "BAD_ROWS="(bad+0)}' small_user_log.csv
 head -3 small_user_log.csv</code></pre></div>
 <div class="expect">必须看到 <code>10000 small_user_log.csv</code> 和 <code>BAD_ROWS=0</code>。如果 BAD_ROWS 不是 0，说明 1-3 的脚本写错了。</div>
-<div class="fix"><b>打错了怎么办：</b>如果行数不是 10000，比如 1 或者 0，说明筛选条件没生效，回去删掉脚本重写。第二条里那些符号 <code>||</code>、<code>!=</code>、<code>{bad++}</code> 都要原样打，少一个字符都会报语法错误。</div>
+<button class="fixbtn" data-key="k1-5" data-title="1-5 检查筛选结果">我打错了</button>
+<div class="fixsrc" id="k1-5">
+<p><b>1. 行数不是 10000（比如是 1 或 0）</b> —— 筛选条件没生效，说明 1-3 的脚本错了。回去删掉重写。</p>
+<p><b>2. <code>BAD_ROWS</code> 不是 0</b> —— 有脏行混进来了，同样是 1-3 的脚本问题。</p>
+<p><b>3. 第二条报语法错误</b> —— 那串符号必须原样打：<code>NF!=11</code>、<code>||</code>（两个竖线）、<code>{bad++}</code>、<code>END{print ...}</code>。少一个竖线或花括号都会报错。</p>
+<p><b>4. 竖线 <code>|</code> 打不出来</b> —— 在键盘回车键上方那个键，按住 <span class="kbd">Shift</span> 再按。</p>
+</div>
 
 <h3><span class="tag">1-6</span>把样本上传到 HDFS</h3>
 <div class="what"><b>这段做什么：</b>在 HDFS 里建一个目录，把刚才筛出来的小文件传上去，改名为 <code>user_log.csv</code>，最后列出目录确认。</div>
@@ -196,7 +209,13 @@ head -3 small_user_log.csv</code></pre></div>
 hdfs dfs -put -f ~/dbtaobao/dataset/small_user_log.csv /dbtaobao/dataset/user_log/user_log.csv
 hdfs dfs -ls /dbtaobao/dataset/user_log</code></pre></div>
 <div class="expect">最后一条会列出一个文件，大小约几百 KB。三条是独立命令，各按一次回车。</div>
-<div class="fix"><b>打错了怎么办：</b>如果提示 <code>put: ... No such file or directory</code>，多半是 <code>small_user_log.csv</code> 这个文件名打错，或者你不在 <code>~/dbtaobao/dataset</code> 目录里，先 <code>cd ~/dbtaobao/dataset</code>。如果报 <code>Connection refused</code>，是 HDFS 没启动，回去执行开始前那一段。</div>
+<button class="fixbtn" data-key="k1-6" data-title="1-6 上传到 HDFS">我打错了</button>
+<div class="fixsrc" id="k1-6">
+<p><b>1. 提示 <code>put: No such file or directory</code></b> —— 本地文件名打错了，或者你不在 <code>~/dbtaobao/dataset</code> 目录里。先 <code>cd ~/dbtaobao/dataset</code>，再 <code>ls</code> 确认文件在。</p>
+<p><b>2. 提示 <code>Connection refused</code></b> —— HDFS 没启动，回“开始前”执行启动命令。</p>
+<p><b>3. 路径开头的 <code>~</code> 漏了</b> —— <code>~</code> 代表你的主目录。<code>~/dbtaobao</code> 和 <code>/dbtaobao</code> 是两个完全不同的地方，别混。</p>
+<p><b>4. 提示文件已存在</b> —— <code>-put -f</code> 里的 <code>-f</code> 就是强制覆盖，有这个就不会报；如果你漏了 <code>-f</code>，加上重来。</p>
+</div>
 
 <h3><span class="tag">1-7</span>建立 Hive 外部表</h3>
 <div class="what"><b>这段做什么：</b>先写一个 <code>step1.hql</code> 文件，内容是“建库、建一张指向 HDFS 那 11 列数据的外部表”，然后让 Hive 执行这个文件。外部表的意思是：表只是指向 HDFS 的路径，不搬数据。</div>
@@ -225,7 +244,14 @@ EOF
 hive -f ~/step1.hql</code></pre></div>
 <p>关键几行：前 4 行建库、切库、删旧表、建新表；中间 11 行是列名和类型，必须和数据里的 11 列一一对应；<code>FIELDS TERMINATED BY ','</code> 说明用逗号分隔；<code>LOCATION</code> 指向 HDFS 路径；最后 <code>SELECT ... LIMIT 5</code> 是验证。最后一行 <code>hive -f ~/step1.hql</code> 在 <code>EOF</code> 之后，是<b>另一条独立命令</b>，负责执行这个文件。</p>
 <div class="expect">最后能返回 5 行、每行 11 列，province 列显示中文省份。</div>
-<div class="fix"><b>打错了怎么办：</b>如果 Hive 报 <code>FAILED: ParseException</code>，通常是 SQL 里少了分号或者括号没配对，用 <code>cat ~/step1.hql</code> 逐行核对。<br>如果返回的行是 <code>NULL</code>，说明列的分隔符或路径不对。<br>文件写坏了就 <code>rm -f ~/step1.hql</code> 重来。<br>注意最后那行 <code>hive -f ~/step1.hql</code> 一定要在 <code>EOF</code> 之后单独打，不要打进去。</div>
+<button class="fixbtn" data-key="k1-7" data-title="1-7 建立 Hive 表">我打错了</button>
+<div class="fixsrc" id="k1-7">
+<p><b>1. 报 <code>FAILED: ParseException</code></b> —— SQL 里少了分号，或者括号没配对。<code>CREATE TABLE user_log( ... )</code> 这个括号要能对上。用 <code>cat ~/step1.hql</code> 逐行核对。</p>
+<p><b>2. 查出来全是 <code>NULL</code></b> —— 分隔符或路径不对。检查 <code>FIELDS TERMINATED BY ','</code> 里是英文逗号，<code>LOCATION</code> 后面的路径和 1-6 上传的一致。</p>
+<p><b>3. <code>hive -f ~/step1.hql</code> 被写进文件了</b> —— 这行必须在 <code>EOF</code> 之后打。如果被吞进文件，<code>rm -f ~/step1.hql</code> 重来。</p>
+<p><b>4. 列数对不上，有的行显示错位</b> —— 表的 11 个列名和数据类型必须和数据严格对应，<code>month</code>、<code>day</code> 是 STRING 不是 INT。</p>
+<p><b>5. 报 <code>Table already exists</code></b> —— 前面有 <code>DROP TABLE IF EXISTS</code> 就不会报；如果报了，说明这句被你打漏了。</p>
+</div>
 </section>
 
 <section id="step2">
@@ -299,13 +325,26 @@ EOF</code></pre></div>
 <tr><td>9</td><td>购买量最高的 10 个省份</td></tr>
 <tr><td>10</td><td>按品牌统计购买次数，存成一张新表 scan</td></tr>
 </table>
-<div class="fix"><b>打错了怎么办：</b>这个文件很长，手打极易漏分号。每条 SQL 结尾的 <b>分号不能漏</b>，漏了 Hive 会把两条语句连成一条然后报错。<br>如果写到一半发现前面错了，<span class="kbd">Ctrl</span>+<span class="kbd">C</span> 退出，<code>rm -f ~/step2.hql</code> 重来。<br>写完可以用 <code>cat ~/step2.hql</code> 检查，或者 <code>grep -c ";" ~/step2.hql</code> 数一下分号够不够。</div>
+<button class="fixbtn" data-key="k2-1" data-title="2-1 写查询文件">我打错了</button>
+<div class="fixsrc" id="k2-1">
+<p><b>1. 漏分号</b> —— 这是最常见的问题。每条 SQL 结尾的<b>分号不能漏</b>，漏了 Hive 会把两条语句连成一条然后报错。</p>
+<p><b>2. 怎么快速检查分号数量</b> —— 打完文件后执行 <code>grep -c ";" ~/step2.hql</code>，数一下分号个数对不对。</p>
+<p><b>3. 写到一半发现前面错了</b> —— <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 退出，然后 <code>rm -f ~/step2.hql</code> 重来。</p>
+<p><b>4. 注释行打错了</b> —— <code>--</code> 开头的是注释，两个短横线，中间不能有空格。注释打错不影响执行，但会让文件看起来乱。</p>
+<p><b>5. 单引号打成中文</b> —— <code>'2'</code>、<code>'sales'</code> 这些是字符串，必须用英文单引号。</p>
+</div>
 
 <h3><span class="tag">2-2</span>执行查询文件</h3>
 <div class="what"><b>这段做什么：</b>让 Hive 依次执行刚才文件里的 10 个查询，结果会一段一段打印在屏幕上。</div>
 <div class="code"><button class="copy">复制</button><pre><code>hive -f ~/step2.hql</code></pre></div>
 <div class="expect">屏幕会滚动输出很多内容，最后 10 段结果都出来。这个过程需要一两分钟。</div>
-<div class="fix"><b>打错了怎么办：</b>如果提示 <code>Unable to open</code> 或 <code>文件不存在</code>，说明 2-1 没写成功，回去重写。中途想停按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>。</div>
+<button class="fixbtn" data-key="k2-2" data-title="2-2 执行查询文件">我打错了</button>
+<div class="fixsrc" id="k2-2">
+<p><b>1. 提示 <code>Unable to open</code> 或文件不存在</b> —— 2-1 没写成功，回去重写那个文件。</p>
+<p><b>2. 只输出了几条就停了</b> —— 说明文件里有语法错误，Hive 遇到就中止了。往上翻报错信息，看是第几个查询出的问题。</p>
+<p><b>3. 想中途停</b> —— 按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>。</p>
+<p><b>4. 报 <code>FAILED: SemanticException</code></b> —— 多半是表名或列名打错了，检查 <code>user_log</code> 是不是打成了 <code>userlog</code> 这种。</p>
+</div>
 
 <h3>本次样本的正确结果</h3>
 <table>
@@ -346,7 +385,13 @@ CREATE TABLE user_log(
 SQL</code></pre></div>
 <div class="what"><b>账号密码：</b>MySQL root 密码是 <code>root</code>；Sqoop 用的账号是 <code>sqoop</code>，密码 <code>123456</code>。</div>
 <div class="expect">没有报错就说明建好了。想确认可以打 <code>mysql -u root -proot -e "desc dblab.user_log;"</code>，会列出 11 个字段。</div>
-<div class="fix"><b>打错了怎么办：</b><code>month</code> 和 <code>day</code> 这两个词外面包的是<b>反引号</b>（键盘左上角 Esc 下面那个键），不是单引号，打错了会报语法错误。<br>如果报 <code>Access denied</code>，说明密码打错了，注意是 <code>-proot</code> 中间没有空格。</div>
+<button class="fixbtn" data-key="k3-1" data-title="3-1 建 MySQL 表">我打错了</button>
+<div class="fixsrc" id="k3-1">
+<p><b>1. <code>month</code> 和 <code>day</code> 外面是反引号</b> —— 键盘左上角 Esc 下面那个键，不是单引号，也不是双引号。打错会报语法错误。</p>
+<p><b>2. 报 <code>Access denied</code></b> —— 密码打错了。注意是 <code>-proot</code>，<code>-p</code> 和密码之间<b>没有空格</b>。</p>
+<p><b>3. 结尾少了 <code>SQL</code> 那行</b> —— <code>SQL</code> 是结束标记，必须单独一行打完再回车，否则命令不会执行。</p>
+<p><b>4. 报 <code>You have an error in your SQL syntax</code></b> —— 检查每条语句结尾的分号，以及括号是否配对。</p>
+</div>
 
 <h3><span class="tag">3-2</span>用 Sqoop 把 HDFS 数据导入 MySQL</h3>
 <div class="what"><b>这段做什么：</b>让 Sqoop 读取 HDFS 里那个 10000 行的目录，按逗号切分，写进刚才建好的 MySQL 表。<b>整段行尾都有反斜杠，必须一条命令连着打完。</b></div>
@@ -360,14 +405,27 @@ SQL</code></pre></div>
   --input-fields-terminated-by ',' \
   -m 1</code></pre></div>
 <div class="expect">最后出现 <code>Exported 10000 records</code>，说明 10000 行全部导进去了。</div>
-<div class="fix"><b>打错了怎么办：</b>这一段的每一个 <code>\</code> 都必须打，且必须是<b>行尾最后一个字符</b>（后面不能有空格）。少一个反斜杠，终端就会认为命令已经结束，把下一行当成新命令，报一堆 <code>--driver: 找不到命令</code>。<br>打错就按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>，然后重新整段打。<br>如果报 <code>Can't connect to MySQL</code>，先确认 MySQL 启动了，且主机名写的是 <code>yiguodong01</code> 不是 localhost。</div>
+<button class="fixbtn" data-key="k3-2" data-title="3-2 Sqoop 导入 MySQL">我打错了</button>
+<div class="fixsrc" id="k3-2">
+<p><b>1. 反斜杠漏了或后面多了空格</b> —— 每个 <code>\</code> 必须是<b>行尾最后一个字符</b>，后面不能有空格。少一个反斜杠，终端就认为命令结束了，会把下一行当成新命令，报一堆 <code>--driver: 找不到命令</code>。按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 重来。</p>
+<p><b>2. 报 <code>Can't connect to MySQL</code></b> —— 确认 MySQL 启动了；主机名必须是 <code>yiguodong01</code>，不是 localhost。</p>
+<p><b>3. 报 <code>Access denied for user 'sqoop'</code></b> —— 账号密码区分为 <code>sqoop</code> / <code>123456</code>，别用 root 那套。</p>
+<p><b>4. 报 <code>Export directory not found</code></b> —— 1-6 的上传没成功，或路径打错了。</p>
+<p><b>5. 反斜杠 <code>\</code> 打不出来</b> —— 在回车键上面那个键，不用按 Shift。</p>
+</div>
 
 <h3><span class="tag">3-3</span>检查 MySQL 里的行数和中文</h3>
 <div class="what"><b>这段做什么：</b>直接查 MySQL，确认 10000 行都在，并且省份显示的是中文而不是乱码。</div>
 <div class="code"><button class="copy">复制</button><pre><code>mysql --default-character-set=utf8mb4 -u root -proot \
   -e "SELECT COUNT(*) FROM dblab.user_log; SELECT * FROM dblab.user_log LIMIT 3;"</code></pre></div>
 <div class="expect">计数结果是 <b>10000</b>，后面 3 行数据里 province 是“上海市”“台湾”这种中文。</div>
-<div class="fix"><b>打错了怎么办：</b>这条命令跨两行，第二行是接着的（第一行结尾有反斜杠）。如果你只打了第一行就回车，会被当成完整命令执行，结果是只查了库没查表。<br>看到 <code>Using a password on the command line interface can be insecure</code> 这句提示<b>不是错误</b>，忽略即可。</div>
+<button class="fixbtn" data-key="k3-3" data-title="3-3 检查 MySQL 数据">我打错了</button>
+<div class="fixsrc" id="k3-3">
+<p><b>1. 只打了第一行就回车</b> —— 这条命令跨两行，第二行是接着的。第一行结尾有反斜杠，所以它不会立即执行。如果你看到它直接报错，说明反斜杠漏了。</p>
+<p><b>2. 看到“Using a password on the command line interface can be insecure”</b> —— <b>这不是错误</b>，是提醒你用明文密码。忽略即可。</p>
+<p><b>3. 省份显示成问号或乱码</b> —— 说明 utf8mb4 没设上，回到 3-1 检查建表语句。</p>
+<p><b>4. 计数是 0</b> —— 3-2 没导进去，回去看那一步的报错。</p>
+</div>
 
 <h3><span class="tag">3-4</span>给每条记录加一个唯一编号</h3>
 <div class="what"><b>这段做什么：</b>复制一份表，并在最前面加一列 <code>log_id</code>，自动从 1 开始编号。加这一列是因为待会儿导进 HBase 要用它当行键。</div>
@@ -377,7 +435,13 @@ ALTER TABLE dblab.user_log_hbase
   ADD COLUMN log_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;
 SQL</code></pre></div>
 <div class="expect">没有报错就好。这一步不打印结果，直接回提示符。</div>
-<div class="fix"><b>打错了怎么办：</b><code>AUTO_INCREMENT</code> 中间是下划线，不是横杠或空格。<code>FIRST</code> 表示把新列放在第一列，不能漏。<br>如果报 <code>Duplicate column name</code>，说明之前已经加过了，不用重做，直接往下走。</div>
+<button class="fixbtn" data-key="k3-4" data-title="3-4 给记录加编号">我打错了</button>
+<div class="fixsrc" id="k3-4">
+<p><b>1. <code>AUTO_INCREMENT</code> 中间是下划线</b> —— 不是横杠，也不是空格。写错会报语法错误。</p>
+<p><b>2. <code>FIRST</code> 不能漏</b> —— 它表示把新列放在第一列。漏了列会跑到最后，后面 HBase 行键就不对了。</p>
+<p><b>3. 报 <code>Duplicate column name 'log_id'</code></b> —— 说明之前已经加过了，不用重做，直接往下走。</p>
+<p><b>4. 结尾少了 <code>SQL</code> 那行</b> —— 同 3-1，结束标记要单独打完。</p>
+</div>
 
 <h3><span class="tag">3-5</span>停 YARN、启动 HBase</h3>
 <div class="what"><b>这段做什么：</b>YARN 这时候用不上了，先停掉省内存；然后修改 HBase 的堆内存设置（4GB 的虚拟机必须调小，否则会把系统挤崩），再启动 HBase，最后看进程。</div>
@@ -387,7 +451,14 @@ start-hbase.sh
 sleep 15
 jps</code></pre></div>
 <div class="expect"><code>jps</code> 必须看到 HQuorumPeer、HMaster、HRegionServer 这三个。</div>
-<div class="fix"><b>打错了怎么办：</b>那条 <code>sed</code> 特别长、引号也多，最容易打错。如果打错了不会有提示，但会导致后面 HBase 起不来或者把内存撑爆。<br>如果 <code>jps</code> 里只有 HMaster 没有 HRegionServer，先 <code>stop-hbase.sh</code> 再 <code>start-hbase.sh</code> 试一次；还不行就重启虚拟机再试。<br>这条命令如果实在打不顺，允许复制粘贴，它不影响你对流程的理解。</div>
+<button class="fixbtn" data-key="k3-5" data-title="3-5 停 YARN 启 HBase">我打错了</button>
+<div class="fixsrc" id="k3-5">
+<p><b>1. 那条 <code>sed</code> 命令特别长、引号多</b> —— 打错了不会立刻报错，但会导致后面 HBase 起不来或者把内存撑爆。这一条<b>允许复制粘贴</b>，不影响你对流程的理解。</p>
+<p><b>2. <code>jps</code> 里只有 HMaster，没有 HRegionServer</b> —— 先 <code>stop-hbase.sh</code>，再 <code>start-hbase.sh</code>，等 15 秒再 <code>jps</code>。还不行就重启虚拟机。</p>
+<p><b>3. <code>jps</code> 里什么都没有</b> —— HBase 没启动起来，看 <code>/usr/local/hbase/logs/</code> 下的日志，或者直接重跑 <code>start-hbase.sh</code> 看它报什么。</p>
+<p><b>4. 单引号打成中文</b> —— <code>sed</code> 里所有引号必须是英文的。</p>
+<p><b>5. 提示 <code>Permission denied</code></b> —— 要改的是 <code>/usr/local/hbase/conf/</code> 下的文件，可能需要 sudo。前面加 <code>sudo</code> 再跑。</p>
+</div>
 
 <h3><span class="tag">3-6</span>重建 HBase 表</h3>
 <div class="what"><b>这段做什么：</b>进 HBase 命令行，把旧的练习表删掉重建一张，列族叫 <code>info</code>。</div>
@@ -398,7 +469,13 @@ create 'user_log', 'info'
 exit
 EOF</code></pre></div>
 <div class="expect">会打印一段 <code>0 row(s)</code> 和 <code>Table user_log is created</code>。</div>
-<div class="fix"><b>打错了怎么办：</b>如果报 <code>TableNotFoundException</code>，说明本来就没这张表，<code>disable</code> 和 <code>drop</code> 那两句可以忽略，直接 <code>create</code>。<br>如果报 <code>TableNotDisabledException</code>，说明 <code>disable</code> 没执行成功，单独再执行一次 <code>disable 'user_log'</code>。<br>每句里的单引号不能省。</div>
+<button class="fixbtn" data-key="k3-6" data-title="3-6 重建 HBase 表">我打错了</button>
+<div class="fixsrc" id="k3-6">
+<p><b>1. 报 <code>TableNotFoundException</code></b> —— 本来就没这张表，<code>disable</code> 和 <code>drop</code> 那两句可以忽略，直接 <code>create</code>。</p>
+<p><b>2. 报 <code>TableNotDisabledException</code></b> —— <code>disable</code> 没生效。单独再执行一次 <code>disable 'user_log'</code>，然后 <code>drop</code>。</p>
+<p><b>3. 单引号不能省</b> —— <code>'user_log'</code> 和 <code>'info'</code> 外面必须有英文单引号，<code>create</code> 里是<b>表名和列族名两个参数</b>，中间用逗号隔开。</p>
+<p><b>4. 卡住不动</b> —— HBase 可能还在启动中，等一会儿再试；或者先 <code>jps</code> 确认三个进程都在。</p>
+</div>
 
 <h3><span class="tag">3-7</span>把 MySQL 数据导入 HBase</h3>
 <div class="what"><b>这段做什么：</b>用 Sqoop 反向操作，这次是从 MySQL 读数、写进 HBase，用 <code>log_id</code> 当行键，所有列放进 <code>info</code> 列族。</div>
@@ -414,7 +491,14 @@ EOF</code></pre></div>
   --hbase-row-key log_id \
   -m 1</code></pre></div>
 <div class="expect">最后出现 <code>Retrieved 10000 records</code>。</div>
-<div class="fix"><b>打错了怎么办：</b>同样每个 <code>\</code> 都要在行尾。<code>-D mapreduce.framework.name=local</code> 这一句是让它在本地跑、不开 YARN，不能漏，漏了会卡住很久。<br>如果报 <code>HBase table not found</code>，说明 3-6 没建成，回去重做。</div>
+<button class="fixbtn" data-key="k3-7" data-title="3-7 Sqoop 导入 HBase">我打错了</button>
+<div class="fixsrc" id="k3-7">
+<p><b>1. <code>-D mapreduce.framework.name=local</code> 不能漏</b> —— 它让任务在本地跑、不开 YARN。漏了会卡住很久甚至卡死。</p>
+<p><b>2. 每个 <code>\</code> 都要在行尾</b> —— 同 3-2，反斜杠后面不能有空格。</p>
+<p><b>3. 报 <code>HBase table not found</code></b> —— 3-6 没建成，回去重做那一步。</p>
+<p><b>4. 报 <code>Column family info does not exist</code></b> —— 建表时列族名打错了，检查 3-6 里 <code>create 'user_log', 'info'</code>。</p>
+<p><b>5. <code>--hbase-row-key</code> 打错</b> —— 是 <code>--hbase-row-key</code>，中间是横杠，不是下划线。</p>
+</div>
 
 <h3><span class="tag">3-8</span>验证 HBase 并关闭</h3>
 <div class="what"><b>这段做什么：</b>数一下 HBase 里有多少行、随便看 5 行，确认导入成功，然后把 HBase 关掉释放内存。</div>
@@ -425,8 +509,13 @@ exit
 EOF
 stop-hbase.sh</code></pre></div>
 <div class="expect">显示 <code>10000 row(s)</code>，scan 能看到 <code>info</code> 列族。省份显示成 <code>\xE9...</code> 这种是 HBase 的字节显示方式，<b>不是乱码</b>。</div>
-<div class="fix"><b>打错了怎么办：</b><code>{LIMIT =&gt; 5}</code> 里的箭头是<b>等号加大于号</b>，中间不能有空格断开。大括号和单引号都不能省。<br>如果 count 结果不是 10000，说明 3-7 没导全，回去重做那一步。</div>
-<div class="note">MySQL 的 “Using a password on the command line interface can be insecure” 和 Sqoop 的 HCatalog 提示都不是失败；只看最后的记录数和 row(s)。</div>
+<button class="fixbtn" data-key="k3-8" data-title="3-8 验证 HBase">我打错了</button>
+<div class="fixsrc" id="k3-8">
+<p><b>1. <code>{LIMIT =&gt; 5}</code> 里的箭头</b> —— 是<b>等号加大于号</b>拼在一起，中间不能断开成两个参数。大括号和单引号都不能省。</p>
+<p><b>2. count 不是 10000</b> —— 3-7 没导全，回去重做。</p>
+<p><b>3. scan 出来一堆 <code>\xE9</code></b> —— 这不是乱码，是 HBase 把中文字节用十六进制显示，属于正常现象。</p>
+<p><b>4. <code>stop-hbase.sh</code> 报错</b> —— 如果前面已经关过会提示，不影响。确认关没关用 <code>jps</code> 看还有没有 HMaster。</p>
+</div>
 </section>
 
 <section id="step4">
@@ -450,7 +539,13 @@ NR==1 &amp;&amp; $1=="user_id"{next}
 }' "$infile" &gt; "$outfile"
 EOF</code></pre></div>
 <div class="expect">没有输出，直接回提示符。结构跟 1-3 一样，只是筛选条件换成了“字段非空且 label 不等于 -1”。</div>
-<div class="fix"><b>打错了怎么办：</b>同 1-3，<code>&gt;</code> 下面已经回车过的行改不了，错了就 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> → <code>rm -f predeal_train.sh</code> → 重来。<br><code>($5!=-1)</code> 这几个符号很容易打错，注意是感叹号加等号，不要打成中文字符。</div>
+<button class="fixbtn" data-key="k4-1" data-title="4-1 训练集脚本">我打错了</button>
+<div class="fixsrc" id="k4-1">
+<p><b>1. 同 1-3 的老问题</b> —— 在 <code>&gt;</code> 下面已经回车过的行改不了，错了就 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> → <code>rm -f predeal_train.sh</code> → 重来。</p>
+<p><b>2. <code>($5!=-1)</code> 容易打错</b> —— 是感叹号加等号，且都是英文符号。打成全角的 <code>！</code> 会让 awk 报错。</p>
+<p><b>3. <code>&amp;&amp;</code> 是两遍 <code>&amp;</code></b> —— 按住 <span class="kbd">Shift</span>+<span class="kbd">7</span> 打两次，不是中文的“和”。</p>
+<p><b>4. 第一行 <code>cd ~/dbtaobao/dataset</code> 和 <code>cat</code> 的关系</b> —— <code>cd</code> 是独立命令，先回车执行，再打 <code>cat</code> 那一行。</p>
+</div>
 
 <h3><span class="tag">4-2</span>写测试集处理脚本</h3>
 <div class="what"><b>这段做什么：</b>同样的思路处理 <code>test.csv</code>：挑出 label 为空的行（空就是还没购买过），给它们补上 label=1，表示“应该预测为回头客”。</div>
@@ -469,7 +564,12 @@ NR==1 &amp;&amp; $1=="user_id"{next}
 }' "$infile" &gt; "$outfile"
 EOF</code></pre></div>
 <div class="expect">同样没有输出。和 4-1 的唯一差别是 <code>!$5</code>（第 5 列为空）和最后输出的是 <code>1</code>。</div>
-<div class="fix"><b>打错了怎么办：</b>这两个脚本很像，容易把 <code>!$5</code> 和 <code>$5!=-1</code> 搞混。训练集用 <code>($5!=-1)</code>，测试集用 <code>!$5</code>，别弄反。</div>
+<button class="fixbtn" data-key="k4-2" data-title="4-2 测试集脚本">我打错了</button>
+<div class="fixsrc" id="k4-2">
+<p><b>1. 训练集和测试集搞混</b> —— 训练集用 <code>($5!=-1)</code>，测试集用 <code>!$5</code>，两个别弄反。弄反了后面 Spark 训练会报标签类型错误。</p>
+<p><b>2. 输出列少了</b> —— 测试集最后输出的是 <code>$4","1</code>，也就是 4 个字段加一个固定的 1，不是 5 个原字段。</p>
+<p><b>3. 同 1-3</b> —— 卡在 <code>&gt;</code> 就 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>，然后 <code>rm -f predeal_test.sh</code> 重来。</p>
+</div>
 
 <h3><span class="tag">4-3</span>加权限并运行两个脚本</h3>
 <div class="what"><b>这段做什么：</b>给两个脚本加执行权限，然后依次运行，生成处理后的训练集和测试集，最后数行数确认。</div>
@@ -478,7 +578,13 @@ EOF</code></pre></div>
 ./predeal_test.sh ./test.csv ./test_after.csv
 wc -l train_after.csv test_after.csv</code></pre></div>
 <div class="expect">两个文件都必须是 <b>10000</b> 行。</div>
-<div class="fix"><b>打错了怎么办：</b><code>chmod +x</code> 后面可以一次跟多个文件名，中间用空格隔开。<br>如果提示 <code>没有那个文件或目录</code>，先 <code>ls</code> 看一下 <code>train.csv</code>、<code>test.csv</code> 是不是真的在这个目录里。</div>
+<button class="fixbtn" data-key="k4-3" data-title="4-3 运行两个脚本">我打错了</button>
+<div class="fixsrc" id="k4-3">
+<p><b>1. <code>chmod</code> 后面跟多个文件</b> —— 文件名之间用<b>空格</b>隔开，不是逗号。</p>
+<p><b>2. 提示“没有那个文件或目录”</b> —— 先 <code>ls</code> 看一下 <code>train.csv</code>、<code>test.csv</code> 是不是真的在这个目录里。</p>
+<p><b>3. 行数不是 10000</b> —— 脚本条件写错了，回到 4-1 或 4-2 检查。</p>
+<p><b>4. 提示 <code>Permission denied</code></b> —— chmod 没成功，单独重跑第一行。</p>
+</div>
 
 <h3><span class="tag">4-4</span>上传到 HDFS 并建结果表</h3>
 <div class="what"><b>这段做什么：</b>把两个处理好的文件传到 HDFS 给 Spark 读，同时在 MySQL 里建一张空表 <code>rebuy</code>，等会儿用来接收预测结果。</div>
@@ -486,7 +592,12 @@ wc -l train_after.csv test_after.csv</code></pre></div>
 hdfs dfs -put -f ./test_after.csv /dbtaobao/dataset/test_after.csv
 mysql -u root -proot -e "CREATE TABLE IF NOT EXISTS dblab.rebuy(score VARCHAR(40),label VARCHAR(40));"</code></pre></div>
 <div class="expect">前两条没有输出，第三条也没有输出。三条独立命令。</div>
-<div class="fix"><b>打错了怎么办：</b>第三条的 SQL 包在双引号里，双引号不能换成单引号，否则表名会被当成字符串。如果报 <code>Table already exists</code> 没关系，本来就有 IF NOT EXISTS。</div>
+<button class="fixbtn" data-key="k4-4" data-title="4-4 上传并建表">我打错了</button>
+<div class="fixsrc" id="k4-4">
+<p><b>1. 第三条的双引号</b> —— SQL 包在双引号里，双引号不能换成单引号，否则整串会被当成字符串传给 mysql。</p>
+<p><b>2. 报 <code>Table already exists</code></b> —— 本来就有 <code>IF NOT EXISTS</code>，不该报；报了说明这句打漏了。</p>
+<p><b>3. 上传报错</b> —— HDFS 没启动，或者文件不在这层目录，先 <code>ls</code> 确认。</p>
+</div>
 
 <h3><span class="tag">4-5</span>写 Spark 预测脚本</h3>
 <div class="what"><b>这段做什么：</b>写一个 Python 脚本，用 Spark 读取训练集和测试集，把年龄、性别、商家编号拼成特征，训练一个 LinearSVC 分类模型，预测完把结果写回 MySQL 的 <code>rebuy</code> 表。</div>
@@ -524,7 +635,13 @@ print("WRITE_DONE")
 spark.stop()
 EOF</code></pre></div>
 <p>分段看：前 4 行导入需要的库；第 6、7 行创建 Spark 会话并只显示警告；第 8 到 10 行按固定 5 列读取两个 CSV 并打印行数；第 12 到 14 行把 3 个字段拼成特征向量、把标签转成小数；第 16 到 20 行训练模型、预测、打印 5 条样例；第 22 到 27 行把结果写进 MySQL，最后打印 <code>WRITE_DONE</code>。</p>
-<div class="fix"><b>打错了怎么办：</b>Python 靠<b>缩进</b>判断结构，每行开头的空格数量必须和上面一致，多了少了都会报 <code>IndentationError</code>。<br><code>for r in ...:</code> 结尾的冒号不能漏。<br>写坏了就 <code>rm -f ~/rebuy.py</code> 重来。这个文件有 27 行，手打成本很高，允许复制粘贴。</div>
+<button class="fixbtn" data-key="k4-5" data-title="4-5 Spark 预测脚本">我打错了</button>
+<div class="fixsrc" id="k4-5">
+<p><b>1. 缩进是最容易出问题的地方</b> —— Python 靠行首空格判断结构，<code>for r in ...:</code> 下面那行必须缩进，而且要和上面保持一致（4 个空格）。多了少了都报 <code>IndentationError</code>。</p>
+<p><b>2. 冒号不能漏</b> —— <code>for r in pred.select(...).take(5):</code> 结尾的冒号必须打。</p>
+<p><b>3. 引号全用英文</b> —— 这个文件里引号特别多，中文引号会让 Python 直接报错。</p>
+<p><b>4. 写坏了</b> —— <code>rm -f ~/rebuy.py</code> 重来。这个文件 27 行，手打成本很高，<b>允许复制粘贴</b>。</p>
+</div>
 
 <h3><span class="tag">4-6</span>提交到 Spark 运行</h3>
 <div class="what"><b>这段做什么：</b>回到主目录，用 <code>spark-submit</code> 运行刚才的脚本，并加载 MySQL 驱动包，让它能连上数据库。</div>
@@ -534,13 +651,25 @@ spark-submit --master local[1] --driver-memory 1g \
   --driver-class-path /usr/local/spark/jars/mysql-connector-java-8.0.12.jar \
   ~/rebuy.py</code></pre></div>
 <div class="expect">看到 <code>TRAIN_COUNT 10000 TEST_COUNT 10000</code>，中间可能刷一些警告，最后出现 <code>WRITE_DONE</code>。</div>
-<div class="fix"><b>打错了怎么办：</b>每个 <code>\</code> 都要在行尾。路径里的 <code>mysql-connector-java-8.0.12.jar</code> 文件名很长，容易打错，可以用 <code>ls /usr/local/spark/jars/ | grep mysql</code> 先核对真实文件名。<br>出现 <code>OWLQN: Failure! Resetting history</code> 是训练过程的正常提示，只要最后有 <code>WRITE_DONE</code> 就不影响。</div>
+<button class="fixbtn" data-key="k4-6" data-title="4-6 提交 Spark 任务">我打错了</button>
+<div class="fixsrc" id="k4-6">
+<p><b>1. <code>\</code> 必须在行尾</b> —— 三个反斜杠都要打，后面不能有空格。</p>
+<p><b>2. jar 文件名很长，容易打错</b> —— 先执行 <code>ls /usr/local/spark/jars/ | grep mysql</code> 核对真实文件名，再照着写。</p>
+<p><b>3. <code>OWLQN: Failure! Resetting history</code></b> —— 这是训练过程的正常提示，<b>不是错误</b>。只要最后出现 <code>WRITE_DONE</code> 就没问题。</p>
+<p><b>4. 报 <code>ClassNotFoundException: com.mysql.cj.jdbc.Driver</code></b> —— jar 路径不对，或者 <code>--jars</code> 和 <code>--driver-class-path</code> 有一处漏了。</p>
+<p><b>5. 内存不够被 Killed</b> —— 先关掉其他占内存的程序，再重跑。</p>
+</div>
 
 <h3><span class="tag">4-7</span>检查预测结果</h3>
 <div class="what"><b>这段做什么：</b>查 MySQL，确认预测结果 10000 行都写进去了。</div>
 <div class="code"><button class="copy">复制</button><pre><code>mysql -u root -proot -e "SELECT COUNT(*) FROM dblab.rebuy; SELECT * FROM dblab.rebuy LIMIT 5;"</code></pre></div>
 <div class="expect">计数为 <b>10000</b>，下面 5 行是 0 或 1 的预测值和标签。</div>
-<div class="fix"><b>打错了怎么办：</b>如果计数是 0，说明 4-6 没跑成功，回去看那一步的报错。</div>
+<button class="fixbtn" data-key="k4-7" data-title="4-7 检查预测结果">我打错了</button>
+<div class="fixsrc" id="k4-7">
+<p><b>1. 计数是 0</b> —— 4-6 没跑成功，回去看那一步的报错。</p>
+<p><b>2. 表不存在</b> —— 4-4 的建表语句没执行，回去补上。</p>
+<p><b>3. 双引号包错了</b> —— 整条 SQL 要包在一对双引号里，里面的分号是 SQL 语句之间的分隔。</p>
+</div>
 </section>
 
 <section id="step5">
@@ -578,7 +707,13 @@ barplot(rs$total,
 dev.off()
 EOF</code></pre></div>
 <p>四段作用：第 1 到 5 行加载 RMySQL 包、设中文编码、连 MySQL、声明 utf8mb4；第 6 到 14 行执行 SQL 取前 10 个省份并断开连接；第 16 到 17 行打开一个 PNG 画布并指定中文字体；第 18 到 25 行画柱状图；最后 <code>dev.off()</code> 把图保存下来。</p>
-<div class="fix"><b>打错了怎么办：</b>R 里的赋值符号是 <code>&lt;-</code>（小于号加横杠），不是等号，虽然部分地方等号也能用，但统一写 <code>&lt;-</code> 更稳。<br>引号必须是英文引号，中文引号会报 <code>unexpected input</code>。<br>写坏了就 <code>rm -f ~/province_sale.R</code> 重来。</div>
+<button class="fixbtn" data-key="k5-1" data-title="5-1 R 绘图脚本">我打错了</button>
+<div class="fixsrc" id="k5-1">
+<p><b>1. 赋值符号是 <code>&lt;-</code></b> —— 小于号加横杠，不是等号。虽然部分地方等号也能用，但统一写 <code>&lt;-</code> 更稳。</p>
+<p><b>2. 引号必须是英文</b> —— 中文引号会报 <code>unexpected input</code>。</p>
+<p><b>3. 写坏了</b> —— <code>rm -f ~/province_sale.R</code> 重来。</p>
+<p><b>4. <code>dev.off()</code> 不能漏</b> —— 它在最后，负责把图真正写进文件。漏了就生成一个空图或者报错。</p>
+</div>
 
 <h3><span class="tag">5-2</span>运行并查看图片</h3>
 <div class="what"><b>这段做什么：</b>执行 R 脚本，然后在主目录确认图片生成了。</div>
@@ -586,7 +721,13 @@ EOF</code></pre></div>
 Rscript ~/province_sale.R
 ls -lh ~/province_sale.png</code></pre></div>
 <div class="expect">屏幕上先打印 10 行省份统计，然后 <code>ls</code> 显示 <code>province_sale.png</code> 存在，大小几十 KB。用文件管理器双击就能看到图。</div>
-<div class="fix"><b>打错了怎么办：</b>如果报 <code>there is no package called 'RMySQL'</code>，说明 R 包没装，执行 <code>sudo R -e "install.packages('RMySQL')"</code> 装上再跑。<br>如果图片里中文是方块或乱码，检查 <code>par(family=...)</code> 那行有没有打对。</div>
+<button class="fixbtn" data-key="k5-2" data-title="5-2 运行并查看图片">我打错了</button>
+<div class="fixsrc" id="k5-2">
+<p><b>1. 报 <code>there is no package called 'RMySQL'</code></b> —— R 包没装，执行 <code>sudo R -e "install.packages('RMySQL')"</code> 装上再跑。</p>
+<p><b>2. 图片里中文是方块或乱码</b> —— 检查 <code>par(family="Noto Sans CJK SC")</code> 那行有没有打对，字体名不能少字母。</p>
+<p><b>3. <code>ls</code> 说文件不存在</b> —— 脚本没跑到 <code>dev.off()</code>，往上翻报错。或者你不在 <code>~</code> 目录，先 <code>cd ~</code>。</p>
+<p><b>4. 报 <code>could not find function</code></b> —— 某一行函数名打错了，对照上面逐行核对。</p>
+</div>
 </section>
 
 <section id="final" class="checklist">
@@ -599,17 +740,101 @@ ls -lh ~/province_sale.png</code></pre></div>
 <li>R：主目录生成 <code>province_sale.png</code>，图中没有中文乱码。</li>
 </ul>
 </section>
+
+<section id="basics">
+<h2>附录：手打命令的通用规则</h2>
+<p>上面每一步下面都有“我打错了”按钮，点开是针对那一块的错误说明。这一节是通用的规则，所有步骤都适用，遇到不知道怎么操作的时候翻这里。</p>
+
+<h3>A.1 每一行之间用什么切换</h3>
+<p><b>回车上（Enter）键，不是空格。</b>空格会把两行拼成一条命令，直接报错。</p>
+<table>
+<tr><th>代码块的样子</th><th>你怎么打</th></tr>
+<tr><td>普通的一行命令，比如 <code>hdfs dfs -ls /dbtaobao</code></td><td>打完这一行，按一次回车</td></tr>
+<tr><td>行尾有反斜杠 <code>\</code> 的，比如 <code>sqoop export \</code></td><td>那个反斜杠也要打出来，然后回车，终端会自动跳到下一行接着写。整段打完才算一条命令</td></tr>
+<tr><td>以 <code>&lt;&lt;'EOF'</code> 结尾的那种大块</td><td>第一行打完回车，后面每一行打完回车，最后单独打一个 <code>EOF</code> 再回车</td></tr>
+</table>
+
+<h3>A.2 打错了，怎么删</h3>
+<table>
+<tr><th>情况</th><th>按键</th><th>效果</th></tr>
+<tr><td>最后几个字母打错</td><td><span class="kbd">Backspace</span></td><td>删掉光标前一个字符，跟 Word 一样</td></tr>
+<tr><td>这一行基本全错了</td><td><span class="kbd">Ctrl</span>+<span class="kbd">U</span></td><td>把光标前的整行内容一次清空，不用一直按退格</td></tr>
+<tr><td>已经按了回车，命令开始跑了，但你想停</td><td><span class="kbd">Ctrl</span>+<span class="kbd">C</span></td><td>强行中断当前命令。不会弄坏文件，是安全的“取消”</td></tr>
+<tr><td>想重新打上一条命令</td><td><span class="kbd">↑</span></td><td>把上一条命令调出来，你可以改完再回车，不用整条重打</td></tr>
+</table>
+<div class="note"><span class="kbd">Ctrl</span>+<span class="kbd">C</span> 是最常用的救命键。只要终端卡住、或者你发现命令打错了正在跑，先按它，回到带 <code>$</code> 的提示符再重来。</div>
+
+<h3>A.3 卡在一个 <code>&gt;</code> 符号上，退不出来</h3>
+<p>如果你看到提示符变成了一个单独的 <code>&gt;</code>，左边没有用户名和路径，说明终端在等你把一条没写完的命令补完（多半是 <code>&lt;&lt;'EOF'</code> 那种大块没打 <code>EOF</code>）。</p>
+<p><b>处理办法：</b>按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span>，回到正常的 <code>taoyuhan2530040022@...:~$</code> 提示符。<b>不要在那个 <code>&gt;</code> 下面继续乱打</b>，你打的东西会被塞进文件里。</p>
+
+<h3>A.4 文件内容写坏了，怎么推倒重来</h3>
+<p>如果某个 <code>.sh</code> 或 <code>.hql</code> 文件内容乱了（比如把命令本身打进了文件、少了几行、多了重复内容），<b>不要试图在文件里改</b>，直接删掉重建最快：</p>
+<div class="code"><button class="copy">复制</button><pre><code>rm -f predeal.sh</code></pre></div>
+<div class="what"><b>这段做什么：</b>删掉当前目录下的 <code>predeal.sh</code>。要删多个就空格隔开，例如 <code>rm -f predeal.sh predeal_train.sh</code>。</div>
+<div class="expect">删完不会有任何提示，直接就回到提示符。想看文件还在不在，用 <code>ls</code>。</div>
+<div class="note"><b>注意：</b><code>rm</code> 删除不会进回收站，删了就没了。所以只删你自己刚建的那几个练习文件，别对着别的路径用。</div>
+<p>删完重新执行对应那一块就行。想先看看文件里现在是什么内容，用这个：</p>
+<div class="code"><button class="copy">复制</button><pre><code>cat predeal.sh</code></pre></div>
+<div class="what"><b>这段做什么：</b>把文件内容原样打印到屏幕上，用来核对有没有打错、有没有多出不该出现的行。</div>
+
+<h3>A.5 回车之前先检查一遍</h3>
+<p>每条命令打完、<b>还没按回车之前</b>，可以按 <span class="kbd">Ctrl</span>+<span class="kbd">A</span> 跳行首、<span class="kbd">Ctrl</span>+<span class="kbd">E</span> 跳行尾，配合方向键检查一遍。回车之后再发现的错，就按 <span class="kbd">↑</span> 调回来改。</p>
+<div class="note"><b>关于粘贴：</b>Ubuntu 终端里粘贴不是 <code>Ctrl+V</code>，是 <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">V</span>，或者右键选“粘贴”。你既然要手打，这条当备用即可。</div>
+</section>
+
 <p class="footer">大数据技术基础 · 上机实操步骤</p>
 </main>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head"><span id="modalTitle">打错了怎么办</span><button class="modal-close" id="modalClose">×</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <b>通用急救：</b><span class="kbd">Backspace</span> 删字符 · <span class="kbd">Ctrl</span>+<span class="kbd">U</span> 清空整行 · <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 取消当前命令 · <span class="kbd">↑</span> 调出上一条命令<br>
+      <a href="#basics" id="toAppendix">→ 查看完整的《附录：手打命令的通用规则》</a>
+    </div>
+  </div>
+</div>
+
 <script>
-document.querySelectorAll('.copy').forEach(function(btn){
-  btn.addEventListener('click',async function(){
-    var code=btn.parentElement.querySelector('code').innerText;
-    try{await navigator.clipboard.writeText(code);btn.textContent='已复制';}
-    catch(e){btn.textContent='请手动复制';}
-    setTimeout(function(){btn.textContent='复制';},1500);
+(function(){
+  var modal = document.getElementById('modal');
+  var titleEl = document.getElementById('modalTitle');
+  var bodyEl = document.getElementById('modalBody');
+
+  document.querySelectorAll('.fixbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-key');
+      var src = document.getElementById(key);
+      if(!src) return;
+      titleEl.textContent = btn.getAttribute('data-title') + ' · 打错了怎么办';
+      bodyEl.innerHTML = src.innerHTML;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      bodyEl.scrollTop = 0;
+    });
   });
-});
+
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('toAppendix').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      var code = btn.parentElement.querySelector('code').innerText;
+      try{ await navigator.clipboard.writeText(code); btn.textContent = '已复制'; }
+      catch(e){ btn.textContent = '请手动复制'; }
+      setTimeout(function(){ btn.textContent = '复制'; }, 1500);
+    });
+  });
+})();
 </script>
 </body>
 </html>
