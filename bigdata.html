@@ -73,8 +73,21 @@ td code{font-size:12.5px}
 <header>
 <h1>大数据技术基础：上机实操步骤</h1>
 <p>适用虚拟机：<code>DataLab-2530040022</code>。本页命令已于 2026-12-13 按步骤一至步骤五完整实测。</p>
-<div class="ok">可以从步骤一开始做完。全程只使用“双 11 当天（month=11、day=11）前 10000 条”这一份样本。</div>
+<div class="ok">可以从步骤一开始做完。全程只使用“双 11 当天（month=11、day=11）前 10000 条”这一份样本。命令卡住时先看<a href="#emergency">应急流程</a>。</div>
 </header>
+
+<section id="emergency">
+<h2>卡住 / 报错时的应急流程（考试必看）</h2>
+<div class="note"><b>什么时候用：</b>一条命令跑了超过两分钟不动，屏幕反复打印同一行（例如 <code>map &gt; map</code>），或 <code>jps</code> 里少了进程。这一般不是命令写错，而是虚拟机被宿主机冻结后 ZooKeeper 会话超时，HBase 进程自行退出。</div>
+<ol>
+<li>回到卡住的终端按 <span class="kbd">Ctrl+C</span> 中断，回到 <code>$</code> 提示符。</li>
+<li>执行 <code>jps</code>，看当前还剩哪些 Java 进程。</li>
+<li>执行下面这条一键恢复命令，它会自动补齐缺失的 HDFS / MySQL / HBase 进程，大约需要 30 秒：</li>
+</ol>
+<div class="code"><button class="copy">复制</button><pre><code>bash ~/check-bigdata.sh</code></pre></div>
+<div class="expect">最后 <code>jps</code> 必须同时出现 <code>HMaster</code>、<code>HRegionServer</code>、<code>HQuorumPeer</code> 三个 H 进程，再重跑原来那条命令。缺 HMaster / HRegionServer 时，Sqoop 导入 HBase 会一直空转，永远跑不完。</div>
+<div class="note"><b>预防：</b>考试前关掉宿主机上不用的程序（浏览器、聊天软件、桌面宠物等）。宿主机内存占用超过 90% 时，虚拟机可能被冻结近 100 秒，足以让 ZooKeeper 判定会话过期。本虚拟机已把会话超时从 90 秒调到 180 秒，但释放宿主机内存仍然最有效。</div>
+</section>
 
 <nav class="checklist toc" id="toc">
 <h2>步骤清单 <span id="tocProgress" class="prog">0 / 8</span><button id="tocReset" class="reset" type="button">重置勾选</button></h2>
@@ -510,6 +523,7 @@ EOF</code></pre></div>
 <p><b>3. 报 <code>HBase table not found</code></b> —— 3-6 没建成，回去重做那一步。</p>
 <p><b>4. 报 <code>Column family info does not exist</code></b> —— 建表时列族名打错了，检查 3-6 里 <code>create 'user_log', 'info'</code>。</p>
 <p><b>5. <code>--hbase-row-key</code> 打错</b> —— 是 <code>--hbase-row-key</code>，中间是横杠，不是下划线。</p>
+<p><b>6. 一直打印 <code>map &gt; map</code> 不动、CPU 不涨</b> —— 不是语法错，是 HBase 进程掉了。按 <span class="kbd">Ctrl+C</span> 中断，执行 <code>bash ~/check-bigdata.sh</code>，详见<a href="#emergency">应急流程</a>。</p>
 </div>
 
 <h3><span class="tag">3-8</span>验证 HBase 并关闭</h3>
