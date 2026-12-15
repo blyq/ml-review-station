@@ -527,18 +527,20 @@ EOF</code></pre></div>
 </div>
 
 <h3><span class="tag">3-8</span>验证 HBase 并关闭</h3>
-<div class="what"><b>这段做什么：</b>数一下 HBase 里有多少行、随便看 5 行，确认导入成功，然后把 HBase 关掉释放内存。</div>
+<div class="what"><b>这段做什么：</b>确认 HBase 表能读、数据导进去了，然后把 HBase 关掉释放内存。<b>用 scan 看几行来验证，不要跑 count</b>——全表计数会把这台虚拟机的 HBase 拖到会话超时、进程直接退出。</div>
 <div class="code"><button class="copy">复制</button><pre><code>hbase shell &lt;&lt;'EOF'
-count 'user_log'
+list
+describe 'user_log'
 scan 'user_log', {LIMIT =&gt; 5}
 exit
 EOF
 stop-hbase.sh</code></pre></div>
-<div class="expect">显示 <code>10000 row(s)</code>，scan 能看到 <code>info</code> 列族。省份显示成 <code>\xE9...</code> 这种是 HBase 的字节显示方式，<b>不是乱码</b>。</div>
+<div class="expect"><code>list</code> 显示 <code>user_log</code>，<code>describe</code> 显示 <code>Table user_log is ENABLED</code> 和列族 <code>info</code>，<code>scan</code> 秒级返回 5 行。省份显示成 <code>\xE9...</code> 是 HBase 的字节显示方式，<b>不是乱码</b>。</div>
+<div class="note"><b>为什么不跑 count：</b>这台虚拟机只有 4 GB 内存，<code>count 'user_log'</code> 全表扫描会长时间占住 CPU，让 ZooKeeper 会话超时（日志报 <code>SessionExpiredException</code>），HMaster 和 HRegionServer 会自己退出。3-7 已经输出过 <code>Retrieved 10000 records</code>，导入行数以它为准即可，不必再数一遍。</div>
 <button class="fixbtn" data-key="k3-8" data-title="3-8 验证 HBase">我打错了</button>
 <div class="fixsrc" id="k3-8">
 <p><b>1. <code>{LIMIT =&gt; 5}</code> 里的箭头</b> —— 是<b>等号加大于号</b>拼在一起，中间不能断开成两个参数。大括号和单引号都不能省。</p>
-<p><b>2. count 不是 10000</b> —— 3-7 没导全，回去重做。</p>
+<p><b>2. scan 只出一行表头就没了</b> —— HMaster / HRegionServer 掉了。按 <span class="kbd">Ctrl+C</span>，执行 <code>bash ~/check-bigdata.sh</code> 恢复，再重跑。详见<a href="#emergency">应急流程</a>。</p>
 <p><b>3. scan 出来一堆 <code>\xE9</code></b> —— 这不是乱码，是 HBase 把中文字节用十六进制显示，属于正常现象。</p>
 <p><b>4. <code>stop-hbase.sh</code> 报错</b> —— 如果前面已经关过会提示，不影响。确认关没关用 <code>jps</code> 看还有没有 HMaster。</p>
 </div>
