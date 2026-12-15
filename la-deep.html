@@ -591,7 +591,7 @@ r(PA) = r(A)，P 可逆时            乘可逆矩阵不改变秩</div>
  function keyOf(ch,i){return 'la_deep_'+ch+'_'+i;}
  function render(ch){
   var host=document.getElementById('quiz-ch'+ch); if(!host) return;
-  var pool=B.quiz.filter(function(q){return q.ch===ch;});
+  var pool=B.quiz.filter(function(q){return q.ch===ch && q.type!=='计算' && q.type!=='证明';});
   var picks=[];
   var idxs=[];
   while(idxs.length<Math.min(5,pool.length)){var r=Math.floor(Math.random()*pool.length);if(idxs.indexOf(r)<0)idxs.push(r);}

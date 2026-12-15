@@ -104,7 +104,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </aside>
 <main>
 <h1>线性代数题库</h1>
-<p class="sub">102 道题 · 单选 / 判断 / 填空 · 按章筛选 · 答错自动进错题本并记错次，答对不移出 · 进度存在本机</p>
+<p class="sub">120 道题 · 选择 / 判断 / 填空 / 计算 / 证明 · 按新考纲组卷 · 解答题看答案后自评 · 答错自动进错题本 · 进度存在本机</p>
 
 <div class="panel">
  <div class="row"><span class="lb">章节</span><div id="chChips" class="row" style="margin:0"></div></div>
@@ -113,6 +113,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   <button class="chip on" id="modeAll">顺序</button>
   <button class="chip" id="modeWrong">只看错题</button>
   <button class="chip" id="modeRand">随机</button>
+  <button class="chip" id="modeExam">按考纲组卷</button>
  </div>
  <div class="bar"><i id="bar"></i></div>
  <div class="stat"><span id="statText">—</span><button class="btn gray" id="resetBtn">清空记录</button></div>
@@ -145,12 +146,13 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  function paintChips(){[].forEach.call(chChips.children,function(b,i){b.classList.toggle('on',(i===0&&curCh==='全部')||(i>0&&curCh===B.chapters[i-1].n));});}
 
  var tc=document.getElementById('typeChips');
- ['全部','单选','判断','填空'].forEach(function(t){var b=document.createElement('button');b.className='chip'+(t==='全部'?' on':'');b.textContent=t;b.onclick=function(){curType=t;[].forEach.call(tc.children,function(x){x.classList.toggle('on',x.textContent===t);});build();};tc.appendChild(b);});
+ ['全部','单选','判断','填空','计算','证明'].forEach(function(t){var b=document.createElement('button');b.className='chip'+(t==='全部'?' on':'');b.textContent=t;b.onclick=function(){curType=t;if(curMode==='exam'){curMode='all';paintMode();}[].forEach.call(tc.children,function(x){x.classList.toggle('on',x.textContent===t);});build();};tc.appendChild(b);});
 
  document.getElementById('modeAll').onclick=function(){curMode='all';paintMode();build();};
  document.getElementById('modeWrong').onclick=function(){curMode='wrong';paintMode();build();};
  document.getElementById('modeRand').onclick=function(){curMode='rand';paintMode();build();};
- function paintMode(){document.getElementById('modeAll').classList.toggle('on',curMode==='all');document.getElementById('modeWrong').classList.toggle('on',curMode==='wrong');document.getElementById('modeRand').classList.toggle('on',curMode==='rand');}
+ document.getElementById('modeExam').onclick=function(){curMode='exam';paintMode();build();};
+ function paintMode(){document.getElementById('modeAll').classList.toggle('on',curMode==='all');document.getElementById('modeWrong').classList.toggle('on',curMode==='wrong');document.getElementById('modeRand').classList.toggle('on',curMode==='rand');document.getElementById('modeExam').classList.toggle('on',curMode==='exam');}
 
  document.getElementById('resetBtn').onclick=function(){if(!confirm('确定清空本科目全部答题记录？\n（错题本不受影响，每道错题做错的次数都会保留）'))return;answered={};save();build();};
 
@@ -161,6 +163,17 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    if(curMode==='wrong'&&!wrong[q._i])return false;
    return true;
   });
+  if(curMode==='exam'){
+   var need=[['单选',5],['判断',5],['填空',6],['计算',5],['证明',1]];
+   var picked=[];
+   need.forEach(function(pair){
+    var pool=list.filter(function(x){return x.type===pair[0];});
+    pool.sort(function(){return Math.random()-.5;});
+    picked=picked.concat(pool.slice(0,pair[1]));
+   });
+   picked.sort(function(){return Math.random()-.5;});
+   list=picked;
+  }
   if(curMode==='rand')list=list.sort(function(){return Math.random()-.5;});
   if(curMode==='wrong')list=list.sort(function(a,b){return (wrong[b._i].n||1)-(wrong[a._i].n||1);});
   idx=0; render(); updateBar();
@@ -178,9 +191,15 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   if(!list.length){host.innerHTML='<div class="empty">当前筛选下没有题目。换个章节或关掉“只看错题”。</div>';nav.style.display='none';return;}
   if(idx<0)idx=0; if(idx>=list.length)idx=list.length-1;
   var q=list[idx], done=answered[q._i];
+  var isEssay=(q.type==='计算'||q.type==='证明');
   var html='<div class="qcard"><div class="qmeta"><span class="tag">第 '+q.ch+' 章</span><span class="tag">'+q.type+'</span><span>第 '+(idx+1)+' / '+list.length+' 题</span>'+(wrong[q._i]?'<span style="color:#b91c1c;font-weight:700">错 '+(wrong[q._i].n||1)+' 次</span>':'')+'</div>';
   html+='<div class="qq">'+esc(q.q)+'</div>';
-  if(q.type==='填空'){
+  if(isEssay){
+   html+='<div style="margin:10px 0 4px;color:#64748b;font-size:13px">解答题：先在草稿上做，再点开参考答案自评。</div>';
+   html+='<button class="btn" id="essayShow" style="margin-top:6px">显示参考答案</button>';
+   html+='<div class="essayBody" id="essayBody" style="display:none;white-space:pre-wrap;background:#f8fafc;border-left:4px solid #8b5cf6;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.8"></div>';
+   html+='<div id="essayRate" style="display:none;margin-top:10px"><button class="btn" id="essayOk" style="margin-right:8px">✅ 我做对了</button><button class="btn gray" id="essayNo">❌ 我做错了</button></div>';
+  }else if(q.type==='填空'){
    html+='<input class="fill" id="fillIn" placeholder="输入答案后按回车或点提交" value="">';
    html+='<button class="btn" id="fillBtn" style="margin-top:10px">提交</button>';
   }else{
@@ -195,9 +214,16 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    save(); updateBar();
    fb.className='fb show '+(ok?'ok':'no');
    var ansTxt=q.type==='填空'?('<b>'+esc(q.ans)+'</b>'):('<b>'+String.fromCharCode(65+q.a)+'</b>');
-   fb.innerHTML=(ok?'✅ 答对了。':'❌ 正确答案：'+ansTxt+'。')+'<br>'+esc(q.e);
-   if(q.type==='填空'){var fi=document.getElementById('fillIn'),fb2=document.getElementById('fillBtn');if(fi)fi.disabled=true;if(fb2)fb2.disabled=true;}
-   else{[].forEach.call(host.querySelectorAll('.opt'),function(b,bi){b.disabled=true;if(bi===q.a)b.classList.add('right');else if(bi===pick)b.classList.add('wrong');});}
+   if(isEssay){
+    fb.className='fb show';
+    fb.innerHTML=(ok?'✅ 已记为做对。':'❌ 已记为做错。');
+    var eb=document.getElementById('essayBody');if(eb)eb.style.display='block';
+    var es=document.getElementById('essayRate');if(es)es.style.display='none';
+   }else{
+    fb.innerHTML=(ok?'✅ 答对了。':'❌ 正确答案：'+ansTxt+'。')+'<br>'+esc(q.e);
+    if(q.type==='填空'){var fi=document.getElementById('fillIn'),fb2=document.getElementById('fillBtn');if(fi)fi.disabled=true;if(fb2)fb2.disabled=true;}
+    else{[].forEach.call(host.querySelectorAll('.opt'),function(b,bi){b.disabled=true;if(bi===q.a)b.classList.add('right');else if(bi===pick)b.classList.add('wrong');});}
+   }
    var card=host.querySelector('.qmeta'); if(card&&!ok){var s=document.createElement('span');s.style.color='#b91c1c';s.style.fontWeight='700';s.textContent='已记错 '+(wrong[q._i].n||1)+' 次';card.appendChild(s);}
    if(ok&&idx<list.length-1) armAuto(fb);
   }
@@ -213,11 +239,30 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    var inp=document.getElementById('fillIn'),btn=document.getElementById('fillBtn');
    function go(){var v=inp.value.trim().replace(/\s+/g,'').toLowerCase();var a=String(q.ans).replace(/\s+/g,'').toLowerCase();settle(v===a,null);}
    btn.onclick=go; inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  }else if(isEssay){
+   var showBtn=document.getElementById('essayShow');
+   showBtn.onclick=function(){
+    var eb=document.getElementById('essayBody');
+    eb.innerHTML='<b>参考答案</b>\n'+esc(q.ans)+'\n\n<b>得分要点</b>\n'+esc(q.e)+(q.src?'\n\n来源：'+esc(q.src):'');
+    eb.style.display='block';
+    document.getElementById('essayRate').style.display='block';
+    showBtn.disabled=true;
+   };
+   document.getElementById('essayOk').onclick=function(){settle(true,null);};
+   document.getElementById('essayNo').onclick=function(){settle(false,null);};
   }else{
    [].forEach.call(host.querySelectorAll('.opt'),function(b){b.onclick=function(){settle(parseInt(b.dataset.i)===q.a,parseInt(b.dataset.i));};});
   }
   if(done!==undefined){
-   if(q.type==='填空'){
+   if(isEssay){
+    var eb=document.getElementById('essayBody');
+    eb.innerHTML='<b>参考答案</b>\n'+esc(q.ans)+'\n\n<b>得分要点</b>\n'+esc(q.e)+(q.src?'\n\n来源：'+esc(q.src):'');
+    eb.style.display='block';
+    document.getElementById('essayShow').disabled=true;
+    document.getElementById('essayRate').style.display='none';
+    fb.className='fb show '+(done?'ok':'no');
+    fb.innerHTML=done?'✅ 你之前自评为做对。':'❌ 你之前自评为做错。';
+   }else if(q.type==='填空'){
     var fi=document.getElementById('fillIn'),fb2=document.getElementById('fillBtn');
     if(fi){fi.disabled=true;fi.value=done?'（已答对）':'（已答错）';}
     if(fb2)fb2.disabled=true;
