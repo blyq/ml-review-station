@@ -36,7 +36,16 @@ pre code{background:none;color:inherit;padding:0;font:inherit;word-break:normal}
 .tag{display:inline-block;background:#1d4ed8;color:#fff;font-size:12px;padding:1px 8px;border-radius:5px;margin-right:7px;vertical-align:2px}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f2f6fb}
 td code{font-size:12.5px}
-.checklist li{list-style:none;position:relative;padding-left:27px}.checklist li:before{content:"";position:absolute;left:2px;top:9px;width:12px;height:12px;border:2px solid #7b91b2;border-radius:3px}
+.checklist li{list-style:none;position:relative;padding-left:27px}
+.tick{position:absolute;left:0;top:5px;width:14px;height:14px;border:2px solid #7b91b2;border-radius:3px;background:#fff;cursor:pointer;padding:0;font-size:0;line-height:1}
+.tick:hover{border-color:var(--blue)}
+.checklist li.done .tick{background:var(--green);border-color:var(--green)}
+.checklist li.done .tick:after{content:"✓";display:block;color:#fff;font-size:12px;line-height:14px;text-align:center}
+.checklist li.done{color:#94a3b8}
+.checklist li.done a{color:#94a3b8;text-decoration:line-through}
+.prog{font-size:12px;font-weight:600;color:var(--green);background:#eaf8f0;border:1px solid #b9e6ce;border-radius:20px;padding:1px 10px;margin-left:8px;vertical-align:2px}
+.reset{float:right;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;cursor:pointer;font-family:inherit}
+.reset:hover{color:#dc2626;border-color:#f87171}
 .footer{color:var(--muted);text-align:center;font-size:13px}
 /* 我打错了 按钮 */
 .fixbtn{display:inline-flex;align-items:center;gap:6px;margin:4px 0 14px;background:#fff;color:#dc2626;border:1.5px dashed #f87171;border-radius:8px;padding:7px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
@@ -67,17 +76,17 @@ td code{font-size:12.5px}
 <div class="ok">可以从步骤一开始做完。全程只使用“双 11 当天（month=11、day=11）前 10000 条”这一份样本。</div>
 </header>
 
-<nav class="checklist toc">
-<h2>步骤清单</h2>
+<nav class="checklist toc" id="toc">
+<h2>步骤清单 <span id="tocProgress" class="prog">0 / 8</span><button id="tocReset" class="reset" type="button">重置勾选</button></h2>
 <ol>
-<li><a href="#start">开始前：启动虚拟机与服务</a></li>
-<li><a href="#step1">步骤一：本地数据集上传到 Hive</a></li>
-<li><a href="#step2">步骤二：Hive 数据分析</a></li>
-<li><a href="#step3">步骤三：Hive、MySQL、HBase 数据互导</a></li>
-<li><a href="#step4">步骤四：Spark MLlib 预测回头客</a></li>
-<li><a href="#step5">步骤五：R 数据可视化</a></li>
-<li><a href="#final">最终结果核对</a></li>
-<li><a href="#basics">附录：手打命令的通用规则</a></li>
+<li data-step="s0"><button class="tick" type="button" aria-label="标记完成"></button><a href="#start">开始前：启动虚拟机与服务</a></li>
+<li data-step="s1"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step1">步骤一：本地数据集上传到 Hive</a></li>
+<li data-step="s2"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step2">步骤二：Hive 数据分析</a></li>
+<li data-step="s3"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step3">步骤三：Hive、MySQL、HBase 数据互导</a></li>
+<li data-step="s4"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step4">步骤四：Spark MLlib 预测回头客</a></li>
+<li data-step="s5"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step5">步骤五：R 数据可视化</a></li>
+<li data-step="s6"><button class="tick" type="button" aria-label="标记完成"></button><a href="#final">最终结果核对</a></li>
+<li data-step="s7"><button class="tick" type="button" aria-label="标记完成"></button><a href="#basics">附录：手打命令的通用规则</a></li>
 </ol>
 </nav>
 
@@ -736,11 +745,11 @@ ls -lh ~/province_sale.png</code></pre></div>
 <section id="final" class="checklist">
 <h2>最终结果核对</h2>
 <ul>
-<li>Hive：双 11 样本 10000 行，步骤二全部查询有结果。</li>
-<li>MySQL：<code>dblab.user_log</code> 为 10000 行，中文省份正常。</li>
-<li>HBase：<code>user_log</code> 为 10000 行，能 scan 出 info 列族。</li>
-<li>Spark：输出 <code>WRITE_DONE</code>，<code>dblab.rebuy</code> 为 10000 行。</li>
-<li>R：主目录生成 <code>province_sale.png</code>，图中没有中文乱码。</li>
+<li data-step="f0"><button class="tick" type="button" aria-label="标记完成"></button>Hive：双 11 样本 10000 行，步骤二全部查询有结果。</li>
+<li data-step="f1"><button class="tick" type="button" aria-label="标记完成"></button>MySQL：<code>dblab.user_log</code> 为 10000 行，中文省份正常。</li>
+<li data-step="f2"><button class="tick" type="button" aria-label="标记完成"></button>HBase：<code>user_log</code> 为 10000 行，能 scan 出 info 列族。</li>
+<li data-step="f3"><button class="tick" type="button" aria-label="标记完成"></button>Spark：输出 <code>WRITE_DONE</code>，<code>dblab.rebuy</code> 为 10000 行。</li>
+<li data-step="f4"><button class="tick" type="button" aria-label="标记完成"></button>R：主目录生成 <code>province_sale.png</code>，图中没有中文乱码。</li>
 </ul>
 </section>
 
@@ -837,6 +846,38 @@ ls -lh ~/province_sale.png</code></pre></div>
       setTimeout(function(){ btn.textContent = '复制'; }, 1500);
     });
   });
+
+  // 步骤清单勾选（状态存本地，刷新不丢）
+  var CK = 'bigdata_tutorial_checks_v1';
+  var allTicks = [].slice.call(document.querySelectorAll('#toc li[data-step], #final li[data-step]'));
+  var stepTicks = [].slice.call(document.querySelectorAll('#toc li[data-step]'));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(CK) || '[]') || []; } catch(e) { saved = []; }
+  function paint(){
+    allTicks.forEach(function(li){
+      li.classList.toggle('done', saved.indexOf(li.getAttribute('data-step')) >= 0);
+    });
+    var n = stepTicks.filter(function(li){ return saved.indexOf(li.getAttribute('data-step')) >= 0; }).length;
+    var p = document.getElementById('tocProgress');
+    if(p) p.textContent = n + ' / ' + stepTicks.length;
+  }
+  allTicks.forEach(function(li){
+    var b = li.querySelector('.tick');
+    if(!b) return;
+    b.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var k = li.getAttribute('data-step'), i = saved.indexOf(k);
+      if(i >= 0) saved.splice(i, 1); else saved.push(k);
+      try { localStorage.setItem(CK, JSON.stringify(saved)); } catch(err) {}
+      paint();
+    });
+  });
+  document.getElementById('tocReset').addEventListener('click', function(){
+    saved = [];
+    try { localStorage.setItem(CK, '[]'); } catch(e) {}
+    paint();
+  });
+  paint();
 })();
 </script>
 </body>
