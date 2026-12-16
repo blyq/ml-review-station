@@ -6,54 +6,54 @@
 <title>数据库原理 · 真题题库</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(170deg,#f7fdfb,#eefaf5);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
-header{background:linear-gradient(135deg,#065f46,#0d9488 55%,#14b8a6);color:#fff;padding:26px 18px 22px;text-align:center}
+body{margin:0;background:linear-gradient(170deg,#f8f9ff,#eef1ff);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+header{background:linear-gradient(135deg,#312e81,#4338ca 55%,#6366f1);color:#fff;padding:26px 18px 22px;text-align:center}
 header h1{margin:0 0 6px;font-size:24px}
 header p{margin:0;font-size:13px;opacity:.93}
 main{max-width:860px;margin:0 auto;padding:18px}
-.filters{background:#fff;border:1px solid #ccfbf1;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.filters{background:#fff;border:1px solid #e0e7ff;border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .frow span{font-size:12.5px;color:#94a3b8;min-width:38px}
-.fbtn{border:1px solid #ccfbf1;background:#f0fdfa;color:#115e59;border-radius:8px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit}
-.fbtn.on{background:#0d9488;color:#fff;border-color:#0d9488;font-weight:700}
+.fbtn{border:1px solid #e0e7ff;background:#eef2ff;color:#3730a3;border-radius:8px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+.fbtn.on{background:#4338ca;color:#fff;border-color:#4338ca;font-weight:700}
 .fbtn.on::before{content:"✓ "}
 .stat{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#64748b;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.stat b{color:#0d9488}
-.card{background:#fff;border:1px solid #ccfbf1;border-radius:14px;padding:20px 22px}
+.stat b{color:#4338ca}
+.card{background:#fff;border:1px solid #e0e7ff;border-radius:14px;padding:20px 22px}
 .tagline{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:#94a3b8;margin-bottom:10px}
-.tagline em{font-style:normal;background:#f0fdfa;color:#0f766e;border:1px solid #ccfbf1;border-radius:6px;padding:1px 8px}
+.tagline em{font-style:normal;background:#eef2ff;color:#3730a3;border:1px solid #e0e7ff;border-radius:6px;padding:1px 8px}
 .qtext{font-size:16px;font-weight:700;line-height:1.75;margin:6px 0 14px}
-.opt{display:block;width:100%;text-align:left;border:1px solid #ccfbf1;background:#f7fffd;border-radius:9px;padding:11px 14px;font-size:14.5px;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.65}
-.opt:hover{border-color:#5eead4;background:#f0fdfa}
+.opt{display:block;width:100%;text-align:left;border:1px solid #e0e7ff;background:#f8f9ff;border-radius:9px;padding:11px 14px;font-size:14.5px;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.65}
+.opt:hover{border-color:#a5b4fc;background:#eef2ff}
 .opt.right{border:2px solid #22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
 .opt.wrong{border:2px solid #ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
-.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #0d9488;font-size:14px;line-height:1.85}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #4338ca;font-size:14px;line-height:1.85}
 .fb.show{display:block}
-.fb b{color:#0f766e}
+.fb b{color:#3730a3}
 .actions{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
 .btn{border:none;border-radius:9px;padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:700}
-.btn.pri{background:#0d9488;color:#fff}
-.btn.ghost{background:#fff;color:#0f766e;border:1px solid #ccfbf1}
+.btn.pri{background:#4338ca;color:#fff}
+.btn.ghost{background:#fff;color:#3730a3;border:1px solid #e0e7ff}
 .btn:disabled{opacity:.45;cursor:default}
 .empty{text-align:center;color:#94a3b8;padding:40px 0}
-textarea{width:100%;min-height:70px;border:1px solid #ccfbf1;border-radius:9px;padding:10px 12px;font-family:inherit;font-size:14px;resize:vertical;background:#f7fffd}
-.ans{margin-top:12px;padding:12px 14px;background:#f0fdfa;border:1px dashed #5eead4;border-radius:9px;font-size:14px;line-height:1.9;color:#134e4a}
-.ans b{color:#0f766e}
+textarea{width:100%;min-height:70px;border:1px solid #e0e7ff;border-radius:9px;padding:10px 12px;font-family:inherit;font-size:14px;resize:vertical;background:#f8f9ff}
+.ans{margin-top:12px;padding:12px 14px;background:#eef2ff;border:1px dashed #a5b4fc;border-radius:9px;font-size:14px;line-height:1.9;color:#312e81}
+.ans b{color:#3730a3}
 .go-on{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.go-on button{border:1px solid #ccfbf1;background:#fff;color:#0f766e;border-radius:9px;padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:700}
-.go-on .ok{background:#0d9488;color:#fff;border-color:#0d9488}
+.go-on button{border:1px solid #e0e7ff;background:#fff;color:#3730a3;border-radius:9px;padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:700}
+.go-on .ok{background:#4338ca;color:#fff;border-color:#4338ca}
 .go-on .no{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
 @media(max-width:640px){header h1{font-size:21px}main{padding:12px}.card{padding:16px}}
-.topbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 14px;background:#fff;border-bottom:1px solid #ccfbf1}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 14px;background:#fff;border-bottom:1px solid #e0e7ff}
 .topbar a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:8px}
-.topbar a.on{background:#0d9488;color:#fff;border-color:#0d9488;font-weight:700}
+.topbar a.on{background:#4338ca;color:#fff;border-color:#4338ca;font-weight:700}
 </style>
 </head>
 <body>
 <div class="topbar">
 <a href="index.html">← 总入口</a>
 <a href="db.html">数据库主页</a>
-<a href="db-deep.html">考点精讲</a>
+<a href="db-deep.html">逐章精讲</a>
 <a href="db-quiz.html" class="on">真题题库</a>
 <a href="marx.html">马原</a>
 </div>
@@ -141,9 +141,9 @@ function render(){
   var wids = Object.keys(wrongBook);
   var wb = document.getElementById('wrongBtn');
   wb.textContent = wrongMode ? '← 退出错题本' : '错题本 ' + wids.length;
-  wb.style.background = wrongMode ? '#0d9488' : '';
+  wb.style.background = wrongMode ? '#4338ca' : '';
   wb.style.color = wrongMode ? '#fff' : '';
-  wb.style.borderColor = wrongMode ? '#0d9488' : '';
+  wb.style.borderColor = wrongMode ? '#4338ca' : '';
   var ws = document.getElementById('wrongStat');
   ws.innerHTML = wids.length ? ' · <span style="color:#c2410c">错题 ' + wids.length + ' 道</span>' : '';
 
