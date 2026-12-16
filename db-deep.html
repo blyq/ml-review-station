@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数据库原理 · 考点精讲与答题模板</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#f7fdfb,#eefaf5);color:#1e293b;font:15.5px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 14px;background:#fff;border-bottom:1px solid #ccfbf1;position:sticky;top:0;z-index:20}
+.topbar a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:8px}
+.topbar a.on{background:#0d9488;color:#fff;border-color:#0d9488;font-weight:700}
+header{background:linear-gradient(135deg,#065f46,#0d9488 55%,#14b8a6);color:#fff;padding:26px 18px 22px;text-align:center}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;font-size:13px;opacity:.93}
+main{max-width:900px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid #ccfbf1;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px;color:#0f766e;border-left:5px solid #14b8a6;padding-left:10px}
+h3{font-size:15.5px;margin:18px 0 8px;color:#134e4a}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+code{font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;background:#ecfdf5;color:#0f766e;padding:1px 5px;border-radius:4px;font-size:13.5px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;overflow:auto;font:13.5px/1.75 'JetBrains Mono','Cascadia Code',Consolas,monospace;white-space:pre;tab-size:2}
+.key{background:#f0fdfa;border-left:4px solid #14b8a6;border-radius:8px;padding:10px 13px;margin:10px 0;font-size:14px}
+.warn{background:#fff7ed;border-left:4px solid #f59e0b;border-radius:8px;padding:10px 13px;margin:10px 0;font-size:14px;color:#7c2d12}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid #d1fae5;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0fdfa}
+a.dl{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7fffd;border:1px solid #ccfbf1;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#134e4a;font-size:14px}
+a.dl:hover{background:#f0fdfa;border-color:#5eead4}
+a.dl span{color:#64748b;font-size:12px}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.toc a{font-size:12.5px;color:#0f766e;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:7px;padding:4px 10px;text-decoration:none}
+@media(max-width:640px){header h1{font-size:21px}main{padding:12px}section{padding:16px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+<a href="index.html">← 总入口</a>
+<a href="db.html">数据库主页</a>
+<a href="db-deep.html" class="on">考点精讲</a>
+<a href="db-quiz.html">真题题库</a>
+<a href="marx.html">马原</a>
+</div>
+<header>
+<h1>数据库原理 · 考点精讲</h1>
+<p>按课件 11 章整理 · 每章只留考点 + 易错点 · 后面附五类大题模板</p>
+</header>
+<main>
+
+<section>
+<h2>这份资料从哪来</h2>
+<p>内容来自同学发的一整套《数据库原理》复习包：11 章课件、三套本校期末真题（带官方答案）、SQL 讲义、大题解题方法、简答题整理、范式级别判断专项。我把能用的部分拆成了「考点精讲 + 真题题库」两块。</p>
+<div class="toc">
+<a href="#c1">1 概论</a><a href="#c2">2 关系数据库</a><a href="#c3">3 SQL</a><a href="#c4">4 安全性</a><a href="#c5">5 完整性</a><a href="#c6">6 关系数据理论</a><a href="#c7">7 数据库设计</a><a href="#c8">8 编程</a><a href="#c9">9 查询优化</a><a href="#c10">10 恢复</a><a href="#c11">11 并发控制</a><a href="#tmpl">大题模板</a><a href="#src">原始资料</a>
+</div>
+</section>
+
+<section id="c1">
+<h2>第 1 章 数据库概论</h2>
+<h3>四个基本概念</h3>
+<table>
+<tr><th>术语</th><th>含义（考试就考这句）</th></tr>
+<tr><td>数据 Data</td><td>描述事物的符号记录，是数据库中存储的基本对象</td></tr>
+<tr><td>数据库 DB</td><td>长期存储在计算机内、有组织、可共享的大量数据集合</td></tr>
+<tr><td>DBMS</td><td>位于用户与操作系统之间的数据管理软件，是数据库系统的核心</td></tr>
+<tr><td>DBS</td><td>由数据库、DBMS、应用程序、DBA、用户组成，即 <b>DBS 包含 DB 和 DBMS</b></td></tr>
+</table>
+<h3>数据模型三要素（必考填空）</h3>
+<p><b>数据结构、数据操作、完整性约束</b>。常用的数据模型：层次模型（有向树）、网状模型（有向图）、关系模型（二维表）。</p>
+<h3>三级模式、两级映像</h3>
+<ul>
+<li><b>外模式</b>（子模式/用户模式）：用户的视图，对应 SQL 里的<b>视图</b>。</li>
+<li><b>模式</b>：全体数据的全局逻辑结构，一个数据库只有一个模式。</li>
+<li><b>内模式</b>：物理存储结构，只有一个。</li>
+<li><b>外模式/模式映像</b> → 保证<b>逻辑独立性</b>；<b>模式/内模式映像</b> → 保证<b>物理独立性</b>。</li>
+</ul>
+<div class="key">记忆锚：视图是外模式，表是模式，文件是内模式。题目问"视图对应三级模式的哪一级"→ 外模式。</div>
+<h3>DBMS 的四个功能 / DBA 的职责</h3>
+<p>功能：数据定义（DDL）、数据操纵（DML）、运行管理（并发、安全、完整性检查）、建立与维护（转储恢复、重组、性能监视）。这两道是简答题原题，答案在题库里。</p>
+<h3>数据库设计六阶段</h3>
+<p>需求分析 → 概念结构设计 → 逻辑结构设计 → 物理结构设计 → 数据库实施 → 运行与维护。</p>
+</section>
+
+<section id="c2">
+<h2>第 2 章 关系数据库</h2>
+<h3>术语对照</h3>
+<table>
+<tr><th>关系模型</th><th>俗称</th></tr>
+<tr><td>关系 / 元组 / 属性 / 域 / 分量</td><td>表 / 行 / 列 / 列的取值范围 / 单元格</td></tr>
+<tr><td>候选码 / 主码 / 外码</td><td>能唯一标识元组的最小属性组 / 选中的那个 / 参照别的表的主码</td></tr>
+</table>
+<h3>三类完整性</h3>
+<ul>
+<li><b>实体完整性</b>：主码不能为空、不能重复。</li>
+<li><b>参照完整性</b>：外码要么为空，要么等于被参照表中某个主码值 —— 这是<b>表与表之间联系</b>的实现方式。</li>
+<li><b>用户定义完整性</b>：<code>CHECK</code>、<code>NOT NULL</code>、<code>DEFAULT</code> 这些。</li>
+</ul>
+<h3>关系代数</h3>
+<p><b>五种基本运算</b>：并、差、选择、投影、笛卡尔积（交、连接、除都可以由它们导出）。</p>
+<ul>
+<li>笛卡尔积元组数 = K1 × K2（真题原题）。</li>
+<li><b>自然连接</b>要求两张表有一个或多个<b>公共属性</b>，并在公共属性上做等值比较后去掉重复列。</li>
+<li>投影写作 ∏，选择写作 σ，连接写作 ⋈。</li>
+</ul>
+<div class="warn">真题陷阱：<code>SELECT A,B,D FROM R,S WHERE R.C=S.C</code> 等价于 R 与 S 的自然连接再投影，不是笛卡尔积再选择再投影（结果一样但写法要对应选项）。</div>
+</section>
+
+<section id="c3">
+<h2>第 3 章 关系数据库标准语言 SQL</h2>
+<h3>四大类语句</h3>
+<ul>
+<li><b>DDL</b>：<code>CREATE</code> / <code>ALTER</code> / <code>DROP</code>（建表、改结构、删表）</li>
+<li><b>DML</b>：<code>SELECT</code> / <code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code></li>
+<li><b>DCL</b>：<code>GRANT</code> / <code>REVOKE</code>（授权，属安全性）</li>
+<li><b>DQL</b>：查询（有的教材把 SELECT 单列）</li>
+</ul>
+<h3>SELECT 的完整骨架</h3>
+<pre>SELECT [DISTINCT] 列
+FROM 表
+WHERE 条件
+GROUP BY 分组列
+HAVING 组条件
+ORDER BY 排序列 [ASC|DESC];</pre>
+<div class="key">执行顺序：FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY。<code>WHERE</code> 里不能写聚集函数，聚集函数只能进 <code>HAVING</code> 或 SELECT 列表。</div>
+<h3>易考点</h3>
+<ul>
+<li><code>BETWEEN 18 AND 30</code>：<b>包含</b> 18 和 30。</li>
+<li><code>LIKE</code>：<code>%</code> 任意多个字符，<code>_</code> 一个字符，<code>[华涛]</code> 集合中任一个，<code>ESCAPE</code> 定义转义符。</li>
+<li><code>UNIQUE</code> 允许空值但<b>不允许重复</b>；<code>PRIMARY KEY</code> 两者都不允许。</li>
+<li>视图是<b>虚表</b>，数据仍存在基本表里；带 <code>WITH CHECK OPTION</code> 时，通过视图做的更新必须满足视图定义条件。</li>
+<li>SQL 是集合处理，宿主语言是单记录处理，两者靠<b>游标</b>协调。</li>
+</ul>
+</section>
+
+<section id="c4">
+<h2>第 4 章 数据库安全性</h2>
+<p>安全性 = 防止<b>不合法使用</b>造成的数据泄露、更改、破坏。措施有：</p>
+<ol>
+<li>用户标识与鉴定（口令、身份验证）</li>
+<li>存取控制：<b>自主存取控制</b>（GRANT/REVOKE）与<b>强制存取控制</b>（密级标签）</li>
+<li>视图机制：把不能看的数据屏蔽掉</li>
+<li>审计：把操作记进审计日志，事后追查</li>
+<li>数据加密</li>
+</ol>
+<pre>GRANT SELECT, UPDATE(Grade) ON TABLE SC TO U1 WITH GRANT OPTION;
+REVOKE UPDATE(Sno) ON TABLE Student FROM U4 CASCADE;</pre>
+<p><code>CASCADE</code> 级联收回（被授权者再转授的也收回），<code>RESTRICT</code> 拒绝收回（有转授就不让收）。</p>
+</section>
+
+<section id="c5">
+<h2>第 5 章 数据库完整性</h2>
+<p>完整性 = 数据的<b>正确性</b>和<b>相容性</b>（注意与安全性区分：安全性防非法用户，完整性防非法数据）。</p>
+<p>完整性控制机制三功能：<b>定义</b>、<b>检查</b>、<b>违约处理</b>。</p>
+<table>
+<tr><th>约束</th><th>作用</th></tr>
+<tr><td>PRIMARY KEY</td><td>主码，非空且唯一</td></tr>
+<tr><td>FOREIGN KEY ... REFERENCES</td><td>参照完整性，可配 CASCADE / RESTRICT</td></tr>
+<tr><td>CHECK</td><td>列值范围，如 <code>CHECK(Sage BETWEEN 15 AND 36)</code></td></tr>
+<tr><td>DEFAULT</td><td>默认值</td></tr>
+<tr><td>触发器 Trigger</td><td>事件—条件—动作，比 CHECK 更强，可跨表</td></tr>
+</table>
+</section>
+
+<section id="c6">
+<h2>第 6 章 关系数据理论（范式，必考大题）</h2>
+<h3>函数依赖三种</h3>
+<ul>
+<li><b>完全函数依赖</b>：X→Y，且 X 的任何真子集都推不出 Y。</li>
+<li><b>部分函数依赖</b>：X 的某个真子集就能推出 Y（只可能发生在组合码上）。</li>
+<li><b>传递函数依赖</b>：X→Y，Y→Z，且 Y 不推 X，则 Z 传递依赖于 X。</li>
+</ul>
+<h3>范式阶梯</h3>
+<table>
+<tr><th>范式</th><th>要求</th></tr>
+<tr><td>1NF</td><td>每个分量不可再分（不能表中有表）</td></tr>
+<tr><td>2NF</td><td>1NF + 非主属性完全依赖于候选码（消除部分依赖）</td></tr>
+<tr><td>3NF</td><td>2NF + 非主属性不传递依赖于候选码（消除传递依赖）</td></tr>
+<tr><td>BCNF</td><td>3NF + 每个决定因素都包含候选码（主属性也不许部分/传递依赖）</td></tr>
+<tr><td>4NF</td><td>BCNF + 消除非平凡多值依赖</td></tr>
+</table>
+<p>包含关系：<b>4NF ⊂ BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF</b>（越往后越严格）。</p>
+<div class="warn">两个高频坑：①"两个属性的关系模式一定满足 3NF/BCNF"是对的，但"三个属性一定满足 2NF"是错的；②BCNF 与 3NF 的区别只在<b>主属性</b>——3NF 只看非主属性，BCNF 连主属性也管。</div>
+<h3>分解的两个标准</h3>
+<p><b>无损连接</b> + <b>保持函数依赖</b>。真题填空就考这两条。</p>
+</section>
+
+<section id="c7">
+<h2>第 7 章 数据库设计</h2>
+<h3>六阶段</h3>
+<p>需求分析（DFD + 数据字典）→ 概念结构设计（E-R 图）→ 逻辑结构设计（转关系模式、规范化）→ 物理结构设计（存储、索引）→ 实施 → 运行维护。</p>
+<div class="key">真题原题：DFD 和数据字典是<b>需求分析</b>阶段的工具；E-R 图是<b>概念结构设计</b>阶段的工具。这两个别混。</div>
+<h3>E-R 图三要素</h3>
+<p><b>实体、属性、联系</b>（矩形、椭圆、菱形）。联系分 1:1、1:N、M:N。</p>
+<h3>E-R 图合并的三种冲突</h3>
+<p><b>属性冲突</b>（同一属性类型/取值范围不同）、<b>命名冲突</b>（同名异义、异名同义）、<b>结构冲突</b>（同一对象在一个图里是实体、另一个图里是属性）。</p>
+<h3>E-R 转关系模式（简答题必背）</h3>
+<ol>
+<li>每个实体 → 一个关系，属性为实体全部属性，码为实体的码。</li>
+<li><b>1:1</b>：两个关系模式中任选一个，加入另一方的码和联系属性。</li>
+<li><b>1:N</b>：在 <b>N 端</b>的关系模式里加入 1 端的码和联系属性。</li>
+<li><b>M:N</b>：联系<b>单独</b>转成第三个关系，属性 = 两端实体的码 + 联系自身属性，码 = 两端码的组合。</li>
+</ol>
+</section>
+
+<section id="c8">
+<h2>第 8 章 数据库编程</h2>
+<ul>
+<li><b>嵌入式 SQL</b>：SQL 嵌在宿主语言里，用<b>游标</b>解决集合与单记录的阻抗不匹配。</li>
+<li><b>存储过程</b>：预编译后存在数据库里，可带参数、可复用，减少网络传输。</li>
+<li><b>触发器</b>：<code>BEFORE/AFTER INSERT/UPDATE/DELETE</code> 自动执行，用 <code>NEW</code>/<code>OLD</code> 引用行。</li>
+<li><b>ODBC / JDBC</b>：应用程序访问数据库的统一接口。</li>
+</ul>
+</section>
+
+<section id="c9">
+<h2>第 9 章 查询处理与查询优化</h2>
+<p>查询处理四步：查询分析 → 查询检查 → 查询优化 → 查询执行。</p>
+<ul>
+<li><b>代数优化</b>（规则级）：选择尽量下推、投影尽早做、连接前先减小关系。</li>
+<li><b>物理优化</b>（代价级）：选择存取路径（全表扫描 / 索引扫描）、选择连接算法（嵌套循环 / 排序合并 / 哈希连接），用代价估算挑最便宜的。</li>
+</ul>
+</section>
+
+<section id="c10">
+<h2>第 10 章 数据库恢复技术</h2>
+<h3>事务的 ACID</h3>
+<p><b>原子性</b>（要么全做要么不做）、<b>一致性</b>（从一个一致状态到另一个一致状态）、<b>隔离性</b>（并发事务互不干扰）、<b>持久性</b>（提交后永久生效）。</p>
+<h3>故障四类</h3>
+<p>事务内部故障、系统故障（软故障）、介质故障（硬故障）、计算机病毒。</p>
+<h3>恢复的两件法宝</h3>
+<ul>
+<li><b>数据转储（后备副本）</b>：静态/动态、海量/增量。</li>
+<li><b>登记日志文件</b>：先写日志后写数据库（WAL）。</li>
+</ul>
+<p>恢复策略：事务故障 → <b>UNDO</b> 撤销；系统故障 → 未提交的 UNDO、已提交未写回的 REDO；介质故障 → 装副本 + 重做日志。<b>检查点</b>用来减少需要重做的日志量。<b>数据库镜像</b>主要用来防<b>介质故障</b>。</p>
+</section>
+
+<section id="c11">
+<h2>第 11 章 并发控制</h2>
+<h3>并发三大问题</h3>
+<table>
+<tr><th>问题</th><th>表现</th></tr>
+<tr><td>丢失修改</td><td>两个事务读同一数据、各自改、后写的覆盖先写的</td></tr>
+<tr><td>不可重复读</td><td>同一事务两次读同一数据，结果不一样（被别的事务改了/删了/插了）</td></tr>
+<tr><td>读"脏"数据</td><td>读到别的事务<b>未提交</b>且后来回滚的数据</td></tr>
+</table>
+<h3>封锁与协议</h3>
+<ul>
+<li><b>X 锁</b>（排他锁）：加了 X 锁，别人不能再加任何锁。</li>
+<li><b>S 锁</b>（共享锁）：加了 S 锁，别人还能加 S 锁，<b>不能加 X 锁</b>。</li>
+<li>一级封锁协议：改数据前加 X 锁，防丢失修改。</li>
+<li>二级封锁协议：一级 + 读前加 S 锁、读完即释放，防读脏数据。</li>
+<li>三级封锁协议：一级 + 读前加 S 锁、<b>事务结束才释放</b>，防不可重复读。</li>
+<li><b>两段锁协议（2PL）</b>：扩展阶段只加锁、收缩阶段只解锁，是<b>可串行化</b>的充分条件。</li>
+</ul>
+</section>
+
+<section id="tmpl">
+<h2>五类大题模板</h2>
+
+<h3>模板 1：求候选码（闭包法）</h3>
+<ol>
+<li>把属性分三类：<b>L 类</b>（只出现在箭头左边）、<b>LR 类</b>（左右都出现）、<b>R 类</b>（只出现在右边）。</li>
+<li>L 类属性<b>一定</b>属于候选码；R 类一定不属于。</li>
+<li>先对 L 类求闭包，能推出全部属性 U 就是候选码；不行就把 L 类和 LR 类逐个组合再求闭包。</li>
+<li>闭包算法：X⁺ 从 X 开始，反复把"左边已被包含的依赖"的右边并进来，直到不再变化。</li>
+</ol>
+<div class="key">真题写法：<code>因为 (商店编号,商品编号)⁺ = U，所以候选键为（商店编号,商品编号）</code>。这行一定写出来，是给分点。</div>
+
+<h3>模板 2：范式判断六步</h3>
+<pre>第一步 求候选码
+第二步 1NF：不是 1NF 这题不用出，直接过
+第三步 列出非主属性（没出现在任何候选码里的属性）
+第四步 2NF：看非主属性有没有只依赖候选码的"一部分"
+        → 有部分依赖 = 只到 1NF
+第五步 3NF：在 2NF 前提下，看非主属性有没有靠另一个非主属性间接推出
+        → 有传递依赖 = 只到 2NF
+第六步 BCNF：看每个依赖的左边是否都包含候选码
+        → 有一个不包含 = 只到 3NF</pre>
+<p>分解时按"把传递依赖的那一段单独拆出去"来做，拆完检查<b>无损连接</b>和<b>保持函数依赖</b>。</p>
+
+<h3>模板 3：E-R 转关系模式</h3>
+<pre>实体 → 关系（属性=实体属性，码=实体码）
+1:1  → 任一侧加另一侧码
+1:N  → N 端加 1 端码
+M:N  → 单独建关系（两端码 + 联系属性），码=两端码组合</pre>
+
+<h3>模板 4：SQL 七种常见小问</h3>
+<pre>-- ① 建表（带约束）
+CREATE TABLE Student(
+  Sno   CHAR(8) PRIMARY KEY,
+  Sname CHAR(12) NOT NULL UNIQUE,
+  Ssex  CHAR(2) CHECK(Ssex IN('男','女')) DEFAULT '女',
+  Sage  INT CHECK(Sage BETWEEN 16 AND 40) DEFAULT 21,
+  Sdept CHAR(20) DEFAULT '电子系'
+);
+
+-- ② 模糊查询：姓李，倒数第 2 个字是华或涛
+SELECT Sname, Sno FROM Student
+WHERE Sname LIKE '李%[华涛]__';
+
+-- ③ 插入
+INSERT INTO SC(Sno, Cno) VALUES('S6','C2');
+
+-- ④ 删除（子查询版）
+DELETE FROM Student
+WHERE Sno IN (SELECT Sno FROM SC WHERE Grade < 60);
+
+-- ⑤ 更新（子查询版）
+UPDATE SC SET Grade = Grade * 1.05
+WHERE Cno IN (SELECT Cno FROM Course WHERE Cname = '大学英语');
+
+-- ⑥ 分组统计 + 排序
+SELECT Sage, COUNT(Sno) FROM Student
+WHERE Ssex = '女'
+GROUP BY Sage HAVING COUNT(Sno) > 4
+ORDER BY 2 DESC, Sage ASC;
+
+-- ⑦ 建视图
+CREATE VIEW S_age(Sno, Cno_num, Avg_grade) AS
+SELECT Sno, COUNT(Cno), AVG(Grade) FROM SC
+WHERE Grade IS NOT NULL GROUP BY Sno;</pre>
+
+<h3>模板 5：关系代数表达式</h3>
+<p>先想"要哪些列"→ 用投影 ∏ 包住；再想"什么条件"→ 用选择 σ 筛；最后想"要不要连表"→ 用自然连接 ⋈。</p>
+<pre>-- 检索选修了教师'王敏'所授课程的学生的姓名和学号
+∏Sname,Sno( σTeacher='王敏'(Course) ⋈ SC ⋈ Student )</pre>
+</section>
+
+<section id="src">
+<h2>原始资料下载</h2>
+<p>同学发来的原文件我放进了站里，需要看原版（含图表、E-R 图、课件）就点下面：</p>
+<a class="dl" href="assets/db/数据库原理（计）期末考试.docx" download>数据库原理（计）期末考试.docx<span>三套真题 + 官方答案</span></a>
+<a class="dl" href="assets/db/SQL语言.pdf" download>SQL语言.pdf<span>SQL 语法与例题</span></a>
+<a class="dl" href="assets/db/范式级别判断.pdf" download>范式级别判断.pdf<span>六步判断法完整例题</span></a>
+<a class="dl" href="assets/db/大题解题方法.pdf" download>大题解题方法.pdf<span>函数依赖、闭包、候选码</span></a>
+<a class="dl" href="assets/db/数据库简答题.pdf" download>数据库简答题.pdf<span>13 道简答原题</span></a>
+<a class="dl" href="assets/db/数据库资料.pdf" download>数据库资料.pdf<span>综合复习资料</span></a>
+<div class="warn">另有一份 11 章课件（.ppt，共 23 MB）体积太大没放上站，需要的话找我要本地路径。</div>
+</section>
+
+</main>
+</body>
+</html>

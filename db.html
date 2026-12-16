@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数据库原理 · 期末复习</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(165deg,#f7fdfb 0%,#e8f9f3 50%,#f2fdf9 100%);color:#1e293b;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:40px 18px}
+main{max-width:980px;margin:0 auto}
+.hero{text-align:center;margin-bottom:34px}
+.hero h1{font-size:32px;margin:0 0 10px;color:#064e3b;letter-spacing:1px}
+.hero p{color:#4b7a6f;margin:0;font-size:15px}
+.chips{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{font-size:12.5px;color:#0f766e;background:#fff;border:1px solid #ccfbf1;border-radius:20px;padding:5px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+a.card{display:flex;flex-direction:column;background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:26px 24px;text-decoration:none;color:inherit;box-shadow:0 8px 24px rgba(6,95,70,.07);transition:.2s;border-top:5px solid #14b8a6}
+a.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(6,95,70,.14);border-color:#5eead4}
+.card .k{font-size:11.5px;font-weight:700;letter-spacing:2px;color:#0d9488}
+.card h2{font-size:21px;margin:8px 0 6px;color:#0f172a}
+.card .meta{font-size:12.5px;color:#64748b;margin:0 0 12px;padding-bottom:12px;border-bottom:1px dashed #d1fae5}
+.card p{font-size:14px;color:#475569;margin:0}
+.go{display:inline-block;margin-top:16px;background:#0d9488;color:#fff;padding:9px 20px;border-radius:9px;font-size:14px;font-weight:700;align-self:flex-start}
+.exam{margin-top:28px;background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:22px 24px}
+.exam h3{margin:0 0 12px;font-size:17px;color:#0f766e}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+th,td{border:1px solid #d1fae5;padding:8px 10px;text-align:left}
+th{background:#f0fdfa}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-height:1.9}
+@media(max-width:640px){.hero h1{font-size:24px}body{padding:24px 14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<h1>数据库原理</h1>
+<p>同学发的复习包 + 三套本校真题（带官方答案）整理 · 纯本地、不需要登录</p>
+<div class="chips">
+<span class="chip">11 章考点</span>
+<span class="chip">77 道真题</span>
+<span class="chip">五类大题模板</span>
+</div>
+</div>
+
+<div class="grid">
+<a class="card" href="db-quiz.html">
+<div class="k">STEP 01</div>
+<h2>真题题库</h2>
+<p class="meta">77 题 · 单选 38 / 填空 24 / 简答 15</p>
+<p>三套本校期末卷去重后的原题，答案全是卷面官方答案。选择点一下就判分，填空和简答先自己写再看答案。</p>
+<span class="go">开始刷题 →</span>
+</a>
+<a class="card" href="db-deep.html">
+<div class="k">STEP 02</div>
+<h2>考点精讲</h2>
+<p class="meta">11 章 + 五类大题模板</p>
+<p>按课件章节把考点压成一页，后面附候选码、范式判断、E-R 转换、SQL 七种小问、关系代数五套模板。</p>
+<span class="go">看考点 →</span>
+</a>
+</div>
+
+<div class="exam">
+<h3>这场考试大概长什么样</h3>
+<p>从三套真题看，结构非常稳定，基本都是这套配比：</p>
+<table>
+<tr><th>题型</th><th>题量</th><th>分值</th><th>说明</th></tr>
+<tr><td>选择题</td><td>20</td><td>20</td><td>概念 + 小计算，最容易拿分</td></tr>
+<tr><td>填空题</td><td>11 空左右</td><td>20</td><td>概念背诵，靠题库刷</td></tr>
+<tr><td>简答题</td><td>3</td><td>15</td><td>DBMS 功能 / DBA 职责 / E-R 转换，年年考</td></tr>
+<tr><td>T-SQL 综合题</td><td>7～8 小问</td><td>35</td><td>建表、查询、增删改、视图、ALTER，模板固定</td></tr>
+<tr><td>综合应用题</td><td>1</td><td>10～12</td><td>函数依赖 + 候选键 + 范式判断，最值钱</td></tr>
+</table>
+<p style="margin-top:12px;color:#475569;font-size:14px">结论：<b>SQL 综合题 + 范式大题占 45 分以上</b>，这两块必须练到闭眼能写；选择和填空靠题库刷三遍就稳。</p>
+</div>
+
+<footer>
+数据库原理复习站 · 资料来自同学分享的本校复习包与历年真题<br>
+<a href="index.html" style="color:#0d9488">← 返回期末复习总站</a>
+</footer>
+</main>
+</body>
+</html>
