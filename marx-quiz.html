@@ -188,7 +188,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <a href="marx-exam.html">考试情报</a>
 <a href="marx-pitfalls.html">易混辨析</a>
 <a href="marx-essay.html">论述题答案</a>
-<a href="marx-quiz.html" class="on">统一题库 918</a>
+<a href="marx-quiz.html" class="on">统一题库 1251</a>
 <div class="grp">其他科目</div>
 <a href="ml.html">机器学习</a>
 <a href="or.html">管理运筹学</a>
@@ -197,10 +197,11 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </div>
 <header>
 <h1>马克思主义 · 统一题库</h1>
-<p>例题 + 习题集 201 + 题库 717，共 918 题 · 来源、章节、题型都可以多选叠加</p>
+<p>例题 + 习题集 + 题库 + 老师发的官方复习题库，共 1251 题 · 其中 352 道官方原题已置顶并单独标出</p>
 </header>
 <main>
 <div class="filters">
+<div class="frow"><span>重点</span><div id="offF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
 <div class="frow"><span>来源</span><div id="srcF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
 <div class="frow"><span>章节</span><div id="chF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
 <div class="frow"><span>题型</span><div id="typeF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
@@ -212,8 +213,13 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <script src="marx-all-bank.js"></script>
 <script>
 var DATA = window.MARX_ALL || [];
-DATA.forEach(function(q,i){ q._id = 'm' + i; });
-var F = {src:[], ch:[], type:[]};
+function qid(s){
+  var h = 5381;
+  for(var i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+  return 'm' + Math.abs(h).toString(36) + s.length;
+}
+DATA.forEach(function(q){ q._id = qid(q.q); });
+var F = {src:[], ch:[], type:[], off:[]};
 var list = [], idx = 0, picked = [], curKey = null, autoT = null;
 var store = {};
 try { store = JSON.parse(localStorage.getItem('marxAllProgV2') || '{}'); } catch (e) { store = {}; }
@@ -223,7 +229,7 @@ try { wrongBook = JSON.parse(localStorage.getItem('marxWrongV1') || '{}'); } cat
 var wrongMode = false;
 var CHNAME = {0:'导论',1:'第一章·物质性',2:'第一章·辩证法',3:'第二章·认识论',4:'第三章·唯物史观'};
 var TYPENAME = {single:'单选',multi:'多选',judge:'判断'};
-var SRCNAME = {'精选':'例题','习题集':'习题集','题库':'题库'};
+var SRCNAME = {'精选':'例题','习题集':'习题集','题库':'题库','官方题库':'官方题库'};
 
 function save(){ localStorage.setItem('marxAllProgV2', JSON.stringify(store)); }
 function saveWrong(){ localStorage.setItem('marxWrongV1', JSON.stringify(wrongBook)); }
@@ -232,6 +238,7 @@ function cur(){ return list[idx]; }
 function rebuild(){
   list = DATA.filter(function(q){
     if(wrongMode && !wrongBook[q._id]) return false;
+    if(F.off.length && !q.off) return false;
     if(F.src.length){
       var hit = F.src.indexOf(q.src) >= 0;
       if(q.src === '精选' && F.src.indexOf('习题集') >= 0) hit = true;
@@ -263,6 +270,11 @@ function toggle(k, v){
   rebuild();
 }
 
+function toggleOff(){
+  F.off = F.off.length ? [] : [1];
+  rebuild();
+}
+
 function fbtn(k, v, label){
   var on = (v === '全部') ? F[k].length === 0 : F[k].indexOf(v) >= 0;
   var arg = (typeof v === 'number') ? v : JSON.stringify(v);
@@ -270,9 +282,14 @@ function fbtn(k, v, label){
 }
 
 function renderFilters(){
+  var offN = 0;
+  DATA.forEach(function(q){ if(q.off) offN++; });
+  document.getElementById('offF').innerHTML =
+    fbtn('off','全部','全部') +
+    '<button class="fbtn ' + (F.off.length ? 'on' : '') + '" onclick="toggleOff()">★ 官方重点 ' + offN + '</button>';
   document.getElementById('srcF').innerHTML =
     fbtn('src','全部','全部') +
-    ['习题集','题库'].map(function(s){ return fbtn('src', s, s); }).join('');
+    ['习题集','题库','官方题库'].map(function(s){ return fbtn('src', s, s); }).join('');
   document.getElementById('chF').innerHTML =
     fbtn('ch','全部','全部') +
     [0,1,2,3,4].map(function(c){ return fbtn('ch', c, CHNAME[c]); }).join('');
@@ -325,7 +342,7 @@ function render(){
   var rec = store[q._id];
 
   var wrec = wrongBook[q._id];
-  var html = '<div class="tagline"><em>' + (SRCNAME[q.src]||q.src) + '</em><em>' + CHNAME[q.ch] + '</em><em>' + TYPENAME[q.type] + '</em><span>题号 ' + (idx+1) + '</span>' + (wrec ? '<em style="background:#b91c1c;color:#fff;border-color:#b91c1c">错 ' + (wrec.n || 1) + ' 次</em>' : '') + '</div>';
+  var html = '<div class="tagline">' + (q.off ? '<em style="background:#fef3c7;color:#92400e;border-color:#fcd34d;font-weight:700">★ 官方重点</em>' : '') + '<em>' + (SRCNAME[q.src]||q.src) + '</em><em>' + CHNAME[q.ch] + '</em><em>' + TYPENAME[q.type] + '</em><span>题号 ' + (idx+1) + '</span>' + (wrec ? '<em style="background:#b91c1c;color:#fff;border-color:#b91c1c">错 ' + (wrec.n || 1) + ' 次</em>' : '') + '</div>';
   html += '<div class="qtext">' + q.q + '</div>';
   if(rec){
     var ansTxt = q.a.map(function(i){ return String.fromCharCode(65 + i); }).join('、');
