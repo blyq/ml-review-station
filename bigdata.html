@@ -73,8 +73,8 @@ td code{font-size:12.5px}
 <header>
 <h1>大数据技术基础：上机实操步骤</h1>
 <p>适用虚拟机：<code>DataLab-2530040022</code>（Ubuntu 22.04 / Hadoop 2.10.2 / Hive 2.3.9 / HBase 1.1.5 / Sqoop 1.4.7 / MySQL 8.0.46 / R 4.1.2 / JDK 8）。</p>
-<div class="ok">本页内容严格对照学习通「大数据技术A → 资料 → 期末作业」里老师上传的 11 份文档整理：步骤零（环境）＋ 步骤一、步骤二、步骤三、步骤四。老师文档里要求 4 张图，本页就是 4 张图，一条不少、也没有多加。<br>2026-12-21 在本虚拟机从步骤零自检一路跑到步骤四出图，全部逐条重跑通过，下面的输出都是这台机器上真实跑出来的。</div>
-<div class="note"><b>关于机器名：</b>老师文档里的主机名是 <code>XXX01</code> / <code>XXX02</code>（两台机器的集群），本虚拟机是一台（伪分布式），已经在本机 <code>/etc/hosts</code> 里把 <code>yiguodong01</code> 指向 <code>127.0.0.1</code>。所以文档里凡是出现 <code>yiguodong01</code> 的地方，<b>原样照抄，不用改</b>。</div>
+<div class="ok">本页内容严格对照学习通「大数据技术A → 资料 → 期末作业」里老师上传的 11 份文档整理：步骤零（两台机器从零搭建）＋ 步骤一、步骤二、步骤三、步骤四。老师文档里要求 4 张图，本页就是 4 张图，一条不少、也没有多加。<br>2026-12-21 在本机的两台虚拟机（yiguodong01 / yiguodong02）上从步骤零搭集群一路跑到步骤四出图，全部逐条重跑通过，下面的输出都是这两台机器上真实跑出来的。</div>
+<div class="note"><b>关于机器名：</b>老师文档里的主机名是 <code>XXX01</code> / <code>XXX02</code>（两台机器的集群）。本机真的搭了两台：<code>yiguodong01</code>（192.168.56.101，4G 内存，主节点）和 <code>yiguodong02</code>（192.168.56.102，1.5G 内存，从节点），两台在 host-only 网段上互通。所以文档里凡是出现 <code>XXX01</code> 的地方换成 <code>yiguodong01</code>、<code>XXX02</code> 换成 <code>yiguodong02</code>，其余原样照抄。</div>
 </header>
 
 <section id="emergency">
@@ -93,7 +93,7 @@ td code{font-size:12.5px}
 <nav class="checklist toc" id="toc">
 <h2>步骤清单 <span id="tocProgress" class="prog">0 / 7</span><button id="tocReset" class="reset" type="button">重置勾选</button></h2>
 <ol>
-<li data-step="s0"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step0">步骤零：实验环境准备（老师 7 份安装文档）</a></li>
+<li data-step="s0"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step0">步骤零：两台机器从零搭建（老师 7 份安装文档 + 两节点实测）</a></li>
 <li data-step="s1"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step1">步骤一：本地数据上传到数据仓库 Hive</a></li>
 <li data-step="s2"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step2">步骤二：Hive 数据分析（六节共 16 条）</a></li>
 <li data-step="s3"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step3">步骤三：Hive、MySQL、HBase 数据互导</a></li>
@@ -104,292 +104,608 @@ td code{font-size:12.5px}
 </nav>
 
 <section id="step0">
-<h2>步骤零：实验环境准备</h2>
-<p>老师在学习通「期末作业」里放了 7 份文档管这一步：Hadoop 集群安装配置、Hadoop 版本升级、安装 MySQL、安装 Hive、安装 HBase、HBase 两节点集群、安装 Sqoop。这一节的写法是：<b>每一份文档的关键命令照抄给你</b>，后面跟一条「本机核对」，告诉你这台虚拟机现在是什么状态、要不要重装。已经装好的部分只核对不重装，装不上的部分（比如第二台机器）标出来说明原因。</p>
+<h2>步骤零：实验环境搭建（从头可复现 · 两节点）</h2>
+<p>老师在学习通「期末作业」里放了 7 份文档管这一步：Hadoop 集群安装配置、Hadoop 版本升级、安装 MySQL、安装 Hive、安装 HBase、HBase 两节点集群、安装 Sqoop。这一节按「从两台空机器开始」的顺序把命令全部写出来，<b>每一步都可以照着重打</b>，最后用老师文档里的判据验收。</p>
+<div class="ok">2026-12-21 在一台宿主机上真搭了两台虚拟机跑通：<code>dfsadmin -report</code> 看到 <b>Live datanodes (2)</b>，<code>yarn node -list</code> 看到 <b>Total Nodes: 2</b>，HBase <code>status</code> 看到 <b>yiguodong01:16020 / yiguodong02:16020</b> 两个 RegionServer，Hive 的 <code>count(*)</code> 在两节点上算出 10000。下面的输出都是真的。</div>
 
-<h3><span class="tag t0">0-1</span>先看版本对照表</h3>
+<h3><span class="tag t0">0-1</span>两台机器和版本总表</h3>
 <table>
-<tr><th>组件</th><th>老师文档里写的版本</th><th>本机实际版本</th><th>要不要重装</th></tr>
-<tr><td>操作系统</td><td>Ubuntu 22.04</td><td>Ubuntu 22.04</td><td>不用</td></tr>
-<tr><td>JDK</td><td>Oracle JDK 1.8.0_162</td><td>1.8.0_162（<code>/usr/local/jdk1.8</code>）</td><td>不用</td></tr>
-<tr><td>Hadoop</td><td>2.10.2（由 2.7.1 升级而来）</td><td>2.10.2（<code>/usr/local/hadoop</code>）</td><td>不用</td></tr>
-<tr><td>MySQL</td><td>8.0（另有 5.7 安装文档）</td><td>8.0.46</td><td>不用</td></tr>
-<tr><td>Hive</td><td>1.2.1（安装文档）/ 2.1.0（步骤一里提到）</td><td>2.3.9（<code>/usr/local/hive</code>）</td><td>不用</td></tr>
-<tr><td>HBase</td><td>1.1.2（安装文档）/ 1.1.5（两节点集群）</td><td>1.1.5（<code>/usr/local/hbase</code>）</td><td>不用</td></tr>
-<tr><td>Sqoop</td><td>1.4.6</td><td>1.4.7（<code>/usr/local/sqoop</code>）</td><td>不用</td></tr>
-<tr><td>R</td><td>4.x（用 CRAN 的 jammy 源装）</td><td>4.1.2</td><td>不用</td></tr>
-<tr><td>节点</td><td>XXX01 + XXX02 两台</td><td>单机伪分布式，别名 <code>yiguodong01</code></td><td>见 0-2</td></tr>
+<tr><th>项</th><th>Master（主）</th><th>Slave（从）</th></tr>
+<tr><td>主机名</td><td><code>yiguodong01</code></td><td><code>yiguodong02</code></td></tr>
+<tr><td>IP（host-only 网段）</td><td><code>192.168.56.101</code></td><td><code>192.168.56.102</code></td></tr>
+<tr><td>内存</td><td>4 GB</td><td>1.5 GB</td></tr>
+<tr><td>CPU</td><td>2 核</td><td>2 核</td></tr>
+<tr><td>角色</td><td>NameNode / SecondaryNameNode / ResourceManager / DataNode / NodeManager / HMaster / ZooKeeper / HRegionServer</td><td>DataNode / NodeManager / HRegionServer / 备用 HMaster</td></tr>
+<tr><td>登录用户</td><td><code>taoyuhan2530040022</code></td><td><code>taoyuhan2530040022</code></td></tr>
 </table>
-<div class="note"><b>版本不一样会不会做不下去：</b>不会。老师文档里那些命令行本身在 2.x 系列、1.x 系列之间是通用的，只有少数细节变了（比如 Hadoop 2.10.2 的 Web 端口是 9870，老版本是 50070；Hive 2.3.9 的元数据初始化命令还是 <code>schematool -dbType mysql -initSchema</code>）。下面每一步都标了本机实际怎么跑。</div>
+<table>
+<tr><th>组件</th><th>老师文档写的版本</th><th>本机实际</th><th>安装路径</th></tr>
+<tr><td>操作系统</td><td>Ubuntu 22.04</td><td>Ubuntu 22.04</td><td>—</td></tr>
+<tr><td>JDK</td><td>1.8.0_162</td><td>1.8.0_162</td><td><code>/usr/local/jdk1.8</code></td></tr>
+<tr><td>Hadoop</td><td>2.10.2（由 2.7.1 升级）</td><td>2.10.2</td><td><code>/usr/local/hadoop</code></td></tr>
+<tr><td>MySQL</td><td>8.0</td><td>8.0.46</td><td>apt 安装</td></tr>
+<tr><td>Hive</td><td>1.2.1（安装文档）/ 2.1.0（步骤一提到）</td><td>2.3.9</td><td><code>/usr/local/hive</code></td></tr>
+<tr><td>HBase</td><td>1.1.2（安装文档）/ 1.1.5（两节点）</td><td>1.1.5</td><td><code>/usr/local/hbase</code></td></tr>
+<tr><td>Sqoop</td><td>1.4.6</td><td>1.4.7</td><td><code>/usr/local/sqoop</code></td></tr>
+<tr><td>R</td><td>4.x</td><td>4.1.2</td><td>apt 安装</td></tr>
+</table>
+<div class="note"><b>版本不一样能不能做：</b>能。2.x 内部、1.x 内部的命令是通用的。真正会坑人的是三处：① Hadoop 2.10.2 读 <code>slaves</code> 文件而不是 <code>workers</code>；② 主机名不能解析到 <code>127.0.1.1</code>；③ YARN 必须指明 ResourceManager 在哪台机器。这三处后面都有专门说明。</div>
 
-<h3><span class="tag t0">0-2</span>主机名与 hosts（老师原文：XXX01 / XXX02）</h3>
-<div class="what"><b>老师要求：</b>两台机器，一台 Master（主机名 XXX01，XXX 换成自己姓名拼音），一台 Slave（XXX02）。改主机名、写 hosts、互相 ping 通、做 SSH 免密，然后 Master 才能带 Slave 一起跑。</div>
-<div class="code"><button class="copy">复制</button><pre><code>sudo vim /etc/hostname          # 里面只留一行：XXX01（Master 上）或 XXX02（Slave 上）
-ifconfig                        # 记下两台机器的 IP
-sudo vim /etc/hosts             # 两台都要加：
-192.168.91.128   XXX01
-192.168.91.129   XXX02
-ping XXX01 -c 3
-ping XXX02 -c 3</code></pre></div>
-<div class="note"><b>老师特别强调的一点：</b><code>/etc/hosts</code> 里只能有一个 <code>127.0.0.1</code>，对应 <code>localhost</code>；多余的 <code>127.0.0.1</code> 映射要删掉，尤其不能出现 <code>127.0.0.1 XXX01</code> 这种。</div>
-<div class="real">本机核对（一台机器，伪分布式）：
-$ hostname
-taoyuhan2530040022-VirtualBox
-$ cat /etc/hosts | tail -2
-127.0.0.1 yiguodong01
-说明：本机没有第二台机器，所以两台互 ping、scp 公钥那一整套用不上；
-但为了让老师文档里的 sqoop/MySQL 连接串能原样照抄，已经加了一条 yiguodong01 → 127.0.0.1 的映射。</div>
+<h3><span class="tag t0">0-2</span>准备两台机器（第二台怎么变出来）</h3>
+<div class="what"><b>为什么必须两台：</b>老师文档是 Master + Slave 的集群，判据是 <code>dfsadmin -report</code> 里出现 2 个 Live datanodes、HBase 出现 2 个 RegionServer。一台机器做出来的叫「伪分布式」，凑不出这个判据。</div>
+<p><b>做法一（推荐，本次用的）：链接克隆。</b>把已经装好 Hadoop 全家桶的那台关机、拍快照，然后链接克隆一份。链接克隆只存差异，几秒钟完成，不复制 33G 的虚拟磁盘。</p>
+<div class="code"><button class="copy">复制</button><pre><code># 在宿主机（Windows）的 PowerShell 里执行，VBoxManage 是 VirtualBox 的命令行工具
+$vb="C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 
-<h3><span class="tag t0">0-3</span>Hadoop 安装与集群配置</h3>
-<div class="what"><b>老师要求：</b>Master 上装 Hadoop，改 5 个配置文件（<code>workers</code>、<code>core-site.xml</code>、<code>hdfs-site.xml</code>、<code>mapred-site.xml</code>、<code>yarn-site.xml</code>），压缩整个目录拷到 Slave，Slave 上解压改属主，Master 上格式化 NameNode，然后启动、用 <code>jps</code> 和 <code>dfsadmin -report</code> 两个判据验收，最后跑一个 MapReduce 的 grep 例子证明集群真能算。</div>
-<p>5 个文件里真正决定「能不能起」的几项（老师原文）如下，其他项可以照老师文档抄：</p>
-<div class="code"><button class="copy">复制</button><pre><code>&lt;!-- core-site.xml --&gt;
-&lt;property&gt;&lt;name&gt;fs.defaultFS&lt;/name&gt;&lt;value&gt;hdfs://XXX01:9000&lt;/value&gt;&lt;/property&gt;
-&lt;property&gt;&lt;name&gt;hadoop.tmp.dir&lt;/name&gt;&lt;value&gt;file:/usr/local/hadoop/tmp&lt;/value&gt;&lt;/property&gt;
+# 1. 先把第一台关掉（克隆必须在关机状态）
+#    在虚拟机里执行 sudo poweroff，或者直接关窗口选「正常关机」
 
-&lt;!-- hdfs-site.xml：只有一个数据节点，副本数只能是 1 --&gt;
-&lt;property&gt;&lt;name&gt;dfs.replication&lt;/name&gt;&lt;value&gt;1&lt;/value&gt;&lt;/property&gt;
+# 2. 拍一个快照当克隆基准
+&amp; $vb snapshot "DataLab-2530040022" take "twonode-base"
 
-&lt;!-- mapred-site.xml --&gt;
-&lt;property&gt;&lt;name&gt;mapreduce.framework.name&lt;/name&gt;&lt;value&gt;yarn&lt;/value&gt;&lt;/property&gt;
+# 3. 链接克隆出第二台（--options=link 才是链接克隆，VirtualBox 7 里没有 --mode link）
+&amp; $vb clonevm "DataLab-2530040022" --snapshot=twonode-base --options=link `
+    --name=DataLab-2530040022-02 --basefolder="C:\Users\bailu\VirtualBox VMs" --register
 
-&lt;!-- yarn-site.xml --&gt;
-&lt;property&gt;&lt;name&gt;yarn.resourcemanager.hostname&lt;/name&gt;&lt;value&gt;XXX01&lt;/value&gt;&lt;/property&gt;
-&lt;property&gt;&lt;name&gt;yarn.nodemanager.aux-services&lt;/name&gt;&lt;value&gt;mapreduce_shuffle&lt;/value&gt;&lt;/property&gt;
+# 4. 第二台内存给小一点，端口转发改成 2223（不改会和第一台的 2222 抢）
+&amp; $vb modifyvm "DataLab-2530040022-02" --memory 1536 --cpus 2
+&amp; $vb modifyvm "DataLab-2530040022-02" --natpf1 delete "ssh"
+&amp; $vb modifyvm "DataLab-2530040022-02" --natpf1 "ssh,tcp,,2223,,22"
 
-&lt;!-- workers：只写数据节点的主机名，每行一个 --&gt;
-XXX02</code></pre></div>
-<div class="code"><button class="copy">复制</button><pre><code># 第一次启动前格式化 NameNode（只做一次，以后千万别再格式化）
+# 5. 两台都后台启动
+&amp; $vb startvm "DataLab-2530040022"
+&amp; $vb startvm "DataLab-2530040022-02" --type headless</code></pre></div>
+<div class="note"><b>链接克隆的限制：</b>它依赖父磁盘，<b>父虚拟机不能删</b>，删了第二台就废了。要做完整克隆得再占 33G 磁盘，本机 C 盘只剩 36G，所以选了链接克隆。</div>
+<p><b>做法二：新建一台装系统。</b>有 Ubuntu ISO 的话可以新建虚拟机、装系统、再装 JDK/Hadoop/HBase，最干净但最慢，而且要多占 10G 以上磁盘。</p>
+
+<h4>2.1 网络：两台必须能互相 ping 通</h4>
+<div class="what"><b>这是最容易踩死的地方：</b>VirtualBox 默认给每台机器配的是 NAT 网卡，两台都拿到 <code>10.0.2.15</code>，这是各自虚拟机内部的独立地址，<b>互相看不见</b>。所以必须让两台都多挂一块 host-only（仅主机）网卡，或者在同一个网段上配静态 IP。</div>
+<div class="code"><button class="copy">复制</button><pre><code># 在每台虚拟机里看自己有几块网卡
+ip -4 addr show | grep -E "^[0-9]|inet"
+
+# 正常会看到两块：
+#   enp0s3  10.0.2.15      ← NAT，用于宿主机 SSH 端口转发
+#   enp0s8  192.168.56.x   ← host-only，两台互相通信用这个
+
+# 给 host-only 网卡配静态 IP（01 用 .101，02 用 .102）
+con=$(nmcli -t -f NAME,DEVICE con show | grep ":enp0s8$" | cut -d: -f1)
+sudo nmcli con mod "$con" ipv4.method manual ipv4.addresses 192.168.56.101/24
+sudo nmcli con up "$con"
+
+# 02 上换成：
+# sudo nmcli con mod "$con" ipv4.method manual ipv4.addresses 192.168.56.102/24</code></pre></div>
+
+<h4>2.2 主机名和 hosts</h4>
+<div class="code"><button class="copy">复制</button><pre><code># 01 上
+sudo hostnamectl set-hostname yiguodong01
+# 02 上
+sudo hostnamectl set-hostname yiguodong02
+
+# 两台都要改 hosts：把文件里 127.0.1.1 那一行删掉，然后加两行
+sudo sed -i '/^127\.0\.1\.1/d' /etc/hosts
+sudo tee -a /etc/hosts &lt;&lt;'EOF'
+192.168.56.101 yiguodong01
+192.168.56.102 yiguodong02
+EOF
+
+# 检查解析（必须都能解析到 192.168.56.x）
+getent hosts yiguodong01
+getent hosts yiguodong02
+ping -c 2 yiguodong02</code></pre></div>
+<div class="note"><b>为什么一定要删 <code>127.0.1.1</code> 那一行：</b>Ubuntu 装系统时会自动写一行 <code>127.0.1.1 旧主机名</code>。如果把它改成 <code>127.0.1.1 yiguodong01</code>，那么本机解析自己的主机名就变成回环地址 <code>127.0.0.1</code>，NameNode 会绑在回环上，<b>第二台怎么连都是「连接被拒绝」</b>。这就是本次实测踩到的坑，01 上的 <code>ss -tln</code> 一开始只看到 <code>127.0.0.1:9000</code>，删掉那行重启 HDFS 之后立刻变成 <code>192.168.56.101:9000</code>。</div>
+
+<h4>2.3 SSH 免密（启动脚本要登录到从节点去起进程）</h4>
+<div class="code"><button class="copy">复制</button><pre><code># 01 上生成密钥（已经有了就跳过，直接 ls ~/.ssh/id_rsa 看）
+ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
+
+# 把自己的公钥追加到 02 的授权文件里
+# 方法一：直接 ssh 登录到 02，把公钥内容粘进 ~/.ssh/authorized_keys
+cat ~/.ssh/id_rsa.pub
+# 然后到 02 上：
+mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+echo '把上面那串公钥粘在这里' &gt;&gt; ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+
+# 方法二：用 ssh-copy-id（需要先装 sshpass 或手输一次密码）
+ssh-copy-id -i ~/.ssh/id_rsa.pub yiguodong02
+
+# 01 上把这个主机的指纹收进 known_hosts，否则启动脚本会报 Host key verification failed
+ssh-keyscan -H yiguodong01 localhost 192.168.56.101 &gt;&gt; ~/.ssh/known_hosts
+
+# 验证：不输密码就能回显主机名，才算成功
+ssh -o BatchMode=yes yiguodong02 'hostname'</code></pre></div>
+
+<h4>2.4 让远程执行也能找到 Hadoop 命令</h4>
+<div class="what"><b>这段做什么：</b>启动脚本是用 <code>ssh 从节点 "hdfs --daemon start datanode"</code> 这种方式起进程的。这种「非交互 SSH」不读 <code>/etc/profile.d</code>，所以必须在 <code>~/.bashrc</code> <b>最前面</b>（在 <code>case $- in *) return</code> 之前）把环境变量带进去，否则从节点会报 <code>hdfs: command not found</code>。</div>
+<div class="code"><button class="copy">复制</button><pre><code># 两台都要做
+python3 - &lt;&lt;'PY'
+p='/home/taoyuhan2530040022/.bashrc'
+s=open(p,encoding='utf-8').read()
+line='[ -f /etc/profile.d/bigdata.sh ] &amp;&amp; . /etc/profile.d/bigdata.sh'
+lines=[l for l in s.split('\n') if 'profile.d/bigdata.sh' not in l]
+open(p,'w',encoding='utf-8').write(line+'\n'+'\n'.join(lines))
+print('已放到 .bashrc 第一行')
+PY
+
+# 验证：从 01 远程执行，能看到路径才算好
+ssh yiguodong02 'which hdfs; which hbase'</code></pre></div>
+
+<h3><span class="tag t0">0-3</span>安装 Hadoop 2.10.2（主节点装，然后分发到从节点）</h3>
+<h4>3.1 装 JDK 8</h4>
+<div class="code"><button class="copy">复制</button><pre><code># 老师用的是 Oracle JDK 1.8.0_162，解压到 /usr/local/jdk1.8
+sudo tar -zxvf jdk-8u162-linux-x64.tar.gz -C /usr/local/
+sudo mv /usr/local/jdk1.8.0_162 /usr/local/jdk1.8
+
+# 环境变量写进 /etc/profile.d/bigdata.sh（所有用户、登录 shell 都生效）
+sudo tee /etc/profile.d/bigdata.sh &lt;&lt;'EOF'
+export JAVA_HOME=/usr/local/jdk1.8
+export HADOOP_HOME=/usr/local/hadoop
+export HIVE_HOME=/usr/local/hive
+export HBASE_HOME=/usr/local/hbase
+export SQOOP_HOME=/usr/local/sqoop
+export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$HIVE_HOME/bin:$HBASE_HOME/bin:$SQOOP_HOME/bin
+EOF
+source /etc/profile.d/bigdata.sh
+java -version</code></pre></div>
+
+<h4>3.2 解压 Hadoop 并改属主</h4>
+<div class="code"><button class="copy">复制</button><pre><code>sudo tar -zxvf hadoop-2.10.2.tar.gz -C /usr/local/
+sudo mv /usr/local/hadoop-2.10.2 /usr/local/hadoop
+sudo chown -R taoyuhan2530040022:taoyuhan2530040022 /usr/local/hadoop
+hadoop version</code></pre></div>
+
+<h4>3.3 改 5 个配置文件</h4>
+<div class="what"><b>配置文件都在</b> <code>/usr/local/hadoop/etc/hadoop/</code> <b>下面。</b>老师文档只设「正常启动必须的项」，下面每个文件都给全文，可以直接整段覆盖。</div>
+<p><b>（1）workers —— 只写从节点</b></p>
+<div class="code"><button class="copy">复制</button><pre><code>cd /usr/local/hadoop/etc/hadoop
+cat &gt; workers &lt;&lt;'EOF'
+yiguodong02
+EOF
+
+# Hadoop 2.10.2 的启动脚本实际读的是 slaves 这个文件名，
+# 所以两个文件都写一份，内容一样，省得踩坑
+cp workers slaves
+cat slaves</code></pre></div>
+<div class="note"><b>这是个真坑：</b>老师文档写的是 <code>workers</code>，但 Hadoop <b>3.x 才叫 workers</b>，2.10.2 的 <code>start-dfs.sh</code> 读的是 <code>slaves</code>。本次实测：只写 workers 时，启动日志里只有 <code>localhost: starting datanode</code>，第二台根本没被叫起来；<code>cp workers slaves</code> 之后立刻变成 <code>yiguodong02: starting datanode</code>。</div>
+<p><b>（2）core-site.xml</b></p>
+<div class="code"><button class="copy">复制</button><pre><code>cat &gt; core-site.xml &lt;&lt;'EOF'
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;
+&lt;configuration&gt;
+  &lt;property&gt;
+    &lt;name&gt;fs.defaultFS&lt;/name&gt;
+    &lt;value&gt;hdfs://yiguodong01:9000&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;hadoop.tmp.dir&lt;/name&gt;
+    &lt;value&gt;file:/usr/local/hadoop/tmp&lt;/value&gt;
+  &lt;/property&gt;
+&lt;/configuration&gt;
+EOF</code></pre></div>
+<p><b>（3）hdfs-site.xml</b></p>
+<div class="code"><button class="copy">复制</button><pre><code>cat &gt; hdfs-site.xml &lt;&lt;'EOF'
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;
+&lt;configuration&gt;
+  &lt;property&gt;
+    &lt;name&gt;dfs.namenode.secondary.http-address&lt;/name&gt;
+    &lt;value&gt;yiguodong01:50090&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;dfs.replication&lt;/name&gt;
+    &lt;value&gt;2&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;dfs.namenode.name.dir&lt;/name&gt;
+    &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/name&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;dfs.datanode.data.dir&lt;/name&gt;
+    &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/data&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;dfs.datanode.hostname&lt;/name&gt;
+    &lt;value&gt;yiguodong01&lt;/value&gt;
+  &lt;/property&gt;
+&lt;/configuration&gt;
+EOF</code></pre></div>
+<div class="note"><b>两处说明：</b>① 老师文档里 <code>dfs.replication</code> 写 1（他只有一个数据节点）；我们有两台，所以写 <b>2</b>，这样能真的看到一份数据存两份。② <code>dfs.datanode.hostname</code> 是老师文档里没有的，加上它是为了让 DataNode 上报主机名而不是某个偶然的网卡 IP，避免「NameNode 让客户端去 10.0.2.15 读数据」这种跨网卡失败。</div>
+<p><b>（4）mapred-site.xml</b></p>
+<div class="code"><button class="copy">复制</button><pre><code>cat &gt; mapred-site.xml &lt;&lt;'EOF'
+&lt;?xml version="1.0"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;
+&lt;configuration&gt;
+  &lt;property&gt;
+    &lt;name&gt;mapreduce.framework.name&lt;/name&gt;
+    &lt;value&gt;yarn&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;mapreduce.jobhistory.address&lt;/name&gt;
+    &lt;value&gt;yiguodong01:10020&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;mapreduce.jobhistory.webapp.address&lt;/name&gt;
+    &lt;value&gt;yiguodong01:19888&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;yarn.app.mapreduce.am.env&lt;/name&gt;
+    &lt;value&gt;HADOOP_MAPRED_HOME=/usr/local/hadoop&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;mapreduce.map.env&lt;/name&gt;
+    &lt;value&gt;HADOOP_MAPRED_HOME=/usr/local/hadoop&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;mapreduce.reduce.env&lt;/name&gt;
+    &lt;value&gt;HADOOP_MAPRED_HOME=/usr/local/hadoop&lt;/value&gt;
+  &lt;/property&gt;
+&lt;/configuration&gt;
+EOF</code></pre></div>
+<div class="note">后面三个 <code>*.env</code> 是老师文档里有的，别省：它们是给 YARN 容器里的 Map/Reduce 任务指定 classpath 根目录的，不写会报 <code>Could not find or load main class</code>。</div>
+<p><b>（5）yarn-site.xml</b></p>
+<div class="code"><button class="copy">复制</button><pre><code>cat &gt; yarn-site.xml &lt;&lt;'EOF'
+&lt;?xml version="1.0"?&gt;
+&lt;configuration&gt;
+  &lt;property&gt;
+    &lt;name&gt;yarn.resourcemanager.hostname&lt;/name&gt;
+    &lt;value&gt;yiguodong01&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;yarn.nodemanager.aux-services&lt;/name&gt;
+    &lt;value&gt;mapreduce_shuffle&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;yarn.nodemanager.env-whitelist&lt;/name&gt;
+    &lt;value&gt;JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,CLASSPATH_PREPEND_DISTCACHE,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME&lt;/value&gt;
+  &lt;/property&gt;
+&lt;/configuration&gt;
+EOF</code></pre></div>
+<div class="note"><b><code>yarn.resourcemanager.hostname</code> 必须写主节点的主机名。</b>不写的话默认是 <code>0.0.0.0</code>，从节点上的 NodeManager 会去连 <code>0.0.0.0:8032</code>，也就是连它自己，永远连不上，YARN 里就只有一个节点。本次实测就是先漏了这一项，<code>yarn node -list</code> 只有 1 个节点，补上后变成 2 个。</div>
+
+<h4>3.4 分发到从节点</h4>
+<div class="code"><button class="copy">复制</button><pre><code># 01 上打包（配置一起带过去，省得在 02 上再改一遍）
+cd /usr/local
+sudo tar -zcf ./hadoop.master.tar.gz ./hadoop
+sudo chown taoyuhan2530040022:taoyuhan2530040022 ./hadoop.master.tar.gz
+scp ./hadoop.master.tar.gz yiguodong02:/home/taoyuhan2530040022/
+
+# 02 上解压
+cd /usr/local
+sudo tar -zxvf ~/hadoop.master.tar.gz
+sudo chown -R taoyuhan2530040022:taoyuhan2530040022 /usr/local/hadoop
+
+# 02 上只需要把 dfs.datanode.hostname 改成自己
+sed -i 's|&lt;value&gt;yiguodong01&lt;/value&gt;&lt;/property&gt;\n|&amp;|' /usr/local/hadoop/etc/hadoop/hdfs-site.xml
+python3 - &lt;&lt;'PY'
+import re
+p='/usr/local/hadoop/etc/hadoop/hdfs-site.xml'
+s=open(p,encoding='utf-8').read()
+s=re.sub(r'(dfs\.datanode\.hostname&lt;/name&gt;\s*&lt;value&gt;)(.*?)(&lt;/value&gt;)', r'\1yiguodong02\3', s, flags=re.S)
+open(p,'w',encoding='utf-8').write(s)
+print('已改成 yiguodong02')
+PY
+grep -A1 datanode.hostname /usr/local/hadoop/etc/hadoop/hdfs-site.xml</code></pre></div>
+
+<h4>3.5 格式化并启动</h4>
+<div class="code"><button class="copy">复制</button><pre><code># 只在 01 上做，而且只做一次；以后千万别再格式化，会清空 HDFS
 cd /usr/local/hadoop
 ./bin/hdfs namenode -format
 
-# 启动（Master 上）
-./sbin/start-dfs.sh
-./sbin/start-yarn.sh
+# 启动（01 上执行，脚本会自己 ssh 到 02 起 DataNode / NodeManager）
+start-dfs.sh
+start-yarn.sh
 ./sbin/mr-jobhistory-daemon.sh start historyserver
 
-# 两个验收判据
-jps
-./bin/hdfs dfsadmin -report      # Live datanodes 不能是 0
+# 两台分别看进程
+jps</code></pre></div>
+<div class="real">本机实测：
+01：
+6081 NameNode
+6234 DataNode
+6419 SecondaryNameNode
+6555 ResourceManager
+6669 NodeManager
+02：
+3504 DataNode
+3635 NodeManager</div>
+<div class="expect">01 上必须同时有 <code>NameNode</code>、<code>DataNode</code>、<code>SecondaryNameNode</code>、<code>ResourceManager</code>、<code>NodeManager</code>；02 上必须有 <code>DataNode</code>、<code>NodeManager</code>。02 上出现 NameNode 就说明启动脚本跑到错的地方了。</div>
 
-# 跑一个 MapReduce 例子证明真能算
-hdfs dfs -mkdir -p /user/hadoop
-hdfs dfs -mkdir input
-hdfs dfs -put /usr/local/hadoop/etc/hadoop/*.xml input
-hadoop jar /usr/local/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.10.2.jar \
-  grep input output 'dfs[a-z.]+'
-hdfs dfs -cat output/part-r-00000
-
-# 收工
-stop-yarn.sh
-stop-dfs.sh
-mr-jobhistory-daemon.sh stop historyserver</code></pre></div>
-<div class="real">本机核对：
-$ grep -A1 fs.defaultFS /usr/local/hadoop/etc/hadoop/core-site.xml
-  &lt;property&gt;&lt;name&gt;fs.defaultFS&lt;/name&gt;&lt;value&gt;hdfs://localhost:9000&lt;/value&gt;&lt;/property&gt;
-$ grep -A1 mapreduce.framework.name /usr/local/hadoop/etc/hadoop/mapred-site.xml
-  &lt;property&gt;&lt;name&gt;mapreduce.framework.name&lt;/name&gt;&lt;value&gt;yarn&lt;/value&gt;&lt;/property&gt;
-
-说明：本机是单机伪分布式，fs.defaultFS 写的是 localhost:9000，和老师写的
-hdfs://XXX01:9000 是同一件事（本机 yiguodong01 已经指向 127.0.0.1）。
-workspace 里只有本机一个数据节点，所以 workers 里是 localhost，不是 XXX02。</div>
-
-<h3><span class="tag t0">0-4</span>Hadoop 版本升级（2.7.1 → 2.10.2）</h3>
-<div class="what"><b>老师为什么专门写这一份：</b>Hadoop 2.7.1 的 NodeManager 用 <code>/proc</code> 解析容器进程树，在新内核（Ubuntu 22.04 / 内核 6.8）上解析失败，容器清理时执行成 <code>kill -0</code>，把 NodeManager 自己杀掉了，现象就是「NodeManager 无缘无故退出、exitCode=143、日志里没有任何 ERROR」。2.10.2 修了这个问题。</div>
-<div class="code"><button class="copy">复制</button><pre><code># 1. 先停干净（JobHistoryServer 不归 stop-all.sh 管，要单独停）
+<h3><span class="tag t0">0-4</span>Hadoop 版本升级：2.7.1 → 2.10.2</h3>
+<div class="what"><b>老师为什么专门写这一份：</b>Hadoop 2.7.1 的 NodeManager 在新内核（Ubuntu 22.04 / 内核 6.8）上解析容器进程树失败，清理容器时把 <code>kill -0</code> 执行成杀自己，现象是「NodeManager 无缘无故退出、日志里没有任何 ERROR」。2.10.2 修了这个问题。</div>
+<div class="code"><button class="copy">复制</button><pre><code># 1. 先停干净（JobHistoryServer 不归 stop-all.sh 管）
 stop-all.sh
 mr-jobhistory-daemon.sh stop historyserver
 jps
 
-# 2. 下载并校验安装包
+# 2. 下载并校验
 cd /usr/local
 wget https://archive.apache.org/dist/hadoop/common/hadoop-2.10.2/hadoop-2.10.2.tar.gz
-gzip -t hadoop-2.10.2.tar.gz &amp;&amp; echo OK || echo 损坏
+gzip -t hadoop-2.10.2.tar.gz &amp;&amp; echo OK || echo 文件损坏
 
-# 3. 备份旧版本 → 解压新的 → 改名 → 改属主
+# 3. 备份旧版 → 解压新版 → 改名 → 改属主
 sudo mv /usr/local/hadoop /usr/local/hadoop-2.7.1-backup
 sudo tar -zxvf hadoop-2.10.2.tar.gz -C /usr/local
 sudo mv /usr/local/hadoop-2.10.2 /usr/local/hadoop
-sudo chown -R hadoop:hadoop /usr/local/hadoop
+sudo chown -R taoyuhan2530040022:taoyuhan2530040022 /usr/local/hadoop
 
 # 4. 把旧配置整体搬过来
-cp /usr/local/hadoop-2.7.1-backup/etc/hadoop/\
-{core-site.xml,hdfs-site.xml,yarn-site.xml,mapred-site.xml,workers,hadoop-env.sh} \
-/usr/local/hadoop/etc/hadoop/
+cp /usr/local/hadoop-2.7.1-backup/etc/hadoop/{core-site.xml,hdfs-site.xml,yarn-site.xml,mapred-site.xml,slaves,hadoop-env.sh} \
+   /usr/local/hadoop/etc/hadoop/
 
 # 5. 清旧元数据并重新格式化（旧 clusterID 不删会报 Incompatible clusterIDs）
 rm -rf /usr/local/hadoop/tmp
-hdfs namenode -format            # 问 Re-format ... 时输入 Y
+hdfs namenode -format        # 问 Re-format ... 时输入 Y
 
-# 6. 启动
-start-all.sh
+# 6. 重新分发到从节点并启动
+start-dfs.sh
+start-yarn.sh
 mr-jobhistory-daemon.sh start historyserver
 jps</code></pre></div>
 <div class="real">本机核对：
 $ hadoop version | head -1
-Hadoop 2.10.2
-说明：本机已经升级完成，jps 能看到 NameNode / DataNode / SecondaryNameNode /
-ResourceManager / NodeManager / JobHistoryServer 六个进程。</div>
+Hadoop 2.10.2</div>
 
-<h3><span class="tag t0">0-5</span>安装 MySQL</h3>
-<div class="what"><b>老师要求：</b>装 mysql-server，记住 root 密码；MySQL 8.0 的认证插件从 <code>caching_sha2_password</code> 换回 <code>mysql_native_password</code>（否则 Hive / Sqoop 的老驱动连不上）；顺手把 <code>character_set_server</code> 改成 utf8，不然 Sqoop 导中文会乱码。</div>
+<h3><span class="tag t0">0-5</span>安装 MySQL（Hive 的元数据库）</h3>
 <div class="code"><button class="copy">复制</button><pre><code>sudo apt-get update
-sudo apt-get install mysql-server
+sudo apt-get install -y mysql-server
 
 service mysql start
 service mysql stop
-sudo netstat -tap | grep mysql      # LISTEN 状态就是起来了
+sudo netstat -tap | grep mysql      # 出现 LISTEN 就是起来了
 
-mysql -u root -p                     # 输入你设置的 root 密码
+mysql -u root -p                    # 输入安装时设的 root 密码
 
--- 登录之后（MySQL 8.0 必须做这一步，不然老客户端连不上）
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '你的密码';
+-- MySQL 8.0 必须把认证插件换回 native，否则 Hive / Sqoop 的老驱动连不上
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '你的root密码';
 FLUSH PRIVILEGES;
 
--- 中文编码（改配置文件才永久生效）
--- sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf，在 [mysqld] 下面加一行：
--- character_set_server=utf8
+-- 中文编码：改配置文件才永久生效
+-- sudo vim /etc/mysql/mysql.conf.d/mysqld.cnf
+-- 在 [mysqld] 下面加一行：character_set_server=utf8
 service mysql restart
-show variables like "char%";</code></pre></div>
-<div class="real">本机核对：
+show variables like "char%";
+
+-- 给 Hive 和 Sqoop 各建一个专用账号（老师文档里 Hive 用 hive/hive）
+CREATE DATABASE IF NOT EXISTS hive DEFAULT CHARACTER SET utf8;
+CREATE USER 'hive'@'%' IDENTIFIED WITH mysql_native_password BY 'hive';
+GRANT ALL PRIVILEGES ON *.* TO 'hive'@'%';
+CREATE USER 'sqoop'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
+GRANT ALL PRIVILEGES ON *.* TO 'sqoop'@'%';
+FLUSH PRIVILEGES;</code></pre></div>
+<div class="real">本机实测：
 $ mysql --version
 mysql  Ver 8.0.46-0ubuntu0.22.04.6 for Linux on x86_64 ((Ubuntu))
 $ mysql -uroot -proot -e "select user,host,plugin from mysql.user;"
-root    localhost   mysql_native_password      ← 已经是 native，老驱动能连
-sqoop   %           mysql_native_password      ← 步骤三要用这个账号
-hive    %           mysql_native_password      ← Hive 元数据用这个账号
-说明：本机 root 密码是 root，Sqoop 专用账号 sqoop / 123456，Hive 元数据账号 hive / hive。</div>
+root    localhost   mysql_native_password
+sqoop   %           mysql_native_password
+hive    %           mysql_native_password</div>
 
 <h3><span class="tag t0">0-6</span>安装 Hive</h3>
-<div class="what"><b>老师要求：</b>解压到 <code>/usr/local/hive</code>、改属主、把 <code>HIVE_HOME</code> 和 <code>HADOOP_HOME</code> 写进 <code>~/.bashrc</code>、把 <code>hive-default.xml.template</code> 改名、新建 <code>hive-site.xml</code> 指向 MySQL 存元数据、把 MySQL 的 JDBC 驱动丢进 <code>$HIVE_HOME/lib</code>、在 MySQL 里建 <code>hive</code> 库并授权、最后 <code>schematool -dbType mysql -initSchema</code> 初始化。</div>
 <div class="code"><button class="copy">复制</button><pre><code>sudo tar -zxvf ./apache-hive-1.2.1-bin.tar.gz -C /usr/local
-cd /usr/local/
+cd /usr/local
 sudo mv apache-hive-1.2.1-bin hive
-sudo chown -R hadoop hive
-
-vim ~/.bashrc                       # 最前面加三行
-export HIVE_HOME=/usr/local/hive
-export PATH=$PATH:$HIVE_HOME/bin
-export HADOOP_HOME=/usr/local/hadoop
-source ~/.bashrc
+sudo chown -R taoyuhan2530040022:taoyuhan2530040022 hive
+# 环境变量在 3.1 的 /etc/profile.d/bigdata.sh 里已经带上了
 
 cd /usr/local/hive/conf
 mv hive-default.xml.template hive-default.xml
-vim hive-site.xml                   # 四项：ConnectionURL / DriverName / UserName / Password
+cp hive-default.xml hive-site.xml      # 也可以自己新建一个空文件再填
 
-# hive-site.xml 里的四项（照老师原文，MySQL 用户名密码按本机实际改）
-javax.jdo.option.ConnectionURL      jdbc:mysql://localhost:3306/hive?createDatabaseIfNotExist=true
-javax.jdo.option.ConnectionDriverName  com.mysql.jdbc.Driver
-javax.jdo.option.ConnectionUserName    hive
-javax.jdo.option.ConnectionPassword    hive
+# 用下面的内容覆盖 hive-site.xml（四项最关键）
+cat &gt; hive-site.xml &lt;&lt;'EOF'
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;configuration&gt;
+  &lt;property&gt;
+    &lt;name&gt;javax.jdo.option.ConnectionURL&lt;/name&gt;
+    &lt;value&gt;jdbc:mysql://localhost:3306/hive?createDatabaseIfNotExist=true&amp;amp;useSSL=false&amp;amp;serverTimezone=Asia/Shanghai&amp;amp;allowPublicKeyRetrieval=true&amp;amp;characterEncoding=UTF-8&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;javax.jdo.option.ConnectionDriverName&lt;/name&gt;
+    &lt;value&gt;com.mysql.cj.jdbc.Driver&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;javax.jdo.option.ConnectionUserName&lt;/name&gt;
+    &lt;value&gt;hive&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;javax.jdo.option.ConnectionPassword&lt;/name&gt;
+    &lt;value&gt;hive&lt;/value&gt;
+  &lt;/property&gt;
+&lt;/configuration&gt;
+EOF
 
-# MySQL 里建库授权
-service mysql start
-sudo mysql -u root -p
-mysql&gt; create database hive;
-mysql&gt; grant all on *.* to hive@localhost identified by 'hive';
-mysql&gt; flush privileges;
+# MySQL 的 JDBC 驱动丢进 Hive 的 lib（版本要和你装的 MySQL 对得上）
+cp ~/mysql-connector-java-8.0.12.jar /usr/local/hive/lib/
 
 # 初始化元数据（只做一次；报 metastore database is not initialized 也用它救）
 schematool -dbType mysql -initSchema
 
-start-all.sh
 hive</code></pre></div>
-<div class="real">本机核对：
+<div class="real">本机实测：
 $ hive --version
-Hive 2.3.9
-$ grep -A1 ConnectionURL /usr/local/hive/conf/hive-site.xml
-  &lt;name&gt;javax.jdo.option.ConnectionURL&lt;/name&gt;
-  &lt;value&gt;jdbc:mysql://localhost:3306/hive?createDatabaseIfNotExist=true&amp;useSSL=false
-    &amp;serverTimezone=Asia/Shanghai&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8&lt;/value&gt;
-说明：本机驱动名写的是 com.mysql.cj.jdbc.Driver（MySQL 8 驱动的新类名），
-老师文档里的 com.mysql.jdbc.Driver 是 5.x 驱动的老类名。连 8.0 用新的这个。</div>
+Hive 2.3.9</div>
+<div class="note"><b>驱动类名：</b>MySQL 5.x 的驱动是 <code>com.mysql.jdbc.Driver</code>，8.x 是 <code>com.mysql.cj.jdbc.Driver</code>。本机用的是 8.0.12 的驱动，所以写新的。写错会报 <code>ClassNotFoundException</code>。</div>
 
-<h3><span class="tag t0">0-7</span>安装 HBase（含两节点集群）</h3>
-<div class="what"><b>老师要求：</b>解压改名、配 <code>hbase-env.sh</code>（JAVA_HOME、HBASE_MANAGES_ZK=true、HBASE_CLASSPATH 指向 Hadoop 配置目录）、配 <code>hbase-site.xml</code>（伪分布式用 <code>hdfs://localhost:9000/hbase</code> + <code>hbase.cluster.distributed=true</code>）、两节点集群再加 <code>regionservers</code> 和 <code>backup-masters</code>、把整个目录 scp 到 02、然后按「启动 Hadoop → 启动 HBase」的顺序启动。</div>
+<h3><span class="tag t0">0-7</span>安装 HBase 并配两节点集群</h3>
+<h4>7.1 解压、改属主、看版本</h4>
 <div class="code"><button class="copy">复制</button><pre><code>sudo tar -zxf ~/下载/hbase-1.1.2-bin.tar.gz -C /usr/local
-sudo mv /usr/local/hbase-1.1.2 /usr/local/hbase
-sudo chown -R hadoop ./hbase
-/usr/local/hbase/bin/hbase version
+cd /usr/local
+sudo mv hbase-1.1.2 hbase
+sudo chown -R taoyuhan2530040022:taoyuhan2530040022 hbase
+hbase version</code></pre></div>
 
-vi /usr/local/hbase/conf/hbase-env.sh
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
-export HBASE_CLASSPATH=/usr/local/hadoop/conf
-export HBASE_MANAGES_ZK=true
+<h4>7.2 改 hbase-env.sh</h4>
+<div class="code"><button class="copy">复制</button><pre><code>cd /usr/local/hbase/conf
+vim hbase-env.sh      # 在文件里加这三行
+export JAVA_HOME=/usr/local/jdk1.8
+export HBASE_CLASSPATH=/usr/local/hadoop/etc/hadoop
+export HBASE_MANAGES_ZK=true</code></pre></div>
+<div class="expect"><code>HBASE_MANAGES_ZK=true</code> 的意思是 HBase 自己带一个 ZooKeeper。实验环境这么写最省事；生产环境一般用独立的 ZooKeeper，会把它改成 <code>false</code>。</div>
 
-vi /usr/local/hbase/conf/hbase-site.xml
-&lt;property&gt;&lt;name&gt;hbase.rootdir&lt;/name&gt;&lt;value&gt;hdfs://localhost:9000/hbase&lt;/value&gt;&lt;/property&gt;
-&lt;property&gt;&lt;name&gt;hbase.cluster.distributed&lt;/name&gt;&lt;value&gt;true&lt;/value&gt;&lt;/property&gt;
+<h4>7.3 改 hbase-site.xml</h4>
+<div class="code"><button class="copy">复制</button><pre><code>cat &gt; hbase-site.xml &lt;&lt;'EOF'
+&lt;?xml version="1.0"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="configuration.xsl"?&gt;
+&lt;configuration&gt;
+  &lt;property&gt;
+    &lt;name&gt;hbase.rootdir&lt;/name&gt;
+    &lt;value&gt;hdfs://yiguodong01:9000/hbase&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;hbase.cluster.distributed&lt;/name&gt;
+    &lt;value&gt;true&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;hbase.zookeeper.quorum&lt;/name&gt;
+    &lt;value&gt;yiguodong01&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;hbase.zookeeper.property.dataDir&lt;/name&gt;
+    &lt;value&gt;/usr/local/hbase/zookeeper&lt;/value&gt;
+  &lt;/property&gt;
+  &lt;property&gt;
+    &lt;name&gt;hbase.master.info.port&lt;/name&gt;
+    &lt;value&gt;16010&lt;/value&gt;
+  &lt;/property&gt;
+&lt;/configuration&gt;
+EOF</code></pre></div>
 
-# 两节点集群才需要下面两个文件
-cat &gt; /usr/local/hbase/conf/regionservers   # yiguodong01 / yiguodong02 各一行
-echo 'yiguodong02' &gt; /usr/local/hbase/conf/backup-masters
-scp -r /usr/local/hbase yiguodong02:/usr/local/
+<h4>7.4 两节点才需要的两个文件</h4>
+<div class="code"><button class="copy">复制</button><pre><code>cd /usr/local/hbase/conf
+# regionservers：哪些机器跑 RegionServer，一行一个
+cat &gt; regionservers &lt;&lt;'EOF'
+yiguodong01
+yiguodong02
+EOF
 
-cd /usr/local/hbase
-bin/start-hbase.sh
-bin/hbase shell
-bin/stop-hbase.sh</code></pre></div>
-<div class="note"><b>顺序不能反：</b>启动是 <b>Hadoop → HBase</b>，关闭是 <b>HBase → Hadoop</b>。HBase 把数据存在 HDFS 上，HDFS 没起它起不来；HDFS 先关它会把数据写坏。</div>
-<div class="real">本机核对：
-$ hbase version
-HBase 1.1.5
-$ jps | grep -E "HMaster|HRegionServer|HQuorumPeer"
-22551 HQuorumPeer
-22613 HMaster
-22732 HRegionServer
-说明：本机是单机伪分布式，hbase.rootdir = hdfs://localhost:9000/hbase，
-没有 regionservers / backup-masters 这两个文件（那是两台机器才要的）。</div>
+# backup-masters：备用 Master 放在哪台
+echo 'yiguodong02' &gt; backup-masters
+cat regionservers backup-masters</code></pre></div>
+
+<h4>7.5 分发到从节点</h4>
+<div class="code"><button class="copy">复制</button><pre><code># 01 上
+cd /usr/local
+sudo tar -zcf ./hbase.master.tar.gz ./hbase
+sudo chown taoyuhan2530040022:taoyuhan2530040022 ./hbase.master.tar.gz
+scp ./hbase.master.tar.gz yiguodong02:/home/taoyuhan2530040022/
+
+# 02 上
+cd /usr/local
+sudo tar -zxf ~/hbase.master.tar.gz
+sudo chown -R taoyuhan2530040022:taoyuhan2530040022 /usr/local/hbase</code></pre></div>
+
+<h4>7.6 启动顺序：先 Hadoop，后 HBase</h4>
+<div class="code"><button class="copy">复制</button><pre><code># 01 上，确认 HDFS 已经起来（jps 里有 NameNode）
+start-hbase.sh
+
+# 看进程
+jps</code></pre></div>
+<div class="real">本机实测：
+01：
+7417 HQuorumPeer
+7499 HMaster
+7639 HRegionServer
+02：
+3883 HRegionServer
+4000 HMaster          ← backup master，备用主节点
+
+启动日志里能看到脚本自动去 02 起进程：
+yiguodong01: starting zookeeper, logging to ...
+starting master, logging to ...
+yiguodong02: starting regionserver, logging to ...
+yiguodong01: starting regionserver, logging to ...
+yiguodong02: starting master, logging to ...</div>
+<div class="note"><b>顺序不能反：</b>启动必须 <b>Hadoop → HBase</b>，关闭必须 <b>HBase → Hadoop</b>。HBase 把数据存在 HDFS 上，HDFS 没起它起不来；反过来先关 HDFS，HBase 会把数据写坏。</div>
 
 <h3><span class="tag t0">0-8</span>安装 Sqoop</h3>
-<div class="what"><b>老师要求：</b>解压改名、把 <code>sqoop-env-template.sh</code> 复制成 <code>sqoop-env.sh</code> 并填上 HADOOP / HBASE / HIVE 的路径、配 <code>SQOOP_HOME</code> 和 <code>CLASSPATH</code>、把 MySQL 的 JDBC 驱动 jar 拷进 <code>$SQOOP_HOME/lib</code>、最后用 <code>list-databases</code> 验证能连上 MySQL。</div>
 <div class="code"><button class="copy">复制</button><pre><code>cd ~/下载
 sudo tar -zxvf sqoop-1.4.6.bin__hadoop-2.0.4-alpha.tar.gz -C /usr/local
 cd /usr/local
 sudo mv sqoop-1.4.6.bin__hadoop-2.0.4-alpha sqoop
-sudo chown -R hadoop:hadoop sqoop
+sudo chown -R taoyuhan2530040022:taoyuhan2530040022 sqoop
 
 cd sqoop/conf/
 cat sqoop-env-template.sh &gt;&gt; sqoop-env.sh
-vim sqoop-env.sh
+vim sqoop-env.sh        # 填四个路径
 export HADOOP_COMMON_HOME=/usr/local/hadoop
 export HADOOP_MAPRED_HOME=/usr/local/hadoop
 export HBASE_HOME=/usr/local/hbase
 export HIVE_HOME=/usr/local/hive
 
-vim ~/.bashrc
-export SQOOP_HOME=/usr/local/sqoop
-export PATH=$PATH:$SQOOP_HOME/bin
-export CLASSPATH=$CLASSPATH:$SQOOP_HOME/lib
-source ~/.bashrc
+# 环境变量和 CLASSPATH（/etc/profile.d/bigdata.sh 里已有 SQOOP_HOME，这里补 CLASSPATH）
+echo 'export CLASSPATH=$CLASSPATH:$SQOOP_HOME/lib' | sudo tee -a /etc/profile.d/bigdata.sh
+source /etc/profile.d/bigdata.sh
 
-cp ./mysql-connector-java-5.1.40/mysql-connector-java-5.1.40-bin.jar /usr/local/sqoop/lib
+# MySQL 驱动放进 lib（只能留一个版本，多版本会类冲突）
+cp ~/mysql-connector-java-8.0.12.jar /usr/local/sqoop/lib/
 
-service mysql start
+# 验证：能列出 MySQL 的库就说明通了
 sqoop list-databases --connect jdbc:mysql://127.0.0.1:3306/ --username root -P</code></pre></div>
-<div class="real">本机核对：
+<div class="real">本机实测：
 $ sqoop version | grep -m1 Sqoop
 Sqoop 1.4.7
 $ ls /usr/local/sqoop/lib | grep mysql
-mysql-connector-java-8.0.12.jar
-说明：本机驱动是 8.0.12（配合 MySQL 8.0），老师文档里的 5.1.40 是配 5.7 的。
-lib 里只能留一个版本的 MySQL 驱动，多版本共存会报类冲突。</div>
+mysql-connector-java-8.0.12.jar</div>
 
-<h3><span class="tag t0">0-9</span>每次开工的启动顺序（本机照这个来）</h3>
-<div class="what"><b>这段做什么：</b>开机之后先跑这一段，把环境变量、MySQL、HDFS、YARN 都拉起来，HBase 等到步骤三再起。</div>
-<div class="code"><button class="copy">复制</button><pre><code>source /etc/profile.d/bigdata.sh
+<h3><span class="tag t0">0-9</span>每次开工的启动顺序和两节点验收</h3>
+<div class="code"><button class="copy">复制</button><pre><code># 01（主节点）上依次执行
+source /etc/profile.d/bigdata.sh
 sudo service mysql start
 start-dfs.sh
 start-yarn.sh
+start-hbase.sh
 jps</code></pre></div>
-<div class="expect"><code>jps</code> 至少要有 <code>NameNode</code>、<code>DataNode</code>、<code>SecondaryNameNode</code>、<code>ResourceManager</code>、<code>NodeManager</code> 五个。到步骤三再加 <code>start-hbase.sh</code>。</div>
-<div class="note"><b>这一步是本次重跑踩到的第一个坑（已修）：</b>老师步骤一里只写了 <code>start-dfs.sh</code>，但步骤二开始 Hive 的每条查询都要交给 YARN 去算。只起 HDFS 不起 YARN 的话，Hive 会一直打印 <code>Retrying connect to server: 0.0.0.0:8032</code>，看起来像卡死，其实是在重连 ResourceManager。所以本机固定写成 <code>start-dfs.sh</code> + <code>start-yarn.sh</code>，等价于老师文档里的 <code>start-all.sh</code>。</div>
-<button class="fixbtn" data-key="k0" data-title="0-9 启动服务">我打错了</button>
+<div class="expect"><code>jps</code> 里应该有：<code>NameNode</code>、<code>DataNode</code>、<code>SecondaryNameNode</code>、<code>ResourceManager</code>、<code>NodeManager</code>、<code>HQuorumPeer</code>、<code>HMaster</code>、<code>HRegionServer</code>。</div>
+<p><b>老师文档里的三个验收判据，本机实测输出：</b></p>
+<div class="code"><button class="copy">复制</button><pre><code># 判据一：两个数据节点都活着
+hdfs dfsadmin -report
+
+# 判据二：YARN 里有两个节点
+yarn node -list
+
+# 判据三：HBase 里有两个 RegionServer
+hbase shell
+hbase&gt; status 'detailed'</code></pre></div>
+<div class="real">判据一（节选）：
+Live datanodes (2):
+
+Name: 192.168.56.101:50010 (yiguodong01)
+Hostname: yiguodong01
+
+Name: 192.168.56.102:50010 (yiguodong02)
+Hostname: yiguodong02
+
+判据二：
+Total Nodes:2
+         Node-Id             Node-State   Node-Http-Address   Number-of-Running-Containers
+yiguodong02:38125            RUNNING      yiguodong02:8042                       0
+yiguodong01:33945            RUNNING      yiguodong01:8042                       0
+
+判据三：
+    yiguodong01:16020 1797830013054
+    yiguodong02:16020 1797830016134
+2 servers, 1 dead, 1.5000 average load
+（"1 dead" 是之前伪分布式时期留下的旧 RegionServer 记录，等它超时自己就没了，不影响使用）</div>
+<div class="ok">三个判据全过，两节点集群就算搭成了。上面这些数字是 2026-12-21 20:00 左右在这台宿主机上真跑出来的。</div>
+
+<h3><span class="tag t0">0-10</span>步骤零踩到的 5 个坑（都已修，重跑时直接避开）</h3>
+<table>
+<tr><th>现象</th><th>原因</th><th>怎么修</th></tr>
+<tr><td><code>start-dfs.sh</code> 只起 <code>localhost: starting datanode</code>，第二台没动静</td><td>Hadoop 2.10.2 读的是 <code>slaves</code>，不是老师文档里写的 <code>workers</code></td><td><code>cp workers slaves</code>（两个都留一份）</td></tr>
+<tr><td>第二台 DataNode 一直 <code>Retrying connect to server: ...:9000</code>，<code>ss -tln</code> 只看到 <code>127.0.0.1:9000</code></td><td><code>/etc/hosts</code> 里 <code>127.0.1.1 yiguodong01</code> 让本机名解析成回环，NameNode 绑在回环上</td><td>删掉 <code>127.0.1.1</code> 那一行，重启 HDFS</td></tr>
+<tr><td><code>yarn node -list</code> 只有 1 个节点</td><td>没写 <code>yarn.resourcemanager.hostname</code>，从节点去连 <code>0.0.0.0:8032</code>（连自己）</td><td>两台 yarn-site.xml 都写 <code>yiguodong01</code></td></tr>
+<tr><td>启动脚本报 <code>Host key verification failed</code></td><td>第一次 ssh 到主机名时没有指纹</td><td><code>ssh-keyscan -H yiguodong01 localhost &gt;&gt; ~/.ssh/known_hosts</code></td></tr>
+<tr><td>从节点报 <code>hdfs: command not found</code></td><td>非交互 SSH 不读 <code>/etc/profile.d</code></td><td>把 <code>source /etc/profile.d/bigdata.sh</code> 放到 <code>~/.bashrc</code> 第一行</td></tr>
+</table>
+<div class="note"><b>改完 fs.defaultFS 之后还要多做一步：</b>Hive 外部表里存的是绝对路径 <code>hdfs://localhost:9000/...</code>，主机名一改就读不到了。要么建表时直接写 <code>hdfs://yiguodong01:9000/dbtaobao/dataset/user_log</code>，要么执行 <code>ALTER TABLE dbtaobao.user_log SET LOCATION 'hdfs://yiguodong01:9000/dbtaobao/dataset/user_log';</code>。本次两种都做了，改完 <code>count(*)</code> 照样是 10000。</div>
+<button class="fixbtn" data-key="k0" data-title="步骤零 环境">我打错了</button>
 <div class="fixsrc" id="k0">
-<p><b>1. 输入 sudo 密码时屏幕不动</b> —— 正常。Linux 输密码不显示星号，你盲打完直接回车。</p>
-<p><b>2. 提示 <code>command not found</code></b> —— 第一句 <code>source /etc/profile.d/bigdata.sh</code> 没执行，或者你新开了终端窗口。重新打这一句再打后面的。</p>
-<p><b>3. <code>jps</code> 少进程</b> —— 先单独重跑 <code>start-dfs.sh</code>，等 10 秒再 <code>jps</code>；还不行就跑 <code>bash ~/check-bigdata.sh</code>。</p>
-<p><b>4. Hive 查询一直刷 <code>8032</code></b> —— YARN 没起。按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 中断，执行 <code>start-yarn.sh</code>，再重新查。</p>
+<p><b>1. 输入 sudo 密码时屏幕不动</b> —— 正常。Linux 输密码不显示星号，盲打完直接回车。</p>
+<p><b>2. 提示 <code>command not found</code></b> —— 第一句 <code>source /etc/profile.d/bigdata.sh</code> 没执行，或者新开了终端。重新打这一句。</p>
+<p><b>3. <code>jps</code> 少进程</b> —— 先单独重跑 <code>start-dfs.sh</code>，等 10 秒再看；还不行跑 <code>bash ~/check-bigdata.sh</code>。</p>
+<p><b>4. Hive 查询一直刷 <code>8032</code></b> —— YARN 没起。<span class="kbd">Ctrl</span>+<span class="kbd">C</span>，执行 <code>start-yarn.sh</code>，再查。</p>
+<p><b>5. 第二台 <code>jps</code> 里只有 Jps</b> —— 免密没通。在 01 上执行 <code>ssh yiguodong02 'hostname'</code>，要密码就是免密没配好。</p>
+<p><b>6. <code>VBoxManage clonevm</code> 报 <code>Invalid clone mode 'link'</code></b> —— VirtualBox 7 的语法变了，用 <code>--options=link</code>，不是 <code>--mode link</code>。</p>
 </div>
 </section>
 
@@ -1158,6 +1474,7 @@ $ ls -lh province_sales_map.png
 <li data-step="f5"><button class="tick" type="button" aria-label="标记完成"></button>步骤四 第 1 张图：点击 <b>8644</b> / 加购 <b>6</b> / 购买 <b>1249</b> / 收藏 <b>101</b>。</li>
 <li data-step="f6"><button class="tick" type="button" aria-label="标记完成"></button>步骤四 第 2、3 张图：top10 榜首是类别 <b>420</b> 和 <b>1208</b>（各 46 次）；月份只有 <b>11</b>，购买量 <b>1249</b>。</li>
 <li data-step="f7"><button class="tick" type="button" aria-label="标记完成"></button>步骤四 第 4 张图：<code>province_sales_map.png</code> 已生成（419KB），未匹配省份 = <code>character(0)</code>。</li>
+<li data-step="f8"><button class="tick" type="button" aria-label="标记完成"></button>两节点集群：<code>dfsadmin -report</code> 显示 <b>Live datanodes (2)</b>（192.168.56.101 / .102），<code>yarn node -list</code> 显示 <b>Total Nodes: 2</b>，HBase <code>status</code> 显示 <b>yiguodong01:16020 / yiguodong02:16020</b> 两个 RegionServer，Hive <code>count(*)</code> 在两节点上算出 <b>10000</b>。</li>
 </ul>
 <div class="ok">四张图齐全、三个数据源行数一致、所有统计数字都有出处 —— 这套实验就算做完了。</div>
 </section>
