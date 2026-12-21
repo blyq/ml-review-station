@@ -246,6 +246,8 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <div class="grp">入口</div>
 <a href="index.html">← 返回总入口</a>
 <a href="or.html">管理运筹学主页</a>
+<div class="grp">考试</div>
+<a href="or-exam.html">最后一课划重点（8 题）</a>
 <div class="grp">六大题</div>
 <a href="or-guide.html#t1" data-t="t1">① 线性规划建模</a>
 <a href="or-guide.html#t2" data-t="t2">② 单纯形法</a>
@@ -258,11 +260,14 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <div class="grp">其他科目</div>
 <a href="ml.html">机器学习</a>
 <a href="marx.html">马克思主义</a>
+<a href="la.html">线性代数</a>
+<a href="prob.html">概率论与数理统计</a>
+<a href="db.html">数据库原理</a>
 <div class="me" onclick="openMe()"><div class="ava" id="meAva">白</div><div><b id="meName">白鹭云起</b><span>点击设置资料</span></div></div>
 </aside>
 <header>
 <h1>管理运筹学 · 期末复习站</h1>
-<p>6 道大题 · 闭卷</p>
+<p>8 道题（7 计算 + 1 论述）· 闭卷</p>
 <div>
 <span class="badge">A 卷 / B 卷</span><span class="badge">B 卷明显更难</span><span class="badge">课上跟住即可</span>
 </div>
@@ -271,26 +276,29 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 
 <section class="intro" id="overview">
 <h2>先搞清楚这场考试长什么样</h2>
-<p>考试共 <b>6 道大题</b>，闭卷，<b>B 卷比 A 卷难很多</b>。最后三周课上把六块内容讲完，每两节课讲两块，所以课上跟住基本不用课后额外加班——这句话反过来听就是：<b>你缺的那节课，得自己补回来</b>。</p>
-<p>六道题的顺序、教材页码、要求在下面这张表里，页码对应教材目录。</p>
+<p>考试共 <b>8 道题</b>（7 道计算 / 步骤题 + 1 道论述题），闭卷，<b>B 卷比 A 卷难很多</b>。最后一节课老师把卷子逐题点了一遍：前 6 道是计算，第 7 道是风险决策（老师原话「倒数第二道题」），第 8 道是论述题（「送分中的送分题」）。逐题原话提醒见 <a href="or-exam.html" style="color:#0f766e;font-weight:700">最后一课划重点 →</a></p>
+<p>八道题的顺序、教材页码、要求在下面这张表里，页码对应教材目录。</p>
 <div class="tbl-wrap">
 <table>
-<tr><th>#</th><th class="l">题型</th><th class="l">教材位置</th><th class="l">定位</th></tr>
-<tr><td>1</td><td class="l">线性规划建模 + 化标准型</td><td class="l">1.2 / 1.3 / 1.5.2（p1、p4、p17）</td><td class="l">起步送分，标准型会给提示</td></tr>
-<tr><td>2</td><td class="l">单纯形法（含大 M 法）</td><td class="l">1.5 / 1.5.5 / 1.5.6（p16、p20、p22）</td><td class="l"><b>拉分题一</b>，最多约 18 行约束，别放弃</td></tr>
-<tr><td>3</td><td class="l">对偶规划</td><td class="l">2.2 / 2.2.2（p41、p42）</td><td class="l">只要求"写出对偶"，不做复杂推导</td></tr>
-<tr><td>4</td><td class="l">匈牙利法</td><td class="l">3.6（p83）</td><td class="l">整数规划里出，送分与拉分之间</td></tr>
-<tr><td>5</td><td class="l">图与网络（了解）+ 动态规划最短路</td><td class="l">5.4、5.5（p126、p129）· <b>4.3（p100）</b></td><td class="l"><b>侧重：</b>5 章最短路径、最大流<b>不是重点</b>；<b>4.3 动态规划最短路才是重点</b></td></tr>
-<tr><td>6</td><td class="l">决策：乐观 / 悲观 / 折中</td><td class="l">课堂讲义为主</td><td class="l">最简单，三个准则各 5 分，共 15 分</td></tr>
+<tr><th>#</th><th class="l">题型</th><th class="l">教材位置</th><th class="l">定位（含最后一课原话）</th></tr>
+<tr><td>1</td><td class="l">线性规划建模</td><td class="l">1.2 / 1.3（p1、p4）</td><td class="l">「建模题就是第一章的那个题」，起步送分</td></tr>
+<tr><td>2</td><td class="l">化标准型</td><td class="l">1.5.2（p17）</td><td class="l">「就是我们那一道例题，没有习题」——吃透课上例题</td></tr>
+<tr><td>3</td><td class="l">单纯形法（含大 M 法）</td><td class="l">1.5 / 1.5.5 / 1.5.6（p16、p20、p22）</td><td class="l"><b>拉分题一</b>；<b>例题（3～4 个约束）比习题（2 个约束）更重要</b></td></tr>
+<tr><td>4</td><td class="l">对偶规划</td><td class="l">2.2 / 2.2.2（p41、p42）</td><td class="l">只要求"写出对偶"，掌握课上那道例题即可</td></tr>
+<tr><td>5</td><td class="l">匈牙利法</td><td class="l">3.6（p83）</td><td class="l">圈完 0 还要写出 Xi（0-1 指派矩阵）：圈中的写 1，没圈的写 0</td></tr>
+<tr><td>6</td><td class="l">最短路（表格法 / 穷举法）</td><td class="l"><b>4.3（p100）</b>；5.4、5.5（p126、p129）了解</td><td class="l">两种方法任选；穷举法要一条条列出来（约 14～18 条），不许凭感觉跳步</td></tr>
+<tr><td>7</td><td class="l">风险决策：乐观 / 悲观 / 折中</td><td class="l">课堂讲义为主</td><td class="l">倒数第二题；<b>只考这三种准则</b>，外面永远取最大，中间步骤要写出来</td></tr>
+<tr><td>8</td><td class="l">论述题（AI 时代怎么学运筹学）</td><td class="l">—</td><td class="l">主观题、送分中的送分题；写够字数、举例子、政治正确、字迹工整</td></tr>
 </table>
 </div>
 <p style="font-size:14px;color:#64748b">不考的：<b>8.2.3 有鞍点二人有限零和对策（p194）</b>、<b>8.4 无鞍点二人有限零和对策（p198）</b>——目录上两个大叉，按不考处理，别浪费时间。<br>
-<b>补充一句：</b>图与网络一章里，<b>最短路径和最大流不是重点</b>，<b>动态规划中的最短路更重要</b>。第 5 题的重心要往 4.3 挪。</p>
+<b>补充一句：</b>图与网络一章里，<b>最短路径和最大流不是重点</b>，<b>动态规划中的最短路更重要</b>。第 6 题的重心要往 4.3 挪。</p>
 <div class="warnline">
 <b>三个高频"惯性错误"：</b>① 化完标准型把 ≥ 写回 ≤；② 增加变量时下标凭惯性乱套（只有两个约束却写 Y15、Y25、Y31）；③ 第一次错了不改，考场上按惯性再错一遍。<br>
 对策：<b>一进考场就把最容易错的点先写在卷面上</b>，让眼睛先看到，形成先入为主的提醒。
 </div>
 <p style="font-size:14px;color:#475569">另外三条命题原则，能帮你判断"这题到底想考多深"：同一题拆成两小问时倾向出简单的；题太难就换更容易的问法；得分点尽量分散、题型多一点。所以<b>不要在一道题上死磕到空白</b>，先把会写的步骤铺满。</p>
+<p style="font-size:14px;color:#475569">最后一课还叮嘱了两句：<b>「我说它更重要，它就是最重要的」</b>——单纯形法、对偶、标准形优先吃透课上例题；<b>论述题别只写十几个字</b>，先想好 2～3 个「我怎么用 AI 学运筹学」的例子再动笔。</p>
 </section>
 
 <section class="card" id="t1">

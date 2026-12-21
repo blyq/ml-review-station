@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>管理运筹学 · 最后一课划重点（8 题）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#f6fefb,#e6f7f2);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--toph:60px;--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(20,184,166,.58) 0%,rgba(20,184,166,.18) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#10151d,#131f22 58%,#162a2b);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#7dd3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.45}
+.sidebar a:hover{background:rgba(255,255,255,.10);color:#fff}
+.sidebar a.on{background:#0f766e;color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .topstrip{left:0;padding:0 12px}
+ .topstrip .crumb{font-size:12.5px}.ts-badge{font-size:11px;padding:4px 9px}
+ body{padding-top:var(--toph)!important}
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:28px;margin:0 0 6px;color:#115e59;text-align:center}
+.sub{text-align:center;color:#64748b;font-size:14px;margin:0 0 22px}
+.card{background:#fff;border:1px solid #99f6e4;border-radius:16px;padding:20px 24px;margin:0 0 18px;box-shadow:0 6px 20px rgba(15,118,110,.06)}
+.card h2{font-size:19px;margin:0 0 10px;color:#115e59;line-height:1.5}
+.card h3{font-size:15.5px;margin:16px 0 6px;color:#0f766e}
+.card p,.card li{font-size:14px;line-height:1.85;color:#334155}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:22px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px;background:#ccfbf1;color:#115e59;border:1px solid #5eead4;white-space:nowrap}
+.tag.red{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.tag.gray{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+.tbl-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border:1px solid #99f6e4;padding:7px 9px;text-align:left;vertical-align:top;line-height:1.65}
+th{background:#f0fdfa;color:#115e59;font-weight:700;white-space:nowrap}
+td b{color:#115e59}
+.note{background:#f0fdfa;border-left:4px solid #0d9488;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#134e4a;line-height:1.8;margin:10px 0}
+.warn{background:#fffbeb;border-left:4px solid #d97706;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#78350f;line-height:1.8;margin:10px 0}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-family:"JetBrains Mono","Cascadia Code","Fira Code",Consolas,monospace;font-size:14px;line-height:1.75;overflow-x:auto;margin:8px 0}
+pre.code .ph{color:#5eead4;font-weight:700}
+pre.code .cm{color:#94a3b8}
+a.inline{color:#0f766e;font-weight:700;text-decoration:none;border-bottom:1px dashed #5eead4}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-height:1.9}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+<style id="safe-area-fix">
+html{background:#fbfafb;overscroll-behavior:none}
+body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
+@media (min-width: 821px){
+  .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
+}
+@supports (padding: max(0px)){
+  @media (max-width: 900px){
+    body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
+  }
+}
+.topstrip{position:fixed !important;top:0 !important;z-index:9999 !important;transform:translateZ(0)}
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <b>管理运筹学</b> <em>&gt;</em> <b>最后一课划重点</b></div>
+ <div class="ts-badge">8 道题 · 7 计算 + 1 论述 · 闭卷</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">管理运筹学<span>期末复习站</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="or.html">管理运筹学主页</a>
+ <div class="grp">导航</div>
+ <a href="or-exam.html" class="on">最后一课划重点</a>
+ <a href="or-guide.html">逐题精讲</a>
+ <a href="or-bank.html">原题题库</a>
+ <div class="grp">其他科目</div>
+ <a href="ml.html">机器学习</a>
+ <a href="marx.html">马克思主义</a>
+ <a href="la.html">线性代数</a>
+ <a href="prob.html">概率论与数理统计</a>
+ <a href="db.html">数据库原理</a>
+</aside>
+<main>
+<h1>管理运筹学 · 最后一课划重点</h1>
+<p class="sub">依据：最后一节课录音 + 课上抄下的 8 道题清单 · 闭卷 · 杨老师划的范围</p>
+
+<section class="card" id="s1">
+<h2>一、卷面结构：一共 8 道题</h2>
+<p>最后一节课老师把卷子从头点到尾：前 6 道是计算 / 步骤题，第 7 道是风险决策（老师原话「倒数第二道题」），第 8 道是论述题（老师原话「最后考察一个论述题，本质就是主观题，送分中的送分题」）。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>#</th><th>题型</th><th>老师怎么说的 / 怎么拿分</th><th>对应精讲</th></tr>
+<tr><td><b>1</b></td><td><b>建模题</b>（第一章 线性规划建模）</td><td>老师原话：「建模题就是我们第一章的那个题」——最重要的题之一，中文翻数学，起步送分。</td><td><a class="inline" href="or-guide.html#t1">① 线性规划建模</a></td></tr>
+<tr><td><b>2</b></td><td><b>标准形</b>（线性规划化标准型）</td><td>老师原话：「就是我们那一道例题，没有习题」——把课上那道例题吃透。</td><td><a class="inline" href="or-guide.html#t1">① 线性规划建模</a></td></tr>
+<tr><td><b>3</b></td><td><b>单纯形法</b>（线性规划）</td><td><b>例题比习题更重要</b>：例题有 3～4 个约束条件，习题只有 2 个约束条件；老师原话「我说它更重要，它就是最重要的」。</td><td><a class="inline" href="or-guide.html#t2">② 单纯形法</a></td></tr>
+<tr><td><b>4</b></td><td><b>对偶问题</b></td><td>只要掌握课上那道例题：例题非常标准，连第一步化标准形都不用，直接翻过来写对偶即可。</td><td><a class="inline" href="or-guide.html#t3">③ 对偶规划</a></td></tr>
+<tr><td><b>5</b></td><td><b>匈牙利法</b>（整数规划 / 指派问题）</td><td>不是把 0 圈出来就完事：圈完之后要把 Xi（0-1 指派矩阵）写出来——圈中的写 1，没圈的写 0；最优值写不写都行。</td><td><a class="inline" href="or-guide.html#t4">④ 匈牙利法</a></td></tr>
+<tr><td><b>6</b></td><td><b>最短路</b>（表格法 / 穷举法）</td><td>两种方法任选：表格法；或穷举法（把所有线路逐条列出来算，大约 14～18 条）。穷举法一定要一条条列，不能凭感觉跳步。</td><td><a class="inline" href="or-guide.html#t5">⑤ 图与网络·动态规划</a></td></tr>
+<tr><td><b>7</b></td><td><b>风险决策</b>（悲观 / 乐观 / 折中）</td><td>老师原话「倒数第二道题」；<b>只考乐观、悲观、折中三种准则</b>，其他准则不考。</td><td><a class="inline" href="or-guide.html#t6">⑥ 决策三准则</a></td></tr>
+<tr><td><b>8</b></td><td><b>论述题</b>（主观题）</td><td>送分中的送分题：谈谈 AI 时代你怎么学运筹学、怎么用 AI 帮你理解线性规划。</td><td>见本页第四节</td></tr>
+</table>
+</div>
+<div class="note">老师原话的精神：<b>「我说它更重要，它就是最重要的」</b>——上面表里标了「例题比习题更重要」的地方（单纯形法、对偶、标准形），优先把例题吃透；别在次要的题上耗时间。</div>
+</section>
+
+<section class="card" id="s2">
+<h2>二、逐题录音要点（老师课上点名提醒的细节）</h2>
+
+<h3>第 1 题　建模题<span class="tag">第一章</span></h3>
+<p>建模题就是第一章那道题，把中文改写成数学式子（决策变量、目标函数、约束条件）。这是最基础的送分步骤，别在这道题上丢分。</p>
+
+<h3>第 2 题　化标准形<span class="tag">标准型</span></h3>
+<p>老师原话：「就是我们那一道例题，没有习题」——这道题没有习题可练，把课上那道例题的改写过程（六条规则）一步一步照做就行。</p>
+
+<h3>第 3 题　单纯形法<span class="tag">拉分题</span></h3>
+<p>老师专门对比了例题和习题：<b>例题有 3～4 个约束条件，习题只有 2 个约束条件</b>，所以<b>例题更重要</b>。不要太在意数字，换数字做法一样；重点是表的格式、检验数 σ、换基的主元行。</p>
+
+<h3>第 4 题　对偶问题<span class="tag">只写不推</span></h3>
+<p>掌握例题即可。老师原话大意：例题非常标准，甚至连第一步化标准形都不用，直接按对应关系翻过来就能写出对偶；习题里全是无约束 / ≥0 / ≤0 这种形式，也是直接翻。</p>
+
+<h3>第 5 题　匈牙利法<span class="tag">步骤题</span></h3>
+<p>老师特别提醒：<b>不是把 0 圈出来就完了，要把 Xi 写出来</b>——圈出来的（选中的指派）记 1，没圈出来的记 0，写成一个 0-1 矩阵；至于最优值（最小总成本）写不写都没关系。步骤：行减最小值 → 列减最小值 → 试指派圈 0 → 不够就画最少覆盖线 → 调整矩阵 → 再圈，直到圈满 n 个。</p>
+
+<h3>第 6 题　最短路（表格法 / 穷举法）<span class="tag">二选一</span></h3>
+<p>两种方法随便选，只要能做出来：</p>
+<ul>
+<li><b>表格法</b>：一步步填表，按表格规则做；</li>
+<li><b>穷举法</b>：把所有可能的路线一条条列出来、全部算一遍，大约 14～18 条。</li>
+</ul>
+<div class="warn"><b>老师原话提醒：</b>用穷举法千万不要凭感觉、看着图直接写答案——要自己画树状分支，一个节点一个节点往下写（例：先把从 A→B₁ 出发到终点的全部写完，再写 A→B₂ 的每一条），漏一条就错。老师上次课上举的例子就是有人凭感觉写，写到一半不知道哪条写过、哪条没写。</div>
+
+<h3>第 7 题　风险决策（悲观 / 乐观 / 折中）<span class="tag">最容易</span></h3>
+<p>老师原话：风险决策只考<b>乐观准则、悲观准则、折中准则</b>这三种，其他准则都不考。给的是一个<b>收益矩阵</b>（现在不绕弯子改成损失矩阵了）。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>准则</th><th>第一步（对每一行 / 每个方案）</th><th>第二步（在所有方案里选）</th></tr>
+<tr><td><b>悲观准则</b>（保守派）</td><td>求每一行的<b>最小值</b>（该方案最差的收益）</td><td>在这些最小值里取<b>最大</b>（max of min）：<b>先 min 后 max</b></td></tr>
+<tr><td><b>乐观准则</b></td><td>求每一行的<b>最大值</b>（该方案最好的收益）</td><td>在这些最大值里取<b>最大</b>（max of max）：<b>先 max 后 max</b></td></tr>
+<tr><td><b>折中准则</b></td><td>每行算：<b>α × 行最大 + (1−α) × 行最小</b></td><td>在这些折中值里取<b>最大</b></td></tr>
+</table>
+</div>
+<ul>
+<li><b>外面永远是求最大值</b>（悲观准则外面也是 max，不是 min）——老师说这是最容易记反的地方。</li>
+<li>「最差收益值」= 这一行的最小值；「最好收益值」= 这一行的最大值——听不懂就对照这句话。</li>
+<li>折中系数 α（乐观系数）考试一般给 0.7 / 0.3 / 0.5 之类，代进去算就行；α = 0 时折中退化成悲观准则。</li>
+<li><b>中间步骤要写出来</b>：每行最大（或最小）那一列必须列出来，这是给分点；只蒙对最后答案、中间步骤空白是要扣分的。</li>
+<li>折中方案会随 α 变化；乐观系数足够大时结果偏向某方案。</li>
+</ul>
+
+<h3>第 8 题　论述题（主观题）<span class="tag">送分题</span></h3>
+<p>题目方向：<b>谈一谈 AI 时代你怎么学运筹学、怎么用 AI 帮你理解线性规划 / 学习这些算法</b>，可以自己举例子（比如 AI 辅助编程、AI 辅助学习算法、杨老师课上演示过的用法）。</p>
+<div class="warn"><b>老师特意叮嘱的写法：</b>① 别只写十几个字（老师原话：有一年有同学写了十几个字，一个字就给零点几分）；② 注意<b>政治正确</b>，别写乱七八糟的；③ <b>字迹工整</b>，不要写得乱七八糟让老师认不出来；④ 本质是送分题，写够、写清楚、有例子就稳。</div>
+</section>
+
+<section class="card" id="s3">
+<h2>三、考前复习动作（按录音里的原话）</h2>
+<ol>
+<li><b>把例题吃透</b>：标准形、单纯形、对偶三块都以课上例题为主，单纯形法的例题（3～4 个约束）优先于习题（2 个约束）。</li>
+<li><b>最短路练两种写法</b>：表格法会填表；穷举法练「一条条列出来」，不许跳步。</li>
+<li><b>风险决策背死步骤</b>：悲观 = 行最小 → 取最大；乐观 = 行最大 → 取最大；折中 = α×行最大 +(1−α)×行最小 → 取最大。记得写中间列。</li>
+<li><b>匈牙利法记得写 Xi</b>：圈 0 → 写 0-1 矩阵（圈 1 不圈 0），别停在圈 0。</li>
+<li><b>论述题提前准备例子</b>：想好 2～3 个「我怎么用 AI 学运筹学」的具体例子，考场上写够字数、写工整。</li>
+<li>老师说的：「不确定就多问几个同学对一下重点；不要问老师『考哪一题』，但可以问『这道题我不会，该掌握什么』。」</li>
+</ol>
+</section>
+
+<section class="card" id="s4">
+<h2>四、去对应精讲页</h2>
+<ul>
+<li><a class="inline" href="or-guide.html#t1">① 线性规划建模 + 化标准型</a>（第 1、2 题）</li>
+<li><a class="inline" href="or-guide.html#t2">② 单纯形法（含大 M 法）</a>（第 3 题）</li>
+<li><a class="inline" href="or-guide.html#t3">③ 对偶规划</a>（第 4 题）</li>
+<li><a class="inline" href="or-guide.html#t4">④ 匈牙利法</a>（第 5 题）</li>
+<li><a class="inline" href="or-guide.html#t5">⑤ 图与网络 + 动态规划最短路</a>（第 6 题）</li>
+<li><a class="inline" href="or-guide.html#t6">⑥ 决策：乐观 / 悲观 / 折中</a>（第 7 题）</li>
+<li><a class="inline" href="or-bank.html">原题题库</a>（考前最后刷一遍）</li>
+</ul>
+</section>
+
+<footer>管理运筹学复习站 · 最后一课划重点 · 依据最后一节课录音整理</footer>
+</main>
+<div id="tabbitfade"></div>
+<script>
+(function(){
+  var el = document.getElementById('tabbitfade');
+  if(!el) return;
+  function show(v){ el.style.opacity = v ? '1' : '0'; }
+  if('IntersectionObserver' in window){
+    var s = document.createElement('div');
+    s.style.cssText = 'height:1px;width:1px;margin-top:-1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(s);
+    new IntersectionObserver(function(es){ show(es[0].isIntersecting); }, {threshold:0, rootMargin:'0px 0px 2px 0px'}).observe(s);
+  } else {
+    var upd = function(){
+      var d = document.documentElement;
+      var y = window.pageYOffset || d.scrollTop || 0;
+      var vh = window.innerHeight || d.clientHeight;
+      var sh = Math.max(d.scrollHeight, document.body.scrollHeight);
+      show((y + vh) >= (sh - 4) || sh <= vh + 2);
+    };
+    window.addEventListener('scroll', upd, false);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>

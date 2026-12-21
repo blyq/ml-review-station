@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数据库原理 · 考试情报与开卷贴书</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#fffdf5,#fffbeb);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--toph:60px;--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(202,138,4,.62) 0%,rgba(202,138,4,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#0b1220,#101a2b 58%,#131f33);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#fcd34d;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(202,138,4,.22);color:#fff}
+.sidebar a.on{background:#ca8a04;color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .topstrip{left:0;padding:0 12px}
+ .topstrip .crumb{font-size:12.5px}.ts-badge{font-size:11px;padding:4px 9px}
+ body{padding-top:var(--toph)!important}
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:28px;margin:0 0 6px;color:#78350f;text-align:center}
+.sub{text-align:center;color:#64748b;font-size:14px;margin:0 0 22px}
+.card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:20px 24px;margin:0 0 18px;box-shadow:0 6px 20px rgba(120,53,15,.05)}
+.card h2{font-size:19px;margin:0 0 10px;color:#78350f;line-height:1.5}
+.card h3{font-size:15.5px;margin:16px 0 6px;color:#92400e}
+.card p,.card li{font-size:14px;line-height:1.85;color:#334155}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:22px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;white-space:nowrap}
+.tag.red{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.tag.gray{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+.tbl-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border:1px solid #fde68a;padding:7px 9px;text-align:left;vertical-align:top;line-height:1.65}
+th{background:#fffbeb;color:#78350f;font-weight:700;white-space:nowrap}
+td b{color:#78350f}
+tr.off td{color:#94a3b8;text-decoration:line-through}
+tr.off td b{color:#94a3b8}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0 4px}
+a.dlcard{display:block;text-decoration:none;color:inherit;border:1px solid #fcd34d;background:#fffbeb;border-radius:14px;padding:16px 18px;transition:.16s}
+a.dlcard:hover{transform:translateY(-2px);border-color:#ca8a04;box-shadow:0 10px 24px rgba(120,53,15,.12)}
+a.dlcard b{display:block;font-size:16px;color:#78350f;margin-bottom:4px}
+a.dlcard span{display:block;font-size:13px;color:#64748b;line-height:1.7}
+a.dlcard .go{display:inline-block;margin-top:10px;background:#ca8a04;color:#fff;border-radius:8px;padding:6px 16px;font-size:13px;font-weight:700}
+.note{background:#fffbeb;border-left:4px solid #ca8a04;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#78350f;line-height:1.8;margin:10px 0}
+.warn{background:#fef2f2;border-left:4px solid #dc2626;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#7f1d1d;line-height:1.8;margin:10px 0}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;font-family:"JetBrains Mono","Cascadia Code","Fira Code",Consolas,monospace;font-size:14px;line-height:1.75;overflow-x:auto;margin:8px 0}
+pre.code .ph{color:#fcd34d;font-weight:700}
+pre.code .cm{color:#94a3b8}
+code.k{background:#fef3c7;border:1px solid #fde68a;border-radius:5px;padding:1px 6px;font-family:"JetBrains Mono","Cascadia Code","Fira Code",Consolas,monospace;font-size:13.5px;color:#78350f}
+kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:5px;padding:0 5px;font-size:12.5px;color:#334155}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px;line-height:1.9}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+<style id="safe-area-fix">
+html{background:#fffdf7;overscroll-behavior:none}
+body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
+@media (min-width: 821px){
+  .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
+}
+@supports (padding: max(0px)){
+  @media (max-width: 900px){
+    body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
+  }
+}
+.topstrip{position:fixed !important;top:0 !important;z-index:9999 !important;transform:translateZ(0)}
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <b>数据库原理</b> <em>&gt;</em> <b>考试情报与开卷贴书</b></div>
+ <div class="ts-badge">33 题自测卷 · 100 分 · 开卷仅带教材</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">数据库原理<span>期末复习站</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="db.html">数据库主页</a>
+ <div class="grp">导航</div>
+ <a href="db-exam.html" class="on">考试情报 · 开卷贴书</a>
+ <a href="db-deep.html">逐章精讲</a>
+ <a href="db-quiz.html">真题题库</a>
+ <div class="grp">其他科目</div>
+ <a href="ml.html">机器学习</a>
+ <a href="or.html">管理运筹学</a>
+ <a href="marx.html">马克思主义</a>
+ <a href="la.html">线性代数</a>
+ <a href="prob.html">概率论与数理统计</a>
+</aside>
+<main>
+<h1>数据库原理 · 考试情报与开卷贴书</h1>
+<p class="sub">依据：老师在头歌（学习通）发布的「数据库原理自测试卷」33 题 / 100 分 + 最后一次课两段录音 · 教材：王珊《数据库系统概论》第 5 版</p>
+
+<section class="card" id="s1">
+<h2>一、卷面长什么样（自测卷实测）</h2>
+<div class="tbl-wrap">
+<table>
+<tr><th>题型</th><th>题量 × 分值</th><th>合计</th><th>怎么拿分</th></tr>
+<tr><td><b>单选题</b></td><td>20 题 × 2 分</td><td><b>40 分</b></td><td>按下面「逐题对照表」回书划重点</td></tr>
+<tr><td><b>判断题</b></td><td>8 题 × 2 分</td><td><b>16 分</b></td><td>同上，易错结论见「客观题速记」PDF 第 13–14 页</td></tr>
+<tr><td><b>简答题</b></td><td>4 题 × 7 分</td><td><b>28 分</b></td><td>背 4 张答案卡：空值 / 数据字典 / 代价估算 / 基本表与视图</td></tr>
+<tr><td><b>实训题</b></td><td>1 题 16 分（4 关 × 4 分）</td><td><b>16 分</b></td><td>照 SQL 模板写：插入数据 / 更新数据 / 多条件查询 / 聚合函数</td></tr>
+<tr><td colspan="2"><b>合计</b></td><td><b>100 分</b></td><td>客观题 56 分是基本盘，简答 + 实训 44 分靠模板</td></tr>
+</table>
+</div>
+<div class="note">
+<b>实训题 4 关的名字（自测卷页面原文）：</b>① 插入数据（4 分）② 更新数据（4 分）③ 多条件查询（4 分）④ 聚合函数（4 分）。<br>
+<b>老师录音里的原话要点：</b>先保证单选、判断不丢分，简答和实训多拿分；实训题多练几遍。老师还觉得实训 16 分偏少，猜测正式卷实训可能再多一点，所以实训更要练熟。
+</div>
+<div class="warn">
+<b>和往年三套真题的区别：</b>往年卷是「选择 20×1 + 填空 + 简答 + T-SQL 综合 + 综合应用」；今年老师给的自测卷换成了「单选 20×2 + 判断 8×2 + 简答 4×7 + 实训 1×16」。<b>以老师这次发的自测卷为准</b>，往年卷仍可当练习题刷（见「真题题库」）。老师说「大题型大差不差，肯定都是考这些内容，难是不会说特别难」。
+</div>
+<p style="font-size:13px;color:#64748b">补充：老师说这个自测卷在学习通的「在线考试」里，<b>截止 1 月 10 日</b>；建议先把书大致看一遍再去做。录音里她提到考试大约在 1 月 11 日前后，但当场说「可能不是你们这两个班的」，具体时间听学院通知。</p>
+</section>
+
+<section class="card" id="s2">
+<h2>二、考试范围：老师录音里划的「不考清单」</h2>
+<p>下面这些是最后一次课录音里老师点名不考 / 没讲的内容（和书目录里带 <b>*</b> 号的节基本重合）。不考 = 不考简答和大题，<b>概念选择题仍可能出</b>（比如单选 16 考了 7.5 的「索引在物理设计阶段建立」）。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>章节</th><th>不考 / 不讲的节</th><th>说明</th></tr>
+<tr class="off"><td>第 2 章 关系数据库</td><td>2.5 关系演算（ALPHA / 元组演算 / QBE）</td><td>p54–66，书目录带 *</td></tr>
+<tr class="off"><td>第 4 章 数据库安全性</td><td>4.4 审计、4.5 数据加密、4.6 其他安全性保护</td><td>4.1–4.3 照常考</td></tr>
+<tr class="off"><td>第 5 章 数据库完整性</td><td>5.5 域中的完整性限制</td><td>书目录带 *（p165）</td></tr>
+<tr class="off"><td>第 6 章 关系数据理论</td><td>6.2.7 多值依赖、6.2.8 4NF、6.4 模式的分解</td><td>6.2.1–6.2.6 函数依赖与范式照常考</td></tr>
+<tr class="off"><td>第 7 章 数据库设计</td><td>7.5 物理结构设计、7.6 数据库的实施和维护</td><td>录音点名不考；7.5 的结论可能出概念选择题（单选 16）</td></tr>
+<tr class="off"><td>第 8 章 数据库编程</td><td>8.3.3 过程化 SQL 中的游标、8.5 OLE DB、8.6 JDBC</td><td>书目录带 *（录音提到 8.5 不太确定，按不考处理）；8.4 ODBC 只需浏览</td></tr>
+<tr class="off"><td>第 9 章 查询处理与优化</td><td>9.5 查询计划的执行</td><td>书目录带 *；9.4.2 代价估算照常考（简答 3）</td></tr>
+<tr class="off"><td>第 11 章 并发控制</td><td>11.5 及之后（可串行性、两段锁协议、封锁粒度、其他并发控制机制）</td><td>只考到 11.4（含 11.4 死锁）</td></tr>
+<tr class="off"><td>第 12 章及以后</td><td>数据库管理系统、发展概述、大数据、内存数据库、数据仓库等</td><td>老师没讲，不考</td></tr>
+</table>
+</div>
+<div class="note"><b>全考 / 重点章节：</b>第 3 章 SQL（全书最重）、第 6 章 范式、第 10 章 恢复技术（全考）、第 11 章只考 11.1–11.4、第 9 章考到 9.4（9.4.2 代价估算）。</div>
+</section>
+
+<section class="card" id="s3">
+<h2>三、自测卷 33 题逐题对照表（哪道题 → 考哪一节 → 书哪一页）</h2>
+<p>「划」= <span class="tag">★</span> 必划重点 ／ <span class="tag gray">○</span> 熟悉即可。「页」是书目录上印的页码（第 5 版）。括号里的节号用于不同印次核对。</p>
+<h3>单选题 20 题 × 2 分 = 40 分</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>题</th><th>题目考的是</th><th>考点 / 节号</th><th>书页</th><th>划</th></tr>
+<tr><td>1</td><td>R(A,B,C) 与 S(B,C,D,E) 自然连接后有几列（去掉重复的 B、C → 5 列）</td><td>2.4.2 专门的关系运算</td><td>49</td><td>★</td></tr>
+<tr><td>2</td><td>保证逻辑独立性的是哪个映像（外模式/模式映像）</td><td>1.3.3 二级映像与数据独立性</td><td>29</td><td>★</td></tr>
+<tr><td>3</td><td>SQL 语言的特点（既是独立语言，又是嵌入式语言）</td><td>3.1.2 SQL 的特点</td><td>74</td><td>★</td></tr>
+<tr><td>4</td><td>满足 3NF 的模式必定是 1NF</td><td>6.2.3–6.2.6 范式</td><td>182–184</td><td>★</td></tr>
+<tr><td>5</td><td>函数依赖分类不包括「随机函数依赖」（只有完全、部分、传递）</td><td>6.2.1 函数依赖</td><td>180</td><td>★</td></tr>
+<tr><td>6</td><td>DBMS 是建立在操作系统之上的系统软件</td><td>1.1.1 四个基本概念 / 1.4 数据库系统的组成</td><td>3 / 30</td><td>○</td></tr>
+<tr><td>7</td><td>E-R 模型用于概念模型</td><td>1.2.1–1.2.2 概念模型</td><td>15–16</td><td>★</td></tr>
+<tr><td>8</td><td>要求关系必须是规范化的是关系模型</td><td>1.2.7 关系模型</td><td>25</td><td>★</td></tr>
+<tr><td>9</td><td>关系操作的对象和结果都是集合</td><td>2.2.1 基本的关系操作</td><td>42</td><td>★</td></tr>
+<tr><td>10</td><td>不属于关系类型的是 E-R 图（关系类型：基本表、视图表、查询结果）</td><td>1.2.7 / 2.1.2 / 3.1.3</td><td>25 / 41 / 76</td><td>○</td></tr>
+<tr><td>11</td><td>描述事物的符号记录是「数据」</td><td>1.1.1 四个基本概念</td><td>3</td><td>★</td></tr>
+<tr><td>12</td><td>关系代数表达式：年龄&lt;20 的学号和分数（先选后投 π(σ(SC)) 才对）</td><td>2.4.2 专门的关系运算</td><td>49–52</td><td>★</td></tr>
+<tr><td>13</td><td>移去某个属性它仍然是码 → 超码</td><td>6.2.2 码</td><td>181</td><td>★</td></tr>
+<tr><td>14</td><td>性别取值「男/女」与「1/0」不一致 → 属性冲突</td><td>7.3.5 概念结构设计（合并 E-R 图的冲突）</td><td>224</td><td>★</td></tr>
+<tr><td>15</td><td>TCSEC/TDI 中真正意义上的安全产品等级 → B1 级</td><td>4.1.2 安全标准简介</td><td>132</td><td>★</td></tr>
+<tr><td>16</td><td>根据应用需求建立索引在哪个阶段 → 数据库物理设计</td><td>7.5.1–7.5.2 物理结构设计</td><td>234–237</td><td>○</td></tr>
+<tr><td>17</td><td>视图属于三级模式中的外模式</td><td>1.3.1–1.3.2 / 3.7 视图</td><td>28 / 119</td><td>★</td></tr>
+<tr><td>18</td><td>X→Y，Y→A，Y 不能函数确定 X，A∉Y ⇒ X→A 是传递依赖</td><td>6.2.1 函数依赖</td><td>180</td><td>★</td></tr>
+<tr><td>19</td><td>范式级别最高的是 BCNF</td><td>6.2.3–6.2.6 范式</td><td>182–184</td><td>★</td></tr>
+<tr><td>20</td><td>选课 SC(学号,课程号,成绩,学分) 的外码是「学号」（参照学生表的学号）</td><td>2.3.2 参照完整性 / 5.2</td><td>44 / 159</td><td>★</td></tr>
+</table>
+</div>
+
+<h3>判断题 8 题 × 2 分 = 16 分</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>题</th><th>题目考的是</th><th>考点 / 节号</th><th>书页</th><th>划</th></tr>
+<tr><td>1</td><td>主码不能为空（对）</td><td>2.3.1 实体完整性 / 5.1</td><td>44 / 157</td><td>★</td></tr>
+<tr><td>2</td><td>同一关系中可以有两个值完全相同的元组（错：元组不重复）</td><td>2.1.1 关系</td><td>37</td><td>★</td></tr>
+<tr><td>3</td><td>1NF 是基本要求，不满足 1NF 就不是关系数据库（对）</td><td>6.2.3 范式</td><td>182</td><td>★</td></tr>
+<tr><td>4</td><td>死锁原因：多个进程竞争资源出现循环等待（对）</td><td>11.4 活锁和死锁</td><td>312</td><td>★</td></tr>
+<tr><td>5</td><td>索引是关系数据库管理系统的内部实现技术，属于内模式（对）</td><td>1.3 三级模式 / 3.3.3 索引</td><td>28 / 85</td><td>★</td></tr>
+<tr><td>6</td><td>SQL 嵌套查询时子查询的 SELECT 里可以用 ORDER BY（错）</td><td>3.4.3 嵌套查询</td><td>101</td><td>★</td></tr>
+<tr><td>7</td><td>关系代数五种基本运算是并、差、选择、投影、连接（错：是并、差、笛卡尔积、选择、投影）</td><td>2.4.1 传统的集合运算</td><td>48</td><td>★</td></tr>
+<tr><td>8</td><td>聚集函数只能用于 SELECT 子句和 GROUP BY 中的 HAVING 短语（对）</td><td>3.4.1 单表查询</td><td>88–93</td><td>★</td></tr>
+</table>
+</div>
+
+<h3>简答题 4 题 × 7 分 = 28 分</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>题</th><th>题目</th><th>考点 / 节号</th><th>书页</th><th>划</th></tr>
+<tr><td>1</td><td>SQL 语言中允许某些元组的某些属性取空值的情况有？</td><td>3.6 空值的处理</td><td>117</td><td>★</td></tr>
+<tr><td>2</td><td>数据字典的内容和作用是什么？</td><td>3.3.4 数据字典 / 7.2.3 需求分析中的数据字典</td><td>87 / 213</td><td>★</td></tr>
+<tr><td>3</td><td>代价估算：全表扫描、3 层 B+ 树等值查询、排序合并连接各读多少块</td><td>9.4.2 基于代价估算的优化</td><td>285（同款习题 p288）</td><td>★</td></tr>
+<tr><td>4</td><td>什么是基本表？什么是视图？两者的区别和联系是什么？</td><td>3.3.2 基本表的定义 / 3.7 视图</td><td>80 / 119</td><td>★</td></tr>
+</table>
+</div>
+
+<h3>实训题 1 题 = 16 分（4 关 × 4 分）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>关</th><th>任务</th><th>考点 / 节号</th><th>书页</th><th>划</th></tr>
+<tr><td>第 1 关</td><td>插入数据（INSERT INTO … VALUES）</td><td>3.5.1 插入数据</td><td>113</td><td>★</td></tr>
+<tr><td>第 2 关</td><td>更新数据（UPDATE … SET … WHERE）</td><td>3.5.2 修改数据</td><td>115</td><td>★</td></tr>
+<tr><td>第 3 关</td><td>多条件查询（SELECT … WHERE 条件 AND / OR …）</td><td>3.4.1 单表查询</td><td>88</td><td>★</td></tr>
+<tr><td>第 4 关</td><td>聚合函数（COUNT / SUM / AVG / MAX / MIN + GROUP BY + HAVING）</td><td>3.4.1 单表查询</td><td>88–93</td><td>★</td></tr>
+<tr><td>前置</td><td>建表（CREATE TABLE，列名 + 类型 + 约束，主码 / 外码）</td><td>3.3.2 基本表的定义、删除与修改</td><td>80</td><td>★</td></tr>
+</table>
+</div>
+<p style="font-size:13px;color:#64748b">实训题在自测卷里叫「数据库综合练习」，老师录音里提到表名有 Department、员工表、项目表、雇佣项目表这类——实际表名、列名照抄题面，模板里的中文占位换掉就行。</p>
+</section>
+
+<section class="card" id="s4">
+<h2>四、四道简答题 · 答案要点（背这四条）</h2>
+
+<h3>简答 ①　SQL 语言中允许某些元组的某些属性取空值的情况有？<span class="tag">p117 · 3.6 空值的处理</span></h3>
+<p>空值就是「不知道」「不存在」或「无意义」的值。允许取空值一般有三种情况：</p>
+<ol>
+<li><b>该属性应该有一个值，但目前不知道它的具体值。</b>例如某学生的年龄属性，因为学生登记表漏填了，不知道该学生的年龄，因此取空值。</li>
+<li><b>该属性不应该有值。</b>例如缺考学生的成绩为空，因为他没有参加考试。</li>
+<li><b>由于某种原因不便于填写。</b>例如一个人的电话号码不想让大家知道，则取空值。</li>
+</ol>
+<p>可补充：属性定义中有 NOT NULL 约束的不能取空值；加了 UNIQUE 限制的属性不能取空值；码属性不能取空值。判断是否为空值用 <code class="k">IS NULL</code> / <code class="k">IS NOT NULL</code>。</p>
+
+<h3>简答 ②　数据字典的内容和作用是什么？<span class="tag">p87 · 3.3.4 / p213 · 7.2.3</span></h3>
+<p><b>内容（五个部分）：</b>（1）数据项；（2）数据结构；（3）数据流；（4）数据存储；（5）处理过程。其中<b>数据项是数据的最小组成单位</b>，若干个数据项可以组成一个数据结构。数据字典通过对数据项和数据结构的定义来描述数据流和数据存储的逻辑内容。</p>
+<p><b>作用：</b>数据字典是系统中各类数据描述的集合，是关于数据库中数据的描述；它在需求分析阶段建立，是下一步进行概念设计的基础，并在数据库设计过程中不断修改、充实、完善。</p>
+
+<h3>简答 ③　代价估算（自测卷原题，照这个格式写）<span class="tag">p285–287 · 9.4.2</span></h3>
+<p><b>题目：</b>关系 R(A,B) 有 20000 个元组，S(B,C,D) 有 1200 个元组；一个块能装 40 个 R 的元组、30 个 S 的元组。估算下列操作需要多少次磁盘块读。（1）R 上没有索引，<code class="k">select * from R;</code>（2）R 中 A 为主码，其上有 3 层 B+ 树索引，<code class="k">select * from R where A=10;</code>（3）排序合并连接（R 与 S 自然连接），只考虑 R 与 S 在 B 属性上有序的情况。</p>
+<pre class="code">先算块数：
+  bR = 20000 / 40 = 500 块
+  bS = 1200  / 30 = 40  块
+
+（1）R 没有索引，select * from R
+  全表扫描，读取 R 的全部数据块               → 答：500 块
+
+（2）A 为主码，3 层 B+ 树索引，select * from R where A=10
+  沿 B+ 树读 3 块索引块，定位到记录指针；
+  主码等值查询只有一条记录，再读 1 块数据块   → 答：3 + 1 = 4 块
+
+（3）排序合并连接，R 与 S 在 B 属性上都有序
+  两表已经有序，不需要排序：
+  R 读一遍 + S 读一遍                         → 答：500 + 40 = 540 块</pre>
+<p>口诀：全表扫描 = 元组数 ÷ 每块元组数；B+ 树等值 = 层数 + 1 个数据块；排序合并（已有序）= bR + bS。</p>
+
+<h3>简答 ④　什么是基本表？什么是视图？两者的区别和联系是什么？<span class="tag">p80 · 3.3.2 / p119 · 3.7</span></h3>
+<p><b>基本表：</b>本身独立存在的表，在 SQL 中一个关系就对应一个基本表；基本表中的数据实际存储在数据库中（是「实表」）。</p>
+<p><b>视图：</b>从一个或几个基本表（或视图）导出的表，是一个虚表；数据库中只存放视图的定义，而不存放视图对应的数据，这些数据仍存放在原来的基本表中。</p>
+<p><b>区别：</b>基本表是实表，数据物理存放在数据库中；视图是虚表，只保存定义、不保存数据。</p>
+<p><b>联系：</b>① 视图的定义建立在基本表（或视图）之上，视图的数据来源于基本表；② 视图一旦定义，就可以和基本表一样被查询；③ 对视图的更新最终要转换为对基本表的更新（有若干限制）；④ 视图能简化用户操作、提供逻辑数据独立性、提供安全保护（把需要保密的数据屏蔽掉）。</p>
+</section>
+
+<section class="card" id="s5">
+<h2>五、实训题 · SQL 通用模板（固定骨架 + 中文占位）</h2>
+<p>代码里用 <span style="color:#b45309;font-weight:700">「」</span> 括起来的中文，就是你要按题目替换的部分：<b>「表名」填题目给的表名</b>，<b>「列名」填题目给的列名</b>，<b>「值」填题目给的字面值</b>。完整版（含建表、删除、连接、子查询、视图、索引、授权、改表）见下面可打印 PDF。</p>
+<pre class="code"><span class="cm">-- 模板 0　SELECT 骨架（顺序不能乱：SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY）</span>
+SELECT  <span class="ph">「要显示的列名」</span>
+FROM    <span class="ph">「表名」</span>
+WHERE   <span class="ph">「行筛选条件」</span>
+GROUP BY <span class="ph">「分组列名」</span>
+HAVING  <span class="ph">「分组后的筛选条件」</span>
+ORDER BY <span class="ph">「排序列名」</span> ASC;   <span class="cm">-- ASC 从小到大，DESC 从大到小</span>
+
+<span class="cm">-- 模板 1　建表（前置） : CREATE TABLE</span>
+CREATE TABLE <span class="ph">「表名」</span> (
+  <span class="ph">「列名1」</span> <span class="ph">「数据类型」</span> <span class="ph">「列级约束」</span>,
+  <span class="ph">「列名2」</span> <span class="ph">「数据类型」</span>,
+  PRIMARY KEY (<span class="ph">「主码列名」</span>),
+  FOREIGN KEY (<span class="ph">「外码列名」</span>) REFERENCES <span class="ph">「被参照表名」</span>(<span class="ph">「被参照列名」</span>)
+);
+
+<span class="cm">-- 模板 2　插入数据（第 1 关） : INSERT INTO</span>
+INSERT INTO <span class="ph">「表名」</span> (<span class="ph">「列名1」</span>, <span class="ph">「列名2」</span>, <span class="ph">「列名3」</span>)
+VALUES (<span class="ph">「值1」</span>, <span class="ph">「值2」</span>, <span class="ph">「值3」</span>);
+
+<span class="cm">-- 模板 3　更新数据（第 2 关） : UPDATE</span>
+UPDATE <span class="ph">「表名」</span>
+SET <span class="ph">「列名」</span> = <span class="ph">「新值」</span>
+WHERE <span class="ph">「条件」</span>;
+
+<span class="cm">-- 模板 5　多条件查询（第 3 关） : WHERE 里的条件写法</span>
+WHERE <span class="ph">「条件1」</span> AND <span class="ph">「条件2」</span>          <span class="cm">-- 两个都要满足</span>
+WHERE <span class="ph">「条件1」</span> OR  <span class="ph">「条件2」</span>          <span class="cm">-- 满足一个就行</span>
+WHERE <span class="ph">「列名」</span> BETWEEN <span class="ph">「小值」</span> AND <span class="ph">「大值」</span>
+WHERE <span class="ph">「列名」</span> IN (<span class="ph">「值1」</span>, <span class="ph">「值2」</span>)
+WHERE <span class="ph">「列名」</span> LIKE '张%'          <span class="cm">-- %任意多个字符，_一个字符</span>
+WHERE <span class="ph">「列名」</span> IS NULL            <span class="cm">-- 空值不能写 = NULL</span>
+
+<span class="cm">-- 模板 6　聚合函数 + 分组（第 4 关） : GROUP BY / HAVING</span>
+SELECT <span class="ph">「分组列名」</span>, COUNT(*) AS <span class="ph">「个数别名」</span>, AVG(<span class="ph">「数值列名」</span>) AS <span class="ph">「平均别名」</span>
+FROM <span class="ph">「表名」</span>
+WHERE <span class="ph">「先筛选要统计的行」</span>
+GROUP BY <span class="ph">「分组列名」</span>
+HAVING COUNT(*) &gt; <span class="ph">「阈值」</span>;</pre>
+<div class="note">
+<b>判题失败的头号原因：</b>关键字之间漏空格（<code class="k">CREATE TABLE Student</code> 对，<code class="k">CREATETABLE</code> 错、<code class="k">NameCHAR(20)</code> 错）；用了中文逗号、中文引号、中文分号；列名个数和值的个数对不上；字符串忘记加单引号。<br>
+<b>五个聚合函数：</b>COUNT（计数）、SUM（求和）、AVG（平均）、MAX（最大）、MIN（最小）。WHERE 里不能写聚合函数，要先统计再筛选就写 HAVING。子查询里不能写 ORDER BY。
+</div>
+</section>
+
+<section class="card" id="s6">
+<h2>六、开卷贴书资料（PDF，直接下载打印）</h2>
+<div class="dl">
+<a class="dlcard" href="assets/db/数据库原理_开卷贴书手册.pdf" target="_blank" rel="noopener">
+<b>① 数据库原理 · 开卷贴书手册（A4，14 页）</b>
+<span>第 0 部分卷面结构 + 不考清单 → 第 A 部分目录速查清单 → 第 B 部分贴书补充页：SQL 模板（建表 / 插入 / 更新 / 删除 / 多条件 / 聚合 / 连接 / 视图 / 索引 / 授权 / 改表）、4 道简答答案卡、候选码 / 范式 / E-R 转换 / 关系代数步骤卡、客观题速记。</span>
+<span class="go">下载 / 打开打印 →</span>
+</a>
+<a class="dlcard" href="assets/db/数据库原理_目录速查贴纸.pdf" target="_blank" rel="noopener">
+<b>② 数据库原理 · 目录速查贴纸（2 页）</b>
+<span>按章列出「节号 → 知识点 → 书页码 → 模拟卷第几题考了它 → 要不要划重点」，剪成小块贴在书目录对应章旁边，考试时直接按它翻页。不考章节已折叠成一行划掉。</span>
+<span class="go">下载 / 打开打印 →</span>
+</a>
+</div>
+<div class="note">
+<b>怎么打印：</b>点开 PDF → 浏览器右上角或 <kbd>Ctrl</kbd>+<kbd>P</kbd> → 纸张 A4、缩放 100%、勾上「背景图形」（如果有）→ 打印。<br>
+<b>怎么贴：</b>手册每张卡片都标了 <code class="k">p.页码 · 节号 · 模拟卷第几题</code>，沿虚线剪下贴到对应书页；贴纸按章剪开，贴在书前面目录对应章的位置。<br>
+<b>页码口径：</b>按王珊《数据库系统概论》第 5 版（书目录里带 * 号的那一版）书目录上印的页码标注；如果你的印次页码差 1–3 页，按节号（如 3.5.1）翻到同名小节即可。
+</div>
+</section>
+
+<section class="card" id="s7">
+<h2>七、老师最后一次课原话要点（数据库录音整理）</h2>
+<ul>
+<li><b>复习顺序：</b>先把书从头到尾翻一遍 → 再去学习通「在线考试」做这套自测卷（截止 1 月 10 日）→ 不懂的当场举手问。别押题，「你知道在哪里找得到、怎么抄」比押题重要。</li>
+<li><b>题型分布：</b>单选 20 题、判断 8 题、简答 4 题、实训 1 题（4 关）。老师说可选、判断别丢分，及格线就稳了；高分靠简答 + 实训。</li>
+<li><b>简答四题范围：</b>空值取空情况（第 3 章 3.6）、数据字典的内容和作用（3.3.4 / 5 章）、基本表与视图的区别联系（3.3.2 / 3.7）、物理优化代价估算（第 9 章 p288 附近）。</li>
+<li><b>实训题范围：</b>建表（Department、雇员表、项目表、雇佣项目表这类）、插入数据、更新数据（包括批量改）、多条件查询（AND / OR）、聚合函数（求和、求平均等）；考增删改查，代码自己多抄几遍。</li>
+<li><b>易错提醒（老师原话转述）：</b>「该空格的地方没空格」——判题系统会标出错的位置；SQL 关键字之间必须有空格；表名、列名照抄题面；多条件查询用 AND / OR 把需要的东西筛出来。</li>
+<li><b>成绩和心态：</b>老师说「重在有没有真正用到」，别考完就发微信求「捞一下」。</li>
+</ul>
+</section>
+
+<footer>数据库原理复习站 · 考试情报页 · 依据 2026 老师自测卷（33 题 / 100 分）与最后一次课两段录音整理<br>页码对应王珊《数据库系统概论》第 5 版</footer>
+</main>
+<div id="tabbitfade"></div>
+<script>
+(function(){
+  var el = document.getElementById('tabbitfade');
+  if(!el) return;
+  function show(v){ el.style.opacity = v ? '1' : '0'; }
+  if('IntersectionObserver' in window){
+    var s = document.createElement('div');
+    s.style.cssText = 'height:1px;width:1px;margin-top:-1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(s);
+    new IntersectionObserver(function(es){ show(es[0].isIntersecting); }, {threshold:0, rootMargin:'0px 0px 2px 0px'}).observe(s);
+  } else {
+    var upd = function(){
+      var d = document.documentElement;
+      var y = window.pageYOffset || d.scrollTop || 0;
+      var vh = window.innerHeight || d.clientHeight;
+      var sh = Math.max(d.scrollHeight, document.body.scrollHeight);
+      show((y + vh) >= (sh - 4) || sh <= vh + 2);
+    };
+    window.addEventListener('scroll', upd, false);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>

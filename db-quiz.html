@@ -94,6 +94,7 @@ textarea{width:100%;min-height:70px;border:1px solid #fde68a;border-radius:9px;p
  <a href="index.html">← 返回总入口</a>
  <a href="db.html">数据库主页</a>
  <div class="grp">导航</div>
+ <a href="db-exam.html">考试情报 · 开卷贴书</a>
  <a href="db-deep.html">逐章精讲</a>
  <a href="db-quiz.html" class="on">真题题库</a>
  <div class="grp">其他科目</div>
@@ -124,7 +125,9 @@ textarea{width:100%;min-height:70px;border:1px solid #fde68a;border-radius:9px;p
 <script>
 var DATA = window.DB_BANK || [];
 var _hc=document.getElementById('hdCount'); if(_hc) _hc.textContent = DATA.length;
-DATA.forEach(function(q,i){ q._id = 'd' + i; });
+/* ID 用题干内容哈希，不用数组下标（以后加题不会让历史记录错位） */
+function qid(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return 'd'+Math.abs(h).toString(36)+s.length;}
+DATA.forEach(function(q){ q._id = qid(q.q); });
 
 var TYPENAME = {single:'单选', fill:'填空', qa:'简答'};
 var CHS = [];
@@ -139,6 +142,24 @@ try { wrongBook = JSON.parse(localStorage.getItem('dbWrongV1') || '{}'); } catch
 
 function save(){ localStorage.setItem('dbProgV1', JSON.stringify(store)); }
 function saveWrong(){ localStorage.setItem('dbWrongV1', JSON.stringify(wrongBook)); }
+/* 旧版用数组下标当 ID（d0、d1…），一次性迁移到题干哈希 ID，历史进度不丢 */
+(function(){
+  var cur = {};
+  DATA.forEach(function(q){ cur[q._id] = 1; });
+  function mig(obj, fn){
+    var changed = false;
+    Object.keys(obj).forEach(function(k){
+      if(cur[k]) return;
+      if(/^d\d+$/.test(k)){
+        var i = parseInt(k.slice(1), 10);
+        if(i < DATA.length && !obj[DATA[i]._id]){ obj[DATA[i]._id] = obj[k]; }
+        delete obj[k]; changed = true;
+      }
+    });
+    if(changed) fn();
+  }
+  mig(store, save); mig(wrongBook, saveWrong);
+})();
 function cur(){ return list[idx]; }
 
 function rebuild(){
