@@ -197,20 +197,18 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </div>
 <header>
 <h1>马克思主义 · 统一题库</h1>
-<p>全部来自马原老师 2026 春官方复习资料 · 共 374 题 · 题库 300 + 章节练习 74</p>
+<p>全部来自马原老师 2026 春官方复习资料 · 共 374 题（官方题库 300 + 讲义章节练习 74）· 2026-12 已逐题校订答案、补齐解析 · 只保留题型筛选</p>
 </header>
 <main>
 <div class="filters">
 
-<div class="frow"><span>来源</span><div id="srcF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
-<div class="frow"><span>章节</span><div id="chF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
 <div class="frow"><span>题型</span><div id="typeF" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
 </div>
 <div class="stat"><div>第 <b id="pos">0</b> / <b id="total">0</b> 题 · <span style="color:#94a3b8">当前筛选内</span> 已答 <b id="done">0</b> · 正确 <b id="ok">0</b><span id="wrongStat"></span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="wrongBtn" onclick="toggleWrong()">错题本 0</button><button class="btn ghost sm" id="shufBtn" onclick="setOrder('shuffle')">🔀 打乱顺序</button><button class="btn ghost sm" id="typeBtn" onclick="setOrder('type')">↕ 按题型排序</button><button class="btn ghost" onclick="resetAll()">重置进度</button></div></div>
 <div class="card" id="qcard"></div>
 <div class="actions"><button class="btn ghost" id="prevBtn" onclick="go(-1)">← 上一题</button><button class="btn pri" id="nextBtn" onclick="go(1)">下一题 →</button></div>
 </main>
-<script src="marx-all-bank.js?v=375"></script>
+<script src="marx-all-bank.js?v=376"></script>
 <script>
 var DATA = window.MARX_ALL || [];
 function qid(s){
@@ -219,7 +217,7 @@ function qid(s){
   return 'm' + Math.abs(h).toString(36) + s.length;
 }
 DATA.forEach(function(q){ q._id = qid(q.q); });
-var F = {src:[], ch:[], type:[], off:[]};
+var F = {type:[], off:[]};
 var list = [], idx = 0, picked = [], curKey = null, autoT = null;
 var store = {};
 try { store = JSON.parse(localStorage.getItem('marxAllProgV2') || '{}'); } catch (e) { store = {}; }
@@ -228,7 +226,6 @@ var wrongBook = {};
 try { wrongBook = JSON.parse(localStorage.getItem('marxWrongV1') || '{}'); } catch (e) { wrongBook = {}; }
 var wrongMode = false;
 var orderMode = 'default';
-var CHNAME = {0:'导论',1:'第一章·物质性',2:'第一章·辩证法',3:'第二章·认识论',4:'第三章·唯物史观'};
 var TYPENAME = {single:'单选',multi:'多选',judge:'判断'};
 var SRCNAME = {'官方题库':'官方题库','章节练习':'章节练习'};
 
@@ -240,12 +237,6 @@ function rebuild(){
   list = DATA.filter(function(q){
     if(wrongMode && !wrongBook[q._id]) return false;
     if(F.off.length && !q.off) return false;
-    if(F.src.length){
-      var hit = F.src.indexOf(q.src) >= 0;
-      if(q.src === '精选' && F.src.indexOf('习题集') >= 0) hit = true;
-      if(!hit) return false;
-    }
-    if(F.ch.length && F.ch.indexOf(q.ch) < 0) return false;
     if(F.type.length && F.type.indexOf(q.type) < 0) return false;
     return true;
   });
@@ -293,12 +284,6 @@ function fbtn(k, v, label){
 }
 
 function renderFilters(){
-  document.getElementById('srcF').innerHTML =
-    fbtn('src','全部','全部') +
-    ['官方题库','章节练习'].map(function(s){ return fbtn('src', s, s); }).join('');
-  document.getElementById('chF').innerHTML =
-    fbtn('ch','全部','全部') +
-    [0,1,2,3,4].map(function(c){ return fbtn('ch', c, CHNAME[c]); }).join('');
   document.getElementById('typeF').innerHTML =
     fbtn('type','全部','全部') +
     ['single','multi','judge'].map(function(t){ return fbtn('type', t, TYPENAME[t]); }).join('');
@@ -348,7 +333,7 @@ function render(){
   var rec = store[q._id];
 
   var wrec = wrongBook[q._id];
-  var html = '<div class="tagline">' + '<em>' + (SRCNAME[q.src]||q.src) + '</em><em>' + CHNAME[q.ch] + '</em><em>' + TYPENAME[q.type] + '</em><span>题号 ' + (idx+1) + '</span>' + (wrec ? '<em style="background:#b91c1c;color:#fff;border-color:#b91c1c">错 ' + (wrec.n || 1) + ' 次</em>' : '') + '</div>';
+  var html = '<div class="tagline">' + '<em>' + (SRCNAME[q.src]||q.src) + '</em><em>' + TYPENAME[q.type] + '</em><span>题号 ' + (idx+1) + '</span>' + (wrec ? '<em style="background:#b91c1c;color:#fff;border-color:#b91c1c">错 ' + (wrec.n || 1) + ' 次</em>' : '') + '</div>';
   html += '<div class="qtext">' + q.q + '</div>';
   if(rec){
     var ansTxt = q.a.map(function(i){ return String.fromCharCode(65 + i); }).join('、');
