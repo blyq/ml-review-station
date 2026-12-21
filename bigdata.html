@@ -131,9 +131,16 @@ td code{font-size:12.5px}
 </table>
 <div class="note"><b>版本不一样能不能做：</b>能。2.x 内部、1.x 内部的命令是通用的。真正会坑人的是三处：① Hadoop 2.10.2 读 <code>slaves</code> 文件而不是 <code>workers</code>；② 主机名不能解析到 <code>127.0.1.1</code>；③ YARN 必须指明 ResourceManager 在哪台机器。这三处后面都有专门说明。</div>
 
-<h3><span class="tag t0">0-2</span>准备两台机器（第二台怎么变出来）</h3>
+<h3><span class="tag t0">0-2</span>准备两台机器（已经有两台的，这一小节可以直接跳过）</h3>
+<div class="note"><b>读这一小节之前，先分清「在哪台机器上打字」——三个地方不能混：</b><br>
+① <b>Windows 宿主机</b>（你平时用的电脑桌面）→ 只能开 <b>PowerShell</b>，用来跑 <code>VBoxManage</code> 这种「造虚拟机、改虚拟机配置」的命令；<br>
+② <b>Ubuntu 01</b>（yiguodong01，主节点）→ 在<b>虚拟机里面的终端</b>打 <code>ip</code>、<code>nmcli</code>、<code>hostname</code>、<code>start-dfs.sh</code> 这些；<br>
+③ <b>Ubuntu 02</b>（yiguodong02，从节点）→ 一般不用单独进去，脚本会自动 ssh 过去起进程。<br>
+<b>这三类命令绝对不能互相粘贴：</b>PowerShell 的命令粘进 Ubuntu 会报 <code>Command 'VBoxManage' not found</code>，Ubuntu 的命令粘进 PowerShell 会报「无法将 ip 项识别为 cmdlet」。下面每个代码块的第一行都写了「在哪打」，看那一行判断。</div>
+<div class="ok"><b>本机现状：两台已经建好了，这一整段都不用做。</b>2.0 的 VBoxManage 命令只在「哪天要重新变一台虚拟机」时才用。你要跑实验，直接跳到 <b>0-9</b>（每次开工的启动顺序），或者接着看 2.1 对照检查网络。</div>
 <div class="what"><b>为什么必须两台：</b>老师文档是 Master + Slave 的集群，判据是 <code>dfsadmin -report</code> 里出现 2 个 Live datanodes、HBase 出现 2 个 RegionServer。一台机器做出来的叫「伪分布式」，凑不出这个判据。</div>
 <p><b>做法一（推荐，本次用的）：链接克隆。</b>把已经装好 Hadoop 全家桶的那台关机、拍快照，然后链接克隆一份。链接克隆只存差异，几秒钟完成，不复制 33G 的虚拟磁盘。</p>
+<p><b>下面这 5 步全部在 Windows 宿主机上做，不是 Ubuntu 里做。</b>打开方式：按 <span class="kbd">Win</span> 键搜「PowerShell」→ 打开 → 整段粘进去回车。</p>
 <div class="code"><button class="copy">复制</button><pre><code># 在宿主机（Windows）的 PowerShell 里执行，VBoxManage 是 VirtualBox 的命令行工具
 $vb="C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 
@@ -159,6 +166,7 @@ $vb="C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 <p><b>做法二：新建一台装系统。</b>有 Ubuntu ISO 的话可以新建虚拟机、装系统、再装 JDK/Hadoop/HBase，最干净但最慢，而且要多占 10G 以上磁盘。</p>
 
 <h4>2.1 网络：两台必须能互相 ping 通</h4>
+<p><b>从这里开始，命令都在 Ubuntu 虚拟机的终端里打</b>（不是 Windows PowerShell）。01 和 02 各打一遍，只有 IP 那行不同。</p>
 <div class="what"><b>这是最容易踩死的地方：</b>VirtualBox 默认给每台机器配的是 NAT 网卡，两台都拿到 <code>10.0.2.15</code>，这是各自虚拟机内部的独立地址，<b>互相看不见</b>。所以必须让两台都多挂一块 host-only（仅主机）网卡，或者在同一个网段上配静态 IP。</div>
 <div class="code"><button class="copy">复制</button><pre><code># 在每台虚拟机里看自己有几块网卡
 ip -4 addr show | grep -E "^[0-9]|inet"
@@ -648,7 +656,8 @@ $ ls /usr/local/sqoop/lib | grep mysql
 mysql-connector-java-8.0.12.jar</div>
 
 <h3><span class="tag t0">0-9</span>每次开工的启动顺序和两节点验收</h3>
-<div class="code"><button class="copy">复制</button><pre><code># 01（主节点）上依次执行
+<div class="what"><b>第 0 步：先把虚拟机开起来。</b>① 打开桌面的 <b>VirtualBox</b> 管理器；② 双击列表里的 <b>DataLab-2530040022</b>（它对应的就是 yiguodong01）；③ 等它进桌面，输入密码 <code>20070530</code> 登录；④ 按 <span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">T</span> 打开终端。<br>第二台 <b>DataLab-2530040022-02</b>（yiguodong02）平时是后台跑的，不用单独开窗口；想进去看就在 Windows 的 PowerShell 里执行 <code>ssh -p 2223 taoyuhan2530040022@127.0.0.1</code>。两台如果都在关机状态，就在 VirtualBox 管理器里各双击一次。</div>
+<div class="code"><button class="copy">复制</button><pre><code># 在 01 的终端里依次执行
 source /etc/profile.d/bigdata.sh
 sudo service mysql start
 start-dfs.sh
