@@ -697,7 +697,7 @@ yiguodong01:33945            RUNNING      yiguodong01:8042                      
 （"1 dead" 是之前伪分布式时期留下的旧 RegionServer 记录，等它超时自己就没了，不影响使用）</div>
 <div class="ok">三个判据全过，两节点集群就算搭成了。上面这些数字是 2026-12-21 20:00 左右在这台宿主机上真跑出来的。</div>
 
-<h3><span class="tag t0">0-10</span>步骤零踩到的 5 个坑（都已修，重跑时直接避开）</h3>
+<h3><span class="tag t0">0-10</span>全流程踩到的 14 个坑（步骤零到四，都已修）</h3>
 <table>
 <tr><th>现象</th><th>原因</th><th>怎么修</th></tr>
 <tr><td><code>start-dfs.sh</code> 只起 <code>localhost: starting datanode</code>，第二台没动静</td><td>Hadoop 2.10.2 读的是 <code>slaves</code>，不是老师文档里写的 <code>workers</code></td><td><code>cp workers slaves</code>（两个都留一份）</td></tr>
@@ -705,6 +705,16 @@ yiguodong01:33945            RUNNING      yiguodong01:8042                      
 <tr><td><code>yarn node -list</code> 只有 1 个节点</td><td>没写 <code>yarn.resourcemanager.hostname</code>，从节点去连 <code>0.0.0.0:8032</code>（连自己）</td><td>两台 yarn-site.xml 都写 <code>yiguodong01</code></td></tr>
 <tr><td>启动脚本报 <code>Host key verification failed</code></td><td>第一次 ssh 到主机名时没有指纹</td><td><code>ssh-keyscan -H yiguodong01 localhost &gt;&gt; ~/.ssh/known_hosts</code></td></tr>
 <tr><td>从节点报 <code>hdfs: command not found</code></td><td>非交互 SSH 不读 <code>/etc/profile.d</code></td><td>把 <code>source /etc/profile.d/bigdata.sh</code> 放到 <code>~/.bashrc</code> 第一行</td></tr>
+<tr><td><code>yarn --daemon start resourcemanager</code> 报 <code>Unrecognized option: --daemon</code> 和 <code>Could not create the Java Virtual Machine</code></td><td><code>--daemon</code> 是 Hadoop 3.x 的语法，2.10.2 没有</td><td>用 <code>yarn-daemon.sh start resourcemanager</code>；判断依据是 <code>jps</code> 里有没有 <code>ResourceManager</code>，不是脚本有没有回显</td></tr>
+<tr><td><code>start-yarn.sh</code> 跑完没报错，但 <code>jps</code> 里没有 ResourceManager，Hive 一直刷 <code>Retrying connect to server: ...:8032</code></td><td><code>start-yarn.sh</code> 失败时是静默的，不给你任何提示</td><td>手动 <code>yarn-daemon.sh start resourcemanager</code>，再 <code>yarn-daemon.sh start nodemanager</code>，最后 <code>yarn node -list</code> 确认 2 个节点</td></tr>
+<tr><td><code>hbase shell -n</code> 报 <code>LoadError: No such file to load -- -n</code></td><td><code>-n</code> 是 HBase 2.x 的参数，1.1.5 不认</td><td>用交互式 <code>hbase shell</code>，或者 <code>printf "count 'user_log'\nexit\n" | hbase shell</code></td></tr>
+<tr><td>MySQL 报 <code>Table 'dblab.user_log' doesn't exist</code>，可前面刚执行过 <code>CREATE TABLE</code></td><td>建表 SQL 用了双引号包裹，里面的 <code>`month`</code> 被 shell 当成命令替换先执行了一遍，字段名消失、建表失败</td><td>整条 SQL 用<b>单引号</b>包：<code>mysql ... -e 'CREATE TABLE ... `month` VARCHAR(20) ...'</code></td></tr>
+<tr><td><code>hdfs dfs -put</code> 被拒，提示 <code>Name node is in safe mode</code></td><td>HDFS 刚启动时会短暂进安全模式，等各节点上报完才自动退出</td><td><code>hdfs dfsadmin -safemode get</code> 看状态，ON 就 <code>hdfs dfsadmin -safemode leave</code></td></tr>
+<tr><td><code>start-hbase.sh</code> 回显全是 starting，但 <code>hbase shell</code> 连不上、<code>jps</code> 里没有 HMaster</td><td>HMaster 静默启动失败，脚本照样打印 "starting"</td><td>先 <code>jps</code> 确认 HMaster / HRegionServer / HQuorumPeer 三个都在，再往下做；缺了就 <code>stop-hbase.sh</code> 后重来，并看 <code>logs/hbase-*master*.log</code></td></tr>
+<tr><td>虚拟机桌面黑屏、截图全白，以为死机了</td><td>Ubuntu 锁屏 + 显示器 DPMS 自动关闭</td><td><code>loginctl unlock-session</code> 解锁，<code>xset s off; xset -dpms; xset dpms force on</code> 关掉息屏</td></tr>
+<tr><td><code>unzip data_format.zip</code> 报找不到文件</td><td>数据文件不在家目录，实际在 <code>~/dbtaobao/dataset/</code> 和 <code>~/pkgs/</code></td><td><code>cp ~/dbtaobao/dataset/small_user_log.csv ~/</code>、<code>cp ~/pkgs/data_format.zip ~/</code>，再解压</td></tr>
+<tr><td>老师问“你在 R 里怎么敲的”，打开 <code>~/.Rhistory</code> 是空的</td><td>用 <code>Rscript script.R</code> 跑不会产生任何交互历史</td><td>进交互式 <code>R</code> 里逐条执行（<code>library()</code>、<code>dbConnect()</code>、<code>source()</code>），这样 <code>.Rhistory</code> 才有内容</td></tr>
+<tr><td>导数据到一半，<code>jps</code> 里 HRegionServer 突然消失，<code>hbase shell</code> 连不上</td><td>从节点只有 1.5G 内存，DataNode + NodeManager + RegionServer + 备用 HMaster 挤在一起，被系统 OOM 杀掉</td><td>停掉备用 HMaster（<code>hbase-daemon.sh stop master</code>）或给从节点加内存，然后 <code>stop-hbase.sh</code> / <code>start-hbase.sh</code></td></tr>
 </table>
 <div class="note"><b>改完 fs.defaultFS 之后还要多做一步：</b>Hive 外部表里存的是绝对路径 <code>hdfs://localhost:9000/...</code>，主机名一改就读不到了。要么建表时直接写 <code>hdfs://yiguodong01:9000/dbtaobao/dataset/user_log</code>，要么执行 <code>ALTER TABLE dbtaobao.user_log SET LOCATION 'hdfs://yiguodong01:9000/dbtaobao/dataset/user_log';</code>。本次两种都做了，改完 <code>count(*)</code> 照样是 10000。</div>
 <button class="fixbtn" data-key="k0" data-title="步骤零 环境">我打错了</button>
