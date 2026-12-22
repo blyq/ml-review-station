@@ -168,7 +168,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </style>
 </head>
 <body>
-<div class="topstrip"><div class="crumb"><span>马克思主义复习站</span> <em>&gt;</em> <b>统一题库</b></div><div class="prog ts-prog"><div class="ring" id="ring"><i id="ringTxt">0%</i></div><span id="progTxt">0 / 374 题</span></div></div>
+<div class="topstrip"><div class="crumb"><span>马克思主义复习站</span> <em>&gt;</em> <b>统一题库</b></div><div class="prog ts-prog"><div class="ring" id="ring"><i id="ringTxt">0%</i></div><span id="progTxt">0 / 260 题</span></div></div>
 <div class="me-mask" id="meMask">
 <div class="me-dlg">
 <h3>我的资料</h3>
@@ -191,7 +191,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <a href="marx-exam.html">考试情报</a>
 <a href="marx-pitfalls.html">易混辨析</a>
 <a href="marx-essay.html">论述题答案</a>
-<a href="marx-quiz.html" class="on">刷题区 374（校订版）</a>
+<a href="marx-quiz.html" class="on">刷题区 260（校订版）</a>
 <a href="marx-918.html">918 题完整题库</a>
 <div class="grp">其他科目</div>
 <a href="ml.html">机器学习</a>
@@ -201,7 +201,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </div>
 <header>
 <h1>马克思主义 · 统一题库</h1>
-<p>全部来自马原老师 2026 春官方复习资料 · 共 374 题（官方题库 300 + 讲义章节练习 74）· 2026-12 已逐题校订答案、补齐解析 · 只保留题型筛选</p>
+<p>全部来自马原老师 2026 春官方复习资料 · <b>已按考试范围筛到 260 题</b>：绪论 + 第 1—3 章（到「人民群众在历史发展中的作用」为止），第 4—7 章（资本主义、垄断、社会主义、共产主义）共 114 题已剔除<br>260 题 ＝ 官方题库 220 + 章节练习 40 · 2026-12 已逐题校订答案、补齐解析 · 只保留题型筛选</p>
 </header>
 <main>
 <div class="filters">
@@ -212,7 +212,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <div class="card" id="qcard"></div>
 <div class="actions"><button class="btn ghost" id="prevBtn" onclick="go(-1)">← 上一题</button><button class="btn pri" id="nextBtn" onclick="go(1)">下一题 →</button></div>
 </main>
-<script src="marx-all-bank.js?v=377"></script>
+<script src="marx-all-bank.js?v=378"></script>
 <script>
 var DATA = window.MARX_ALL || [];
 function qid(s){
@@ -235,6 +235,16 @@ var SRCNAME = {'官方题库':'官方题库','章节练习':'章节练习'};
 
 function save(){ localStorage.setItem('marxAllProgV2', JSON.stringify(store)); }
 function saveWrong(){ localStorage.setItem('marxWrongV1', JSON.stringify(wrongBook)); }
+/* 已按考试范围筛掉第 4—7 章：把被筛掉的题的错题记录和进度记录一并清掉，错题本里不留考不到的题 */
+(function(){
+  var ids = {};
+  DATA.forEach(function(q){ ids[q._id] = 1; });
+  var cw = 0, cs = 0;
+  Object.keys(wrongBook).forEach(function(k){ if(!ids[k]){ delete wrongBook[k]; cw++; } });
+  Object.keys(store).forEach(function(k){ if(!ids[k]){ delete store[k]; cs++; } });
+  if(cw) saveWrong();
+  if(cs) save();
+})();
 function cur(){ return list[idx]; }
 
 function rebuild(){
