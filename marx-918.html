@@ -353,7 +353,7 @@ function render(){
   if(q.type === 'multi' && !rec){
     html += '<div class="actions"><button class="btn pri" onclick="submitMulti()">提交答案</button></div>';
   }
-  html += '<div class="fb ' + (rec ? 'show' : '') + '">' + (rec ? ('<b>' + (rec.ok ? '答对了。' : '答错了。') + '</b>正确答案：' + q.a.map(function(i){ return String.fromCharCode(65 + i); }).join('、')) : '') + '</div>';
+  html += '<div class="fb ' + (rec ? 'show' : '') + '"></div>';
   card.innerHTML = html;
   document.getElementById('prevBtn').disabled = idx === 0;
   var nb = document.getElementById('nextBtn');
