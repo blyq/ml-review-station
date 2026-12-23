@@ -6,8 +6,8 @@
 <title>电子商务模式与创新 · 期末复习站</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#fffaf3,#ffeee0);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-:root{--toph:60px;--sbw:236px}
+body{margin:0;background:linear-gradient(160deg,#f2fdff,#e0f7fa 60%,#eefcff);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--toph:60px;--sbw:236px;--ec:#0891b2;--ec-d:#155e75;--ec-l:#ecfeff;--ec-b:#a5f3fc}
 @media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
 .topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
 .topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
@@ -15,13 +15,13 @@ body{margin:0;background:linear-gradient(160deg,#fffaf3,#ffeee0);color:#1e293b;f
 .topstrip .crumb b{color:#0f172a;font-weight:700}
 .topstrip .crumb em{font-style:normal;color:#94a3b8}
 .ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(234,88,12,.62) 0%,rgba(234,88,12,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#431407,#4a1a08 58%,#521f0a);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(8,145,178,.60) 0%,rgba(8,145,178,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#083344,#0d3b47 58%,#114a58);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
-.sidebar .logo span{display:block;font-size:11px;color:#fdba74;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .logo span{display:block;font-size:11px;color:#a5f3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
 .sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
-.sidebar a:hover{background:rgba(234,88,12,.25);color:#fff}
-.sidebar a.on{background:#ea580c;color:#fff;font-weight:700}
+.sidebar a:hover{background:rgba(8,145,178,.28);color:#fff}
+.sidebar a.on{background:var(--ec);color:#fff;font-weight:700}
 @media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
 @media(max-width:820px){
  .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
@@ -30,37 +30,33 @@ body{margin:0;background:linear-gradient(160deg,#fffaf3,#ffeee0);color:#1e293b;f
  .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
 }
 main{max-width:880px;margin:0 auto;padding:30px 18px 40px}
-h1{text-align:center;font-size:30px;margin:0 0 8px;color:#c2410c}
+h1{text-align:center;font-size:30px;margin:0 0 8px;color:var(--ec-d)}
 .sub{text-align:center;color:#64748b;margin:0 0 34px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-a.card{display:block;background:#fff;border:1px solid #ffedd5;border-radius:16px;padding:28px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(234,88,12,.07);transition:.18s;border-top:5px solid #ea580c}
-a.card:nth-child(2){border-top-color:#f97316}
-a.card:nth-child(3){border-top-color:#c2410c}
-a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(234,88,12,.16);border-color:#fdba74}
-.num{font-size:12px;color:#ea580c;font-weight:700;letter-spacing:2px}
+a.card{display:block;background:#fff;border:1px solid var(--ec-b);border-radius:16px;padding:28px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(8,145,178,.08);transition:.18s;border-top:5px solid var(--ec)}
+a.card:nth-child(2){border-top-color:#22d3ee}
+a.card:nth-child(3){border-top-color:var(--ec-d)}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(8,145,178,.18);border-color:#67e8f9}
+.num{font-size:12px;color:var(--ec);font-weight:700;letter-spacing:2px}
+a.card:nth-child(3) .num{color:var(--ec-d)}
 a.card h2{font-size:21px;margin:8px 0 12px}
 a.card p{color:#64748b;font-size:14px;margin:0 0 16px}
 ul{margin:0;padding-left:18px;color:#475569;font-size:13px}
 li{margin:4px 0}
-.go{display:inline-block;margin-top:20px;color:#fff;background:#ea580c;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
+.go{display:inline-block;margin-top:20px;color:#fff;background:var(--ec);padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
+a.card:nth-child(2) .go{background:#22d3ee;color:#083344}
+a.card:nth-child(3) .go{background:var(--ec-d)}
 footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
-.info{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px 24px;margin-top:24px;font-size:14px;color:#475569;line-height:1.9}
-.info b{color:#9a3412}
-.info h3{margin:18px 0 8px;font-size:16px;color:#c2410c}
-.info table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
-.info th,.info td{border:1px solid #ffedd5;padding:6px 9px;text-align:left}
-.info th{background:#fff7ed;color:#9a3412}
-.tag{display:inline-block;background:#fff7ed;color:#c2410c;border-radius:5px;padding:0 6px;font-size:12px;font-weight:700;margin-right:4px}
 </style>
 <style id="sb-glow-anim">
 :root{--gx:92%}
 @property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
 .sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
-@keyframes sbGlow{0%{--gx:72%}40{--gx:106%}100%{--gx:86%}}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
 @media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
 </style>
 <style id="safe-area-fix">
-html{background:#fffdfb;overscroll-behavior:none}
+html{background:#f7fdff;overscroll-behavior:none}
 body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 @media (min-width: 821px){
   .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
@@ -78,117 +74,66 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <body>
 <div class="topstrip">
  <div class="crumb"><span>复习总站</span> <em>&gt;</em> <span>电子商务模式与创新</span> <em>&gt;</em> <b>主页</b></div>
- <div class="ts-badge">纸质闭卷 · 重点 7 章 · 265 题</div>
+ <div class="ts-badge">01-05 15:00 · 至诚楼B205 · 纸质闭卷</div>
 </div>
 <aside class="sidebar">
  <div class="logo">电子商务模式与创新<span>期末复习站</span></div>
  <div class="grp">入口</div>
  <a href="index.html">← 返回总入口</a>
- <div class="grp">导航</div>
  <a href="ecom.html" class="on">电子商务主页</a>
+ <div class="grp">导航</div>
+ <a href="ecom-exam.html">考试情报</a>
  <a href="ecom-deep.html">背诵手册</a>
  <a href="ecom-quiz.html">题库刷题</a>
  <div class="grp">其他科目</div>
- <a href="prob.html">概率论与数理统计</a>
- <a href="db.html">数据库原理</a>
- <a href="marx.html">马克思主义</a>
- <a href="or.html">管理运筹学</a>
- <a href="la.html">线性代数</a>
+<a href="marx.html">马克思主义</a>
+<a href="or.html">管理运筹学</a>
+<a href="ml.html">机器学习</a>
+<a href="db.html">数据库原理</a>
+<a href="la.html">线性代数</a>
+<a href="prob.html">概率论与数理统计</a>
 </aside>
 <main>
 <h1>电子商务模式与创新</h1>
 <p class="sub">纸质闭卷 · 单选 20×1 + 判断 10×1 + 填空 10×1 + 简答 4×10 + 分析 1×20 = 100 分<br>重点：第 1、3、11、5 章　|　需重点关注：第 10、9、2 章　|　其余章节自行安排</p>
 
 <div class="grid">
- <a class="card" href="ecom-deep.html">
+ <a class="card" href="ecom-exam.html">
   <div class="num">PART 01</div>
+  <h2>考试情报</h2>
+  <p>这场考试的确定信息：题型分值、七章重点分档、老师录音里逐条点名的考点、复习顺序、资料来源可信度。</p>
+  <ul>
+   <li>客观题 40 分 + 简答 40 分 + 分析 20 分</li>
+   <li>老师原话：案例题多印了一个标题，忽略</li>
+   <li>12 块必背简答清单</li>
+  </ul>
+  <span class="go">打开考试情报 →</span>
+ </a>
+ <a class="card" href="ecom-deep.html">
+  <div class="num">PART 02</div>
   <h2>背诵手册</h2>
   <p>按 12 章整理的全部考点：定义、分类、特征、对比表，以及每章最容易设坑的判断题。</p>
   <ul>
-   <li>第 1、3、11、5 章（重点）加粗放前面</li>
-   <li>简答题 / 分析题答题模板</li>
-   <li>每章“1 分钟背法”</li>
+   <li>重点章（1/3/11/5）放在最前面</li>
+   <li>每章“必背 1/2/3”+ 一分钟背法</li>
+   <li>简答、分析题答题模板</li>
   </ul>
   <span class="go">打开背诵手册 →</span>
  </a>
  <a class="card" href="ecom-quiz.html">
-  <div class="num">PART 02</div>
+  <div class="num">PART 03</div>
   <h2>题库刷题</h2>
   <p>265 道：单选 118 / 判断 50 / 填空 49 / 简答 43 / 分析 5。按章、按题型筛选，答错自动进错题本。</p>
   <ul>
-   <li>客观题点选项立刻判分</li>
+   <li>客观题点选项立刻判分，带解析</li>
    <li>简答、分析是“看答案自评”的背题模式</li>
    <li>支持“只看错题”、随机、章节直达</li>
   </ul>
   <span class="go">开始刷题 →</span>
  </a>
- <a class="card" href="#kaoshi">
-  <div class="num">PART 03</div>
-  <h2>考试情报</h2>
-  <p>老师最后一节课录音里划的重点、题型分值、考点密度，还有这份题库的资料来源与可信度说明。</p>
-  <ul>
-   <li>题型结构：客观题 40 分 + 简答 40 分 + 分析 20 分</li>
-   <li>录音里被点名的知识点清单</li>
-   <li>“试卷多了一个标题”怎么处理</li>
-  </ul>
-  <span class="go">看详细情报 →</span>
- </a>
 </div>
 
-<div class="info" id="kaoshi">
-<h3>老师通知 + 最后一节课录音（2026-12）</h3>
-<b>题型与分值</b>：单选题 20 道 / 每道 1 分；判断题 10 道 / 每道 1 分；填空题 10 道 / 每道 1 分（客观题合计 40 分）；简答题 4 道 / 每道 10 分（40 分）；分析题（综合应用题）1 道 / 20 分。合计 100 分。<br>
-<b>考试形式</b>：<b>纸质闭卷</b>。老师提醒：印出来的试卷“案例分析题多了一个标题”，<b>不用管那个标题，直接看材料</b>。<br>
-<b>重点复习章节</b>：第 1 章电子商务概述、第 3 章电子商务主要的商业模式、第 11 章农村电商、第 5 章网络营销。<br>
-<b>需重点关注</b>：第 10 章电子商务客户关系管理、第 9 章电子商务物流及供应链管理、第 2 章电子商务技术基础及新业态。<br>
-<b>其余章节</b>：第 4 章网上开店与管理、第 6 章新媒体运营、第 7 章短视频与直播电商、第 8 章电子商务安全与支付、第 12 章跨境电商——结合课堂讲授自行安排，<b>并不等于不考</b>，客观题会零星出。<br>
-<b>授课教材</b>：《电子商务概论（附微课 第 6 版）》，白东蕊、岳云康 主编，人民邮电出版社，ISBN 978-7-115-65937-8。
-</div>
-
-<div class="info">
-<h3>老师在录音里点名要复习的东西（按原话归纳）</h3>
-<ul>
-<li><b>第 1 章</b>：电子商务的相关概念要有一定的理解；分类、模式、类型要掌握。</li>
-<li><b>新零售</b>：是当下非常重要的电子商务发展趋势，要有一定的理解。</li>
-<li><b>第 5 章 网络营销</b>：网络营销的知识点；<b>新媒体运营</b>里“各种指标是什么、什么含义、有什么作用”要看。</li>
-<li><b>第 9 章 物流</b>：物流的基本功能、基本概念、应用场景。</li>
-<li><b>第 11 章 农村电商</b>：农产品电商的主营业务，以及农村电商对农村社会化发展的作用。</li>
-<li><b>第 10 章 客户关系管理</b>：相关的知识也要看一下。</li>
-<li><b>简答与分析</b>：“尽可能多写一些关键的点，分点进行阐述，尽可能多得分”；分析题“对材料的阅读仔细一点，里面涉及的知识点都要尽量写”。</li>
-<li><b>案例分析的企业</b>：主流电商、尤其是<b>新零售</b>企业（如京东、阿里、盒马），分析它们<b>模式的特征</b>以及相较传统电商“有什么不一样、怎么做的”。</li>
-</ul>
-</div>
-
-<div class="info">
-<h3>这份资料是怎么来的（可信度请按这个看）</h3>
-<table>
-<tr><th>内容</th><th>来源</th><th>可信度</th></tr>
-<tr><td>12 章知识点、章节结构</td><td>《电子商务概论（第 6 版）》官方教案（人民邮电出版社配套教学资料）</td><td>高：与教材同一套</td></tr>
-<tr><td>第 1、2 章课后题答案</td><td>官方课后习题答案（与教材附录一致）</td><td>高：原文</td></tr>
-<tr><td>题型、分值、重点</td><td>老师 2026-12 通知 + 最后一节课录音</td><td>高：老师自己说的</td></tr>
-<tr><td>题库里的题目</td><td>按上述教材知识点出的<b>预测题</b></td><td>中：不是考试原题；考点和表述尽量贴着教材</td></tr>
-</table>
-<b>一句提醒</b>：题库是用来过知识点的，不是押题。真到考场，按教材的术语答，不要按我换过的话答。
-</div>
-
-<div class="info">
-<h3>怎么安排复习（按“先保及格、再冲高分”排）</h3>
-<b>第一步（先把 40 分客观题抓住）</b>：刷题库里的<b>单选、判断、填空</b>三项。优先顺序：第 1 章（判断、选择）→ 第 3 章（商业模式）→ 第 5 章（网络营销）→ 第 11 章（农村电商）→ 第 9、10、2 章 → 其余章。<br>
-<b>第二步（40 分简答题）</b>：至少背熟 12—15 个“大块”简答：<br>
-▸ 网络营销的含义 + 八大职能<br>
-▸ 新零售的定义 + 四大特征 + 本质<br>
-▸ 新媒体运营四大模块 / 数据分析五类指标<br>
-▸ 物流七个基本功能 + 电商物流七个特点<br>
-▸ 农村电商的定义 + 分类 + 发展阶段<br>
-▸ CRM 概念 + 解决的三个问题 + 客户细分<br>
-▸ B2B 的特点与类型<br>
-▸ 电子商务按交易主体七种类型<br>
-▸ 跨境电商物流的四种模式<br>
-<b>第三步（20 分分析题）</b>：背“分析题模板”：材料 → 找对应术语 → 按“模式 + 特征 + 新业态/技术 + 网络营销 4P/4C + 数据指标”的顺序分点写满。题库里有 5 道分析题，每题都给了参考答案和框架。<br>
-<b>最后 10 分钟</b>：把背诵手册第 1 章、第 3 章、第 5 章的“坑”再过一遍（它们是判断题的发源地）。
-</div>
-
-<footer>电子商务模式与创新 · 复习站 · 教材《电子商务概论（第 6 版）》白东蕊、岳云康 / 人民邮电出版社 · 内容按老师 2026-12 通知与教材官方教案整理 · 离线可用</footer>
+<footer>电子商务模式与创新 · 期末复习站 · 教材《电子商务概论（第 6 版）》白东蕊、岳云康 / 人民邮电出版社<br>内容按老师 2026-12 通知与教材官方教案整理 · 离线可用</footer>
 </main>
 <div id="tabbitfade"></div>
 <script>

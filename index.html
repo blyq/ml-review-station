@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>期末复习总站 · 机器学习 / 运筹学 / 马原 / 线代 / 概率论 / 数据库</title>
+<title>期末复习总站 · 按考试顺序排（12-27 → 01-16）</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:linear-gradient(165deg,#f6faff 0%,#e6f0ff 50%,#f2f8ff 100%);color:#1e293b;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:44px 18px 40px}
@@ -16,21 +16,32 @@ main{max-width:1040px;margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
 a.card{display:flex;flex-direction:column;background:#fff;border:1px solid #dbeafe;border-radius:18px;padding:30px 28px;text-decoration:none;color:inherit;box-shadow:0 8px 26px rgba(30,64,175,.07);transition:.2s;border-top:6px solid #3b82f6;position:relative;overflow:hidden}
 a.card::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.10),transparent 70%)}
-a.card.blue{border-top-color:#2563eb}
-a.card.teal{border-top-color:#0d9488}
-a.card.violet{border-top-color:#b91c1c}
-a.card.emerald{border-top-color:#ea580c}
-a.card.emerald .num{color:#ea580c}
-a.card.emerald .go{background:#ea580c}
-a.card.sky{border-top-color:#7c3aed}
-a.card.sky .num{color:#7c3aed}
-a.card.sky .go{background:#7c3aed}
-a.card.mint{border-top-color:#ca8a04}
-a.card.mint .num{color:#ca8a04}
-a.card.mint .go{background:#ca8a04}
-a.card.ecom{border-top-color:#b45309}
-a.card.ecom .num{color:#b45309}
-a.card.ecom .go{background:#b45309}
+/* 一科一色，按考试时间顺序排列：马原红 → 运筹青绿 → 机器学习蓝 → 数据库琥珀 → 电商青 → 线代紫 → 概率论橙 */
+a.card.marx{border-top-color:#b91c1c}
+a.card.marx .num{color:#b91c1c}
+a.card.marx .go{background:#b91c1c}
+a.card.or{border-top-color:#0d9488}
+a.card.or .num{color:#0d9488}
+a.card.or .go{background:#0d9488}
+a.card.ml{border-top-color:#2563eb}
+a.card.ml .num{color:#2563eb}
+a.card.ml .go{background:#2563eb}
+a.card.db{border-top-color:#ca8a04}
+a.card.db .num{color:#ca8a04}
+a.card.db .go{background:#ca8a04}
+a.card.ecom{border-top-color:#0891b2}
+a.card.ecom .num{color:#0891b2}
+a.card.ecom .go{background:#0891b2}
+a.card.la{border-top-color:#7c3aed}
+a.card.la .num{color:#7c3aed}
+a.card.la .go{background:#7c3aed}
+a.card.prob{border-top-color:#ea580c}
+a.card.prob .num{color:#ea580c}
+a.card.prob .go{background:#ea580c}
+.exam{margin:10px 0 12px;padding:9px 12px;border-radius:9px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12.5px;color:#475569;line-height:1.7}
+.exam b{color:#0f172a;font-size:13px}
+.exam em{font-style:normal;color:#b45309;font-weight:700}
+.order{position:absolute;right:16px;top:16px;font-size:11px;font-weight:700;letter-spacing:1px;color:#94a3b8}
 a.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(30,64,175,.16);border-color:#93c5fd}
 .num{font-size:11.5px;font-weight:700;letter-spacing:2.5px;color:#3b82f6}
 a.card.teal .num{color:#0d9488}
@@ -71,32 +82,41 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <main>
 <div class="hero">
 <h1>期末复习总站</h1>
-<p>六科合一 · 一个入口 · 手机电脑都能开 · 不需要登录</p>
+<p>七科 · 按考试时间先后排 · 一个入口 · 手机电脑都能开 · 不需要登录</p>
 <div class="chips">
-<span class="chip">闭卷客观题 + 计算题</span>
-<span class="chip">全部带解析</span>
-<span class="chip">进度存在本机浏览器</span>
+<span class="chip">第 1 场 12-27 马原</span>
+<span class="chip">第 2 场 12-29 运筹</span>
+<span class="chip">第 3 场 12-30 机器学习</span>
+<span class="chip">第 4 场 12-31 数据库</span>
+<span class="chip">第 5 场 01-05 电子商务</span>
+<span class="chip">第 6 场 01-13 线代</span>
+<span class="chip">第 7 场 01-16 概率论</span>
 </div>
 </div>
 
 <div class="grid">
-<a class="card blue" href="ml.html">
+<a class="card marx" href="marx.html">
 <div class="num">SUBJECT 01</div>
-<h2>机器学习</h2>
-<p class="meta">机房闭卷上机 · 12 章全覆盖 · 486 题 + 7 套模拟卷</p>
-<p>先把 12 章用大白话讲明白，再靠刷题把概念、代码填空和计算流程钉死。</p>
+<div class="order">第 1 场</div>
+<h2>马克思主义基本原理</h2>
+<div class="exam"><b>12-27 周日 14:40—15:50</b> · 湘江楼B座304（机房）· 座位 18 · 机考 70 分钟</div>
+<p class="meta">只考导论 + 前三章 · 单选 40 + 多选 10 + 判断 10 + 解答 2×15</p>
+<p>按老师录音里的真实考试结构搭的：客观题占 70 分，先把 260 道官方题刷熟，再背六道论述。</p>
 <ul>
-<li>12 章考点速记卡与术语对照</li>
-<li>486 道互动题 + 29 道代码填空</li>
-<li>7 套模拟卷（257 题）与考点权重表</li>
+<li>唯物论、辩证法、认识论、唯物史观</li>
+<li>260 道题库（已按考试范围筛过，解析逐题补齐）</li>
+<li>六道论述题的官方答案要点</li>
+<li>10 组易混辨析 + 40 道互动题</li>
 </ul>
-<span class="go">进入机器学习 →</span>
+<span class="go">进入马克思主义 →</span>
 </a>
 
-<a class="card teal" href="or.html">
+<a class="card or" href="or.html">
 <div class="num">SUBJECT 02</div>
+<div class="order">第 2 场</div>
 <h2>管理运筹学</h2>
-<p class="meta">闭卷 · 8 道题（7 计算 + 1 论述）· B 卷更难 · 按最后一课录音整理</p>
+<div class="exam"><b>12-29 周二 15:00—17:00</b> · 日新楼D103 · 闭卷</div>
+<p class="meta">8 道题（7 计算 + 1 论述）· B 卷更难 · 按最后一课录音整理</p>
 <p>按老师最后一课划的 8 道题组织：每题给步骤模板、例题全解和易错点，另有原题题库。</p>
 <ul>
 <li>建模、标准形、单纯形法（例题比习题更重要）</li>
@@ -107,50 +127,27 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <span class="go">进入运筹学 →</span>
 </a>
 
-<a class="card violet" href="marx.html">
+<a class="card ml" href="ml.html">
 <div class="num">SUBJECT 03</div>
-<h2>马克思主义基本原理</h2>
-<p class="meta">12 月 27 日下午机考 · 70 分钟 · 只考导论 + 前三章</p>
-<p>按老师录音里的真实考试结构搭的：单选 40 + 多选 10 + 判断 10 + 解答 2×15，客观题占 70 分。</p>
+<div class="order">第 3 场</div>
+<h2>机器学习</h2>
+<div class="exam"><b>12-30 周三 11:50—13:50</b> · 乐知楼E508（听力）· 机房闭卷上机</div>
+<p class="meta">12 章全覆盖 · 486 题 + 7 套模拟卷</p>
+<p>先把 12 章用大白话讲明白，再靠刷题把概念、代码填空和计算流程钉死。</p>
 <ul>
-<li>唯物论、辩证法、认识论、唯物史观</li>
-<li>374 道官方题库（老师发的资料全部拆进站内）</li>
-<li>六道论述题的官方答案要点</li>
-<li>10 组易混辨析 + 40 道互动题</li>
+<li>12 章考点速记卡与术语对照</li>
+<li>486 道互动题 + 29 道代码填空</li>
+<li>7 套模拟卷（257 题）与考点权重表</li>
 </ul>
-<span class="go">进入马克思主义 →</span>
+<span class="go">进入机器学习 →</span>
 </a>
 
-<a class="card sky" href="la.html">
+<a class="card db" href="db.html">
 <div class="num">SUBJECT 04</div>
-<h2>线性代数 A</h2>
-<p class="meta">闭卷 · 选择 15 + 判断 10 + 填空 18 + 计算 50 + 证明 7</p>
-<p>按 2025-2026 两套真题的考点组织：五章从零讲起，102 道题库配解析。</p>
-<ul>
-<li>行列式、矩阵、线性方程组</li>
-<li>特征值与特征向量、二次型</li>
-<li>真题原题拆解 + 章末自动抽题</li>
-</ul>
-<span class="go">进入线性代数 →</span>
-</a>
-
-<a class="card emerald" href="prob.html">
-<div class="num">SUBJECT 05</div>
-<h2>概率论与数理统计 B</h2>
-<p class="meta">闭卷 · 选择 + 填空 + 判断 + 计算 · 只考第 1—5 章</p>
-<p>按老师 2026-12 通知筛定范围：102 道题库只收第 1—5 章，第 6、7 章（数理统计、参数估计）本次不考。重点放在二维密度、数字特征与中心极限定理。</p>
-<ul>
-<li>基本概念、随机变量、多维随机变量</li>
-<li>数字特征、大数定律与中心极限定理</li>
-<li>真题原题拆解 + 章末自动抽题</li>
-</ul>
-<span class="go">进入概率论 →</span>
-</a>
-
-<a class="card mint" href="db.html">
-<div class="num">SUBJECT 06</div>
-<h2>数据库原理</h2>
-<p class="meta">开卷仅带教材 · 自测卷 33 题 / 100 分 · 三套真题 77 题</p>
+<div class="order">第 4 场</div>
+<h2>数据库原理及应用</h2>
+<div class="exam"><b>12-31 周四 08:30—10:30</b> · 乐知楼E508（听力）· 开卷仅带教材</div>
+<p class="meta">自测卷 33 题 / 100 分 · 三套真题 77 题</p>
 <p>按 2026 老师自测评卷与最后一次课录音整理：题型分布、不考清单、逐题书页对照，外加可打印的贴书贴纸。</p>
 <ul>
 <li>单选 20×2 + 判断 8×2 + 简答 4×7 + 实训 1×16（4 关）</li>
@@ -161,9 +158,11 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </a>
 
 <a class="card ecom" href="ecom.html">
-<div class="num">SUBJECT 07</div>
+<div class="num">SUBJECT 05</div>
+<div class="order">第 5 场</div>
 <h2>电子商务模式与创新</h2>
-<p class="meta">纸质闭卷 · 单选 20 + 判断 10 + 填空 10 + 简答 4 + 分析 1 · 重点 1/3/11/5 章</p>
+<div class="exam"><b>2027-01-05 周二 15:00—17:00</b> · 至诚楼B205 · 纸质闭卷</div>
+<p class="meta">单选 20 + 判断 10 + 填空 10 + 简答 4×10 + 分析 1×20 · 重点 1/3/11/5 章</p>
 <p>按老师 2026-12 通知和最后一节课录音、教材《电子商务概论（第 6 版）》官方教案整理：背诵手册 + 265 道题库。</p>
 <ul>
 <li>重点第 1、3、11、5 章；需重点关注 10、9、2 章</li>
@@ -172,13 +171,43 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </ul>
 <span class="go">进入电子商务 →</span>
 </a>
+
+<a class="card la" href="la.html">
+<div class="num">SUBJECT 06</div>
+<div class="order">第 6 场</div>
+<h2>线性代数 A</h2>
+<div class="exam"><b>2027-01-13 周三 08:30—10:30</b> · 乐知楼E101（智慧）· 座位 21 · 闭卷</div>
+<p class="meta">选择 15 + 判断 10 + 填空 18 + 计算 50 + 证明 7</p>
+<p>按 2025-2026 两套真题的考点组织：五章从零讲起，102 道题库配解析。</p>
+<ul>
+<li>行列式、矩阵、线性方程组</li>
+<li>特征值与特征向量、二次型</li>
+<li>真题原题拆解 + 章末自动抽题</li>
+</ul>
+<span class="go">进入线性代数 →</span>
+</a>
+
+<a class="card prob" href="prob.html">
+<div class="num">SUBJECT 07</div>
+<div class="order">第 7 场</div>
+<h2>概率论与数理统计 B</h2>
+<div class="exam"><b>2027-01-16 周六 08:30—10:30</b> · 乐知楼E301（智慧）· 座位 33 · 闭卷</div>
+<p class="meta">选择 + 填空 + 判断 + 计算 · 只考第 1—5 章</p>
+<p>按老师 2026-12 通知筛定范围：102 道题库只收第 1—5 章，第 6、7 章（数理统计、参数估计）本次不考。重点放在二维密度、数字特征与中心极限定理。</p>
+<ul>
+<li>基本概念、随机变量、多维随机变量</li>
+<li>数字特征、大数定律与中心极限定理</li>
+<li>真题原题拆解 + 章末自动抽题</li>
+</ul>
+<span class="go">进入概率论 →</span>
+</a>
 </div>
 
 <div class="tips">
 <h3>怎么用这个站</h3>
 <ol>
 <li><b>先看本科的"考试结构"</b>：每科第一屏都写了这场考试到底考什么、几道题、怎么给分——先知道敌人长什么样，再决定背什么。</li>
-<li><b>按题型顺序刷</b>：运筹学先练三准则和标准型（最容易锁分），机器学习先刷选择判断，马克思先过框架再背细节。</li>
+<li><b>按考试顺序往下走</b>：卡片就是从 12-27 马原到 01-16 概率论的顺序，考完一科划掉一科，别在最后一科上花前面的时间。</li>
 <li><b>用错题当复习清单</b>：每科的刷题区都能"只看错题"，考前最后一遍就看这个，比重新翻一遍书快得多。</li>
 <li><b>进度自动保存</b>：换设备不互通，但同一台设备刷新、关掉重开都不会丢。想清空就在刷题区点"清空记录"。</li>
 </ol>

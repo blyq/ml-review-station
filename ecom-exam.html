@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>电子商务 · 考试情报</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#f2fdff,#e0f7fa 60%,#eefcff);color:#1e293b;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:80px}
+:root{--toph:60px;--sbw:236px;--ec:#0891b2;--ec-d:#155e75;--ec-l:#ecfeff;--ec-b:#a5f3fc}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(8,145,178,.60) 0%,rgba(8,145,178,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#083344,#0d3b47 58%,#114a58);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#a5f3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(8,145,178,.28);color:#fff}
+.sidebar a.on{background:var(--ec);color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:900px;margin:0 auto;padding:26px 18px 40px}
+h1{font-size:26px;margin:0 0 6px;color:var(--ec-d)}
+.sub{color:#64748b;font-size:13.5px;margin:0 0 22px}
+section.card{background:#fff;border:1px solid var(--ec-b);border-radius:16px;padding:24px 26px;margin-bottom:22px;box-shadow:0 4px 18px rgba(8,145,178,.08)}
+section.card>h2{margin:0 0 14px;font-size:19px;color:var(--ec-d);display:flex;align-items:center;gap:9px}
+section.card>h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--ec-l);color:var(--ec-d);font-size:13px;font-weight:800;border:1px solid var(--ec-b)}
+h3{font-size:16px;margin:20px 0 8px;color:#0f172a;border-left:4px solid #22d3ee;padding-left:10px}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--ec-b);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ec-l);color:var(--ec-d);font-weight:700}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14.5px;margin:6px 0 4px}
+.kv b{color:var(--ec-d)}
+.kv span{color:#334155}
+.tip{background:#f0fdfa;border:1px solid #99f6e4;border-left:5px solid #0d9488;border-radius:10px;padding:10px 15px;margin:12px 0;font-size:14px;color:#115e59}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-left:5px solid #f59e0b;border-radius:10px;padding:10px 15px;margin:12px 0;font-size:14px;color:#78350f}
+.tag{display:inline-block;background:var(--ec-l);color:var(--ec-d);border:1px solid var(--ec-b);border-radius:5px;padding:0 6px;font-size:12px;font-weight:700;margin-right:4px}
+.hot{color:#b91c1c;font-weight:700}
+.hot2{color:#c2410c;font-weight:700}
+.norm{color:#475569}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:30px}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+<style id="safe-area-fix">
+html{background:#f7fdff;overscroll-behavior:none}
+body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
+@media (min-width: 821px){
+  .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
+}
+@supports (padding: max(0px)){
+  @media (max-width: 900px){
+    body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
+  }
+}
+.topstrip{position:fixed !important;top:0 !important;z-index:9999 !important;transform:translateZ(0)}
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <span>电子商务模式与创新</span> <em>&gt;</em> <b>考试情报</b></div>
+ <div class="ts-badge">2027-01-05 15:00 · 至诚楼B205 · 纸质闭卷</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">电子商务模式与创新<span>考试情报</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="ecom.html">电子商务主页</a>
+ <div class="grp">导航</div>
+ <a href="ecom-exam.html" class="on">考试情报</a>
+ <a href="ecom-deep.html">背诵手册</a>
+ <a href="ecom-quiz.html">题库刷题</a>
+ <div class="grp">其他科目</div>
+<a href="marx.html">马克思主义</a>
+<a href="or.html">管理运筹学</a>
+<a href="ml.html">机器学习</a>
+<a href="db.html">数据库原理</a>
+<a href="la.html">线性代数</a>
+<a href="prob.html">概率论与数理统计</a>
+</aside>
+<main>
+<h1>电子商务模式与创新 · 考试情报</h1>
+<p class="sub">老师 2026-12 通知 + 最后一节课录音 + 教材官方教案核对 · 这门课的确定信息就这么多</p>
+
+<section class="card">
+<h2><span class="no">01</span>这场考试长什么样</h2>
+<div class="kv">
+ <b>考试时间</b><span>2027 年 1 月 5 日（周二）15:00—17:00</span>
+ <b>考场</b><span>至诚楼 B205</span>
+ <b>形式</b><span><b>纸质闭卷</b>，不能带教材、不能带打印资料</span>
+ <b>教材</b><span>《电子商务概论（附微课 第 6 版）》白东蕊、岳云康 主编，人民邮电出版社，ISBN 978-7-115-65937-8</span>
+</div>
+<table>
+<tr><th>题型</th><th>数量</th><th>每题分</th><th>小计</th><th>说明</th></tr>
+<tr><td>单选题</td><td>20</td><td>1</td><td>20</td><td>四选一，基本是定义、分类、特点</td></tr>
+<tr><td>判断题</td><td>10</td><td>1</td><td>10</td><td>最爱考“看起来对其实反了”的说法</td></tr>
+<tr><td>填空题</td><td>10</td><td>1</td><td>10</td><td>填术语、数字、英文缩写</td></tr>
+<tr><td colspan="3" style="text-align:right"><b>客观题合计</b></td><td><b>40</b></td><td>这 40 分决定你及格与否</td></tr>
+<tr><td>简答题</td><td>4</td><td>10</td><td>40</td><td>按点给分，多写关键点</td></tr>
+<tr><td>分析题（综合应用）</td><td>1</td><td>20</td><td>20</td><td>给一段材料，让你套课程框架分析</td></tr>
+<tr><td colspan="3" style="text-align:right"><b>总分</b></td><td><b>100</b></td><td>60 分及格</td></tr>
+</table>
+<div class="warn"><b>老师原话提醒</b>：打印出来的试卷“案例分析题多了一个标题”，那是印刷问题，<b>不用管那个标题，直接读材料</b>。别被标题带跑，多写的标题不占分。</div>
+</section>
+
+<section class="card">
+<h2><span class="no">02</span>七章重点分三档</h2>
+<table>
+<tr><th>档位</th><th>章节</th><th>怎么对待</th></tr>
+<tr><td><span class="tag">重点复习</span></td><td>第 1 章 电子商务概述<br>第 3 章 电子商务主要的商业模式<br>第 11 章 农村电商<br>第 5 章 网络营销</td><td class="hot">简答题、分析题几乎就从这四章里出。定义、分类、特征必须能默写。</td></tr>
+<tr><td><span class="tag">重点关注</span></td><td>第 2 章 技术基础及新业态<br>第 9 章 物流及供应链管理<br>第 10 章 客户关系管理</td><td class="hot2">客观题的高频来源，也可能出 1 道简答。</td></tr>
+<tr><td><span class="tag">自行安排</span></td><td>第 4 章 网上开店与管理<br>第 6 章 新媒体运营<br>第 7 章 短视频与直播电商<br>第 8 章 安全与支付<br>第 12 章 跨境电商</td><td class="norm">不是重点≠不考。客观题会零星出，看一遍背诵手册里的要点就够。</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2><span class="no">03</span>老师在录音里点名要复习的（按原话归纳）</h2>
+<ul>
+<li><b>第 1 章</b>：电子商务的相关概念要有一定的理解；分类、模式、类型要掌握。</li>
+<li><b>新零售</b>：当下非常重要的电子商务发展趋势，要有一定的理解——这句话单独出现了一次，说明它权重不低。</li>
+<li><b>第 5 章 网络营销</b>：网络营销的知识点；<b>新媒体运营</b>里“各种指标是什么、什么含义、有什么作用”要看。</li>
+<li><b>第 9 章 物流</b>：物流的基本功能、基本概念、应用场景。</li>
+<li><b>第 11 章 农村电商</b>：农产品电商的主营业务，以及农村电商对农村社会化发展的作用。</li>
+<li><b>第 10 章 客户关系管理</b>：相关的知识也要看一下。</li>
+<li><b>答题方式</b>：“尽可能多写一些关键的点，分点进行阐述，这样能尽可能多得分”；分析题“对材料的阅读仔细一点，里面涉及的知识点都要尽量写”。</li>
+<li><b>案例分析的企业</b>：主流电商、尤其是<b>新零售</b>企业（京东、阿里、盒马这类），考它们的<b>模式特征</b>以及相较传统电商“有什么不一样、怎么做的”。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2><span class="no">04</span>怎么排复习（先保及格，再冲高分）</h2>
+<h3>第一步：40 分客观题</h3>
+<p>刷题库的<b>单选 + 判断 + 填空</b>三项，按这个顺序：第 1 章 → 第 3 章 → 第 5 章 → 第 11 章 → 第 9、10、2 章 → 其余章。第一遍全部做完，第二遍用“只看错题”。</p>
+<h3>第二步：40 分简答</h3>
+<p>至少背熟这 12 块，每块能写出 4—6 个点：</p>
+<ul>
+<li>电子商务按交易主体分的七种类型（B2B、B2C、C2C、B2B2C、C2B、O2O、电子政务）</li>
+<li>电子商务的一般框架（四层两支柱）</li>
+<li>B2C 的分类 + 四种赢利模式</li>
+<li>B2B 的四个特点 + 垂直/水平 B2B 的区别</li>
+<li>新零售的定义 + 四大特征 + 本质（人货场）+ 三通六通</li>
+<li>网络营销的含义 + 八大职能</li>
+<li>网络市场调研的五步</li>
+<li>网络广告的收费模式（CPM / CPC / CPA / CPS / CPT）</li>
+<li>新媒体运营四大模块 + 数据分析五类指标</li>
+<li>物流七个基本功能 + 电商物流七个特点 + 配送流程四段</li>
+<li>农村电商的定义（四个关键词）+ 两套分类 + 三阶段</li>
+<li>CRM 的概念 + 解决的三个问题 + 客户细分四类</li>
+</ul>
+<h3>第三步：20 分分析题</h3>
+<p>背模板：<b>读材料 → 把材料动作翻译成课程术语 → 分小问作答（结论 + 术语 + 结合材料）→ 用“模式 / 特征 / 新业态 / 网络营销 4P4C / 数据指标”的顺序铺满</b>。题库里有 5 道分析题，每题都配参考答案和框架，考前照着过一遍。</p>
+<div class="tip"><b>及格线算法</b>：客观题 40 分拿 28—32，简答 4 题各写 5 点拿 28—32，分析题写满拿 12—15，合计 68—79。只要不空题，及格是稳的。</div>
+</section>
+
+<section class="card">
+<h2><span class="no">05</span>这份资料的来源与可信度</h2>
+<table>
+<tr><th>内容</th><th>来源</th><th>可信度</th></tr>
+<tr><td>12 章知识点、章节结构</td><td>《电子商务概论（第 6 版）》官方教案（人民邮电出版社配套教学资料）</td><td>高：与教材同一套</td></tr>
+<tr><td>第 1、2 章课后题答案</td><td>官方课后习题答案（与教材附录一致）</td><td>高：原文</td></tr>
+<tr><td>题型、分值、重点章节</td><td>老师 2026-12 通知 + 最后一节课录音</td><td>高：老师自己说的</td></tr>
+<tr><td>题库里的 265 道题</td><td>按上述教材知识点出的<b>预测题</b></td><td>中：不是考试原题；表述尽量贴教材</td></tr>
+</table>
+<p><b>两点必须说清楚</b>：</p>
+<ol>
+<li>题库是用来过知识点的，<b>不是押题</b>。考场上按教材术语写，不要按我换过的话写。</li>
+<li>录音里有一句“按时间收费叫 CPC”，那是转写错误：教材里按时长收费是 <b>CPT</b>，CPC 是每点击成本。站里按教材写的。</li>
+</ol>
+</section>
+
+<footer>电子商务模式与创新 · 考试情报 · 2027-01-05 15:00 至诚楼 B205 · 纸质闭卷</footer>
+</main>
+<div id="tabbitfade"></div>
+<script>
+(function(){
+  var el = document.getElementById('tabbitfade');
+  if(!el) return;
+  function show(v){ el.style.opacity = v ? '1' : '0'; }
+  if('IntersectionObserver' in window){
+    var s = document.createElement('div');
+    s.style.cssText = 'height:1px;width:1px;margin-top:-1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(s);
+    new IntersectionObserver(function(es){ show(es[0].isIntersecting); }, {threshold:0, rootMargin:'0px 0px 2px 0px'}).observe(s);
+  } else {
+    var upd = function(){
+      var d = document.documentElement;
+      var y = window.pageYOffset || d.scrollTop || 0;
+      var vh = window.innerHeight || d.clientHeight;
+      var sh = Math.max(d.scrollHeight, document.body.scrollHeight);
+      show((y + vh) >= (sh - 4) || sh <= vh + 2);
+    };
+    window.addEventListener('scroll', upd, false);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>
