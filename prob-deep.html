@@ -101,7 +101,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <body>
 <div class="topstrip">
  <div class="crumb"><span>复习总站</span> <em>&gt;</em> <span>概率论与数理统计</span> <em>&gt;</em> <b>逐章精讲</b></div>
- <div class="ts-badge" id="tsBadge">第 1 / 7 章</div>
+ <div class="ts-badge" id="tsBadge">第 1 / 7 章 · 考试只考 1—5</div>
 </div>
 <aside class="sidebar">
  <div class="logo">概率论与数理统计<span>逐章精讲</span></div>
@@ -123,14 +123,15 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  <a href="#ch3">3 多维随机变量</a>
  <a href="#ch4">4 数字特征</a>
  <a href="#ch5">5 极限定理</a>
- <a href="#ch6">6 数理统计</a>
- <a href="#ch7">7 参数估计</a>
+ <a href="#ch6">6 数理统计（不考）</a>
+ <a href="#ch7">7 参数估计（不考）</a>
 </div>
 <header>
  <h1>概率论与数理统计 · 零基础逐章精讲</h1>
- <p>七章 · 每章先把“它在解决什么问题”讲清楚，再上真题</p>
- <span class="badge">按两套期末真题与学习通七章目录组织</span>
- <span class="badge">配套 133 道题库</span>
+ <p>这次只考第 1—5 章 · 每章先把“它在解决什么问题”讲清楚，再上真题</p>
+ <span class="badge">按两套期末真题与学习通目录组织</span>
+ <span class="badge">第 6、7 章本次不考，留在最后当背景</span>
+ <span class="badge">配套 102 道题库（只收 1—5 章）</span>
  <span class="badge">重点公式全部展开</span>
 </header>
 <main>
@@ -497,8 +498,8 @@ D(X±Y) = D(X) + D(Y) ± 2cov   独立时最后一项为 0</div>
 </section>
 
 <section class="card" id="ch6">
-<h2>第 6 章 数理统计的基本概念</h2>
-<p class="where">真题：选择 3 分 + 填空 3 分</p>
+<h2>第 6 章 数理统计的基本概念<span style="font-size:13px;color:#94a3b8;font-weight:600">（本次不考）</span></h2>
+<p class="where">考试范围只有第 1—5 章，这一章不在里面。下面这段只当背景知识看，不用背。</p>
 
 <h3>6.1 总体和样本：想知道一锅汤的味道</h3>
 <p><b>总体</b>是全部对象（一整锅汤）；<b>样本</b>是抽出来尝的几勺。我们只能看样本，然后推断总体。</p>
@@ -534,21 +535,19 @@ D(X±Y) = D(X) + D(Y) ± 2cov   独立时最后一项为 0</div>
 <li>正态总体下 X̄ 与 S² 独立。</li>
 </ol>
 
-<h3>6.5 考点补全：题库里考到、但正文没单独列的点</h3>
+<h3>6.5 扩展补充：以前题库里出现过的点（本次不考，随便看看）</h3>
 <ul>
 <li><b>t 分布</b>和标准正态形状相似，但尾部更厚；当自由度 n → ∞ 时，<b>趋近标准正态分布</b>。</li>
 <li><b>样本独立同分布</b>：X₁,…,Xₙ 相互独立，且都和总体同分布，这是“简单随机样本”的定义。</li>
 <li><b>样本二阶中心矩</b> (1/n)Σ(Xᵢ − X̄)² 作为 σ² 的估计是<b>有偏的</b>；除以 n−1 才是无偏样本方差。</li>
 </ul>
 
-<h3>例题 + 刷题区</h3>
-<p class="where">点选项自动判分，选完就显示解析。更多第 6 章习题去 <a href="prob-quiz.html?ch=6">统一题库 · 第 6 章</a>，可按题型再筛。</p>
-<div id="quiz-ch6"></div>
+<p class="where">这一章的题已经按考试范围从题库里移除了，不用刷。要练就去 1—5 章的刷题区。</p>
 </section>
 
 <section class="card" id="ch7">
-<h2>第 7 章 参数估计</h2>
-<p class="where">真题：一道 10–12 分计算题，矩估计与极大似然必考</p>
+<h2>第 7 章 参数估计<span style="font-size:13px;color:#94a3b8;font-weight:600">（本次不考）</span></h2>
+<p class="where">同样不在第 1—5 章范围内，这次不考。当作课外了解就行。</p>
 
 <h3>7.1 矩估计：让「样本平均」等于「理论平均」</h3>
 <p>思路特别朴素：理论上的平均值是多少（含未知参数），就让样本算出来的平均值等于它，解出参数。</p>
@@ -601,7 +600,7 @@ D(X±Y) = D(X) + D(Y) ± 2cov   独立时最后一项为 0</div>
 <li>置信度越高，区间越宽。</li>
 </ol>
 
-<h3>7.6 考点补全：题库里考到、但正文没单独列的点</h3>
+<h3>7.6 扩展补充：以前题库里出现过的点（本次不考，随便看看）</h3>
 <ul>
 <li><b>求极大似然估计</b>先写似然函数 L(θ) = Πf(xᵢ;θ)，再取<b>对数</b> ln L，然后对 θ 求导令其为 0。取对数是为了把乘积变加法，好算。</li>
 <li><b>无偏估计中更有效的</b>是<b>方差更小</b>的那个。</li>
@@ -612,9 +611,7 @@ D(X±Y) = D(X) + D(Y) ± 2cov   独立时最后一项为 0</div>
 <li><b>极大似然估计的不变原理</b>：若 θ̂ 是 θ 的极大似然估计，则 g(θ̂) 也是 g(θ) 的极大似然估计。</li>
 </ul>
 
-<h3>例题 + 刷题区</h3>
-<p class="where">点选项自动判分，选完就显示解析。更多第 7 章习题去 <a href="prob-quiz.html?ch=7">统一题库 · 第 7 章</a>，可按题型再筛。</p>
-<div id="quiz-ch7"></div>
+<p class="where">这一章的题同样已经按考试范围从题库里移除了，不用刷。</p>
 </section>
 
 </main>
@@ -667,7 +664,7 @@ D(X±Y) = D(X) + D(Y) ± 2cov   独立时最后一项为 0</div>
    }
   });
  }
- [1,2,3,4,5,6,7].forEach(render);
+ [1,2,3,4,5].forEach(render);
  var secs=[].slice.call(document.querySelectorAll('section.card'));
  var links=[].slice.call(document.querySelectorAll('.chnav a'));
  var badge=document.getElementById('tsBadge');
@@ -675,7 +672,7 @@ D(X±Y) = D(X) + D(Y) ± 2cov   独立时最后一项为 0</div>
   var y=window.scrollY+140, cur=0;
   secs.forEach(function(s,i){ if(s.offsetTop<=y) cur=i; });
   links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
-  if(badge) badge.textContent='第 '+(cur+1)+' / '+secs.length+' 章';
+  if(badge) badge.textContent='第 '+(cur+1)+' / '+secs.length+' 章 · 考试只考 1—5';
  }
  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 })();

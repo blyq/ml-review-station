@@ -103,7 +103,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </aside>
 <main>
 <h1>概率论与数理统计题库</h1>
-<p class="sub">133 道题 · 单选 / 判断 · 按章筛选 · 答错自动进错题本并记错次，答对不移出 · 进度存在本机</p>
+<p class="sub">102 道题 · 只收第 1—5 章（考试范围）· 单选 / 填空 / 判断 · 按章筛选 · 答错自动进错题本 · 进度存在本机</p>
 
 <div class="panel">
  <div class="row"><span class="lb">章节</span><div id="chChips" class="row" style="margin:0"></div></div>
@@ -127,12 +127,29 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <script>
 (function(){
  var B=window.PROB_BANK; if(!B){document.getElementById('qhost').innerHTML='<div class="empty">题库加载失败</div>';return;}
- var Q=B.quiz.map(function(q,i){q._i=i;return q;});
+ function qid(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return 'p'+Math.abs(h).toString(36)+s.length;}
+ var Q=B.quiz.map(function(q){q._i=qid(q.q);return q;});
  var answered={},wrong={};
  try{answered=JSON.parse(localStorage.getItem('prob_answered')||'{}')||{};}catch(e){}
  /* 错题本独立存档 prob_wrongV1：只记错、只加次数，答对不移出，清空进度也不动它 */
  try{wrong=JSON.parse(localStorage.getItem('prob_wrongV1')||'{}')||{};}catch(e){}
  (function(){try{var old=JSON.parse(localStorage.getItem('prob_wrong')||'{}')||{};var ks=Object.keys(old);if(ks.length&&!Object.keys(wrong).length){ks.forEach(function(k){wrong[k]={n:1,t:Date.now()};});localStorage.setItem('prob_wrongV1',JSON.stringify(wrong));}}catch(e){}})();
+ /* 2026-12 题库按考试范围剔除了第 6、7 章（31 题）：旧记录用数组下标当键，现改为题干哈希。
+    旧下标 0—101 对应仍然保留的题，迁到新键上；旧下标 102—132（第 6、7 章）的记录直接丢弃 */
+ (function(){
+  var cur={};Q.forEach(function(q,i){cur[i]=q._i;});
+  function mig(obj,fn){
+   var ch=false;
+   Object.keys(obj).forEach(function(k){
+    if(!/^\d+$/.test(k))return;
+    var i=parseInt(k,10),v=obj[k];
+    delete obj[k];ch=true;
+    if(cur[i]!==undefined&&obj[cur[i]]===undefined)obj[cur[i]]=v;
+   });
+   if(ch)fn();
+  }
+  mig(answered,save);mig(wrong,saveWrong);
+ })();
  var curCh='全部',curType='全部',curMode='all',list=[],idx=0,autoT=null;
  function save(){localStorage.setItem('prob_answered',JSON.stringify(answered));}
  function saveWrong(){localStorage.setItem('prob_wrongV1',JSON.stringify(wrong));}
@@ -142,7 +159,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  B.chapters.forEach(function(c){var b=document.createElement('button');b.className='chip';b.textContent=c.n+' '+c.name;b.onclick=function(){curCh=c.n;paintCh();build();};chChips.appendChild(b);});
  function paintCh(){[].forEach.call(chChips.children,function(b,i){b.classList.toggle('on',(i===0&&curCh==='全部')||(i>0&&curCh===B.chapters[i-1].n));});}
  var tc=document.getElementById('typeChips');
- ['全部','单选','判断'].forEach(function(t){var b=document.createElement('button');b.className='chip'+(t==='全部'?' on':'');b.textContent=t;b.onclick=function(){curType=t;[].forEach.call(tc.children,function(x){x.classList.toggle('on',x.textContent===t);});build();};tc.appendChild(b);});
+ ['全部','单选','判断','填空'].forEach(function(t){var b=document.createElement('button');b.className='chip'+(t==='全部'?' on':'');b.textContent=t;b.onclick=function(){curType=t;[].forEach.call(tc.children,function(x){x.classList.toggle('on',x.textContent===t);});build();};tc.appendChild(b);});
  document.getElementById('modeAll').onclick=function(){curMode='all';paintMode();build();};
  document.getElementById('modeWrong').onclick=function(){curMode='wrong';paintMode();build();};
  document.getElementById('modeRand').onclick=function(){curMode='rand';paintMode();build();};
