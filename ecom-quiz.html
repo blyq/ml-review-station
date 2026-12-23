@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>电子商务模式与创新 · 题库刷题</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#fffaf5,#ffefdd 60%,#fff7ee);color:#1e293b;font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:80px}
+:root{--toph:60px;--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(234,88,12,.62) 0%,rgba(234,88,12,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#431407,#4a1a08 58%,#521f0a);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#fdba74;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(234,88,12,.25);color:#fff}
+.sidebar a.on{background:#ea580c;color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:900px;margin:0 auto;padding:22px 18px}
+h1{font-size:24px;margin:0 0 4px;color:#c2410c}
+.sub{color:#64748b;font-size:13.5px;margin:0 0 18px}
+.panel{background:#fff;border:1px solid #ffedd5;border-radius:14px;padding:16px 18px;margin-bottom:18px;box-shadow:0 4px 16px rgba(234,88,12,.07)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row .lb{font-size:12.5px;color:#64748b;min-width:44px}
+.chip{border:1px solid #ffedd5;background:#fffbf5;color:#334155;border-radius:20px;padding:5px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#fdba74}
+.chip.on{background:#ea580c;color:#fff;border-color:#ea580c;font-weight:700}
+.chip cite{font-style:normal;font-size:11px;opacity:.72;margin-left:4px}
+.bar{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#22c55e);width:0;transition:.3s}
+.stat{font-size:12.5px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.btn{background:#ea580c;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn.gray{background:#f1f5f9;color:#475569}
+.btn.green{background:#16a34a}
+.btn.red{background:#dc2626}
+.qcard{background:#fff;border:1px solid #ffedd5;border-radius:14px;padding:18px 20px;box-shadow:0 4px 16px rgba(234,88,12,.06)}
+.qmeta{font-size:12px;color:#94a3b8;margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap}
+.qmeta .tag{background:#fff7ed;color:#c2410c;border-radius:6px;padding:1px 8px}
+.qq{font-weight:700;font-size:16px;line-height:1.75;margin-bottom:12px;color:#0f172a;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;border:1px solid #ffedd5;background:#fffbf5;color:#1e293b;border-radius:10px;padding:11px 14px;font-size:14.5px;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.6}
+.opt:hover{border-color:#fdba74;background:#fff7ed}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
+.opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
+.fill{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font-size:14.5px;font-family:inherit;margin-top:4px}
+.fill:disabled{background:#f8fafc}
+.fb{display:none;margin-top:12px;padding:12px 15px;border-radius:10px;background:#f8fafc;border-left:4px solid #ea580c;font-size:14px;line-height:1.85}
+.fb.show{display:block}
+.fb.ok{border-left-color:#22c55e;background:#f0fdf4}
+.fb.no{border-left-color:#ef4444;background:#fef2f2}
+.ansbox{display:none;margin-top:12px;padding:14px 16px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#14532d}
+.ansbox.show{display:block}
+.ansbox b{color:#166534}
+.selfrow{display:none;gap:8px;margin-top:12px;flex-wrap:wrap}
+.selfrow.show{display:flex}
+.navq{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.empty{text-align:center;color:#94a3b8;padding:40px 0;font-size:14px}
+.tipbar{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.75;margin-bottom:14px}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+<style id="safe-area-fix">
+html{background:#fffdfb;overscroll-behavior:none}
+body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
+@media (min-width: 821px){
+  .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
+}
+@supports (padding: max(0px)){
+  @media (max-width: 900px){
+    body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
+  }
+}
+.topstrip{position:fixed !important;top:0 !important;z-index:9999 !important;transform:translateZ(0)}
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <span>电子商务模式与创新</span> <em>&gt;</em> <b>题库刷题</b></div>
+ <div class="ts-badge" id="tsBadge">已答 0 / 0</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">电子商务模式与创新<span>题库刷题</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="ecom.html">电子商务主页</a>
+ <div class="grp">导航</div>
+ <a href="ecom-deep.html">背诵手册</a>
+ <a href="ecom-quiz.html" class="on">题库刷题</a>
+ <div class="grp">其他科目</div>
+ <a href="prob.html">概率论与数理统计</a>
+ <a href="db.html">数据库原理</a>
+ <a href="marx.html">马克思主义</a>
+ <a href="or.html">管理运筹学</a>
+ <a href="la.html">线性代数</a>
+</aside>
+<main>
+<h1>电子商务模式与创新 · 题库</h1>
+<p class="sub" id="subline">265 道 · 单选 118 / 判断 50 / 填空 49 / 简答 43 / 分析 5 · 按章、按题型筛选 · 答错自动进错题本 · 进度存在本机</p>
+
+<div class="tipbar">老师口径：单选 20×1 + 判断 10×1 + 填空 10×1 + 简答 4×10 + 分析 1×20 = 100 分，纸质闭卷。默认「顺序」会把客观题和简答混在一起，想刷选择题请点上面的「单选」「判断」「填空」筛选；「简答」「分析」是背题模式，看完答案自己判断记没记住。</div>
+
+<div class="panel">
+ <div class="row"><span class="lb">章节</span><div id="chChips" class="row" style="margin:0"></div></div>
+ <div class="row"><span class="lb">题型</span><div id="typeChips" class="row" style="margin:0"></div></div>
+ <div class="row"><span class="lb">模式</span>
+  <button class="chip on" id="modeAll">顺序</button>
+  <button class="chip" id="modeWrong">只看错题</button>
+  <button class="chip" id="modeRand">随机</button>
+ </div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="stat"><span id="statText">—</span><button class="btn gray" id="resetBtn">清空记录</button></div>
+</div>
+
+<div id="qhost"></div>
+<div class="navq" id="navq" style="display:none">
+ <button class="btn gray" id="prevBtn">← 上一题</button>
+ <button class="btn" id="nextBtn">下一题 →</button>
+</div>
+</main>
+<script src="ecom-bank.js"></script>
+<script>
+(function(){
+ var B=window.ECOM_BANK; if(!B){document.getElementById('qhost').innerHTML='<div class="empty">题库加载失败</div>';return;}
+ function qid(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return 'e'+Math.abs(h).toString(36)+s.length;}
+ var Q=B.quiz.map(function(q){q._i=qid(q.q);return q;});
+ var answered={},wrong={};
+ try{answered=JSON.parse(localStorage.getItem('ecom_answered')||'{}')||{};}catch(e){}
+ try{wrong=JSON.parse(localStorage.getItem('ecom_wrongV1')||'{}')||{};}catch(e){}
+ function save(){localStorage.setItem('ecom_answered',JSON.stringify(answered));}
+ function saveWrong(){localStorage.setItem('ecom_wrongV1',JSON.stringify(wrong));}
+ /* 剪枝：把不在当前题库里的旧键删掉（题库升级时防止陈旧记录） */
+ (function(){
+  var ids={};Q.forEach(function(q){ids[q._i]=1;});
+  var ch1=false,ch2=false;
+  Object.keys(answered).forEach(function(k){if(!ids[k]){delete answered[k];ch1=true;}});
+  Object.keys(wrong).forEach(function(k){if(!ids[k]){delete wrong[k];ch2=true;}});
+  if(ch1)save(); if(ch2)saveWrong();
+ })();
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ function norm(s){
+  return String(s||'').replace(/[\s\u3000]/g,'').replace(/[，,。.；;、：:！!？?“”"'‘’（）()《》<>【】\[\]-]/g,'').toLowerCase();
+ }
+ var curCh='全部',curType='全部',curMode='all',list=[],idx=0,autoT=null;
+ var chChips=document.getElementById('chChips');
+ var c0=document.createElement('button');c0.className='chip on';c0.textContent='全部';c0.onclick=function(){curCh='全部';paintCh();build();};chChips.appendChild(c0);
+ B.chapters.forEach(function(c){
+  var b=document.createElement('button');b.className='chip';b.textContent=c.n+' '+c.name;
+  if(c.level&&c.level!=='了解'){var ci=document.createElement('cite');ci.textContent=c.level;b.appendChild(ci);}
+  b.onclick=function(){curCh=c.n;paintCh();build();};chChips.appendChild(b);
+ });
+ function paintCh(){[].forEach.call(chChips.children,function(b,i){b.classList.toggle('on',i===0?curCh==='全部':b.textContent.indexOf(curCh+' ')===0);});}
+ var typeChips=document.getElementById('typeChips'),TYPE_ALL=['全部','单选','判断','填空','简答','分析'];
+ var t0=document.createElement('button');t0.className='chip on';t0.textContent='全部';t0.onclick=function(){curType='全部';paintType();build();};typeChips.appendChild(t0);
+ ['单选','判断','填空','简答','分析'].forEach(function(t){var b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=function(){curType=t;paintType();build();};typeChips.appendChild(b);});
+ function paintType(){[].forEach.call(typeChips.children,function(b,i){b.classList.toggle('on',TYPE_ALL[i]===curType||(curType==='全部'&&i===0));});}
+ document.getElementById('modeAll').onclick=function(){curMode='all';paintMode();build();};
+ document.getElementById('modeWrong').onclick=function(){curMode='wrong';paintMode();build();};
+ document.getElementById('modeRand').onclick=function(){curMode='rand';paintMode();build();};
+ function paintMode(){
+  document.getElementById('modeAll').classList.toggle('on',curMode==='all');
+  document.getElementById('modeWrong').classList.toggle('on',curMode==='wrong');
+  document.getElementById('modeRand').classList.toggle('on',curMode==='rand');
+ }
+ function build(){
+  list=Q.filter(function(q){
+   if(curCh!=='全部'&&q.ch!==curCh)return false;
+   if(curType!=='全部'&&q.type!==curType)return false;
+   if(curMode==='wrong'&&!wrong[q._i])return false;
+   return true;
+  });
+  if(curMode==='rand'){for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=list[i];list[i]=list[j];list[j]=t;}}
+  idx=0; render();
+ }
+ function totalAns(){return Q.filter(function(q){return answered[q._i]!==undefined;}).length;}
+ function cntAll(){return Q.length;}
+ function wrongCnt(){return Object.keys(wrong).length;}
+ function paintStat(){
+  var done=totalAns(), tot=cntAll();
+  var pct=tot?Math.round(done/tot*100):0;
+  document.getElementById('bar').style.width=pct+'%';
+  var okc=0;Object.keys(answered).forEach(function(k){if(answered[k]===1)okc++;});
+  var acc=done?Math.round(okc/done*100):0;
+  var wc=wrongCnt(),wt=0;Object.keys(wrong).forEach(function(k){wt+=(wrong[k].n||1);});
+  document.getElementById('statText').innerHTML='总进度 '+done+' / '+tot+'（'+pct+'%）· 正确率 '+acc+'% · 当前筛选 '+list.length+' 题 · <span style="color:#b91c1c">错题 '+wc+' 道 / 累计错 '+wt+' 次</span>';
+  document.getElementById('tsBadge').textContent='已答 '+done+' / '+tot;
+ }
+ function mark(id,ok){
+  answered[id]=ok?1:0;
+  if(!ok){wrong[id]=wrong[id]||{n:0,t:0};wrong[id].n=(wrong[id].n||0)+1;wrong[id].t=Date.now();}
+  save();saveWrong();paintStat();
+ }
+ function render(){
+  var host=document.getElementById('qhost'),nav=document.getElementById('navq');
+  host.innerHTML='';
+  if(!list.length){
+   host.innerHTML='<div class="empty">'+(curMode==='wrong'?'错题本是空的，先去刷几道题吧～':'这个筛选下没有题')+'</div>';
+   nav.style.display='none';paintStat();return;
+  }
+  if(idx>=list.length)idx=list.length-1;
+  if(idx<0)idx=0;
+  var q=list[idx], id=q._i, done=answered[id];
+  var card=document.createElement('div');card.className='qcard';
+  var html='<div class="qmeta"><span class="tag">'+esc(q.type)+'</span><span>第 '+q.ch+' 章</span><span>第 '+(idx+1)+' / '+list.length+' 题</span></div>';
+  html+='<div class="qq">'+esc(q.q)+'</div>';
+  if(q.type==='单选'||q.type==='判断'){
+   q.o.forEach(function(o,oi){html+='<button class="opt" data-i="'+oi+'">'+(q.type==='判断'?'':'ABCDEFG'[oi]+'. ')+esc(o)+'</button>';});
+   html+='<div class="fb" id="fb"></div>';
+  }else if(q.type==='填空'){
+   html+='<input class="fill" id="fillInput" type="text" placeholder="输入你的答案（可不写标点）">';
+   html+='<div class="row" style="margin-top:10px"><button class="btn" id="ckBtn">提交答案</button></div>';
+   html+='<div class="fb" id="fb"></div>';
+  }else{
+   html+='<div class="row" style="margin-top:6px"><button class="btn" id="showAns">看参考答案 →</button></div>';
+   html+='<div class="ansbox" id="ansbox"><b>参考答案</b>\n'+esc(q.ans||'')+'\n\n<b>要点提示</b>\n'+esc(q.e||'')+'</div>';
+   html+='<div class="selfrow" id="selfrow"><button class="btn green" id="btnKnow">记住了 ✅</button><button class="btn red" id="btnNo">没记住 ❌</button></div>';
+  }
+  card.innerHTML=html;host.appendChild(card);
+  paintStat();
+  var fb=card.querySelector('.fb');
+
+  if(q.type==='单选'||q.type==='判断'){
+   var opts=card.querySelectorAll('.opt');
+   opts.forEach(function(b){
+    b.onclick=function(){
+     var pick=parseInt(b.dataset.i,10), ok=pick===q.a;
+     opts.forEach(function(x,xi){x.disabled=true;if(xi===q.a)x.classList.add('right');else if(xi===pick)x.classList.add('wrong');});
+     fb.className='fb show '+(ok?'ok':'no');
+     fb.innerHTML=(ok?'✅ 正确。':'❌ 正确答案：<b>'+esc(q.o[q.a])+'</b>。')+'<br>'+esc(q.e);
+     mark(id,ok);
+    };
+   });
+   if(done!==undefined){
+    opts.forEach(function(x,xi){x.disabled=true;if(xi===q.a)x.classList.add('right');});
+    fb.className='fb show '+(done?'ok':'no');
+    fb.innerHTML=(done?'✅ 你之前做对了。':'❌ 你之前做错了。正确答案：<b>'+esc(q.o[q.a])+'</b>。')+'<br>'+esc(q.e);
+   }
+  }
+
+  if(q.type==='填空'){
+   var inp=card.querySelector('#fillInput'), ck=card.querySelector('#ckBtn');
+   ck.onclick=function(){
+    var v=inp.value.trim(); if(!v)return;
+    var ok=(norm(v)===norm(q.ans));
+    inp.disabled=true;ck.disabled=true;
+    fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'✅ 正确。':'❌ 参考答案：<b>'+esc(q.ans)+'</b>。你写的是：'+esc(v)+'。')+'<br>'+esc(q.e);
+    mark(id,ok);
+   };
+   inp.onkeydown=function(e){if(e.key==='Enter')ck.click();};
+   if(done!==undefined){
+    inp.disabled=true;ck.disabled=true;
+    var old=null;try{old=localStorage.getItem('ecom_fill_'+id);}catch(e){}
+    fb.className='fb show '+(done?'ok':'no');
+    fb.innerHTML=(done?'✅ 你之前做对了。':'❌ 你之前做错了。')+'参考答案：<b>'+esc(q.ans)+'</b>。<br>'+esc(q.e);
+   }
+  }
+
+  if(q.type==='简答'||q.type==='分析'){
+   var sb=card.querySelector('#showAns'),ab=card.querySelector('#ansbox'),sr=card.querySelector('#selfrow');
+   sb.onclick=function(){ab.classList.add('show');sr.classList.add('show');};
+   card.querySelector('#btnKnow').onclick=function(){ab.classList.add('show');sr.classList.add('show');mark(id,true);sb.textContent='已标记：记住了 ✅';sb.disabled=true;};
+   card.querySelector('#btnNo').onclick=function(){ab.classList.add('show');sr.classList.add('show');mark(id,false);sb.textContent='已标记：没记住 ❌';sb.disabled=true;};
+   if(done!==undefined){ab.classList.add('show');sb.disabled=true;sb.textContent=done?'已标记：记住了 ✅':'已标记：没记住 ❌';}
+  }
+
+  nav.style.display=list.length>1?'flex':'none';
+  document.getElementById('prevBtn').disabled=(idx===0);
+  document.getElementById('nextBtn').disabled=(idx===list.length-1);
+ }
+ document.getElementById('prevBtn').onclick=function(){if(idx>0){idx--;render();window.scrollTo({top:0,behavior:'smooth'});}};
+ document.getElementById('nextBtn').onclick=function(){if(idx<list.length-1){idx++;render();window.scrollTo({top:0,behavior:'smooth'});}};
+ document.getElementById('resetBtn').onclick=function(){
+  if(!confirm('清空所有做题记录和错题本？'))return;
+  answered={};wrong={};save();saveWrong();build();
+ };
+ document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowLeft')document.getElementById('prevBtn').click();
+  if(e.key==='ArrowRight')document.getElementById('nextBtn').click();
+ });
+ try{var _ch=parseInt(new URLSearchParams(location.search).get('ch'),10);if(_ch){curCh=_ch;paintCh();}}catch(e){}
+ try{var _t=decodeURIComponent(new URLSearchParams(location.search).get('type')||'');if(_t){curType=_t;paintType();}}catch(e){}
+ build();
+})();
+</script>
+<div id="tabbitfade"></div>
+<script>
+(function(){
+  var el = document.getElementById('tabbitfade');
+  if(!el) return;
+  function show(v){ el.style.opacity = v ? '1' : '0'; }
+  if('IntersectionObserver' in window){
+    var s = document.createElement('div');
+    s.style.cssText = 'height:1px;width:1px;margin-top:-1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(s);
+    new IntersectionObserver(function(es){ show(es[0].isIntersecting); }, {threshold:0, rootMargin:'0px 0px 2px 0px'}).observe(s);
+  } else {
+    var upd = function(){
+      var d = document.documentElement;
+      var y = window.pageYOffset || d.scrollTop || 0;
+      var vh = window.innerHeight || d.clientHeight;
+      var sh = Math.max(d.scrollHeight, document.body.scrollHeight);
+      show((y + vh) >= (sh - 4) || sh <= vh + 2);
+    };
+    window.addEventListener('scroll', upd, false);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>
