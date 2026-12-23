@@ -8,31 +8,31 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:linear-gradient(160deg,#f6fefb,#e6f7f2);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 main{max-width:1000px;width:100%;margin:0 auto;padding:30px 18px 40px}
-h1{text-align:center;font-size:30px;margin:12px 0 8px;color:#0f766e}
+h1{text-align:center;font-size:30px;margin:12px 0 8px;color:#0d9488}
 .sub{text-align:center;color:#64748b;margin:0 0 12px;font-size:14px}
-.hint{max-width:780px;margin:0 auto 30px;background:#f0fdfa;border:1px solid #99f6e4;border-left:5px solid #0d9488;border-radius:12px;padding:14px 18px;font-size:14px;color:#115e59;line-height:1.8}
+.hint{max-width:780px;margin:0 auto 30px;background:#f0fdfa;border:1px solid #99f6e4;border-left:5px solid #14b8a6;border-radius:12px;padding:14px 18px;font-size:14px;color:#115e59;line-height:1.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-a.card{display:block;background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:26px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(15,118,110,.06);transition:.18s;border-top:5px solid #14b8a6}
-a.card:nth-child(2){border-top-color:#0d9488}
-a.card:nth-child(3){border-top-color:#0f766e}
+a.card{display:block;background:#fff;border:1px solid #ccfbf1;border-radius:16px;padding:26px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(13,148,136,.06);transition:.18s;border-top:5px solid #2dd4bf}
+a.card:nth-child(2){border-top-color:#14b8a6}
+a.card:nth-child(3){border-top-color:#0d9488}
 a.card:nth-child(4){border-top-color:#0891b2}
 a.card:nth-child(5){border-top-color:#059669}
 a.card:nth-child(6){border-top-color:#115e59}
-a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,118,110,.14);border-color:#5eead4}
-.num{font-size:12px;color:#0d9488;font-weight:700;letter-spacing:2px}
+a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(13,148,136,.14);border-color:#5eead4}
+.num{font-size:12px;color:#14b8a6;font-weight:700;letter-spacing:2px}
 a.card h2{font-size:21px;margin:8px 0 12px}
 a.card p{color:#64748b;font-size:14px;margin:0 0 14px;line-height:1.75}
 ul{margin:0;padding-left:18px;color:#475569;font-size:13px}
 li{margin:4px 0}
-.go{display:inline-block;margin-top:18px;color:#fff;background:#0f766e;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
+.go{display:inline-block;margin-top:18px;color:#fff;background:#0d9488;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
 footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid #ccfbf1;box-shadow:0 1px 4px rgba(15,118,110,.05)}
-.topbar .back{display:inline-flex;align-items:center;gap:4px;color:#0f766e;font-size:14px;font-weight:700;text-decoration:none;padding:7px 14px;border:1px solid #99f6e4;border-radius:9px;background:#f0fdfa}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#fff;border-bottom:1px solid #ccfbf1;box-shadow:0 1px 4px rgba(13,148,136,.05)}
+.topbar .back{display:inline-flex;align-items:center;gap:4px;color:#0d9488;font-size:14px;font-weight:700;text-decoration:none;padding:7px 14px;border:1px solid #99f6e4;border-radius:9px;background:#f0fdfa}
 .topbar .back:hover{background:#ccfbf1}
 .topbar .subjnav{display:flex;gap:6px;flex-wrap:wrap}
 .topbar .subjnav a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:8px}
 .topbar .subjnav a:hover{background:#f0fdfa}
-.topbar .subjnav a.on{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700}
+.topbar .subjnav a.on{background:#0d9488;color:#fff;border-color:#0d9488;font-weight:700}
 </style>
 <style id="sidebar-style">
 .layout,.mainarea{}
@@ -154,7 +154,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <div class="me-actions"><button class="no" onclick="closeMe()">取消</button><button class="ok" onclick="saveMe()">保存</button></div>
 </div>
 </div>
-<aside class="sidebar" style="--sb:#0f766e">
+<aside class="sidebar" style="--sb:#0d9488">
 <div class="logo">管理运筹学<span>期末复习站</span></div>
 <div class="grp">入口</div>
 <a href="index.html">← 返回总入口</a>
@@ -182,7 +182,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <main>
 <h1>管理运筹学</h1>
 <p class="sub">期末 8 道题（6 类计算 + 风险决策 + 论述题）· 每题都有例题、逐步讲解和刷题区</p>
-<div class="hint"><b>最后一课新划的 8 题结构：</b>① 建模 ② 标准形 ③ 单纯形法（例题比习题更重要）④ 对偶 ⑤ 匈牙利法（要写 Xi 矩阵）⑥ 最短路（表格法 / 穷举法）⑦ 风险决策（悲观 / 乐观 / 折中）⑧ 论述题（AI 时代怎么学运筹学）。逐题原话提醒看 <a href="or-exam.html" style="color:#0f766e;font-weight:700">最后一课划重点 →</a><br><b>建议先看顺序：</b>习题 1.1、1.6、2.4、3.6(1) 这四道对应的第①②③④节。第⑤⑥节里，动态规划最短路放在前面、决策三准则放最后，按由难到易排。</div>
+<div class="hint"><b>最后一课新划的 8 题结构：</b>① 建模 ② 标准形 ③ 单纯形法（例题比习题更重要）④ 对偶 ⑤ 匈牙利法（要写 Xi 矩阵）⑥ 最短路（表格法 / 穷举法）⑦ 风险决策（悲观 / 乐观 / 折中）⑧ 论述题（AI 时代怎么学运筹学）。逐题原话提醒看 <a href="or-exam.html" style="color:#0d9488;font-weight:700">最后一课划重点 →</a><br><b>建议先看顺序：</b>习题 1.1、1.6、2.4、3.6(1) 这四道对应的第①②③④节。第⑤⑥节里，动态规划最短路放在前面、决策三准则放最后，按由难到易排。</div>
 <div class="grid">
 
 <a class="card" href="or-guide.html#t1">
@@ -258,7 +258,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 </a>
 
 </div>
-<p style="text-align:center;margin-top:28px;font-size:14px;color:#475569">想刷更多题：<a href="or-bank.html" style="color:#0f766e;font-weight:700">原题题库（31 题，按 6 类题分类）→</a></p>
+<p style="text-align:center;margin-top:28px;font-size:14px;color:#475569">想刷更多题：<a href="or-bank.html" style="color:#0d9488;font-weight:700">原题题库（31 题，按 6 类题分类）→</a></p>
 <footer>手机、电脑、平板均可打开 · 无需登录 · 进度保存在本机浏览器</footer>
 </main>
 <script id="sb-resize-js">
