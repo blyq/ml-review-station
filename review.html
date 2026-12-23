@@ -330,6 +330,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    <div class="step" onclick="go('quiz');setType('单选')"><div class="n">2</div><div class="body"><h3>送分区：单选 + 判断</h3><p>这两类占分最多、最好拿。题目基本是课上强调的"概念辨析"，比如"KNN要不要缩放""随机森林属于Bagging还是Boosting"。刷到看见题目就知道答案。</p></div><div class="go">去刷题 →</div></div>
    <div class="step" onclick="go('quiz');setType('代码补全')"><div class="n">3</div><div class="body"><h3>应用题：代码填空专项</h3><p>不用会写程序，只要认识那几个"外国单词"。教材案例固定就那套：<code>fit</code>=训练、<code>predict</code>=预测。把12个高频模板的空填一遍就够。</p></div><div class="go">去背模板 →</div></div>
    <div class="step" onclick="go('exam')"><div class="n">4</div><div class="body"><h3>模拟考：随机抽题 + 计时</h3><p>上机考有时间压力。用模拟考练手速，交卷自动出成绩和逐题解析，错题自动进错题本。</p></div><div class="go">去模考 →</div></div>
+   <div class="step" onclick="go('wrong')"><div class="n">5</div><div class="body"><h3>错题本：考前只看这一页</h3><p>做错的题会自动进来，按错了几次排序。考前最后一遍就翻这里，比重新刷 486 道快得多。</p></div><div class="go">去错题本 →</div></div>
   </div>
  </div>
 
@@ -376,6 +377,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   <div class="filters" id="chapFilters"></div>
   <div class="row" style="margin-bottom:14px">
    <span class="tag g" id="quizStat">—</span>
+   <button class="btn ghost sm" onclick="go('wrong')">🔖 错题本（<b id="wrongBtnN">0</b>）</button>
    <button class="btn ghost sm" onclick="shuffleQuiz()">🔀 打乱顺序</button>
 <button class="btn ghost sm" onclick="sortQuiz()">↕ 按题型排序</button>
    <button class="btn gray sm" onclick="resetQuiz()">重置进度</button>
@@ -682,13 +684,19 @@ function filtered(){
  const ord={'单选':0,'多选':1,'判断':2,'填空':3,'代码补全':4};
  return QUIZ.map((q,i)=>({...q,_i:i})).filter(q=>(curType==='全部'||q.type===curType)&&(curChap==='全部'||q.ch===curChap)).sort((a,b)=>((ord[a.type]==null?9:ord[a.type])-(ord[b.type]==null?9:ord[b.type]))||(a.ch-b.ch));
 }
-function shuffleQuiz(){window.__shuffle=true;qList=filtered().sort(()=>Math.random()-.5);qIdx=0;renderQuiz();toast('已打乱顺序')}
-function sortQuiz(){window.__shuffle=false;qIdx=0;renderQuiz();toast('已按题型排序')}
+/* 当前筛选下的题量与进度：切换题型/章节后要跟着变 */
+function filterStat(){
+ const arr=filtered(),doneN=arr.filter(q=>answered[q._i]).length;
+ const pct=arr.length?Math.round(doneN/arr.length*100):0;
+ const el=$('#quizStat');if(el)el.textContent=`当前筛选 ${arr.length} 题 · 已做 ${doneN}（${pct}%）`;
+ const wb=$('#wrongBtnN');if(wb)wb.textContent=wrongStats().n;
+}
+function shuffleQuiz(){window.__shuffle=true;qList=filtered().sort(()=>Math.random()-.5);qIdx=0;renderQuiz();toast('已打乱顺序')}function sortQuiz(){window.__shuffle=false;qIdx=0;renderQuiz();toast('已按题型排序')}
 function resetQuiz(){if(!confirm('重置答题进度？\n（错题本不受影响，每道错题做错的次数都会保留）'))return;answered={};qAnswered={};store.set('answered',answered);renderQuiz();updateProgress();toast('进度已重置，错题本保留')}
 function renderQuiz(){
  if(finish._t){clearInterval(finish._t);finish._t=null;}
  renderFilters(); if(!window.__shuffle)qList=filtered();
- if(!qList.length){$('#quizBox').innerHTML='<div class="empty">该筛选下暂无题目</div>';return}
+ if(!qList.length){$('#quizBox').innerHTML='<div class="empty">该筛选下暂无题目</div>';filterStat();return}
  if(qIdx>=qList.length)qIdx=0;
  const q=qList[qIdx],done=answered[q._i];
  let body='';
@@ -713,9 +721,10 @@ function renderQuiz(){
     <div style="position:absolute;left:0;top:0;line-height:18px;padding-left:4px"><span id="autoText">3s 后自动跳下一题</span></div>
     <button id="autoCancel" class="btn ghost sm" onclick="cancelAuto()" style="float:right;display:none;padding:2px 10px">取消跳转</button>
   </div>
-  <div class="qfoot"><button class="btn ghost sm" onclick="showExpl()">${done?'收起/查看':'查看'}解析</button><span style="font-size:12px;color:var(--gray)">已做 ${Object.keys(answered).length} / ${QUIZ.length}</span></div>`;
+  <div class="qfoot"><button class="btn ghost sm" onclick="showExpl()">${done?'收起/查看':'查看'}解析</button><span style="font-size:12px;color:var(--gray)">本筛选 ${qList.filter(x=>answered[x._i]).length} / ${qList.length} 题 · 全库 ${Object.keys(answered).length} / ${QUIZ.length}</span></div>`;
  $('#qCounter').textContent=`${qIdx+1} / ${qList.length}`;
  $('#qPrev').disabled=qIdx===0;$('#qNext').disabled=qIdx>=qList.length-1;
+ filterStat();
  updateProgress();
 }
 function correctText(q){
@@ -851,6 +860,7 @@ function submitExam(){
    ========================================================= */
 function renderWrong(){
  const st=wrongStats();$('#wrongCount').textContent=st.n+' 道 · 累计错 '+st.sum+' 次';
+ const wb=$('#wrongBtnN');if(wb)wb.textContent=st.n;
  if(!st.n){$('#wrongList').innerHTML='<div class="card empty"><div class="big">✨</div>错题本还是空的，先去刷题吧。</div>';return}
  const ids=Object.keys(wrongBook).sort((a,b)=>(wrongBook[b].n||1)-(wrongBook[a].n||1));
  $('#wrongList').innerHTML=ids.map(i=>{const q=QUIZ[i];if(!q)return '';const n=wrongBook[i].n||1;return `<div class="wrongitem"><div class="t">[${q.type}] 第${q.ch}章 · ${q.q} <span class="tag r">错 ${n} 次</span></div><div class="a">正确答案：<b>${correctText(q)}</b><br>${q.e}</div></div>`}).join('');
