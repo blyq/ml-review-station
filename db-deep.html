@@ -6,32 +6,32 @@
 <title>数据库原理 · 逐章精讲（零基础版）</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(170deg,#fffdf5 0%,#fffbeb 55%,#fffdf5 100%);color:#1e293b;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:70px}
-header{background:linear-gradient(135deg,#713f12,#b45309 52%,#d97706);color:#fff;padding:30px 20px 26px;text-align:center;box-shadow:0 8px 26px rgba(120,53,15,.22)}
+body{margin:0;background:linear-gradient(170deg,#fffef5 0%,#fefce8 55%,#fffef5 100%);color:#1e293b;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:70px}
+header{background:linear-gradient(135deg,#facc15,#fde047 52%,#fef08a);color:#1f2937;padding:30px 20px 26px;text-align:center;box-shadow:0 8px 26px rgba(63,63,70,.22)}
 header h1{margin:0 0 8px;font-size:27px;letter-spacing:1px}
 header p{margin:0;font-size:14px}
 .badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
 main{max-width:940px;margin:0 auto;padding:26px 18px}
-section.card{background:#fff;border:1px solid #fde68a;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(120,53,15,.06);scroll-margin-top:110px}
-section.card>h2{margin:0 0 4px;font-size:22px;color:#a16207}
+section.card{background:#fff;border:1px solid #fde047;border-radius:16px;padding:26px;margin-bottom:26px;box-shadow:0 4px 18px rgba(63,63,70,.06);scroll-margin-top:110px}
+section.card>h2{margin:0 0 4px;font-size:22px;color:#3f3f46}
 .where{font-size:12.5px;color:#64748b;margin:0 0 16px}
-h3{font-size:17px;margin:26px 0 10px;color:#0f172a;border-left:4px solid #fcd34d;padding-left:10px}
-h4{font-size:15px;margin:18px 0 6px;color:#92400e}
+h3{font-size:17px;margin:26px 0 10px;color:#0f172a;border-left:4px solid #fde047;padding-left:10px}
+h4{font-size:15px;margin:18px 0 6px;color:#3f3f46}
 p,li{font-size:15px;color:#334155}
 ul,ol{padding-left:22px;margin:8px 0}
 li{margin:6px 0}
 table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
-th,td{border:1px solid #fde68a;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#fffbeb;color:#92400e;font-weight:600}
+th,td{border:1px solid #fde047;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#fefce8;color:#3f3f46;font-weight:600}
 .tbl-wrap{overflow-x:auto}
-.fml{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #d97706;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:'JetBrains Mono','Cascadia Code',Consolas,"Courier New",monospace;font-size:14px;line-height:1.9;overflow-x:auto;white-space:pre;tab-size:4}
+.fml{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #facc15;border-radius:8px;padding:12px 14px;margin:12px 0;font-family:'JetBrains Mono','Cascadia Code',Consolas,"Courier New",monospace;font-size:14px;line-height:1.9;overflow-x:auto;white-space:pre;tab-size:4}
 .tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d}
 .pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d}
 .why{background:#ecfeff;border:1px solid #a5f3fc;border-left:5px solid #0891b2;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#155e75}
 .ex{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px 18px;margin:16px 0}
 .ex .qh{font-weight:700;color:#0f172a;font-size:15.5px;margin-bottom:8px}
-details{border:1px solid #fde68a;border-radius:12px;margin:12px 0;background:#fffdf7;overflow:hidden}
-details>summary{cursor:pointer;padding:11px 15px;font-weight:700;color:#a16207;background:#fffbeb;font-size:14.5px;list-style:none}
+details{border:1px solid #fde047;border-radius:12px;margin:12px 0;background:#fffef5;overflow:hidden}
+details>summary{cursor:pointer;padding:11px 15px;font-weight:700;color:#3f3f46;background:#fefce8;font-size:14.5px;list-style:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸ ";color:#f59e0b}
 details[open]>summary::before{content:"▾ "}
@@ -40,12 +40,12 @@ details .inner{padding:6px 16px 16px}
 .chnav::-webkit-scrollbar{display:none}
 .chnav a{flex:0 0 auto;color:#94a3b8;text-decoration:none;font-size:12.5px;padding:5px 10px;border-radius:7px;white-space:nowrap;border:1px solid transparent}
 .chnav a:hover{background:#1e293b;color:#fff}
-.chnav a.on{background:#a16207;color:#fff;border-color:#d97706;font-weight:700}
-.stepn{display:inline-block;background:#a16207;color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:6px}
-.lead{font-size:15.5px;color:#1e293b;background:#fffbeb;border-radius:12px;padding:14px 16px;margin:10px 0 18px;line-height:1.9}
-.analogy{border:1px dashed #fcd34d;background:#fef3c7;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14.5px;color:#78350f}
-.analogy b{color:#92400e}
-code{font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;background:#fffbeb;color:#92400e;padding:1px 5px;border-radius:4px;font-size:13.5px}
+.chnav a.on{background:#facc15;color:#1f2937;border-color:#facc15;font-weight:700}
+.stepn{display:inline-block;background:#facc15;color:#1f2937;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:6px}
+.lead{font-size:15.5px;color:#1e293b;background:#fefce8;border-radius:12px;padding:14px 16px;margin:10px 0 18px;line-height:1.9}
+.analogy{border:1px dashed #fde047;background:#fef9c3;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14.5px;color:#27272a}
+.analogy b{color:#3f3f46}
+code{font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;background:#fefce8;color:#3f3f46;padding:1px 5px;border-radius:4px;font-size:13.5px}
 @media(max-width:640px){header h1{font-size:21px}main{padding:12px}section.card{padding:18px}h2{font-size:19px}}
 </style>
 
@@ -59,15 +59,15 @@ code{font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;background:
 .topstrip .crumb::-webkit-scrollbar{display:none}
 .topstrip .crumb b{color:#0f172a;font-weight:700}
 .topstrip .crumb em{font-style:normal;color:#94a3b8}
-.ts-badge{flex:0 0 auto;background:#fffbeb;border:1px solid #fde68a;border-radius:20px;padding:5px 13px;font-size:12px;color:#92400e;white-space:nowrap}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sbw);background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(217,119,6,.60) 0%,rgba(217,119,6,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#1a1512,#221c17 58%,#2a231c);padding:20px 12px 28px;overflow-y:auto;z-index:9000;scrollbar-width:thin;animation:sbGlow 18s ease-in-out infinite alternate}
+.ts-badge{flex:0 0 auto;background:#fefce8;border:1px solid #fde047;border-radius:20px;padding:5px 13px;font-size:12px;color:#3f3f46;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sbw);background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(250,204,21,.60) 0%,rgba(250,204,21,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#18181b,#1f1f23 58%,#26262b);padding:20px 12px 28px;overflow-y:auto;z-index:9000;scrollbar-width:thin;animation:sbGlow 18s ease-in-out infinite alternate}
 @media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
-.sidebar .logo span{display:block;font-size:11px;color:#fcd34d;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .logo span{display:block;font-size:11px;color:#fde047;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
 .sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
-.sidebar a:hover{background:rgba(217,119,6,.24);color:#fff}
-.sidebar a.on{background:#d97706;color:#3b1d00;font-weight:700}
+.sidebar a:hover{background:rgba(250,204,21,.24);color:#fff}
+.sidebar a.on{background:#facc15;color:#1f2937;font-weight:700}
 @media(min-width:821px){
   body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}
   .sidebar{width:var(--sbw)!important}
@@ -1090,12 +1090,12 @@ SELECT Sname,Sno FROM Student WHERE Sname LIKE '李%[华涛]__';
 <section class="card" id="src">
 <h2>原始资料下载</h2>
 <p>同学发来的原文件都在站里，需要看原版图表、E-R 图、课件版式就点下面：</p>
-<a href="assets/db/数据库原理（计）期末考试.docx" download style="display:block;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#92400e;font-size:14px">数据库原理（计）期末考试.docx　<span style="color:#64748b;font-size:12px">三套真题 + 官方答案</span></a>
-<a href="assets/db/SQL语言.pdf" download style="display:block;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#92400e;font-size:14px">SQL语言.pdf　<span style="color:#64748b;font-size:12px">SQL 语法与例题</span></a>
-<a href="assets/db/范式级别判断.pdf" download style="display:block;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#92400e;font-size:14px">范式级别判断.pdf　<span style="color:#64748b;font-size:12px">六步判断法完整例题</span></a>
-<a href="assets/db/大题解题方法.pdf" download style="display:block;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#92400e;font-size:14px">大题解题方法.pdf　<span style="color:#64748b;font-size:12px">函数依赖、闭包、候选码</span></a>
-<a href="assets/db/数据库简答题.pdf" download style="display:block;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#92400e;font-size:14px">数据库简答题.pdf　<span style="color:#64748b;font-size:12px">13 道简答原题</span></a>
-<a href="assets/db/数据库资料.pdf" download style="display:block;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#92400e;font-size:14px">数据库资料.pdf　<span style="color:#64748b;font-size:12px">综合复习资料</span></a>
+<a href="assets/db/数据库原理（计）期末考试.docx" download style="display:block;background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#3f3f46;font-size:14px">数据库原理（计）期末考试.docx　<span style="color:#64748b;font-size:12px">三套真题 + 官方答案</span></a>
+<a href="assets/db/SQL语言.pdf" download style="display:block;background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#3f3f46;font-size:14px">SQL语言.pdf　<span style="color:#64748b;font-size:12px">SQL 语法与例题</span></a>
+<a href="assets/db/范式级别判断.pdf" download style="display:block;background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#3f3f46;font-size:14px">范式级别判断.pdf　<span style="color:#64748b;font-size:12px">六步判断法完整例题</span></a>
+<a href="assets/db/大题解题方法.pdf" download style="display:block;background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#3f3f46;font-size:14px">大题解题方法.pdf　<span style="color:#64748b;font-size:12px">函数依赖、闭包、候选码</span></a>
+<a href="assets/db/数据库简答题.pdf" download style="display:block;background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#3f3f46;font-size:14px">数据库简答题.pdf　<span style="color:#64748b;font-size:12px">13 道简答原题</span></a>
+<a href="assets/db/数据库资料.pdf" download style="display:block;background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:11px 14px;margin:8px 0;text-decoration:none;color:#3f3f46;font-size:14px">数据库资料.pdf　<span style="color:#64748b;font-size:12px">综合复习资料</span></a>
 <div class="why">另有一份 11 章课件（.ppt，共 23 MB）体积太大没上站，需要的话跟我说，我给你本地路径。</div>
 </section>
 

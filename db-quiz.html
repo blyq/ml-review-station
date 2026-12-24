@@ -6,47 +6,47 @@
 <title>数据库原理 · 真题题库</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(170deg,#fffdf5,#fffbeb);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
-header{background:linear-gradient(135deg,#78350f,#b45309 55%,#d97706);color:#fff;padding:26px 18px 22px;text-align:center}
+body{margin:0;background:linear-gradient(170deg,#fffef5,#fefce8);color:#1e293b;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:60px}
+header{background:linear-gradient(135deg,#facc15,#fde047 55%,#fef08a);color:#1f2937;padding:26px 18px 22px;text-align:center}
 header h1{margin:0 0 6px;font-size:24px}
 header p{margin:0;font-size:13px;opacity:.93}
 main{max-width:860px;margin:0 auto;padding:18px}
-.filters{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.filters{background:#fff;border:1px solid #fde047;border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .frow span{font-size:12.5px;color:#94a3b8;min-width:38px}
-.fbtn{border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:8px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit}
-.fbtn.on{background:#a16207;color:#fff;border-color:#a16207;font-weight:700}
+.fbtn{border:1px solid #fde047;background:#fefce8;color:#3f3f46;border-radius:8px;padding:5px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+.fbtn.on{background:#facc15;color:#1f2937;border-color:#3f3f46;font-weight:700}
 .fbtn.on::before{content:"✓ "}
 .stat{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#64748b;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.stat b{color:#a16207}
-.card{background:#fff;border:1px solid #fde68a;border-radius:14px;padding:20px 22px}
+.stat b{color:#3f3f46}
+.card{background:#fff;border:1px solid #fde047;border-radius:14px;padding:20px 22px}
 .tagline{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:#94a3b8;margin-bottom:10px}
-.tagline em{font-style:normal;background:#fffbeb;color:#92400e;border:1px solid #fde68a;border-radius:6px;padding:1px 8px}
+.tagline em{font-style:normal;background:#fefce8;color:#3f3f46;border:1px solid #fde047;border-radius:6px;padding:1px 8px}
 .qtext{font-size:16px;font-weight:700;line-height:1.75;margin:6px 0 14px}
-.opt{display:block;width:100%;text-align:left;border:1px solid #fde68a;background:#fffdf5;border-radius:9px;padding:11px 14px;font-size:14.5px;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.65}
-.opt:hover{border-color:#fcd34d;background:#fffbeb}
+.opt{display:block;width:100%;text-align:left;border:1px solid #fde047;background:#fffef5;border-radius:9px;padding:11px 14px;font-size:14.5px;margin:8px 0;cursor:pointer;font-family:inherit;line-height:1.65}
+.opt:hover{border-color:#fde047;background:#fefce8}
 .opt.right{border:2px solid #22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
 .opt.wrong{border:2px solid #ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
-.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #a16207;font-size:14px;line-height:1.85}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:9px;background:#f8fafc;border-left:4px solid #3f3f46;font-size:14px;line-height:1.85}
 .fb.show{display:block}
-.fb b{color:#92400e}
+.fb b{color:#3f3f46}
 .actions{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
 .btn{border:none;border-radius:9px;padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:700}
-.btn.pri{background:#a16207;color:#fff}
-.btn.ghost{background:#fff;color:#92400e;border:1px solid #fde68a}
+.btn.pri{background:#facc15;color:#1f2937}
+.btn.ghost{background:#fff;color:#3f3f46;border:1px solid #fde047}
 .btn:disabled{opacity:.45;cursor:default}
 .empty{text-align:center;color:#94a3b8;padding:40px 0}
-textarea{width:100%;min-height:70px;border:1px solid #fde68a;border-radius:9px;padding:10px 12px;font-family:inherit;font-size:14px;resize:vertical;background:#fffdf5}
-.ans{margin-top:12px;padding:12px 14px;background:#fffbeb;border:1px dashed #fcd34d;border-radius:9px;font-size:14px;line-height:1.9;color:#78350f}
-.ans b{color:#92400e}
+textarea{width:100%;min-height:70px;border:1px solid #fde047;border-radius:9px;padding:10px 12px;font-family:inherit;font-size:14px;resize:vertical;background:#fffef5}
+.ans{margin-top:12px;padding:12px 14px;background:#fefce8;border:1px dashed #fde047;border-radius:9px;font-size:14px;line-height:1.9;color:#27272a}
+.ans b{color:#3f3f46}
 .go-on{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.go-on button{border:1px solid #fde68a;background:#fff;color:#92400e;border-radius:9px;padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:700}
-.go-on .ok{background:#a16207;color:#fff;border-color:#a16207}
+.go-on button{border:1px solid #fde047;background:#fff;color:#3f3f46;border-radius:9px;padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:700}
+.go-on .ok{background:#facc15;color:#1f2937;border-color:#3f3f46}
 .go-on .no{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
 @media(max-width:640px){header h1{font-size:21px}main{padding:12px}.card{padding:16px}}
-.topbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 14px;background:#fff;border-bottom:1px solid #fde68a}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 14px;background:#fff;border-bottom:1px solid #fde047}
 .topbar a{font-size:13px;color:#475569;text-decoration:none;padding:6px 12px;border:1px solid #e2e8f0;border-radius:8px}
-.topbar a.on{background:#a16207;color:#fff;border-color:#a16207;font-weight:700}
+.topbar a.on{background:#facc15;color:#1f2937;border-color:#3f3f46;font-weight:700}
 </style>
 
 <style id="shell-ui">
@@ -59,15 +59,15 @@ textarea{width:100%;min-height:70px;border:1px solid #fde68a;border-radius:9px;p
 .topstrip .crumb::-webkit-scrollbar{display:none}
 .topstrip .crumb b{color:#0f172a;font-weight:700}
 .topstrip .crumb em{font-style:normal;color:#94a3b8}
-.ts-badge{flex:0 0 auto;background:#fffbeb;border:1px solid #fde68a;border-radius:20px;padding:5px 13px;font-size:12px;color:#92400e;white-space:nowrap}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sbw);background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(217,119,6,.60) 0%,rgba(217,119,6,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#1a1512,#221c17 58%,#2a231c);padding:20px 12px 28px;overflow-y:auto;z-index:9000;scrollbar-width:thin;animation:sbGlow 18s ease-in-out infinite alternate}
+.ts-badge{flex:0 0 auto;background:#fefce8;border:1px solid #fde047;border-radius:20px;padding:5px 13px;font-size:12px;color:#3f3f46;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sbw);background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(250,204,21,.60) 0%,rgba(250,204,21,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#18181b,#1f1f23 58%,#26262b);padding:20px 12px 28px;overflow-y:auto;z-index:9000;scrollbar-width:thin;animation:sbGlow 18s ease-in-out infinite alternate}
 @media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
 .sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
-.sidebar .logo span{display:block;font-size:11px;color:#fcd34d;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .logo span{display:block;font-size:11px;color:#fde047;font-weight:500;margin-top:4px;letter-spacing:2px}
 .sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
 .sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
-.sidebar a:hover{background:rgba(217,119,6,.24);color:#fff}
-.sidebar a.on{background:#d97706;color:#3b1d00;font-weight:700}
+.sidebar a:hover{background:rgba(250,204,21,.24);color:#fff}
+.sidebar a.on{background:#facc15;color:#1f2937;font-weight:700}
 @media(min-width:821px){
   body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}
   .sidebar{width:var(--sbw)!important}
@@ -210,9 +210,9 @@ function render(){
   var wids = Object.keys(wrongBook);
   var wb = document.getElementById('wrongBtn');
   wb.textContent = wrongMode ? '← 退出错题本' : '错题本 ' + wids.length;
-  wb.style.background = wrongMode ? '#a16207' : '';
+  wb.style.background = wrongMode ? '#3f3f46' : '';
   wb.style.color = wrongMode ? '#fff' : '';
-  wb.style.borderColor = wrongMode ? '#a16207' : '';
+  wb.style.borderColor = wrongMode ? '#3f3f46' : '';
   var ws = document.getElementById('wrongStat');
   ws.innerHTML = wids.length ? ' · <span style="color:#c2410c">错题 ' + wids.length + ' 道</span>' : '';
 
