@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>机器学习 · 代码补全专项</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#f5f9ff,#eef4fc);color:#1e293b;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--toph:60px;--sbw:236px;--blue:#2563eb}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(37,99,235,.62) 0%,rgba(37,99,235,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#10151d,#141b26 58%,#182231);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#7dd3fc;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(37,99,235,.22);color:#fff}
+.sidebar a.on{background:#2563eb;color:#fff;font-weight:700}
+@media(min-width:821px){body{padding-left:var(--sbw)!important;padding-top:var(--toph)!important}.sidebar{width:var(--sbw)!important}.topstrip{left:var(--sbw)}}
+@media(max-width:820px){
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+}
+main{max-width:900px;margin:0 auto;padding:30px 18px 60px}
+h1{text-align:center;font-size:30px;margin:0 0 8px;color:#1e3a8a}
+.sub{text-align:center;color:#64748b;margin:0 0 30px;font-size:14px}
+h2{font-size:21px;color:#1d4ed8;margin:38px 0 10px;padding-left:10px;border-left:5px solid #60a5fa}
+h3{font-size:16.5px;color:#0f172a;margin:26px 0 8px}
+p,li{font-size:15px;color:#334155;line-height:1.9}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:6px 0}
+pre{margin:10px 0;padding:16px 18px;overflow-x:auto;background:#0f172a;color:#e2e8f0;border-radius:12px;font:13.5px/1.95 Consolas,"Cascadia Code","SF Mono",Menlo,monospace;white-space:pre;tab-size:2}
+pre code{font:inherit;color:inherit}
+pre .cm{color:#7d8ea8}
+pre .kw{color:#93c5fd}
+pre .st{color:#86efac}
+pre .fn{color:#fcd34d}
+pre .blank{background:#7c2d12;color:#fde68a;padding:1px 6px;border-radius:5px;font-weight:700}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+th,td{border:1px solid #dbe4ef;padding:8px 10px;text-align:left;vertical-align:top;line-height:1.8}
+th{background:#eff6ff;color:#1e40af;font-weight:700}
+td code,p code,li code{background:#eef4fc;color:#1d4ed8;padding:1px 6px;border-radius:5px;font-family:Consolas,Menlo,monospace;font-size:13.5px}
+.tbl-wrap{overflow-x:auto}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#14532d;line-height:1.9}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px;color:#7f1d1d;line-height:1.9}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14px;color:#9a3412;line-height:1.9}
+.step{background:#fff;border:1px solid #dbe4ef;border-radius:12px;padding:14px 18px;margin:12px 0}
+.step b{color:#1d4ed8}
+details{border:1px solid #dbeafe;border-radius:12px;margin:12px 0;background:#fcfeff;overflow:hidden}
+details>summary{cursor:pointer;padding:11px 15px;font-weight:700;color:#1d4ed8;background:#f0f7ff;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:#60a5fa}
+details[open]>summary::before{content:"▾ "}
+details .inner{padding:8px 16px 16px}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:40px}
+</style>
+<style id="sb-glow-anim">
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+</style>
+<style id="safe-area-fix">
+html{background:#f5f9ff;overscroll-behavior:none}
+body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
+@media (min-width: 821px){
+  .sidebar{height:100vh !important;height:100lvh !important;bottom:auto !important;padding-bottom:110px !important}
+}
+@supports (padding: max(0px)){
+  @media (max-width: 900px){
+    body{padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important}
+    .sidebar{padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important}
+  }
+}
+.topstrip{position:fixed !important;top:0 !important;z-index:9999 !important;transform:translateZ(0)}
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>机器学习复习站</span> <em>&gt;</em> <b>代码补全专项</b></div>
+ <div class="ts-badge">29 道代码补全 · 每段逐行注释</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">代码补全<span>逐行注释 · 考试怎么问</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="ml.html">机器学习主页</a>
+ <div class="grp">导航</div>
+ <a href="ml-deep.html">逐章精讲</a>
+ <a href="review.html">考前急救</a>
+ <a href="ml-code.html" class="on">代码补全专项</a>
+ <a href="papers.html">7 套模拟卷</a>
+ <a href="weights.html">考点权重表</a>
+ <a href="labs.html">12 章实训</a>
+ <div class="grp">其他科目</div>
+ <a href="marx.html">马克思主义</a>
+ <a href="or.html">管理运筹学</a>
+ <a href="db.html">数据库原理</a>
+ <a href="ecom.html">电子商务</a>
+ <a href="la.html">线性代数</a>
+ <a href="prob.html">概率论与数理统计</a>
+</aside>
+
+<main>
+<h1>代码补全专项</h1>
+<p class="sub">题库 29 道代码填空题全部拆开讲 · 每段代码逐行注释 · 先看懂再填空</p>
+
+<div class="tip">
+<b>先说结论，省得你怕：</b>这 29 道题<b>不考你手写算法</b>，一道都不考。它考的是——你能不能记住 sklearn 里那几个<b>名字</b>，以及知道它们各自该出现在<b>哪一步</b>。名字就那么十几个，位置就那么五个。看完这一页，你至少能认出 90%。
+</div>
+
+<h2>一、所有代码题，其实都是同一个五步套路</h2>
+<p>机器学习代码在 Python 里长什么样？就这么五步，一步不多：</p>
+<div class="step">
+<b>① 拿数据</b>（load_iris 或者读文件）→ <b>② 切开</b>（train_test_split）→ <b>③ 建模型</b>（KNeighborsClassifier 之类）→ <b>④ 训练</b>（fit）→ <b>⑤ 预测 / 打分</b>（predict、score）
+</div>
+<p>你把这段看懂，剩下 28 道题只是把第 ③ 步换成别的模型名而已。下面这段是可以直接跑的完整代码，每一行我都注释了：</p>
+
+<pre><code><span class="cm"># ---------- 第 1 步：拿数据 ----------</span>
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
+iris = <span class="fn">load_iris</span>()          <span class="cm"># 加载 sklearn 自带的鸢尾花数据集</span>
+X = iris.data                 <span class="cm"># X = 特征，150 行 × 4 列（花萼长、花萼宽、花瓣长、花瓣宽）</span>
+y = iris.target               <span class="cm"># y = 标签，150 个 0/1/2，代表三种鸢尾花</span>
+
+<span class="cm"># ---------- 第 2 步：切成训练集和测试集 ----------</span>
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y,
+    test_size=0.2,            <span class="cm"># 20% 拿去当测试集，剩下 80% 训练</span>
+    random_state=42           <span class="cm"># 固定随机种子：每次切出来的结果都一样，方便复现</span>
+)
+
+<span class="cm"># ---------- 第 3 步：建模型 ----------</span>
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+model = <span class="fn">KNeighborsClassifier</span>(n_neighbors=3)   <span class="cm"># n_neighbors 就是 K 值，看 3 个邻居</span>
+
+<span class="cm"># ---------- 第 4 步：训练 ----------</span>
+model.<span class="fn">fit</span>(X_train, y_train)   <span class="cm"># 把训练集喂进去，让它学。分类要传 (特征, 标签) 两份</span>
+
+<span class="cm"># ---------- 第 5 步：预测 + 打分 ----------</span>
+pred = model.<span class="fn">predict</span>(X_test)          <span class="cm"># 对测试集做预测，只传特征，不传答案</span>
+<span class="kw">print</span>(model.<span class="fn">score</span>(X_test, y_test))   <span class="cm"># 打分：分类默认返回准确率，这里大概 0.97</span>
+</code></pre>
+
+<p><b>这段代码记住一句话就够了：</b>模型从头到尾只干三件事——<code>fit</code> 学、<code>predict</code> 猜、<code>score</code> 打分。<b>其他所有名字（KNeighborsClassifier、DecisionTreeClassifier……）都是在换“谁来学”。</b></p>
+
+<h3>考试长什么样：挖四个空让你填</h3>
+<pre><code><span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> <span class="blank">①</span>
+model = <span class="blank">①</span>(n_neighbors=3)
+model.<span class="blank">②</span>(X_train, y_train)     <span class="cm"># 训练</span>
+pred  = model.<span class="blank">③</span>(X_test)            <span class="cm"># 预测</span>
+model.<span class="blank">④</span>(X_test, y_test)           <span class="cm"># 打分</span>
+</code></pre>
+<details>
+<summary>点开看答案（这就是题库第 104 题的形状）</summary>
+<div class="inner">
+<p>① <code>KNeighborsClassifier</code>　② <code>fit</code>　③ <code>predict</code>　④ <code>score</code></p>
+<p>题库第 104 题只挖了 ①②③④ 里的两个（训练和预测），答案是 <code>fit|predict</code>。<b>这题的提示写着“训练用「拟合」，预测用「预测」”——出题人已经把中文翻译给你了，你只要把英文名填上去。</b></p>
+</div>
+</details>
+
+<h2>二、三兄弟：fit / predict / score（出现频率最高）</h2>
+<div class="tbl-wrap">
+<table>
+<tr><th>方法</th><th>中文</th><th>要传什么</th><th>返回什么</th><th>什么时候用</th></tr>
+<tr><td><code>fit</code></td><td>训练 / 拟合</td><td><b>特征 + 标签</b>两份：<code>fit(X_train, y_train)</code></td><td>模型自己（所以能连着写）</td><td>学习的时候。<b>无监督不能传 y</b>，只传 <code>fit(X)</code></td></tr>
+<tr><td><code>predict</code></td><td>预测</td><td><b>只传特征</b>：<code>predict(X_test)</code></td><td>预测结果。分类给类别，回归给数值</td><td>要答案的时候</td></tr>
+<tr><td><code>score</code></td><td>打分</td><td><b>特征 + 标签</b>：<code>score(X_test, y_test)</code></td><td>一个分数。分类默认准确率，回归默认 R²</td><td>想一行代码知道好坏</td></tr>
+</table>
+</div>
+<div class="pit"><b>最容易填错的地方：</b><code>predict</code> 只传一个（X），<code>fit</code> 和 <code>score</code> 传两个（X 和 y）。<b>记法：训练和打分都要对着答案，所以两个；预测的时候答案还没发生，所以只有一个。</b></div>
+
+<h2>三、拿数据：load_iris 和 train_test_split</h2>
+<pre><code><span class="cm"># load_iris：加载 sklearn 自带的鸢尾花数据（练习分类最常用的“Hello World”）</span>
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
+iris = <span class="fn">load_iris</span>()
+X = iris.data      <span class="cm"># 特征矩阵：每一行是一朵花，四列是四个测量值</span>
+y = iris.target    <span class="cm"># 标签：每朵花属于哪一类（0、1、2）</span>
+
+<span class="cm"># train_test_split：把数据切成“练习册”和“高考卷”</span>
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=0.2, random_state=42)
+<span class="cm"># 返回顺序固定是：X_train, X_test, y_train, y_test —— 别写反</span>
+</code></pre>
+<h3>参数怎么看</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>参数</th><th>意思</th><th>考试爱考的点</th></tr>
+<tr><td><code>test_size=0.2</code></td><td>20% 当测试集</td><td>写成 0.2 是比例，写成 20 是条数，两者含义不同</td></tr>
+<tr><td><code>random_state=42</code></td><td>固定随机种子</td><td><b>目的是“结果可复现”</b>——同一个种子每次切得一样；不设的话每次运行切法都变</td></tr>
+<tr><td>返回值顺序</td><td>X_train, X_test, y_train, y_test</td><td>四个变量顺序不能乱，写反了模型就在错的数据上学</td></tr>
+</table>
+</div>
+<div class="note"><b>题库怎么问：</b>第 105 题——“划分训练集与测试集，补全这个函数名”，提示直接写着“名字是 训练_测试_切分”，答案 <code>train_test_split</code>。第 363 题——“加载鸢尾花数据集”，答案 <code>load_iris</code>。<b>这两题几乎是把答案翻译成中文给你了，看到“训练_测试_切分”就写 train_test_split，看到“load + 花名”就写 load_iris。</b></div>
+
+<h2>四、模型类名总表：十几行，全在这一张表里</h2>
+<p>所有模型的用法都一模一样（建 → fit → predict），<b>唯一不同的就是类名</b>。而类名有规律：</p>
+<ul>
+<li><b>Classifier</b> = 分类器（猜类别）</li>
+<li><b>Regressor</b> = 回归器（猜数值）</li>
+<li><b>NB</b> = Naive Bayes，朴素贝叶斯</li>
+</ul>
+<div class="tbl-wrap">
+<table>
+<tr><th>任务</th><th>类名</th><th>从哪导入</th><th>怎么记</th></tr>
+<tr><td>KNN 分类</td><td><code>KNeighborsClassifier</code></td><td>sklearn.neighbors</td><td>K 邻居 + Classifier；<b>K 值写在 <code>n_neighbors=3</code></b></td></tr>
+<tr><td>KNN 回归</td><td><code>KNeighborsRegressor</code></td><td>sklearn.neighbors</td><td>同上，换成 Regressor</td></tr>
+<tr><td>决策树分类</td><td><code>DecisionTreeClassifier</code></td><td>sklearn.tree</td><td>决策树 + Classifier；<code>max_depth</code> 限深度防过拟合</td></tr>
+<tr><td>决策树回归</td><td><code>DecisionTreeRegressor</code></td><td>sklearn.tree</td><td>决策树 + Regressor</td></tr>
+<tr><td>线性回归</td><td><code>LinearRegression</code></td><td>sklearn.linear_model</td><td>Linear + Regression，没有 Classifier</td></tr>
+<tr><td>逻辑回归</td><td><code>LogisticRegression</code></td><td>sklearn.linear_model</td><td><b>名字带 Regression，干的却是分类</b>，输出 0~1 概率</td></tr>
+<tr><td>岭回归（L2）</td><td><code>Ridge</code></td><td>sklearn.linear_model</td><td>“岭”的英文；<code>alpha</code> 越大正则越强</td></tr>
+<tr><td>Lasso（L1）</td><td><code>Lasso</code></td><td>sklearn.linear_model</td><td>L1 版，会把部分系数压成 0</td></tr>
+<tr><td>SVM 分类</td><td><code>SVC</code></td><td>sklearn.svm</td><td><b>三个字母</b>；<code>kernel='rbf'</code> 是高斯核</td></tr>
+<tr><td>SVM 回归</td><td><code>SVR</code></td><td>sklearn.svm</td><td>SVC 换 R</td></tr>
+<tr><td>朴素贝叶斯（文本）</td><td><code>MultinomialNB</code></td><td>sklearn.naive_bayes</td><td>多项式 NB，<b>专门给词频/计数用</b>，垃圾邮件识别就它</td></tr>
+<tr><td>朴素贝叶斯（连续）</td><td><code>GaussianNB</code></td><td>sklearn.naive_bayes</td><td>高斯 NB，<b>特征连续、假设正态分布</b>时用</td></tr>
+<tr><td>K-means 聚类</td><td><code>KMeans</code></td><td>sklearn.cluster</td><td><code>n_clusters=3</code> 就是 K；<b>无监督，只能 fit(X)</b></td></tr>
+<tr><td>PCA 降维</td><td><code>PCA</code></td><td>sklearn.decomposition</td><td><code>n_components=2</code> 保留 2 个主成分</td></tr>
+<tr><td>截断 SVD</td><td><code>TruncatedSVD</code></td><td>sklearn.decomposition</td><td>Truncated（截断）+ SVD，稀疏矩阵降维用</td></tr>
+<tr><td>随机森林分类</td><td><code>RandomForestClassifier</code></td><td>sklearn.ensemble</td><td><code>n_estimators=100</code> 是 100 棵树；属于 Bagging</td></tr>
+<tr><td>AdaBoost 分类</td><td><code>AdaBoostClassifier</code></td><td>sklearn.ensemble</td><td>Boosting 家族，错分样本权重加大</td></tr>
+<tr><td>标准化</td><td><code>StandardScaler</code></td><td>sklearn.preprocessing</td><td>把每列变成均值 0、方差 1</td></tr>
+</table>
+</div>
+<div class="tip"><b>背这表的方法：</b>不要一个词一个词背。<b>先把“任务”和“类名”配对念三遍</b>——KNN 对 KNeighbors、决策树对 DecisionTree、随机森林对 RandomForest、AdaBoost 对 AdaBoost；然后在后面加 Classifier 还是 Regressor，看它猜类别还是猜数值。<b>考试挖空基本都挖“后缀”或者“整个类名”，你只要记得前半截，后半截能推。</b></div>
+
+<h3>每个模型的完整代码长这样（注释版）</h3>
+<pre><code><span class="cm"># 1) KNN 分类（题库 104、364）</span>
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+model = <span class="fn">KNeighborsClassifier</span>(n_neighbors=5)   <span class="cm"># K 默认 5</span>
+model.<span class="fn">fit</span>(X_train, y_train)
+model.<span class="fn">predict</span>(X_test)
+
+<span class="cm"># 2) 决策树分类（题库 106、365 是回归版）</span>
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier
+model = <span class="fn">DecisionTreeClassifier</span>(max_depth=4)    <span class="cm"># 限深度，防过拟合</span>
+model.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="cm"># 3) 线性回归（题库 107）——注意它没有 Classifier/Regressor 后缀</span>
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+model = <span class="fn">LinearRegression</span>()
+model.<span class="fn">fit</span>(X_train, y_train)              <span class="cm"># 回归的 y 是连续数值</span>
+
+<span class="cm"># 4) 逻辑回归（题库 108）——名字是回归，实际做分类</span>
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+model = <span class="fn">LogisticRegression</span>(max_iter=1000)   <span class="cm"># max_iter 是最大迭代次数，不够会报警告</span>
+model.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="cm"># 5) SVM（题库 109）——只要三个字母</span>
+<span class="kw">from</span> sklearn.svm <span class="kw">import</span> SVC
+model = <span class="fn">SVC</span>(kernel=<span class="st">'rbf'</span>, C=1.0)            <span class="cm"># kernel 核函数，C 惩罚系数</span>
+model.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="cm"># 6) 朴素贝叶斯——文本用的多项式版（题库 110）</span>
+<span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> MultinomialNB
+model = <span class="fn">MultinomialNB</span>()                   <span class="cm"># 输入得是词频/计数，不能是负数</span>
+model.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="cm"># 6b) 连续特征用高斯版（题库 361）</span>
+<span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> GaussianNB
+model = <span class="fn">GaussianNB</span>()                      <span class="cm"># 假设每个特征在每类下服从正态分布</span>
+
+<span class="cm"># 7) K-means 聚类（题库 111、372）——注意只有 X，没有 y</span>
+<span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+model = <span class="fn">KMeans</span>(n_clusters=3, random_state=42)   <span class="cm"># n_clusters 就是 K</span>
+model.<span class="fn">fit</span>(X)                                 <span class="cm"># 没有标签，只传特征</span>
+labels = model.<span class="fn">labels_</span>                        <span class="cm"># 每个样本被分到哪一簇</span>
+centers = model.<span class="fn">cluster_centers_</span>              <span class="cm"># 每一簇的中心点坐标</span>
+
+<span class="cm"># 8) PCA 降维（题库 112、373）</span>
+<span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
+pca = <span class="fn">PCA</span>(n_components=2)                 <span class="cm"># 降到 2 维（2 个主成分）</span>
+X_new = pca.<span class="fn">fit_transform</span>(X)                <span class="cm"># 先拟合出主成分，再把数据转过去</span>
+ratio = pca.<span class="fn">explained_variance_ratio_</span>      <span class="cm"># 每个主成分解释了多少方差占比</span>
+
+<span class="cm"># 9) 随机森林（题库 113）</span>
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+model = <span class="fn">RandomForestClassifier</span>(n_estimators=100)   <span class="cm"># 100 棵树</span>
+
+<span class="cm"># 10) 标准化（题库 114）——训练集 fit_transform，测试集只 transform</span>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+scaler = <span class="fn">StandardScaler</span>()
+X_train_s = scaler.<span class="fn">fit_transform</span>(X_train)   <span class="cm"># 先算出均值和方差，再转换</span>
+X_test_s  = scaler.<span class="fn">transform</span>(X_test)         <span class="cm"># 只转换，用训练集算出来的均值和方差</span>
+</code></pre>
+
+<h2>五、fit 之后多出来的东西：带下划线的属性</h2>
+<p>sklearn 有个固定习惯：<b>凡是“训练完之后才有”的东西，属性名最后都带一个下划线 <code>_</code></b>。所以看到下划线，就知道它得先 fit 才能用。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>属性</th><th>谁的</th><th>是什么</th><th>题库</th></tr>
+<tr><td><code>labels_</code></td><td>KMeans</td><td>每个样本被分到第几簇（聚类结果）</td><td>第 372 题</td></tr>
+<tr><td><code>cluster_centers_</code></td><td>KMeans</td><td>每个簇的中心点坐标</td><td>—</td></tr>
+<tr><td><code>explained_variance_ratio_</code></td><td>PCA</td><td>每个主成分解释的方差占比，累加能判断取几个主成分</td><td>第 373 题</td></tr>
+<tr><td><code>coef_</code> / <code>intercept_</code></td><td>线性模型</td><td>学出来的权重 w 和截距 b</td><td>—</td></tr>
+<tr><td><code>best_params_</code></td><td>GridSearchCV</td><td>搜索出来的最优超参数组合</td><td>第 371 题</td></tr>
+<tr><td><code>best_estimator_</code></td><td>GridSearchCV</td><td>用最优参数训练好的模型本身</td><td>—</td></tr>
+</table>
+</div>
+
+<h2>六、评估函数：四个必须认得的</h2>
+<pre><code><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score, confusion_matrix, mean_squared_error, silhouette_score
+
+<span class="cm"># 1) 准确率：猜对的比例（分类）</span>
+acc = <span class="fn">accuracy_score</span>(y_test, pred)      <span class="cm"># 参数顺序：真实值在前，预测值在后</span>
+
+<span class="cm"># 2) 混淆矩阵：把 TP/FP/FN/TN 排成 2×2</span>
+cm = <span class="fn">confusion_matrix</span>(y_test, pred)
+<span class="cm"># 返回 [[TN, FP], [FN, TP]] —— 左上真阴、右上假阳、左下假阴、右下真阳</span>
+
+<span class="cm"># 3) 均方误差：回归用，误差平方后取平均，越小越好</span>
+mse = <span class="fn">mean_squared_error</span>(y_test, pred)
+
+<span class="cm"># 4) 轮廓系数：聚类用，衡量“簇内紧、簇间远”，-1 到 1，越大越好</span>
+sil = <span class="fn">silhouette_score</span>(X, labels)      <span class="cm"># 注意：第一个参数是特征 X，不是真实标签</span>
+</code></pre>
+<div class="pit"><b>三道题都容易混的地方：</b><code>accuracy_score</code>、<code>confusion_matrix</code>、<code>mean_squared_error</code> 的参数都是<b>（真实值，预测值）</b>；只有 <code>silhouette_score</code> 是<b>（特征 X，聚类标签）</b>——因为聚类根本没有“真实答案”可比。</div>
+
+<h2>七、调参与交叉验证</h2>
+<pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score, GridSearchCV
+
+<span class="cm"># 1) 交叉验证：自动切 5 折，轮流当验证集，返回 5 个分数</span>
+scores = <span class="fn">cross_val_score</span>(model, X, y, cv=5)
+<span class="kw">print</span>(scores.mean())     <span class="cm"># 取平均，这才是你该看的数</span>
+
+<span class="cm"># 2) 网格搜索：把所有参数组合都试一遍</span>
+params = {<span class="st">'n_neighbors'</span>: [1, 3, 5, 7]}          <span class="cm"># 要试的 K 值</span>
+grid = <span class="fn">GridSearchCV</span>(model, params, cv=5)       <span class="cm"># 每组参数都做 5 折交叉验证</span>
+grid.<span class="fn">fit</span>(X_train, y_train)
+<span class="kw">print</span>(grid.<span class="fn">best_params_</span>)                      <span class="cm"># 最优参数，比如 {'n_neighbors': 5}</span>
+best = grid.<span class="fn">best_estimator_</span>                     <span class="cm"># 调好参的模型，直接拿去 predict</span>
+</code></pre>
+<div class="tip"><b>怎么记：</b><code>cross_val_score</code> 直译“交叉验证分数”；<code>GridSearchCV</code> 直译“网格搜索 + 交叉验证”。<b>题库提示经常就是这么写的——“名字直译是「交叉验证分数」”，那你直接写 cross_val_score。</b></div>
+
+<h2>八、最容易写错的一个点：fit_transform 和 transform</h2>
+<pre><code><span class="cm"># 训练集：fit_transform = 先算均值和方差（fit），再按它转换（transform）</span>
+X_train_s = scaler.<span class="fn">fit_transform</span>(X_train)
+
+<span class="cm"># 测试集：只能用 transform，绝对不能再 fit</span>
+X_test_s = scaler.<span class="fn">transform</span>(X_test)
+</code></pre>
+<p><b>为什么？</b>均值和方差必须只用训练集算。如果测试集也 fit 一遍，等于让模型提前知道了测试数据的分布，这叫<b>数据泄露</b>，最后那个分数就是假的。所以规矩是：<b>训练集 fit_transform，测试集只 transform。</b></p>
+<div class="note"><b>题库第 114 题</b>就是考这个，答案是 <code>StandardScaler</code>，解析里专门写了“训练集用 fit_transform，测试集只用 transform，防止数据泄露”。</div>
+
+<h2>九、29 道原题速查表</h2>
+<div class="tbl-wrap">
+<table>
+<tr><th>题号</th><th>考什么</th><th>答案</th></tr>
+<tr><td>104</td><td>KNN 训练和预测的方法名</td><td><code>fit</code> / <code>predict</code></td></tr>
+<tr><td>105</td><td>划分训练测试集的函数</td><td><code>train_test_split</code></td></tr>
+<tr><td>106</td><td>决策树分类器类名</td><td><code>DecisionTreeClassifier</code></td></tr>
+<tr><td>107</td><td>线性回归类名</td><td><code>LinearRegression</code></td></tr>
+<tr><td>108</td><td>逻辑回归类名</td><td><code>LogisticRegression</code></td></tr>
+<tr><td>109</td><td>SVM 分类器类名</td><td><code>SVC</code></td></tr>
+<tr><td>110</td><td>文本用朴素贝叶斯</td><td><code>MultinomialNB</code></td></tr>
+<tr><td>111</td><td>K-means 类名和训练方法</td><td><code>KMeans</code> / <code>fit</code></td></tr>
+<tr><td>112</td><td>PCA 类名</td><td><code>PCA</code></td></tr>
+<tr><td>113</td><td>随机森林分类器</td><td><code>RandomForestClassifier</code></td></tr>
+<tr><td>114</td><td>标准化类名</td><td><code>StandardScaler</code></td></tr>
+<tr><td>115</td><td>算准确率（函数或方法）</td><td><code>accuracy_score</code> / <code>score</code></td></tr>
+<tr><td>357</td><td>混淆矩阵函数</td><td><code>confusion_matrix</code></td></tr>
+<tr><td>358</td><td>均方误差函数</td><td><code>mean_squared_error</code></td></tr>
+<tr><td>359</td><td>轮廓系数函数</td><td><code>silhouette_score</code></td></tr>
+<tr><td>360</td><td>截断 SVD 类名</td><td><code>TruncatedSVD</code></td></tr>
+<tr><td>361</td><td>连续特征朴素贝叶斯</td><td><code>GaussianNB</code></td></tr>
+<tr><td>362</td><td>AdaBoost 分类器</td><td><code>AdaBoostClassifier</code></td></tr>
+<tr><td>363</td><td>加载鸢尾花数据</td><td><code>load_iris</code></td></tr>
+<tr><td>364</td><td>KNN 分类器类名</td><td><code>KNeighborsClassifier</code></td></tr>
+<tr><td>365</td><td>决策树回归器</td><td><code>DecisionTreeRegressor</code></td></tr>
+<tr><td>366</td><td>岭回归类名</td><td><code>Ridge</code></td></tr>
+<tr><td>367</td><td>训练方法</td><td><code>fit</code></td></tr>
+<tr><td>368</td><td>预测方法</td><td><code>predict</code></td></tr>
+<tr><td>369</td><td>打分方法</td><td><code>score</code></td></tr>
+<tr><td>370</td><td>交叉验证函数</td><td><code>cross_val_score</code></td></tr>
+<tr><td>371</td><td>网格搜索类名</td><td><code>GridSearchCV</code></td></tr>
+<tr><td>372</td><td>K-means 簇标签属性</td><td><code>labels_</code></td></tr>
+<tr><td>373</td><td>PCA 方差贡献率属性</td><td><code>explained_variance_ratio_</code></td></tr>
+</table>
+</div>
+
+<h2>十、自测：把这几个空填出来，代码题就过关了</h2>
+
+<details>
+<summary>1. 用 KNN 做分类，K 取 3</summary>
+<div class="inner">
+<pre><code><span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> <span class="blank">KNeighborsClassifier</span>
+model = KNeighborsClassifier(<span class="blank">n_neighbors</span>=3)
+model.fit(X_train, y_train)</code></pre>
+<p>参数名是 <code>n_neighbors</code>，不是 k。</p>
+</div>
+</details>
+
+<details>
+<summary>2. 用决策树做回归</summary>
+<div class="inner">
+<pre><code><span class="kw">from</span> sklearn.tree <span class="kw">import</span> <span class="blank">DecisionTreeRegressor</span>
+model = DecisionTreeRegressor(max_depth=5)</code></pre>
+<p>看“回归”两个字就选 Regressor 后缀。</p>
+</div>
+</details>
+
+<details>
+<summary>3. K-means 聚成 4 堆</summary>
+<div class="inner">
+<pre><code><span class="kw">from</span> sklearn.cluster <span class="kw">import</span> <span class="blank">KMeans</span>
+model = KMeans(<span class="blank">n_clusters</span>=4)
+model.fit(<span class="blank">X</span>)   <span class="cm"># 无监督，不传 y</span>
+</code></pre>
+<p>三处都是考点：类名、K 的参数名、fit 只传 X。</p>
+</div>
+</details>
+
+<details>
+<summary>4. 把数据标准化，训练集和测试集分开处理</summary>
+<div class="inner">
+<pre><code><span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> <span class="blank">StandardScaler</span>
+s = StandardScaler()
+X_train_s = s.<span class="blank">fit_transform</span>(X_train)
+X_test_s  = s.<span class="blank">transform</span>(X_test)</code></pre>
+<p>测试集只能 transform，再 fit 就是数据泄露。</p>
+</div>
+</details>
+
+<details>
+<summary>5. 算混淆矩阵和均方误差</summary>
+<div class="inner">
+<pre><code><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> <span class="blank">confusion_matrix</span>, <span class="blank">mean_squared_error</span>
+cm  = confusion_matrix(y_test, pred)
+mse = mean_squared_error(y_test, pred)</code></pre>
+<p>两个都是“真实值在前、预测值在后”。</p>
+</div>
+</details>
+
+<details>
+<summary>6. 用网格搜索挑 KNN 最好的 K</summary>
+<div class="inner">
+<pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> <span class="blank">GridSearchCV</span>
+g = GridSearchCV(model, {<span class="st">'n_neighbors'</span>:[1,3,5,7]}, cv=5)
+g.fit(X_train, y_train)
+<span class="kw">print</span>(g.<span class="blank">best_params_</span>)   <span class="cm"># 最优参数</span></code></pre>
+</div>
+</details>
+
+<div class="tip" style="margin-top:26px">
+<b>最后再给一条复习建议：</b>这 29 道题里有 5 道（367、368、369、104、111）只是 <code>fit</code>、<code>predict</code>、<code>score</code> 三个词反复考，占了将近两成。剩下的大多是“类名 + 后缀”。<b>先把这张总表念熟，再去做一遍题库的“代码补全”筛选，一轮下来基本就记住了。</b>
+</div>
+<footer>机器学习复习站 · 代码补全专项 · 覆盖题库 29 道代码题 · 离线可用</footer>
+</main>
+<div id="tabbitfade"></div>
+<script>
+(function(){
+  var el = document.getElementById('tabbitfade');
+  if(!el) return;
+  function show(v){ el.style.opacity = v ? '1' : '0'; }
+  if('IntersectionObserver' in window){
+    var s = document.createElement('div');
+    s.style.cssText = 'height:1px;width:1px;margin-top:-1px;pointer-events:none;visibility:hidden';
+    document.body.appendChild(s);
+    new IntersectionObserver(function(es){ show(es[0].isIntersecting); }, {threshold:0, rootMargin:'0px 0px 2px 0px'}).observe(s);
+  } else {
+    var upd = function(){
+      var d = document.documentElement;
+      var y = window.pageYOffset || d.scrollTop || 0;
+      var vh = window.innerHeight || d.clientHeight;
+      var sh = Math.max(d.scrollHeight, document.body.scrollHeight);
+      show((y + vh) >= (sh - 4) || sh <= vh + 2);
+    };
+    window.addEventListener('scroll', upd, false);
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>
+</body>
+</html>
