@@ -397,7 +397,12 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  <div id="examSetup">
   <div class="card">
    <h2>📝 模拟考试</h2>
-   <p class="sub">闭卷计时，随机抽题。设置题量后开始。</p>
+   <p class="sub">闭卷计时，随机抽题。<b style="color:#b45309">注意：老师没有给考纲。</b>下面"重点 6 章"是同学按学习通上<b>有作业的那几章</b>整理的，只能说明那几章<b>出题概率大</b>，不代表别的章绝对不考。</p>
+   <h3>抽题范围</h3>
+   <div class="examset" id="scopeSet">
+    <div class="optcard on" data-s="all"><b>全部 12 章</b><span>525 题里随机抽（最接近真实考试）</span></div>
+    <div class="optcard" data-s="core"><b>重点 6 章</b><span>只抽 1/2/3/4/7/12 章的 422 题</span></div>
+   </div>
    <h3>题量</h3>
    <div class="examset" id="numSet">
     <div class="optcard on" data-n="20"><b>20</b><span>快速练（约15分钟）</span></div>
@@ -620,7 +625,7 @@ if(migrated.length){
 }
 let curType='全部', curChap='全部', qList=[], qIdx=0, qAnswered={};
 let exam={questions:[],answers:{},time:0,timer:null,idx:0,submitted:false};
-let examNum=20, examTime=0;
+let examNum=20, examTime=0, examScope='all';
 
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
 function go(p){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
@@ -830,8 +835,17 @@ function qMove(d){if(finish._t){clearInterval(finish._t);finish._t=null;}const n
    ========================================================= */
 $$('#numSet .optcard').forEach(c=>c.onclick=()=>{$$('#numSet .optcard').forEach(x=>x.classList.remove('on'));c.classList.add('on');examNum=+c.dataset.n});
 $$('#timeSet .optcard').forEach(c=>c.onclick=()=>{$$('#timeSet .optcard').forEach(x=>x.classList.remove('on'));c.classList.add('on');examTime=+c.dataset.t});
+$$('#scopeSet .optcard').forEach(c=>c.onclick=()=>{$$('#scopeSet .optcard').forEach(x=>x.classList.remove('on'));c.classList.add('on');examScope=c.dataset.s});
+/* 同学按学习通作业整理的"重点 6 章"，不是考纲；默认仍然全库抽题 */
+const CORE_CH=[1,2,3,4,7,12];
+function examPool(){
+ const all=QUIZ.map((q,i)=>({...q,_i:i}));
+ if(examScope!=='core')return all;
+ const p=all.filter(q=>CORE_CH.includes(q.ch));
+ return p.length?p:all;
+}
 function startExam(){
- exam.questions=[...QUIZ.map((q,i)=>({...q,_i:i}))].sort(()=>Math.random()-.5).slice(0,examNum);
+ exam.questions=examPool().sort(()=>Math.random()-.5).slice(0,examNum);
  exam.answers={};exam.idx=0;exam.submitted=false;exam.time=examTime;
  $('#examSetup').style.display='none';$('#examResult').style.display='none';$('#examRun').style.display='';
  if(exam.timer)clearInterval(exam.timer);

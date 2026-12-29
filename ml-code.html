@@ -119,6 +119,264 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
 <b>先说结论，省得你怕：</b>这 29 道题<b>不考你手写算法</b>，一道都不考。它考的是——你能不能记住 sklearn 里那几个<b>名字</b>，以及知道它们各自该出现在<b>哪一步</b>。名字就那么十几个，位置就那么五个。看完这一页，你至少能认出 90%。
 </div>
 
+<h2>零、时间不够就直接看这一节</h2>
+
+<div class="pit">
+<b>先纠正一个最容易想错的地方：代码题不是让你写代码。</b><br>
+卷面上的代码是<b>整段印好的</b>，只挖掉一个地方，写成 <span class="blank">____</span>，你只要在那个位置上填<b>一个英文单词</b>——比如 <code>LinearRegression</code>、<code>fit</code>、<code>accuracy_score</code>。<br>
+所以你完全不需要"看懂每行代码在干嘛"才能得分。<b>BUT</b>——看不懂，就没法判断该填哪个词，所以下面我还是逐行给你翻译成人话，一行一行来。
+</div>
+
+<div class="note">
+<b>关于"重点 6 章"的说明：</b>老师<b>没有</b>给考纲。同学整理的"第一章、第二章、第三章、第四章、第七章、第十二章"是<b>按学习通上有作业的那几章</b>推的，只能说明这几章<b>出题概率大</b>。<br>
+题库里一共 29 道代码题，其中 <b>20 道</b>落在这 6 章里，另外 9 道在第 5/6/8/9/10/11 章。<br>
+所以下面是这个顺序：<b>先把 20 个背死（性价比最高），剩下 9 个顺手记</b>——它们都是同一个套路，多认 9 个单词而已，别赌它不考。
+</div>
+
+<h3>三条铁律：不看代码内容，光看空长什么样，就能猜出该填什么</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>空长什么样</th><th>该填什么</th><th>怎么一眼认出来</th></tr>
+<tr><td><code>from 某个包 import ____</code><br>（空在 import 后面）</td><td><b>类名</b>或<b>函数名</b>（一个"工具"的名字）</td><td><b>首字母大写 = 类</b>（<code>KNeighborsClassifier</code>、<code>Ridge</code>、<code>PCA</code>）；<b>全小写 = 函数</b>（<code>train_test_split</code>、<code>load_iris</code>）</td></tr>
+<tr><td><code>model = ____(...)</code><br>（空后面紧跟括号）</td><td><b>类名</b>，而且和上一行 import 的是<b>同一个词</b></td><td>这两处空<b>永远填同一个词</b>，看到两个空、一处 import 一处括号，就是它</td></tr>
+<tr><td><code>model.____(X, y)</code><br>（点在对象后面，还带括号）</td><td><b>方法名</b></td><td>只有三个：<code>fit</code> 训练、<code>predict</code> 预测、<code>score</code> 打分</td></tr>
+<tr><td><code>model.____</code><br>（点在对象后面，<b>不带</b>括号）</td><td><b>属性名</b>，结尾一定带下划线</td><td><code>labels_</code>、<code>explained_variance_ratio_</code>、<code>best_params_</code></td></tr>
+</table>
+</div>
+
+<h3>29 个词，按"空的位置"分三堆背</h3>
+<p><b>第一堆 · 类名（首字母大写，7+1 个）</b>——都是"某某模型"，答题时原样抄，注意大小写和拼写。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>类名</th><th>中文</th><th>题号</th></tr>
+<tr><td><code>KNeighborsClassifier</code></td><td>K 近邻<b>分类</b>器</td><td>365（第 2 章）</td></tr>
+<tr><td><code>DecisionTreeClassifier</code></td><td>决策树<b>分类</b>器</td><td>107（第 3 章）</td></tr>
+<tr><td><code>DecisionTreeRegressor</code></td><td>决策树<b>回归</b>器</td><td>366（第 3 章）</td></tr>
+<tr><td><code>LinearRegression</code></td><td><b>线性回归</b></td><td>108（第 4 章）</td></tr>
+<tr><td><code>LogisticRegression</code></td><td><b>逻辑回归</b>（做分类）</td><td>109（第 4 章）</td></tr>
+<tr><td><code>Ridge</code></td><td><b>岭回归</b>（带 L2 正则的线性回归）</td><td>367（第 4 章）</td></tr>
+<tr><td><code>KMeans</code></td><td><b>K 均值</b>聚类</td><td>112（第 7 章）</td></tr>
+<tr><td><code>GridSearchCV</code></td><td><b>网格搜索</b>调参</td><td>372（第 1 章）</td></tr>
+<tr><td style="background:#fff7ed"><code>SVC</code> / <code>MultinomialNB</code> / <code>GaussianNB</code> / <code>RandomForestClassifier</code> / <code>AdaBoostClassifier</code> / <code>PCA</code> / <code>TruncatedSVD</code> / <code>StandardScaler</code></td><td style="background:#fff7ed">其余 8 个：SVM、多项式朴素贝叶斯、高斯朴素贝叶斯、随机森林、AdaBoost、主成分分析、截断 SVD、标准化</td><td style="background:#fff7ed">在第 5/6/8/10/11 章（顺手记）</td></tr>
+</table>
+</div>
+
+<p><b>第二堆 · 函数名（全小写，6 个）</b>——都是"做某件事"，注意是<b>下划线连起来</b>的，不是驼峰。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>函数名</th><th>中文</th><th>题号</th></tr>
+<tr><td><code>load_iris</code></td><td>加载鸢尾花数据集</td><td>364</td></tr>
+<tr><td><code>train_test_split</code></td><td>把数据切成训练集/测试集</td><td>106</td></tr>
+<tr><td><code>accuracy_score</code></td><td>算准确率（分类）</td><td>116</td></tr>
+<tr><td><code>confusion_matrix</code></td><td>算混淆矩阵（分类）</td><td>358</td></tr>
+<tr><td><code>mean_squared_error</code></td><td>算均方误差（回归）</td><td>359</td></tr>
+<tr><td><code>silhouette_score</code></td><td>算轮廓系数（聚类）</td><td>360</td></tr>
+<tr><td><code>cross_val_score</code></td><td>交叉验证打分</td><td>371</td></tr>
+<tr><td><code>fit_transform</code></td><td>训练并转换（标准化/PCA 用）</td><td>—</td></tr>
+</table>
+</div>
+
+<p><b>第三堆 · 方法名和属性名（点在对象后面，4 个）</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>名字</th><th>中文</th><th>题号</th></tr>
+<tr><td><code>fit</code></td><td>训练（把数据喂进去学）</td><td>368</td></tr>
+<tr><td><code>predict</code></td><td>预测（让它猜）</td><td>369</td></tr>
+<tr><td><code>score</code></td><td>打分（分类给准确率，回归给 R²）</td><td>370</td></tr>
+<tr><td><code>labels_</code></td><td>K-means 分完之后每个样本的簇编号（<b>不带括号</b>）</td><td>373</td></tr>
+</table>
+</div>
+
+<h3>生词本：代码里那几个符号到底什么意思</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>看到这个</th><th>翻译成人话</th></tr>
+<tr><td><code>from 某包 import 某工具</code></td><td>从"某个抽屉"里，把"某个工具"拿出来备用。就跟 <code>from 工具箱 import 螺丝刀</code> 一样，只是提前声明"我要用这个"。</td></tr>
+<tr><td><code>model = 某某(...)</code></td><td>用这个工具<b>造一台机器</b>，给它起个名字叫 <code>model</code>（名字是你自己起的，随便叫 <code>m</code> 也行）。括号里那些 <code>n_neighbors=3</code> 是"出厂设置"。</td></tr>
+<tr><td><code>X</code> / <code>X_train</code></td><td>特征——也就是"题目"。大写 X 是习惯写法。</td></tr>
+<tr><td><code>y</code> / <code>y_train</code></td><td>标签——也就是"标准答案"。小写 y 是习惯写法。</td></tr>
+<tr><td><code>model.fit(X, y)</code></td><td>把"题目 + 答案"一起喂给机器，让它<b>学</b>。</td></tr>
+<tr><td><code>model.predict(X)</code></td><td>只给"题目"，让它<b>猜</b>答案（考试时当然不能给它答案）。</td></tr>
+<tr><td><code>model.score(X, y)</code></td><td>给它题目和答案，让它<b>自己打分</b>，看猜对多少。</td></tr>
+<tr><td><code>#</code> 开头</td><td>井号后面是<b>给人看的注释</b>，电脑不理它。</td></tr>
+</table>
+</div>
+
+<h2>零之二、20 道重点题，逐行翻译</h2>
+<p>下面每一段都按这个格式：<b>先给答案，再把每一行代码翻成一句中文</b>。你想跳着看也行，但建议按顺序，因为后面的题和前面是同一套骨架。</p>
+
+<h3>① 第 368 题 · 训练模型（答案：<code>fit</code>）</h3>
+<pre><code>model = LinearRegression()          <span class="cm"># 造一台线性回归的机器，起名 model</span>
+model.<span class="blank">____</span>(X_train, y_train)      <span class="cm"># 把训练用的题目（X）和标准答案（y）喂给它，让它学 → 填 fit</span>
+<span class="cm"># fit 就是「拟合」，sklearn 里所有模型的训练接口都叫这个名字，没有例外</span>
+</code></pre>
+
+<h3>② 第 369 题 · 做预测（答案：<code>predict</code>）</h3>
+<pre><code>model.fit(X_train, y_train)          <span class="cm"># 先训练（这一步题里已经给了）</span>
+y_pred = model.<span class="blank">____</span>(X_test)       <span class="cm"># 拿测试集的题目让它猜，猜的结果存进 y_pred → 填 predict</span>
+<span class="cm"># 注意：predict 只传 X，不传 y。因为"预测"的意思就是没有答案时让你猜</span>
+<span class="cm"># 左边 y_pred 的 pred 是 prediction 的缩写，只是个变量名，不影响答案</span>
+</code></pre>
+
+<h3>③ 第 370 题 · 打分（答案：<code>score</code>）</h3>
+<pre><code>model.fit(X_train, y_train)          <span class="cm"># 先训练</span>
+acc = model.<span class="blank">____</span>(X_test, y_test)   <span class="cm"># 给它题目和答案，让它自己算对了多少 → 填 score</span>
+<span class="cm"># score 分类模型返回准确率，回归模型返回 R²，一行就能看出模型好不好</span>
+</code></pre>
+
+<h3>④ 第 373 题 · 取聚类标签（答案：<code>labels_</code>）</h3>
+<pre><code>model = KMeans(n_clusters=3, random_state=42)   <span class="cm"># 造一台 K-means 机器，事先说好分 3 堆</span>
+model.fit(X)                                     <span class="cm"># 聚类没有答案，所以只喂题目 X，不喂 y</span>
+labels = model.<span class="blank">____</span>                       <span class="cm"># 问它"每个样本被分到第几堆" → 填 labels_</span>
+<span class="cm"># 关键区别：这里____后面没有括号！没有括号就是"属性"，不是"方法"</span>
+<span class="cm"># labels_ 结尾那个下划线是 sklearn 的规矩：训练完才有的东西，都带下划线</span>
+</code></pre>
+
+<h3>⑤ 第 107 题 · 决策树分类（答案：<code>DecisionTreeClassifier</code>，两处填同一个词）</h3>
+<pre><code><span class="kw">from</span> sklearn.tree <span class="kw">import</span> <span class="blank">____</span>      <span class="cm"># 从「tree（树）」抽屉里拿出「分类树」这个工具 → 填 DecisionTreeClassifier</span>
+model = <span class="blank">____</span>(max_depth=3)              <span class="cm"># 用这个工具造机器，限它最多问 3 层问题（防止问得太细背答案）→ 同一个词</span>
+model.fit(X_train, y_train)               <span class="cm"># 训练</span>
+y_pred = model.predict(X_test)            <span class="cm"># 预测</span>
+<span class="cm"># 记法：Decision(决策) + Tree(树) + Classifier(分类器)，三段拼起来，中间没有下划线，每个词首字母大写</span>
+</code></pre>
+
+<h3>⑥ 第 366 题 · 决策树回归（答案：<code>DecisionTreeRegressor</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.tree <span class="kw">import</span> <span class="blank">____</span>      <span class="cm"># 还是从 tree 抽屉里拿，但这次要「回归」版 → 填 DecisionTreeRegressor</span>
+model = <span class="blank">____</span>(max_depth=3)              <span class="cm"># 同上，同一个词</span>
+model.fit(X_train, y_train)               <span class="cm"># 训练（回归的 y 是一堆数值，不是类别）</span>
+<span class="cm"># 分类 = Classifier，回归 = Regressor。这是全书最重要的一组后缀，改后缀就是改任务</span>
+</code></pre>
+
+<h3>⑦ 第 365 题 · K 近邻分类器（答案：<code>KNeighborsClassifier</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 从「neighbors（邻居）」抽屉里拿「K 近邻分类器」→ 填 KNeighborsClassifier</span>
+model = <span class="blank">____</span>(n_neighbors=5)                <span class="cm"># 造机器，n_neighbors=5 就是 K=5，看 5 个最近的邻居投票 → 同一个词</span>
+<span class="cm"># 记法：K + Neighbors(邻居) + Classifier(分类器)。注意 Neighbors 中间没有下划线，但有 s</span>
+</code></pre>
+
+<h3>⑧ 第 108 题 · 线性回归（答案：<code>LinearRegression</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 从「linear_model（线性模型）」抽屉里拿 → 填 LinearRegression</span>
+model = <span class="blank">____</span>()                            <span class="cm"># 造机器，括号里空的，说明它不需要出厂设置 → 同一个词</span>
+model.fit(X_train, y_train)                     <span class="cm"># 训练</span>
+y_pred = model.predict(X_test)                  <span class="cm"># 预测</span>
+<span class="cm"># 注意它没有 Classifier/Regressor 后缀！因为「回归」这个词已经写在名字里了</span>
+</code></pre>
+
+<h3>⑨ 第 109 题 · 逻辑回归（答案：<code>LogisticRegression</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 同一个抽屉，换一个工具 → 填 LogisticRegression</span>
+model = <span class="blank">____</span>()                            <span class="cm"># 造机器 → 同一个词</span>
+model.fit(X_train, y_train)                     <span class="cm"># 训练</span>
+y_pred = model.predict(X_test)                  <span class="cm"># 预测</span>
+<span class="cm"># 坑：名字叫「回归」，但它做的是分类。考试就爱在这里设判断题</span>
+<span class="cm"># Linear / Logistic 只差几个字母，写的时候别抄错</span>
+</code></pre>
+
+<h3>⑩ 第 367 题 · 岭回归（答案：<code>Ridge</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 还是线性模型抽屉 → 填 Ridge（「岭」的意思）</span>
+model = <span class="blank">____</span>(alpha=1.0)                    <span class="cm"># 造机器，alpha 是「惩罚力度」，越大管得越严 → 同一个词</span>
+model.fit(X_train, y_train)                     <span class="cm"># 训练</span>
+<span class="cm"># Ridge = 线性回归 + L2 正则（防过拟合）；它的兄弟 Lasso = 线性回归 + L1 正则</span>
+<span class="cm"># 注意：Ridge 只有 5 个字母，不是 RidgeRegression</span>
+</code></pre>
+
+<h3>⑪ 第 106 题 · 切分数据集（答案：<code>train_test_split</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 从「模型选择」抽屉里拿「切分」工具 → 填 train_test_split</span>
+X_train, X_test, y_train, y_test = <span class="blank">____</span>(X, y, test_size=0.2, random_state=42)
+<span class="cm"># 这行读法：把 X、y 交给它，它切出四份还给你：</span>
+<span class="cm">#   X_train（训练用题目）、X_test（考试用题目）、y_train、y_test（对应的答案）</span>
+<span class="cm"># test_size=0.2 → 拿 20% 当考试用；random_state=42 → 固定随机，每次切得一样</span>
+</code></pre>
+
+<h3>⑫ 第 364 题 · 加载数据集（答案：<code>load_iris</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 从「datasets（数据集）」抽屉里拿「鸢尾花数据」→ 填 load_iris</span>
+iris = <span class="blank">____</span>()                        <span class="cm"># 调用它，把数据读进来，起名 iris → 同一个词</span>
+X, y = iris.data, iris.target           <span class="cm"># data 是特征（题目），target 是标签（答案）</span>
+<span class="cm"># iris = 鸢尾花。load = 加载。合起来 load_iris，全小写，中间下划线</span>
+</code></pre>
+
+<h3>⑬ 第 116 题 · 准确率（答案：<code>accuracy_score</code>，或者用自带的 <code>score</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> <span class="blank">____</span>      <span class="cm"># 从「metrics（指标）」抽屉里拿算准确率的工具 → 填 accuracy_score</span>
+y_pred = model.predict(X_test)                <span class="cm"># 先让它把测试题猜一遍</span>
+acc = <span class="blank">____</span>(y_test, y_pred)               <span class="cm"># 拿"真答案"和"它猜的"比一比 → 同一个词</span>
+<span class="cm"># 或者直接用 model.</span><span class="blank">____</span><span class="cm">(X_test, y_test) → 填 score，效果一样，还省一行</span>
+<span class="cm"># 注意参数顺序：accuracy_score(真实答案, 预测结果)，别写反</span>
+</code></pre>
+
+<h3>⑭ 第 358 题 · 混淆矩阵（答案：<code>confusion_matrix</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 指标抽屉里另一个工具 → 填 confusion_matrix</span>
+cm = <span class="blank">____</span>(y_test, y_pred)         <span class="cm"># 喂真答案和预测结果，得到一张"对/错"的统计表 → 同一个词</span>
+print(cm)                              <span class="cm"># 打印出来看</span>
+<span class="cm"># 混淆矩阵 = 一张 2×2（或多类）的表，统计"本来是什么、被猜成什么"各多少例</span>
+</code></pre>
+
+<h3>⑮ 第 359 题 · 均方误差（答案：<code>mean_squared_error</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 指标抽屉里，但这个是给"回归"用的 → 填 mean_squared_error</span>
+mse = <span class="blank">____</span>(y_test, y_pred)        <span class="cm"># 算误差平方的平均值 → 同一个词</span>
+<span class="cm"># 拆开看：mean(平均) + squared(平方) + error(误差)，三个词拼起来</span>
+<span class="cm"># 一句话记：分类看 accuracy，回归看 MSE</span>
+</code></pre>
+
+<h3>⑯ 第 360 题 · 轮廓系数（答案：<code>silhouette_score</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 指标抽屉里，这个是给"聚类"用的 → 填 silhouette_score</span>
+s = <span class="blank">____</span>(X, labels)              <span class="cm"># 要喂两样：原始特征 X + 聚类给出的簇编号 labels → 同一个词</span>
+<span class="cm"># silhouette = 剪影/轮廓。取值 −1 到 1，越接近 1 说明簇内紧、簇间远，聚得越好</span>
+<span class="cm"># 注意它不收 y（因为聚类没有答案），收的是 labels</span>
+</code></pre>
+
+<h3>⑰ 第 371 题 · 交叉验证（答案：<code>cross_val_score</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 模型选择抽屉 → 填 cross_val_score</span>
+scores = <span class="blank">____</span>(model, X, y, cv=5)              <span class="cm"># 把数据切成 5 份，轮流拿一份当考题，重复 5 次 → 同一个词</span>
+<span class="cm"># cross(交叉) + val(validation 验证) + score(分数)</span>
+<span class="cm"># 好处：比分一次训练/测试更稳，不会因为"刚好切到简单的题"而虚高</span>
+</code></pre>
+
+<h3>⑱ 第 372 题 · 网格搜索调参（答案：<code>GridSearchCV</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> <span class="blank">____</span>   <span class="cm"># 还是模型选择抽屉 → 填 GridSearchCV</span>
+gs = <span class="blank">____</span>(model, param_grid, cv=5)             <span class="cm"># 给它模型 + 一张"参数候选表"，它把每种组合都试一遍 → 同一个词</span>
+gs.fit(X_train, y_train)                        <span class="cm"># 开始搜索</span>
+<span class="cm"># Grid(网格) + Search(搜索) + CV(交叉验证)。搜完 gs.best_params_ 是最优参数</span>
+</code></pre>
+
+<h3>⑲ 第 105 题 · KNN 训练 + 预测（两个空：<code>fit</code>、<code>predict</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+iris = load_iris()                              <span class="cm"># 读数据</span>
+X, y = iris.data, iris.target                   <span class="cm"># 拆成题目和答案</span>
+model = KNeighborsClassifier(n_neighbors=3)     <span class="cm"># 造机器，看 3 个邻居</span>
+model.<span class="blank">____</span>(X, y)      <span class="cm"># ① 训练 → 填 fit</span>
+pred = model.<span class="blank">____</span>(X)   <span class="cm"># ② 预测 → 填 predict</span>
+<span class="cm"># 这道题是"送分题"：两个空就是三兄弟里的前两个，顺序不会反——先学，再猜</span>
+</code></pre>
+
+<h3>⑳ 第 112 题 · K-means 聚类（两个空：<code>KMeans</code>、<code>fit</code>）</h3>
+<pre><code><span class="kw">from</span> sklearn.cluster <span class="kw">import</span> <span class="blank">____</span>      <span class="cm"># 从「cluster（聚类）」抽屉里拿 K 均值 → 填 KMeans</span>
+model = <span class="blank">____</span>(n_clusters=3, random_state=42)   <span class="cm"># 造机器，n_clusters=3 就是分 3 堆（就是 K）→ 同一个词</span>
+model.<span class="blank">____</span>(X)                              <span class="cm"># 训练。注意括号里只有 X，没有 y → 填 fit</span>
+labels = model.labels_                          <span class="cm"># 取每个样本被分到第几堆</span>
+<span class="cm"># 双空题判断法：import 后面那个空填类名，model. 后面那个空填方法名，一类一法</span>
+</code></pre>
+
+<h2>零之三、剩下 9 个词（不在重点 6 章，但可能考）</h2>
+<p>逻辑和上面完全一样，只是换了个名字。每个给你一句话，认脸就行。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>空的位置</th><th>答案</th><th>一句话</th><th>题号</th></tr>
+<tr><td><code>from sklearn.svm import ____</code></td><td><code>SVC</code></td><td>SVM 分类器，就三个字母；参数 <code>kernel</code> 是核函数、<code>C</code> 是惩罚</td><td>110</td></tr>
+<tr><td><code>from sklearn.naive_bayes import ____</code></td><td><code>MultinomialNB</code></td><td>朴素贝叶斯，文本/词频用"多项式"版（垃圾邮件识别）</td><td>111</td></tr>
+<tr><td><code>from sklearn.naive_bayes import ____</code></td><td><code>GaussianNB</code></td><td>朴素贝叶斯，连续数值特征用"高斯"版</td><td>362</td></tr>
+<tr><td><code>from sklearn.ensemble import ____</code></td><td><code>RandomForestClassifier</code></td><td>随机森林，一堆决策树投票</td><td>114</td></tr>
+<tr><td><code>from sklearn.ensemble import ____</code></td><td><code>AdaBoostClassifier</code></td><td>AdaBoost，串行纠错的提升法</td><td>363</td></tr>
+<tr><td><code>from sklearn.decomposition import ____</code></td><td><code>PCA</code></td><td>主成分分析降维，<code>n_components=2</code> 就是降到 2 维</td><td>113</td></tr>
+<tr><td><code>from sklearn.decomposition import ____</code></td><td><code>TruncatedSVD</code></td><td>截断 SVD，另一种降维，用于稀疏矩阵</td><td>361</td></tr>
+<tr><td><code>from sklearn.preprocessing import ____</code></td><td><code>StandardScaler</code></td><td>标准化（把每个特征拉成均值 0、方差 1）</td><td>115</td></tr>
+<tr><td><code>pca.____</code>（不带括号）</td><td><code>explained_variance_ratio_</code></td><td>每个主成分解释了多少方差占比，用来决定取几个主成分</td><td>374</td></tr>
+</table>
+</div>
+
+<div class="tip">
+<b>如果只有 20 分钟，就干这一件事：</b>把上面"第一堆 8 个类名"抄在纸上，每个念三遍，然后遮住中文，看英文能不能说出它是干嘛的。<br>
+<b>第二天考场上遇到代码题，按这个顺序判断：</b>① 空在 <code>import</code> 后面 → 首选类名，首字母大写；② 空后面紧跟括号且下一行也是同一个空 → 类名两处填一遍；③ 空在 <code>model.</code> 后面带括号 → 只会是 <code>fit</code> / <code>predict</code> / <code>score</code>；④ 不带括号 → 带下划线的属性。<b>四步走完，29 道题没有一道跑出这个范围。</b>
+</div>
+
 <h2>一、所有代码题，其实都是同一个五步套路</h2>
 <p>机器学习代码在 Python 里长什么样？就这么五步，一步不多：</p>
 <div class="step">
