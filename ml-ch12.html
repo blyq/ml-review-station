@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 12 章 · 125 题答案速查</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:#111827;font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:50px}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:16px}
+header h1{margin:0;font-size:19px}
+header p{margin:6px 0 0;font-size:12.5px;opacity:.93;line-height:1.7}
+main{max-width:840px;margin:0 auto;padding:12px 10px}
+h2{font-size:16px;margin:24px 0 6px;color:#1d4ed8;border-left:5px solid #60a5fa;padding-left:9px}
+.hint{background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #3b82f6;border-radius:8px;padding:10px 12px;font-size:13px;color:#1e3a8a;line-height:1.8;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin:6px 0}
+th,td{border:1px solid #e5e7eb;padding:5px 6px;vertical-align:top;line-height:1.5}
+th{background:#dbeafe;color:#1e3a8a;font-size:12px;text-align:left}
+td.q{width:42%}
+td.a{width:9%;text-align:center;font-weight:900;white-space:nowrap}
+td.e{width:49%;color:#4b5563;font-size:12px}
+td.a.ok{color:#15803d}
+td.a.no{color:#b91c1c}
+td.a.one,td.a.multi{color:#1d4ed8}
+td.a.fill{color:#b45309;font-size:12px;font-weight:700;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>第 12 章 · 125 题答案速查</h1>
+<p>不带讲解，只有"题干长什么样 → 答案是什么"。明早 2 分钟滑一遍就够。要看懂原理就去看那个 9 分 53 秒的视频。</p>
+</header>
+<main>
+<div class="hint"><b>怎么用：</b>不要逐字读题干，<b>扫一眼关键词，看答案那一列</b>。目标是"见到这个词能想起答案"，不是理解。</div>
+<h2>单选题（62 道）</h2>
+<table>
+<tr><th>题（题干精简）</th><th>答案</th><th>正确项 / 一句话</th></tr>
+<tr><td class="q">神经网络中接收原始数据的是：</td><td class="a one">A</td><td class="e">A. 输入层</td></tr>
+<tr><td class="q">CNN中负责缩小特征图、减少计算量的是：</td><td class="a one">B</td><td class="e">B. 池化层</td></tr>
+<tr><td class="q">RNN主要适合处理哪类数据？</td><td class="a one">B</td><td class="e">B. 序列数据（文本、语音）</td></tr>
+<tr><td class="q">一个Epoch表示：</td><td class="a one">B</td><td class="e">B. 完整训练一遍全部数据</td></tr>
+<tr><td class="q">神经网络可以按</td><td class="a one">C</td><td class="e">C. 网络结构分类</td></tr>
+<tr><td class="q">在误差逆传播算法中,输出层神经元权重的调整机制和感知机的学习…</td><td class="a one">C</td><td class="e">C. 遵循相同的原理,激励函数可能有所不同</td></tr>
+<tr><td class="q">tensorflow系统中有客户机、分布式主机、工作服务和四…</td><td class="a one">B</td><td class="e">B. 内核工具</td></tr>
+<tr><td class="q">神经网络由许多神经元(Neuron)组成,下列关于神经元的陈…</td><td class="a one">C</td><td class="e">C. 上述都正确</td></tr>
+<tr><td class="q">关于卷积神经网络的说法不正确的是</td><td class="a one">D</td><td class="e">D. 在一个卷积层中,一般只有一个卷积核</td></tr>
+<tr><td class="q">关于池化层,以下哪种说法是错误的:</td><td class="a one">B</td><td class="e">B. 池化层不参与反向传播</td></tr>
+<tr><td class="q">以下说法错误的是</td><td class="a one">A</td><td class="e">A. 当你运行一个图时,仅仅提供占位符的值。</td></tr>
+<tr><td class="q">conv2d = nn.Conv2d(in_channels…</td><td class="a one">B</td><td class="e">B. 4*102*102</td></tr>
+<tr><td class="q">张量x 的维度定义为(2, 3, 4, 1),执行x = t…</td><td class="a one">D</td><td class="e">D. (2,1,3,4)</td></tr>
+<tr><td class="q">给定一个长度为n的不完整单词序列,我们希望预测下一个字母是什…</td><td class="a one">C</td><td class="e">C. RNN/LSTM</td></tr>
+<tr><td class="q">有关前馈神经网络的认识正确的是。</td><td class="a one">A</td><td class="e">A. 神经网络训练过程是拟合训练数据模式的过程</td></tr>
+<tr><td class="q">关于卷积层,以下哪种说法是错误的:</td><td class="a one">B</td><td class="e">B. 某个二维卷积层用于处理形状为3*100*…</td></tr>
+<tr><td class="q">关于激活函数,以下说法中错误的是:</td><td class="a one">A</td><td class="e">A. tanh可以由sigmoid平移伸缩得到…</td></tr>
+<tr><td class="q">以下关于神经网络的描述正确的说法是。</td><td class="a one">C</td><td class="e">C. 训练神经网络是一个很耗时的过程</td></tr>
+<tr><td class="q">对于图像识别问题(比如识别照片中的猫),神经网络模型更适合解…</td><td class="a one">A</td><td class="e">A. 卷积神经网络</td></tr>
+<tr><td class="q">以下有关recurrent neural network(循…</td><td class="a one">B</td><td class="e">B. 循环神经网络是空间维度的展开,是一个树结…</td></tr>
+<tr><td class="q">以下哪个领域不适合应用前馈神经网络。</td><td class="a one">B</td><td class="e">B. 对基金公司的客户进行分组,了解每组客户的…</td></tr>
+<tr><td class="q">神经网络的基本特性不包括下面哪个?</td><td class="a one">A</td><td class="e">A. 复杂性</td></tr>
+<tr><td class="q">以下不属于一个简单的循环神经网络组成的是</td><td class="a one">D</td><td class="e">D. 运输层</td></tr>
+<tr><td class="q">全连接神经网络如果输入层维度为200维,隐藏层有300个神经…</td><td class="a one">C</td><td class="e">C. 60000</td></tr>
+<tr><td class="q">下列哪一项不是人工神经元模型的三种基本组成元素之一?</td><td class="a one">C</td><td class="e">C. 张量</td></tr>
+<tr><td class="q">卷积神经网络主要执行的操作不包括。</td><td class="a one">D</td><td class="e">D. 降维</td></tr>
+<tr><td class="q">如果神经元的误差对某输入的权重的偏导大于零说明。</td><td class="a one">B</td><td class="e">B. 权重应减小</td></tr>
+<tr><td class="q">在一个神经网络里,确定每一个神经元的权重和偏差是模型拟合训练…</td><td class="a one">D</td><td class="e">D. 赋予一个初始值,然后迭代更新权重,直至代…</td></tr>
+<tr><td class="q">假设你的输入是一个300×300的彩色图像,而你没有使用卷积…</td><td class="a one">C</td><td class="e">C. 27,000,100</td></tr>
+<tr><td class="q">是机器学习的一部分，与神经网络一起工作。</td><td class="a one">B</td><td class="e">B. 深度学习</td></tr>
+<tr><td class="q">循环神经网络的本质是?</td><td class="a one">A</td><td class="e">A. 让计算机拥有像人一样的记忆的能力</td></tr>
+<tr><td class="q">以下哪种方法不能给网络增强记忆能力?</td><td class="a one">A</td><td class="e">A. 前馈神经网络</td></tr>
+<tr><td class="q">你有一个63x63x16输入卷,与32个过滤器进行卷积,每个…</td><td class="a one">C</td><td class="e">C. 29x29x32</td></tr>
+<tr><td class="q">如果现在要对一组数据分类,我们不知道这组数据最终分成几类,那…</td><td class="a one">B</td><td class="e">B. SOM神经网络</td></tr>
+<tr><td class="q">循环神经网络的长期依赖问题是哪一年发现的?</td><td class="a one">A</td><td class="e">A. 1991</td></tr>
+<tr><td class="q">卷积核的尺寸通常输入数组,卷积核在输入数组上滑动,在每个位置…</td><td class="a one">A</td><td class="e">A. 小于</td></tr>
+<tr><td class="q">多层感知机的三层结构不包括哪一层?</td><td class="a one">D</td><td class="e">D. 连接层</td></tr>
+<tr><td class="q">训练多层感知机模型通常用什么算法</td><td class="a one">A</td><td class="e">A. BP算法</td></tr>
+<tr><td class="q">在一个神经网络里,知道每一个神经元的权重和偏差是最重要的一步…</td><td class="a one">C</td><td class="e">C. 赋予一个初始值,通过检查跟最佳值的差值,…</td></tr>
+<tr><td class="q">使用感知机模型的前提是</td><td class="a one">B</td><td class="e">B. 数据线性可分</td></tr>
+<tr><td class="q">假定在神经网络中的隐藏层中使用了激活函数 X。在特定神经元给…</td><td class="a one">B</td><td class="e">B. tanh</td></tr>
+<tr><td class="q">假设你有一个 64×64×16 维度的输入卷。一个 1×1 …</td><td class="a one">C</td><td class="e">C. 17</td></tr>
+<tr><td class="q">神经网络研究的发展大致经过了个阶段</td><td class="a one">D</td><td class="e">D. 四</td></tr>
+<tr><td class="q">下面不是神经网络的特性有</td><td class="a one">A</td><td class="e">A. 串行分布处理</td></tr>
+<tr><td class="q">以下哪个不是人工神经网络的基本特征?</td><td class="a one">B</td><td class="e">B. 局限性</td></tr>
+<tr><td class="q">下面哪一项不属于BP网络的主要能力</td><td class="a one">C</td><td class="e">C. 纠错能力</td></tr>
+<tr><td class="q">切片方式中,x[1:3]代表:</td><td class="a one">B</td><td class="e">B. 读取第2,3张图片,步长为1</td></tr>
+<tr><td class="q">下列不是常见的激活函数有</td><td class="a one">D</td><td class="e">D. fun</td></tr>
+<tr><td class="q">当前输入共有m个通道,那么我们应该用多深的卷积核?</td><td class="a one">A</td><td class="e">A. m个</td></tr>
+<tr><td class="q">TensorFlow 中的基本数据类型包括?</td><td class="a one">A</td><td class="e">A. 数值型、字符串型、布尔型</td></tr>
+<tr><td class="q">神经网络的强大之处在于。(单选题)</td><td class="a one">B</td><td class="e">B. 并行处理能力</td></tr>
+<tr><td class="q">课件中训练多层感知机神经网络时,一共循环了次。(单选题)</td><td class="a one">C</td><td class="e">C. 10000</td></tr>
+<tr><td class="q">Sigmoid函数的输出范围是。(单选题)</td><td class="a one">D</td><td class="e">D. (0,1)</td></tr>
+<tr><td class="q">埃尔曼神经网络是。(单选题)</td><td class="a one">B</td><td class="e">B. 反馈神经网络</td></tr>
+<tr><td class="q">有关前馈神经网络的认识正确的是。 (单选题)</td><td class="a one">A</td><td class="e">A. 神经网络训练过程是拟合训练数据模式的过程</td></tr>
+<tr><td class="q">在随机学习模式下,如果神经元的实际输出大于期望输出,权重应。…</td><td class="a one">C</td><td class="e">C. 若相应输入大于零:减小</td></tr>
+<tr><td class="q">梯度下降算法的正确步骤是什么1.计算预测值和真实值之间的误差…</td><td class="a one">D</td><td class="e">D. 43152</td></tr>
+<tr><td class="q">BP神经网络训练过程中如何减少陷入最小极值点。(简答题)</td><td class="a one">A</td><td class="e">A. 以多组不同参数初始化多个神经网络,按标准…</td></tr>
+<tr><td class="q">假设有5个大小为7×7、步长(S)为1的卷积核。此时如果你向…</td><td class="a one">B</td><td class="e">B. 218×218×5</td></tr>
+<tr><td class="q">哪一种网络是一种处理时序数据的神经网络，常用于语音识别、机器…</td><td class="a one">A</td><td class="e">A. 循环神经网络</td></tr>
+<tr><td class="q">已知输入的形状为 3×24×24，想要输出的形状为 16×2…</td><td class="a one">C</td><td class="e">C. 3 * 16 * 3 * 3，填充为 1…</td></tr>
+<tr><td class="q">已知池化层的输入为 3×224×224，池化层形状为 2×2…</td><td class="a one">D</td><td class="e">D. 3×112×112</td></tr>
+</table>
+<h2>多选题（17 道）</h2>
+<table>
+<tr><th>题（题干精简）</th><th>答案</th><th>正确项 / 一句话</th></tr>
+<tr><td class="q">常见的激活函数有：</td><td class="a multi">A、B、C、D</td><td class="e">A. sigmoid；B. ReLU；C. tanh；D. softmax</td></tr>
+<tr><td class="q">CNN的典型组成包括：</td><td class="a multi">A、B、C</td><td class="e">A. 卷积层；B. 池化层；C. 全连接层</td></tr>
+<tr><td class="q">如果训练(RNN)神经网络使用的学习率太大可能将出现什么结果…</td><td class="a multi">A、C</td><td class="e">A. 训练过程中代价函数的震荡；C. 网络将无法收敛</td></tr>
+<tr><td class="q">优化卷积神经网络训练的方法有。</td><td class="a multi">B、C</td><td class="e">B. 局部最小值法；C. MBGD</td></tr>
+<tr><td class="q">下列关于人工神经网络结构表述正确的是</td><td class="a multi">A、C</td><td class="e">A. 多层隐藏层；C. 一层输入层</td></tr>
+<tr><td class="q">前馈神经网络适用的场景为。</td><td class="a multi">A、D</td><td class="e">A. 多分类问题；D. 需要较快的测试响应速度</td></tr>
+<tr><td class="q">循环神经网络在对序列的非线性特征进行学习时具有一定优势,体现…</td><td class="a multi">A、B、C</td><td class="e">A. 具有记忆性；B. 参数共享；C. 图灵完备</td></tr>
+<tr><td class="q">循环神经网络(RNN)存在哪些改进RNN?</td><td class="a multi">A、B、C</td><td class="e">A. 双向RNN；B. 深层双向RNN；C. Pyramidal RNN</td></tr>
+<tr><td class="q">一个完整的人工神经网络包括</td><td class="a multi">A、C</td><td class="e">A. 一层输入层；C. 多层隐藏层</td></tr>
+<tr><td class="q">Kohonen神经网络是由哪些单元组成的。(多选题)</td><td class="a multi">A、B、C</td><td class="e">A. 输入层；B. 输出层；C. 权向量</td></tr>
+<tr><td class="q">前馈神经网络适用的场景为。 (多选题)</td><td class="a multi">B、D</td><td class="e">B. 需要较快的测试响应速度；D. 多分类问题</td></tr>
+<tr><td class="q">卷积神经网络可以用来进行。 (多选题)</td><td class="a multi">A、B、D</td><td class="e">A. 图像分类；B. 物体检测；D. 图像标题</td></tr>
+<tr><td class="q">LeNet神经网络的特征提取器包括下列哪些部分。 (多选题)</td><td class="a multi">A、B、D</td><td class="e">A. 输入层；B. 卷积层；D. 池化层</td></tr>
+<tr><td class="q">优化卷积神经网络训练的方法有。 (多选题)</td><td class="a multi">A、B</td><td class="e">A. 局部最小值法；B. MBGD</td></tr>
+<tr><td class="q">下列哪些场景可以应用循环神经网络。 (多选题)</td><td class="a multi">A、B、D</td><td class="e">A. 上下文预测；B. 实时翻译；D. 语音识别</td></tr>
+<tr><td class="q">关于神经网络的相关概念,说法错误的有哪些。 (多选题)</td><td class="a multi">A、B</td><td class="e">A. 对激活函数的输出结果进行范围限定,有助于…；B. ReLU函数中所有负值均被截断为结果0,…</td></tr>
+<tr><td class="q">长短期记忆网络隐层神经元的三个门是。 (多选题)</td><td class="a multi">A、B、D</td><td class="e">A. 输入门；B. 输出门；D. 遗忘门</td></tr>
+</table>
+<h2>判断题（29 道）</h2>
+<table>
+<tr><th>题（题干精简）</th><th>答案</th><th>正确项 / 一句话</th></tr>
+<tr><td class="q">池化操作会增大特征图的尺寸。</td><td class="a no">错</td><td class="e">错。池化是下采样，缩小尺寸、减少计算量。</td></tr>
+<tr><td class="q">Epoch数量越多，模型效果一定越好。</td><td class="a no">错</td><td class="e">错。太多会导致过拟合。</td></tr>
+<tr><td class="q">对于深层次的神经网络,梯度由最末层逐渐向首层传播,梯度弥散一般更有可能出现在网络…</td><td class="a ok">对</td><td class="e">梯度逐层相乘，层数越多越容易衰减到接近 0，所以最靠近输入的…</td></tr>
+<tr><td class="q">TensorFlow开源框架由苹果公司提出。（谷歌）</td><td class="a no">错</td><td class="e">TensorFlow 是谷歌（Google Brain）开源…</td></tr>
+<tr><td class="q">深度学习目前已经全面替代机器学习技术。</td><td class="a no">错</td><td class="e">深度学习只是机器学习的一个子领域，传统算法在表格数据、小样本…</td></tr>
+<tr><td class="q">基于LSTM股票走势预测问题可以转换为回归问题。</td><td class="a ok">对</td><td class="e">预测股价输出的是连续数值，本质就是回归任务，所以这个转换成立…</td></tr>
+<tr><td class="q">我们把神经网络从输入到输出的计算过程叫做前向传播。</td><td class="a ok">对</td><td class="e">输入经过各层计算得到输出的过程叫前向传播；根据误差回传梯度才…</td></tr>
+<tr><td class="q">卷积神经网络通过充分利用局部相关性和权值共享的思想,大大地减少了网络的参数量,从…</td><td class="a ok">对</td><td class="e">局部连接＋权值共享让参数量不与图像尺寸成正比，训练更快，也更…</td></tr>
+<tr><td class="q">能在同一个会话中运行两个图吗?</td><td class="a no">错</td><td class="e">一个 Session 实例只对应一个计算图，不能同时运行两个…</td></tr>
+<tr><td class="q">提高卷积核(convolutional kernel)的大小一定会显著提升卷积神…</td><td class="a no">错</td><td class="e">卷积核变大感受野变大，但参数和计算量上升、容易过拟合，不是「…</td></tr>
+<tr><td class="q">单层感知机模型是最简单的一种神经网络模型,不包含隐藏层,也只能处理线性任务。</td><td class="a ok">对</td><td class="e">单层感知机没有隐藏层，只能划一条线性决策边界，处理不了 XO…</td></tr>
+<tr><td class="q">全连接神经网络和卷积神经网络都引入权值共享的思想来提升训练效率。</td><td class="a no">错</td><td class="e">只有卷积层有权值共享，全连接层的每一条连接都有独立权重。</td></tr>
+<tr><td class="q">卷积神经网络通常由若干个卷积层、激活层、池化层,以及全连接层组成</td><td class="a ok">对</td><td class="e">典型 CNN 由若干卷积层、激活层、池化层组成，最后接全连接…</td></tr>
+<tr><td class="q">变量在调用其初始化器的时候被初始化,在会话结束的时候被销毁</td><td class="a ok">对</td><td class="e">变量必须显式调用初始化器才会被赋值，会话结束时资源释放、变量…</td></tr>
+<tr><td class="q">感知机无法解决异或XOR问题的缺陷导致了第一次人工神经网络研究的衰退。</td><td class="a ok">对</td><td class="e">Minsky 指出单层感知机无法解决异或问题，神经网络研究因…</td></tr>
+<tr><td class="q">人工神经网络的基本特性有拓扑性、发散性和结构性。</td><td class="a no">错</td><td class="e">教材列的是拓扑性、学习性、稳定收敛性，「发散性」「结构性」不…</td></tr>
+<tr><td class="q">循环神经网络是一种处理时序数据的神经网络?</td><td class="a ok">对</td><td class="e">RNN 的隐藏状态沿时间步传递，天生适合处理时序数据。</td></tr>
+<tr><td class="q">语句a_val=a.eval(session=sess)和a_val=sess.…</td><td class="a ok">对</td><td class="e">a.eval(session=sess) 就是 sess.r…</td></tr>
+<tr><td class="q">神经网络的训练过程不需要人工标记的样本数据集</td><td class="a no">错</td><td class="e">监督训练必须有带标签的样本；不需要标签的是无监督学习。</td></tr>
+<tr><td class="q">循环神经网络一般使用反向传播梯度下降法更新权重。</td><td class="a ok">对</td><td class="e">RNN 用沿时间反向传播（BPTT）＋梯度下降来更新权重。</td></tr>
+<tr><td class="q">语句a_val=eval(session=sess)和a_val=sess.ru…</td><td class="a no">错</td><td class="e">eval 是张量对象的方法，正确写法是 a.eval(ses…</td></tr>
+<tr><td class="q">全连接层有张量和层两种实现方式。</td><td class="a ok">对</td><td class="e">全连接层可以用底层张量运算（matmul＋add）手写，也可…</td></tr>
+<tr><td class="q">TensorFlow是基于数据流图的,用于大规模分布式数值计算的开源框架。</td><td class="a ok">对</td><td class="e">TensorFlow 用数据流图描述计算：节点是运算，边是流…</td></tr>
+<tr><td class="q">人工神经网络的基本特性有拓扑性、学习性和稳定收敛性</td><td class="a ok">对</td><td class="e">教材列出的基本特性是拓扑性、学习性、稳定收敛性。</td></tr>
+<tr><td class="q">全连接层的实现方式有张量方式以及层方式实现</td><td class="a ok">对</td><td class="e">全连接层可以手写张量运算（matmul+add），也可以直接…</td></tr>
+<tr><td class="q">用tensorflow实现线性回归,主要考察的是一个tf的一个实现思路</td><td class="a ok">对</td><td class="e">这道题考察的是用 TensorFlow 实现线性回归的思路：…</td></tr>
+<tr><td class="q">循环神经网络可以将过去输入的内容以及这些内容所产生的影响进行量化,并与当前输入的…</td><td class="a ok">对</td><td class="e">RNN 把历史信息编码进隐藏状态，与当前输入一起参与训练，这…</td></tr>
+<tr><td class="q">可以在同一个会话中运行两个图。</td><td class="a no">错</td><td class="e">一个 Session 只绑定一个计算图，不能在同一会话里跑两…</td></tr>
+<tr><td class="q">长跨度依赖问题是卷积神经网络的缺陷,循环神经网络解决了这个问题。 (判断题)</td><td class="a no">错</td><td class="e">说反了。长跨度依赖是 RNN 的问题（LSTM 就是为解决它…</td></tr>
+</table>
+<h2>填空题（16 道）</h2>
+<table>
+<tr><th>题（题干精简）</th><th>答案</th><th>正确项 / 一句话</th></tr>
+<tr><td class="q">神经网络的三类基本层：输入层、隐藏层、____层。</td><td class="a fill">输出</td><td class="e"></td></tr>
+<tr><td class="q">CNN中通过____操作提取局部特征（卷积核滑动做点积）。</td><td class="a fill">卷积</td><td class="e"></td></tr>
+<tr><td class="q">卷积神经网络(Convolutional Neural Network,CNN)…</td><td class="a fill">前馈</td><td class="e"></td></tr>
+<tr><td class="q">在TensorFlow 中通过 ____可以方便地完成 = 乘方运算,也可以通过…</td><td class="a fill">tf.pow;tf.pow(x, a)</td><td class="e"></td></tr>
+<tr><td class="q">神经网络按拓扑结构可分为____型结构和互联型结构。</td><td class="a fill">层次</td><td class="e"></td></tr>
+<tr><td class="q">MLP包括输入层、____层、输出层三部分。</td><td class="a fill">隐藏</td><td class="e"></td></tr>
+<tr><td class="q">MLP包括____层、____层、____层三部分。</td><td class="a fill">输入 / 隐藏 / 输出</td><td class="e"></td></tr>
+<tr><td class="q">在TensorFlow 中乘除是最基本的数学运算,分别通过____,____,函…</td><td class="a fill">tf.multiply / tf.divide</td><td class="e"></td></tr>
+<tr><td class="q">Broadcasting 也叫____,它是一种轻量级张量复制的手段,在逻辑上扩…</td><td class="a fill">广播机制;自动扩展</td><td class="e"></td></tr>
+<tr><td class="q">____是指在一个部分学习的特征也能用在另一部分上。</td><td class="a fill">权值共享</td><td class="e"></td></tr>
+<tr><td class="q">神经网络按信息传递方向可分为前馈网络和____网络。</td><td class="a fill">反馈</td><td class="e"></td></tr>
+<tr><td class="q">神经网络按信息传递方向可分为____和反馈网络。</td><td class="a fill">前馈网络</td><td class="e"></td></tr>
+<tr><td class="q">卷积神经网络(CNN)由输入层、卷积层、池化层、____层组成</td><td class="a fill">全连接</td><td class="e"></td></tr>
+<tr><td class="q">在TensorFlow 中加减乘除是最基本的数学运算,分别通过____,____…</td><td class="a fill">tf.add / tf.subtract / tf.multiply / tf.divide</td><td class="e"></td></tr>
+<tr><td class="q">____执行 tensorflow 中张量数据类型转换。</td><td class="a fill">tf.cast</td><td class="e"></td></tr>
+<tr><td class="q">语句 a_val=sess.run(a) 与 a_val=a.eval(sess…</td><td class="a fill">等价;相等;等价</td><td class="e"></td></tr>
+</table>
+<h2>代码补全（1 道）</h2>
+<table>
+<tr><th>题（题干精简）</th><th>答案</th><th>正确项 / 一句话</th></tr>
+<tr><td class="q">查看模型准确率，补全评分方法：</td><td class="a fill">accuracy_score / score</td><td class="e"></td></tr>
+</table>
+</main>
+</body>
+</html>
