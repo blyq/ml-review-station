@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器学习 · 考前救命卡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:#111827;font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 0 60px}
+header{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:20px;letter-spacing:1px}
+header p{margin:6px 0 0;font-size:12.5px;opacity:.92;line-height:1.7}
+main{max-width:820px;margin:0 auto;padding:14px 12px}
+h2{font-size:17px;margin:26px 0 8px;color:#b91c1c;border-left:5px solid #ef4444;padding-left:9px}
+.hint{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;border-radius:8px;padding:10px 12px;font-size:13px;color:#7c2d12;line-height:1.8;margin:8px 0 12px}
+.hint b{color:#b45309}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px;margin:6px 0 10px}
+th,td{border:1px solid #e5e7eb;padding:6px 7px;vertical-align:top;line-height:1.55}
+th{background:#fee2e2;color:#7f1d1d;font-size:12.5px;text-align:left}
+td.q{width:47%}
+td.a{width:8%;text-align:center;white-space:nowrap}
+td.e{width:45%;color:#6b7280;font-size:12.5px}
+b.t{color:#15803d}
+b.f{color:#b91c1c}
+td.a2{color:#1d4ed8;font-weight:700;font-size:13px}
+td.c{width:38%}
+td.c code{font-family:Consolas,Menlo,monospace;font-size:12.5px;color:#b91c1c;background:#fef2f2;padding:1px 4px;border-radius:4px;word-break:break-all}
+tr.chh td{background:#f3f4f6;color:#374151;font-weight:700;font-size:12.5px}
+ol{padding-left:20px;margin:6px 0}
+li{font-size:14px;margin:5px 0;line-height:1.75}
+.warn{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px 12px;font-size:13.5px;color:#7f1d1d;line-height:1.8}
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.toc a{font-size:12.5px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:4px 11px;color:#b91c1c;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>考前救命卡</h1>
+<p>老师没有给考纲。"第一章 第二章 第三章 第四章 第七章 第十二章"是同学按学习通有作业的部分整理的复习范围，出题概率大，但<b>不是定死</b>，所以第 5、6、8、9、10、11 章也给你留了一行认脸。</p>
+<div class="toc"><a href="#b1">① 代码 20 词</a><a href="#b2">② 判断 106</a><a href="#b3">③ 填空 50</a><a href="#b4">④ 其余 6 章</a><a href="#b5">⑤ 考场纪律</a></div>
+</header>
+<main>
+
+<h2 id="b1">① 代码题 20 个词（睡前只看这一块）</h2>
+<div class="hint"><b>真相：代码题不是写代码。</b>卷面代码整段印好，只挖一个空 <code>____</code>，你填<b>一个词</b>。<b>三条铁律：</b>空在 <code>import</code> 后面 → 填工具名（<b>首字母大写是类</b>，全小写是函数）；<code>model.____(</code> 带括号 → 只有 fit / predict / score；<code>model.____</code> 不带括号 → 带下划线的属性。</div>
+<table>
+<tr><th>答案（照抄，注意大小写）</th><th>中文</th><th>出现在</th></tr>
+<tr><td class="c"><code>KNeighborsClassifier</code></td><td>K 近邻分类器</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>DecisionTreeClassifier</code></td><td>决策树分类器</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>DecisionTreeRegressor</code></td><td>决策树回归器</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>LinearRegression</code></td><td>线性回归</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>LogisticRegression</code></td><td>逻辑回归（做分类）</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>Ridge</code></td><td>岭回归（L2 正则）</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>KMeans</code></td><td>K 均值聚类</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>fit</code></td><td>训练（喂数据让它学）</td><td class="e">model.____(</td></tr>
+<tr><td class="c"><code>predict</code></td><td>预测（让它猜）</td><td class="e">model.____(</td></tr>
+<tr><td class="c"><code>score</code></td><td>打分（准确率 / R²）</td><td class="e">model.____(</td></tr>
+<tr><td class="c"><code>labels_</code></td><td>每个样本的簇编号</td><td class="e">model.____ 不带括号</td></tr>
+<tr><td class="c"><code>load_iris</code></td><td>加载鸢尾花数据</td><td class="e">import 后面</td></tr>
+<tr><td class="c"><code>train_test_split</code></td><td>切训练集/测试集</td><td class="e">import 后面</td></tr>
+<tr><td class="c"><code>accuracy_score</code></td><td>准确率（分类）</td><td class="e">import 后面</td></tr>
+<tr><td class="c"><code>confusion_matrix</code></td><td>混淆矩阵</td><td class="e">import 后面</td></tr>
+<tr><td class="c"><code>mean_squared_error</code></td><td>均方误差（回归）</td><td class="e">import 后面</td></tr>
+<tr><td class="c"><code>silhouette_score</code></td><td>轮廓系数（聚类）</td><td class="e">import 后面</td></tr>
+<tr><td class="c"><code>cross_val_score</code></td><td>交叉验证打分</td><td class="e">import 后面</td></tr>
+<tr><td class="c"><code>GridSearchCV</code></td><td>网格搜索调参</td><td class="e">import 后面 / model=</td></tr>
+<tr><td class="c"><code>explained_variance_ratio_</code></td><td>各主成分方差占比</td><td class="e">model.____ 不带括号</td></tr>
+</table>
+<div class="hint">双空题就两种组合：<b><code>fit|predict</code></b>（先学再猜）、<b><code>KMeans|fit</code></b>（import 处填类名、model. 处填方法名）。</div>
+
+<h2 id="b2">② 判断题 106 道（明早第一件事，从第 1 章往下滑）</h2>
+<div class="hint">判断题只值两个选项，<b>看到"一定 / 只能 / 全部 / 都是"这类绝对词，八成是错的</b>；看到"可能 / 一般 / 通常"八成是对的。滑一遍，只记"我原来以为反了"的那些。</div>
+<table>
+<tr><th>题干</th><th>答</th><th>为什么</th></tr>
+<tr class="chh"><td colspan="3">第 1 章 概述 · 18 道判断</td></tr>
+<tr><td class="q">无监督学习需要使用带标签的训练数据。</td><td class="a"><b class="f">错</b></td><td class="e">错</td></tr>
+<tr><td class="q">划分训练集/验证集/测试集的 purpose 是为了评估模型在新数据…</td><td class="a"><b class="t">对</b></td><td class="e">对</td></tr>
+<tr><td class="q">人工智能研究的基本内容包括知识表示、机器感知、机器思维、机器学习和机…</td><td class="a"><b class="t">对</b></td><td class="e">知识表示、机器感知、机器思维、机器学习、机器行为，这五项是人工智能研究的基本内容</td></tr>
+<tr><td class="q">机器学习的主要目标是找到一个可以完美拟合训练数据的模型。</td><td class="a"><b class="f">错</b></td><td class="e">机器学习的目标是泛化到没见过的数据，而不是完美拟合训练集——后者恰恰是过拟合的表现</td></tr>
+<tr><td class="q">人工智能(Artificial intelligence)是研究、开…</td><td class="a"><b class="t">对</b></td><td class="e">这段话就是人工智能的标准定义：模拟、延伸和扩展人的智能，最终目标是让计算机模拟人的思维和行为</td></tr>
+<tr><td class="q">回归问题和分类问题都有可能发生过拟合。</td><td class="a"><b class="t">对</b></td><td class="e">只要模型复杂度超过数据能支撑的程度，分类和回归都会过拟合</td></tr>
+<tr><td class="q">常见的监督算法有，决策树，SVM，K-均值</td><td class="a"><b class="f">错</b></td><td class="e">K-均值是聚类算法，不需要标签，不属于监督算法</td></tr>
+<tr><td class="q">回归和分类都是有监督学习问题</td><td class="a"><b class="t">对</b></td><td class="e">回归和分类都需要带标签的训练数据，只是标签类型不同：连续值还是离散类别</td></tr>
+<tr><td class="q">回归和分类都是有监督学习。</td><td class="a"><b class="t">对</b></td><td class="e">回归和分类都需要带标签的数据，都属于监督学习</td></tr>
+<tr><td class="q">人工智能学科研究的主要内容包括:知识表示、自动推理和搜索方法、机器学…</td><td class="a"><b class="t">对</b></td><td class="e">人工智能研究的主要内容包括知识表示、自动推理和搜索、机器学习与知识获取、知识处理系统</td></tr>
+<tr><td class="q">人工神经网络中也存在符号的运算。</td><td class="a"><b class="f">错</b></td><td class="e">人工神经网络的基本单元是加权求和加激活函数，处理的是连续数值（向量、矩阵），不做显式的符号推…</td></tr>
+<tr><td class="q">关于模式识别的分类，其中区别监督分类和非监督分类的关键是看其有无足够…</td><td class="a"><b class="t">对</b></td><td class="e">监督分类依赖已知类别的训练样本（先验知识），无监督分类没有类别标签、只能靠样本自身分布聚类</td></tr>
+<tr><td class="q">强人工智能观点认为能够制造出具有意识的独立思考的机器。</td><td class="a"><b class="t">对</b></td><td class="e">强人工智能（Strong AI）主张造出真正拥有意识、能独立思考的机器，而不是只模仿智能行为</td></tr>
+<tr><td class="q">“机器能够智能地行动（其行动看起来如同它们是有智能的）”的断言被哲学…</td><td class="a"><b class="f">错</b></td><td class="e">“机器表现得像有智能”只要求行为层面像人，这是弱人工智能（Weak AI）的立场，图灵测试就…</td></tr>
+<tr><td class="q">机器学习数据集可划分为训练集和测试集</td><td class="a"><b class="t">对</b></td><td class="e">为了评估模型对“没见过的新数据”的表现，必须把数据分成训练集（学参数）和测试集（评估），否则…</td></tr>
+<tr><td class="q">机器学习致力于研究如何通过计算的手段，利用经验来改善系统自身的性能。</td><td class="a"><b class="t">对</b></td><td class="e">这是 Mitchel 给出的机器学习经典定义：机器学习研究如何用计算手段、借助经验（数据）改…</td></tr>
+<tr><td class="q">聚类是监督学习的代表，这样的表述正确吗？</td><td class="a"><b class="f">错</b></td><td class="e">聚类是无监督学习的代表，它没有类别标签，靠样本间相似度自行分组</td></tr>
+<tr><td class="q">k折交叉验证是留一法的特例，这种表达正确吗？</td><td class="a"><b class="f">错</b></td><td class="e">留一法是 k 折交叉验证的特例（k 等于样本数、每次只留一个样本做验证），不是反过来</td></tr>
+<tr class="chh"><td colspan="3">第 2 章 KNN · 11 道判断</td></tr>
+<tr><td class="q">KNN算法对特征的尺度（量纲）很敏感。</td><td class="a"><b class="t">对</b></td><td class="e">对</td></tr>
+<tr><td class="q">K值越大越容易过拟合。</td><td class="a"><b class="f">错</b></td><td class="e">错</td></tr>
+<tr><td class="q">k近邻分类只能用于二分类问题。</td><td class="a"><b class="f">错</b></td><td class="e">KNN 的多数表决天然支持多分类：取 K 个邻居里票数最多的类别即可，不限于二分类</td></tr>
+<tr><td class="q">对于k近邻法，k值越大，分类效果越好。</td><td class="a"><b class="f">错</b></td><td class="e">k 太大时距离很远的样本也参与投票，决策边界变模糊，容易欠拟合，不是越大越好</td></tr>
+<tr><td class="q">knn算法只适合小数据集，数据量大时，要计算预测点与所有点的距离，计…</td><td class="a"><b class="t">对</b></td><td class="e">KNN 预测时每个新样本都要和全部训练样本算距离，数据量大时计算和存储开销都很高</td></tr>
+<tr><td class="q">KNN算法在测试时花费更多计算，而不是训练时。</td><td class="a"><b class="t">对</b></td><td class="e">KNN 是懒惰学习，训练阶段只存数据，预测阶段才做大量距离计算，所以测试更费时</td></tr>
+<tr><td class="q">在K近邻算法中，当K值增大时，预测结果的可靠性也会随之增强。</td><td class="a"><b class="f">错</b></td><td class="e">K 增大到一定程度会把其他类别的点也纳入投票，边界糊掉，可靠性反而下降</td></tr>
+<tr><td class="q">两个向量之间的余弦距离等于1减这两个向量的余弦相似度。</td><td class="a"><b class="t">对</b></td><td class="e">余弦距离定义为 1−余弦相似度，相似度越高、距离越小</td></tr>
+<tr><td class="q">k近邻算法的核心是k值和距离度量的选取。</td><td class="a"><b class="t">对</b></td><td class="e">KNN 没有训练过程，效果主要看 K 值和距离度量的选择</td></tr>
+<tr><td class="q">k近邻是机器学习中有监督学习的解决分类和回归任务的一种算法。</td><td class="a"><b class="t">对</b></td><td class="e">KNN 能分类也能回归，两种用法都需要标签，属于有监督学习</td></tr>
+<tr><td class="q">对于分类问题，k近邻算法通过投票的方式来确定新数据点的类别。</td><td class="a"><b class="t">对</b></td><td class="e">分类时 KNN 让 K 个最近邻居投票，票数最多的类别就是预测结果</td></tr>
+<tr class="chh"><td colspan="3">第 3 章 决策树 · 23 道判断</td></tr>
+<tr><td class="q">决策树模型通常需要先做特征缩放。</td><td class="a"><b class="f">错</b></td><td class="e">错</td></tr>
+<tr><td class="q">信息增益越大，说明该特征划分效果越好。</td><td class="a"><b class="t">对</b></td><td class="e">对</td></tr>
+<tr><td class="q">信息增益越大，说明用该属性划分后样本纯度的提升越大。</td><td class="a"><b class="t">对</b></td><td class="e">信息增益=划分前的信息熵−划分后的加权信息熵，差值越大说明纯度提升越多，ID3 就选信息增益…</td></tr>
+<tr><td class="q">决策树通常不需要对特征做归一化。</td><td class="a"><b class="t">对</b></td><td class="e">决策树只看特征取值的大小顺序来划分，不依赖距离或梯度，所以量纲不影响结果，不用归一化</td></tr>
+<tr><td class="q">创建决策树的基本原则就是简单的就是最好的,只要能实现同样的功能,决策…</td><td class="a"><b class="t">对</b></td><td class="e">这就是奥卡姆剃刀原则：同样效果下选更简单的树，简单意味着更好的泛化</td></tr>
+<tr><td class="q">使用剪枝的方法可以避免决策树发生过拟合的问题,一般是从叶子节点开始合…</td><td class="a"><b class="t">对</b></td><td class="e">后剪枝自底向上，把子树替换成叶节点，相当于从叶子开始合并，用来防止过拟合</td></tr>
+<tr><td class="q">信息熵的值域是[0,1],值越大表示确定性越大。</td><td class="a"><b class="f">错</b></td><td class="e">两处都错：信息熵没有 1 的上限（最大 log2(k)），而且熵越大越不确定，不是越确定</td></tr>
+<tr><td class="q">决策树的生成只考虑局部最优,相对地,决策树的剪枝则考虑全部最优。</td><td class="a"><b class="t">对</b></td><td class="e">建树是贪心算法，每一步只看局部最优</td></tr>
+<tr><td class="q">决策树是⼀种⾮参数的监督学习⽅法，它主要⽤于分类和回归。</td><td class="a"><b class="t">对</b></td><td class="e">决策树不假设数据服从什么分布，属于非参数方法，既能分类也能回归</td></tr>
+<tr><td class="q">如果对决策树进行剪枝可以减小决策树的复杂度，提高决策树的专一性能力。</td><td class="a"><b class="f">错</b></td><td class="e">剪枝提高的是泛化能力，不是「专一性」</td></tr>
+<tr><td class="q">集合信息的度量方式称为熵?。</td><td class="a"><b class="t">对</b></td><td class="e">信息熵就是度量集合信息量（不确定性）的方式</td></tr>
+<tr><td class="q">决策树越复杂，分类能力越强。</td><td class="a"><b class="f">错</b></td><td class="e">树太复杂会把训练集的噪声也学进去，过拟合之后分类能力反而下降</td></tr>
+<tr><td class="q">基尼指数与信息增益在决策树划分时的优化方向相同。</td><td class="a"><b class="t">对</b></td><td class="e">两者都是让划分后的纯度提升，只是计算方式不同：一个用熵，一个用基尼指数</td></tr>
+<tr><td class="q">剪枝操作是决策树算法应对欠拟合的主要手段。</td><td class="a"><b class="f">错</b></td><td class="e">剪枝是降低模型复杂度，解决的是过拟合</td></tr>
+<tr><td class="q">基尼指数越小表示数据集的纯度越高。</td><td class="a"><b class="t">对</b></td><td class="e">基尼指数为 0 表示样本全属于同一类，纯度最高</td></tr>
+<tr><td class="q">决策树的叶子节点对应样本的类别标签。</td><td class="a"><b class="t">对</b></td><td class="e">叶子节点存的是预测结果（类别或数值），从根到叶的路径就是判定规则</td></tr>
+<tr><td class="q">剪枝后的决策树，其深度不会比未剪枝的树更大。</td><td class="a"><b class="t">对</b></td><td class="e">对</td></tr>
+<tr><td class="q">决策树算法可以直接处理缺失值数据。</td><td class="a"><b class="f">错</b></td><td class="e">常规决策树需要完整的特征值才能划分，缺失值得先填补或单独处理</td></tr>
+<tr><td class="q">ID3决策树算法可以直接处理连续型特征变量。</td><td class="a"><b class="f">错</b></td><td class="e">ID3 只支持离散特征，连续特征要先做离散化</td></tr>
+<tr><td class="q">决策树的预剪枝操作可能带来欠拟合风险。</td><td class="a"><b class="t">对</b></td><td class="e">预剪枝看到当前划分不提升就停止，可能把后面有用的划分也挡掉，带来欠拟合</td></tr>
+<tr><td class="q">C4.5决策树算法使用信息增益比作为划分标准。</td><td class="a"><b class="t">对</b></td><td class="e">C4.5 用信息增益率（信息增益除以属性固有值），校正信息增益对多值属性的偏好</td></tr>
+<tr><td class="q">决策树算法中的信息增益准则会对取值数目较多的属性产生偏好。</td><td class="a"><b class="t">对</b></td><td class="e">取值越多的属性越容易把样本切细，信息增益天然偏好它们，这正是引入增益率的原因</td></tr>
+<tr><td class="q">剪枝操作可以在决策树构建完成后进行。</td><td class="a"><b class="t">对</b></td><td class="e">后剪枝就是先把树长完整，再回头剪掉没用的枝</td></tr>
+<tr class="chh"><td colspan="3">第 4 章 线性模型 · 14 道判断</td></tr>
+<tr><td class="q">逻辑回归虽然叫'回归'，但其实是分类模型。</td><td class="a"><b class="t">对</b></td><td class="e">对</td></tr>
+<tr><td class="q">线性回归中，如果拟合直线过原点，截距项为0。</td><td class="a"><b class="t">对</b></td><td class="e">对</td></tr>
+<tr><td class="q">线性模型只能处理线性可分的问题。</td><td class="a"><b class="f">错</b></td><td class="e">加上多项式特征或用核方法后，线性模型也能处理非线性、线性不可分的问题</td></tr>
+<tr><td class="q">线性回归主要用于解决回归问题，其因变量是连续的值。</td><td class="a"><b class="t">对</b></td><td class="e">回归预测的是连续值，这是它区别于分类的根本点</td></tr>
+<tr><td class="q">如果两个变量相关，那么它们一定是线性关系。</td><td class="a"><b class="f">错</b></td><td class="e">相关不一定是线性相关，也可能是抛物线这类曲线关系</td></tr>
+<tr><td class="q">逻辑回归是一种广义线性回归，通过回归对数几率的方式将线性回归应用于分…</td><td class="a"><b class="t">对</b></td><td class="e">逻辑回归用 Sigmoid 把线性输出映射成概率，属于广义线性模型，所以这个说法成立</td></tr>
+<tr><td class="q">在一个监督学习问题f:x→y中,输出y的值域是离散的,例如R,那么这…</td><td class="a"><b class="f">错</b></td><td class="e">输出是离散类别时是分类问题，不是回归</td></tr>
+<tr><td class="q">在一个监督学习问题f:x→y中,输出y的值域是连续的,例如R,那么这…</td><td class="a"><b class="t">对</b></td><td class="e">输出值域连续，说明学的是数值映射，属于回归</td></tr>
+<tr><td class="q">对回归问题和分类问题的评价，最常用的指标都是准确率和召回率。</td><td class="a"><b class="f">错</b></td><td class="e">准确率、召回率是分类指标</td></tr>
+<tr><td class="q">线性回归问题就是试图学习一个线性模型尽可能准确地预测新样本地输出值。</td><td class="a"><b class="t">对</b></td><td class="e">线性回归的目标就是学一个线性函数，让新样本的预测值尽量接近真实值</td></tr>
+<tr><td class="q">线性回归是一种有监督机器学习算法，它使用真实的标签进行训练。</td><td class="a"><b class="t">对</b></td><td class="e">训练时需要真实的 y 值，因此属于监督学习</td></tr>
+<tr><td class="q">随机梯度下降,每次迭代时候,使用一个样本。</td><td class="a"><b class="t">对</b></td><td class="e">SGD 每一步只用一个（或一个小批量）样本来估计梯度，更新频繁但方向震荡</td></tr>
+<tr><td class="q">回归问题和分类问题都是监督学习。</td><td class="a"><b class="t">对</b></td><td class="e">回归和分类都需要带标签的训练数据，都属于监督学习</td></tr>
+<tr><td class="q">线性模型只能处理线性可分的数据。</td><td class="a"><b class="f">错</b></td><td class="e">加上多项式特征或使用核方法后，线性模型也能处理非线性、线性不可分的数据</td></tr>
+<tr class="chh"><td colspan="3">第 7 章 聚类 · 11 道判断</td></tr>
+<tr><td class="q">K-means算法保证收敛到全局最优解。</td><td class="a"><b class="f">错</b></td><td class="e">错</td></tr>
+<tr><td class="q">DBSCAN能够识别出噪声点（离群点）。</td><td class="a"><b class="t">对</b></td><td class="e">对</td></tr>
+<tr><td class="q">K-means只能处理数值型数据。</td><td class="a"><b class="f">错</b></td><td class="e">把类别特征编码成数值后 K-means 也能用，它只是更适合数值型数据，不是「只能」处理数值…</td></tr>
+<tr><td class="q">聚类的目的是对样本集合进行自动分类，以发掘数据中隐藏的信息、结构，从…</td><td class="a"><b class="t">对</b></td><td class="e">聚类就是在没有标签的情况下自动分组，发掘数据中隐藏的结构，这个说法成立</td></tr>
+<tr><td class="q">K-Means方法是基于划分的聚类方法</td><td class="a"><b class="t">对</b></td><td class="e">K-means 属于基于划分（原型）的聚类，把样本分到最近的簇中心</td></tr>
+<tr><td class="q">聚类和分类的区别在于用于聚类的训练样本的类标记是未知的。</td><td class="a"><b class="t">对</b></td><td class="e">聚类样本的类别标记未知，分类样本有已知标签，这是两者的根本区别</td></tr>
+<tr><td class="q">聚类算法是一种有监督学习算法。</td><td class="a"><b class="f">错</b></td><td class="e">聚类不需要标签，是无监督学习，不是有监督</td></tr>
+<tr><td class="q">聚类算法是一种无监督学习的算法</td><td class="a"><b class="t">对</b></td><td class="e">聚类是无监督学习的典型代表，这个说法成立</td></tr>
+<tr><td class="q">k均值是一种产生聚类的基于密度的聚类算法，簇的个数由算法自动的确定。</td><td class="a"><b class="f">错</b></td><td class="e">K-means 是基于原型/划分的聚类，簇数 K 必须人为指定</td></tr>
+<tr><td class="q">k均值算法，是一种原型聚类算法。</td><td class="a"><b class="t">对</b></td><td class="e">K-means 用簇中心（原型）代表每个簇，属于原型聚类</td></tr>
+<tr><td class="q">聚类算法中的谱聚类算法是一种分层算法。</td><td class="a"><b class="f">错</b></td><td class="e">谱聚类基于图拉普拉斯矩阵的特征分解，不是层次算法</td></tr>
+<tr class="chh"><td colspan="3">第 12 章 深度学习 · 29 道判断</td></tr>
+<tr><td class="q">池化操作会增大特征图的尺寸。</td><td class="a"><b class="f">错</b></td><td class="e">错</td></tr>
+<tr><td class="q">Epoch数量越多，模型效果一定越好。</td><td class="a"><b class="f">错</b></td><td class="e">错</td></tr>
+<tr><td class="q">对于深层次的神经网络,梯度由最末层逐渐向首层传播,梯度弥散一般更有可…</td><td class="a"><b class="t">对</b></td><td class="e">梯度逐层相乘，层数越多越容易衰减到接近 0，所以最靠近输入的开始几层最容易出现梯度弥散</td></tr>
+<tr><td class="q">TensorFlow开源框架由苹果公司提出。（谷歌）</td><td class="a"><b class="f">错</b></td><td class="e">TensorFlow 是谷歌（Google Brain）开源的，不是苹果公司的产品</td></tr>
+<tr><td class="q">深度学习目前已经全面替代机器学习技术。</td><td class="a"><b class="f">错</b></td><td class="e">深度学习只是机器学习的一个子领域，传统算法在表格数据、小样本场景下依然有优势，「全面替代」不…</td></tr>
+<tr><td class="q">基于LSTM股票走势预测问题可以转换为回归问题。</td><td class="a"><b class="t">对</b></td><td class="e">预测股价输出的是连续数值，本质就是回归任务，所以这个转换成立</td></tr>
+<tr><td class="q">我们把神经网络从输入到输出的计算过程叫做前向传播。</td><td class="a"><b class="t">对</b></td><td class="e">输入经过各层计算得到输出的过程叫前向传播</td></tr>
+<tr><td class="q">卷积神经网络通过充分利用局部相关性和权值共享的思想,大大地减少了网络…</td><td class="a"><b class="t">对</b></td><td class="e">局部连接＋权值共享让参数量不与图像尺寸成正比，训练更快，也更容易堆出深网络</td></tr>
+<tr><td class="q">能在同一个会话中运行两个图吗?</td><td class="a"><b class="f">错</b></td><td class="e">一个 Session 实例只对应一个计算图，不能同时运行两个不同的图，所以「能」是错的</td></tr>
+<tr><td class="q">提高卷积核(convolutional kernel)的大小一定会显…</td><td class="a"><b class="f">错</b></td><td class="e">卷积核变大感受野变大，但参数和计算量上升、容易过拟合，不是「一定提升性能」</td></tr>
+<tr><td class="q">单层感知机模型是最简单的一种神经网络模型,不包含隐藏层,也只能处理线…</td><td class="a"><b class="t">对</b></td><td class="e">单层感知机没有隐藏层，只能划一条线性决策边界，处理不了 XOR 这类线性不可分问题</td></tr>
+<tr><td class="q">全连接神经网络和卷积神经网络都引入权值共享的思想来提升训练效率。</td><td class="a"><b class="f">错</b></td><td class="e">只有卷积层有权值共享，全连接层的每一条连接都有独立权重</td></tr>
+<tr><td class="q">卷积神经网络通常由若干个卷积层、激活层、池化层,以及全连接层组成</td><td class="a"><b class="t">对</b></td><td class="e">典型 CNN 由若干卷积层、激活层、池化层组成，最后接全连接层输出分类结果</td></tr>
+<tr><td class="q">变量在调用其初始化器的时候被初始化,在会话结束的时候被销毁</td><td class="a"><b class="t">对</b></td><td class="e">变量必须显式调用初始化器才会被赋值，会话结束时资源释放、变量销毁</td></tr>
+<tr><td class="q">感知机无法解决异或XOR问题的缺陷导致了第一次人工神经网络研究的衰退…</td><td class="a"><b class="t">对</b></td><td class="e">Minsky 指出单层感知机无法解决异或问题，神经网络研究因此进入第一次低谷</td></tr>
+<tr><td class="q">人工神经网络的基本特性有拓扑性、发散性和结构性。</td><td class="a"><b class="f">错</b></td><td class="e">教材列的是拓扑性、学习性、稳定收敛性，「发散性」「结构性」不是基本特性</td></tr>
+<tr><td class="q">循环神经网络是一种处理时序数据的神经网络?</td><td class="a"><b class="t">对</b></td><td class="e">RNN 的隐藏状态沿时间步传递，天生适合处理时序数据</td></tr>
+<tr><td class="q">语句a_val=a.eval(session=sess)和a_val…</td><td class="a"><b class="t">对</b></td><td class="e">a.eval(session=sess) 就是 sess.run(a) 的简写形式，两者等价</td></tr>
+<tr><td class="q">神经网络的训练过程不需要人工标记的样本数据集</td><td class="a"><b class="f">错</b></td><td class="e">监督训练必须有带标签的样本</td></tr>
+<tr><td class="q">循环神经网络一般使用反向传播梯度下降法更新权重。</td><td class="a"><b class="t">对</b></td><td class="e">RNN 用沿时间反向传播（BPTT）＋梯度下降来更新权重</td></tr>
+<tr><td class="q">语句a_val=eval(session=sess)和a_val=s…</td><td class="a"><b class="f">错</b></td><td class="e">eval() 是张量对象的方法，正确写法是 a.eval(session=sess)，缺少张…</td></tr>
+<tr><td class="q">全连接层有张量和层两种实现方式。</td><td class="a"><b class="t">对</b></td><td class="e">全连接层可以用底层张量运算（matmul＋add）手写，也可以直接用 tf.layers /…</td></tr>
+<tr><td class="q">TensorFlow是基于数据流图的,用于大规模分布式数值计算的开源…</td><td class="a"><b class="t">对</b></td><td class="e">TensorFlow 用数据流图描述计算：节点是运算，边是流动的张量，天然支持分布式执行</td></tr>
+<tr><td class="q">人工神经网络的基本特性有拓扑性、学习性和稳定收敛性</td><td class="a"><b class="t">对</b></td><td class="e">教材列出的基本特性是拓扑性、学习性、稳定收敛性</td></tr>
+<tr><td class="q">全连接层的实现方式有张量方式以及层方式实现</td><td class="a"><b class="t">对</b></td><td class="e">全连接层可以手写张量运算（matmul+add），也可以直接用现成的 Dense 层，两种实…</td></tr>
+<tr><td class="q">用tensorflow实现线性回归,主要考察的是一个tf的一个实现思…</td><td class="a"><b class="t">对</b></td><td class="e">这道题考察的是用 TensorFlow 实现线性回归的思路：定义变量、写损失、选优化器、迭代…</td></tr>
+<tr><td class="q">循环神经网络可以将过去输入的内容以及这些内容所产生的影响进行量化,并…</td><td class="a"><b class="t">对</b></td><td class="e">RNN 把历史信息编码进隐藏状态，与当前输入一起参与训练，这就是它能利用上下文的原因</td></tr>
+<tr><td class="q">可以在同一个会话中运行两个图。</td><td class="a"><b class="f">错</b></td><td class="e">一个 Session 只绑定一个计算图，不能在同一会话里跑两个不同的图</td></tr>
+<tr><td class="q">长跨度依赖问题是卷积神经网络的缺陷,循环神经网络解决了这个问题。 (…</td><td class="a"><b class="f">错</b></td><td class="e">说反了</td></tr>
+</table>
+
+<h2 id="b3">③ 填空题 50 道（答案都是短词，扫一遍）</h2>
+<table>
+<tr><th>题干</th><th>答案</th></tr>
+<tr class="chh"><td colspan="2">第 1 章 概述 · 4 道填空</td></tr>
+<tr><td class="q">机器学习分为 supervised（____学习）和 unsupervised（____…</td><td class="a2">监督 / 无监督</td></tr>
+<tr><td class="q">数据的三个划分集分别是：训练集、____集、测试集。</td><td class="a2">验证</td></tr>
+<tr><td class="q">构成产生式系统的三要素数据库、____________和推理机。</td><td class="a2">规则库</td></tr>
+<tr><td class="q">我们要用概率模型对数据和标签进行学习，需要数据/标签对服从某种概率分布，称为数据 ___…</td><td class="a2">生成</td></tr>
+<tr class="chh"><td colspan="2">第 2 章 KNN · 7 道填空</td></tr>
+<tr><td class="q">KNN的中文全称是 ____ 算法。</td><td class="a2">K近邻</td></tr>
+<tr><td class="q">准确率 Accuracy = (TP+TN) / (____)。</td><td class="a2">TP+TN+FP+FN</td></tr>
+<tr><td class="q">K-近邻算法善于解决 ____学习中的分类问题。</td><td class="a2">监督;有监督</td></tr>
+<tr><td class="q">当k越小时，就越容易欠拟合;当k越大时，模型越容易过拟合。这种说法是____的。</td><td class="a2">错误;错;不正确</td></tr>
+<tr><td class="q">对于离散型特征值或特征空间中存在较多噪声的情况，____距离更合适可以通过交叉验证等方法…</td><td class="a2">曼哈顿</td></tr>
+<tr><td class="q">在 k 近邻算法中，我们通常使用 ____度量来计算数据点之间的距离。</td><td class="a2">欧几里得距离;欧氏距离</td></tr>
+<tr><td class="q">K值的减小就意味着整体模型变得____，容易发生____</td><td class="a2">复杂 / 过拟合</td></tr>
+<tr class="chh"><td colspan="2">第 3 章 决策树 · 10 道填空</td></tr>
+<tr><td class="q">决策树常用的三种划分准则是信息增益、增益率和____系数。</td><td class="a2">基尼</td></tr>
+<tr><td class="q">决策树剪枝分为预剪枝和 ____。</td><td class="a2">后剪枝</td></tr>
+<tr><td class="q">CART 回归树划分节点时使用的准则通常是 ____ 误差。</td><td class="a2">平方</td></tr>
+<tr><td class="q">决策树学习中将已生成的树进行简化的过程称为____ 。</td><td class="a2">剪枝</td></tr>
+<tr><td class="q">决策树预剪枝通过设定____深度限制树的生长。(2.0)</td><td class="a2">最大</td></tr>
+<tr><td class="q">决策树中信息增益的计算需要依赖特征的____度。(2.0)</td><td class="a2">熵</td></tr>
+<tr><td class="q">决策树后剪枝通过____策略替换子树来降低过拟合风险。(2.0)</td><td class="a2">叶节点</td></tr>
+<tr><td class="q">决策树分裂节点时使用的基尼系数反映了数据集的____程度。(2.0)</td><td class="a2">不纯净</td></tr>
+<tr><td class="q">CART决策树在回归任务中使用____作为节点分裂准则。(2.0)</td><td class="a2">平方误差</td></tr>
+<tr><td class="q">决策树C4.5算法使用____比率改进信息增益的偏差问题。(2.0)</td><td class="a2">信息增益</td></tr>
+<tr class="chh"><td colspan="2">第 4 章 线性模型 · 8 道填空</td></tr>
+<tr><td class="q">线性回归试图最小化____平方和来拟合数据。</td><td class="a2">误差</td></tr>
+<tr><td class="q">逻辑回归使用____函数把输出压到0~1之间。</td><td class="a2">Sigmoid</td></tr>
+<tr><td class="q">逻辑回归是机器学习中的一种____模型。</td><td class="a2">分类;分类模型</td></tr>
+<tr><td class="q">Softmax回归模型中的激活函数是____函数。</td><td class="a2">Softmax;Softmax函数</td></tr>
+<tr><td class="q">在线性回归模型中，我们通常使用____来求解最优的权重向量。</td><td class="a2">最小二乘法;最小二乘</td></tr>
+<tr><td class="q">如果回归模型的评估采⽤RMSE，真实值为[200,205,300,400],预测值为[2…</td><td class="a2">48.6</td></tr>
+<tr><td class="q">如果回归模型的评估采⽤MAE,真实值为[100,150,250,350],预测值为[10…</td><td class="a2">15.3</td></tr>
+<tr><td class="q">在线性模型中，我们的目标是找到一个最佳拟合线，使得所有数据点到这条线的距离(即 ____…</td><td class="a2">残差平方和</td></tr>
+<tr class="chh"><td colspan="2">第 7 章 聚类 · 5 道填空</td></tr>
+<tr><td class="q">K-means算法需要事先指定聚类的个数____。</td><td class="a2">K</td></tr>
+<tr><td class="q">DBSCAN的两个核心参数是 ε（邻域半径）和 ____。</td><td class="a2">minPts</td></tr>
+<tr><td class="q">聚类算法模型评估中的SSE(The sum of squares due to erro…</td><td class="a2">误差平方和;残差平方和</td></tr>
+<tr><td class="q">聚类算法中____结合了聚类的凝聚度(Cohesion)和分离度(Separation)…</td><td class="a2">轮廓系数法;轮廓系数</td></tr>
+<tr><td class="q">聚类算法是一种典型的____学习算法，主要用于将相似的样本自动归到一个类别中。</td><td class="a2">无监督;无监督学习</td></tr>
+<tr class="chh"><td colspan="2">第 12 章 深度学习 · 16 道填空</td></tr>
+<tr><td class="q">神经网络的三类基本层：输入层、隐藏层、____层。</td><td class="a2">输出</td></tr>
+<tr><td class="q">CNN中通过____操作提取局部特征（卷积核滑动做点积）。</td><td class="a2">卷积</td></tr>
+<tr><td class="q">卷积神经网络(Convolutional Neural Network,CNN)是一种_…</td><td class="a2">前馈</td></tr>
+<tr><td class="q">在TensorFlow 中通过 ____可以方便地完成 = 乘方运算,也可以通过运算符*…</td><td class="a2">tf.pow;tf.pow(x, a)</td></tr>
+<tr><td class="q">神经网络按拓扑结构可分为____型结构和互联型结构。</td><td class="a2">层次</td></tr>
+<tr><td class="q">MLP包括输入层、____层、输出层三部分。</td><td class="a2">隐藏</td></tr>
+<tr><td class="q">MLP包括____层、____层、____层三部分。</td><td class="a2">输入 / 隐藏 / 输出</td></tr>
+<tr><td class="q">在TensorFlow 中乘除是最基本的数学运算,分别通过____,____,函数实现。</td><td class="a2">tf.multiply / tf.divide</td></tr>
+<tr><td class="q">Broadcasting 也叫____,它是一种轻量级张量复制的手段,在逻辑上扩展张量数…</td><td class="a2">广播机制;自动扩展</td></tr>
+<tr><td class="q">____是指在一个部分学习的特征也能用在另一部分上。</td><td class="a2">权值共享</td></tr>
+<tr><td class="q">神经网络按信息传递方向可分为前馈网络和____网络。</td><td class="a2">反馈</td></tr>
+<tr><td class="q">神经网络按信息传递方向可分为____和反馈网络。</td><td class="a2">前馈网络</td></tr>
+<tr><td class="q">卷积神经网络(CNN)由输入层、卷积层、池化层、____层组成</td><td class="a2">全连接</td></tr>
+<tr><td class="q">在TensorFlow 中加减乘除是最基本的数学运算,分别通过____,____,___…</td><td class="a2">tf.add / tf.subtract / tf.multiply / tf.divide</td></tr>
+<tr><td class="q">____执行 tensorflow 中张量数据类型转换。</td><td class="a2">tf.cast</td></tr>
+<tr><td class="q">语句 a_val=sess.run(a) 与 a_val=a.eval(session=…</td><td class="a2">等价;相等;等价</td></tr>
+</table>
+
+<h2 id="b4">④ 其余 6 章：每章 5 道认脸（万一考了，别空着）</h2>
+<div class="hint">这 6 章共 103 题，<b>不要深挖</b>。下面每章给你 5 道，看完你至少能在选项里认出"这词我见过"。</div>
+<table>
+<tr class="chh"><td colspan="2">第 5 章 SVM（29 题）</td></tr>
+<tr><td class="q">SVM中决定分界线位置的样本叫：</td><td class="a2">B. 支持向量</td></tr>
+<tr><td class="q">SVM处理线性不可分数据时，通常引入：</td><td class="a2">A. 核函数</td></tr>
+<tr><td class="q">SVM只能处理线性可分的数据。</td><td class="a2">错</td></tr>
+<tr><td class="q">支持向量是离分界线最近的那些样本点。</td><td class="a2">对</td></tr>
+<tr><td class="q">支持向量机是一个分类器,超平面上的数据是支持向量,超平面以外…</td><td class="a2">错</td></tr>
+<tr class="chh"><td colspan="2">第 6 章 贝叶斯（17 题）</td></tr>
+<tr><td class="q">朴素贝叶斯的核心假设是：</td><td class="a2">A. 特征之间相互独立</td></tr>
+<tr><td class="q">看到数据之前对概率的猜测称为：</td><td class="a2">B. 先验概率</td></tr>
+<tr><td class="q">拉普拉斯平滑的作用是：</td><td class="a2">B. 避免概率为0</td></tr>
+<tr><td class="q">朴素贝叶斯假设各个特征之间条件独立。</td><td class="a2">对</td></tr>
+<tr><td class="q">先验概率是看到数据之后更新得到的概率。</td><td class="a2">错</td></tr>
+<tr class="chh"><td colspan="2">第 8 章 PCA（15 题）</td></tr>
+<tr><td class="q">PCA的全称是：</td><td class="a2">A. 主成分分析</td></tr>
+<tr><td class="q">PCA通过寻找什么方向来确定主成分？</td><td class="a2">B. 方差最大</td></tr>
+<tr><td class="q">PCA的主成分之间是：</td><td class="a2">B. 正交的</td></tr>
+<tr><td class="q">PCA适用于：</td><td class="a2">A. 线性数据</td></tr>
+<tr><td class="q">PCA的主成分之间是相互正交的。</td><td class="a2">对</td></tr>
+<tr class="chh"><td colspan="2">第 9 章 SVD（15 题）</td></tr>
+<tr><td class="q">SVD把矩阵A分解为：</td><td class="a2">A. UΣVᵀ</td></tr>
+<tr><td class="q">SVD在推荐系统中的典型应用是：</td><td class="a2">B. 协同过滤</td></tr>
+<tr><td class="q">SVD可以用于图像压缩和推荐系统。</td><td class="a2">对</td></tr>
+<tr><td class="q">奇异值分解 A=UΣVᵀ 中，Σ 是什么矩阵？</td><td class="a2">B. 对角矩阵，对角元素是奇异值</td></tr>
+<tr><td class="q">矩阵的奇异值一定满足：</td><td class="a2">B. 一定是非负实数</td></tr>
+<tr class="chh"><td colspan="2">第 10 章 集成学习（14 题）</td></tr>
+<tr><td class="q">随机森林属于：</td><td class="a2">A. Bagging</td></tr>
+<tr><td class="q">Bagging中基学习器的训练方式是：</td><td class="a2">B. 并行，相互独立</td></tr>
+<tr><td class="q">AdaBoost中，被分错的样本在下一轮的权重会：</td><td class="a2">A. 增大</td></tr>
+<tr><td class="q">Bagging中每个基学习器的训练样本量约为原始的：</td><td class="a2">B. 63.2%</td></tr>
+<tr><td class="q">Stacking中负责汇总结果的学习器叫：</td><td class="a2">B. 元学习器</td></tr>
+<tr class="chh"><td colspan="2">第 11 章 特征工程（13 题）</td></tr>
+<tr><td class="q">独热编码（One-Hot）用于：</td><td class="a2">B. 把类别变量变成0/1向量</td></tr>
+<tr><td class="q">下列哪种属于特征选择的'包裹式'方法？</td><td class="a2">C. 递归特征消除</td></tr>
+<tr><td class="q">处理缺失值常用的两种方法是：</td><td class="a2">A. 删除和填充</td></tr>
+<tr><td class="q">特征缩放对所有机器学习算法都是必须的。</td><td class="a2">错</td></tr>
+<tr><td class="q">独热编码可以把类别文字转换成模型能处理的数值向量。</td><td class="a2">对</td></tr>
+</table>
+
+<h2 id="b5">⑤ 考场纪律（比知识点重要）</h2>
+<div class="warn">
+<ol>
+<li><b>先扫全卷，把判断题和代码题先做完。</b>这两块共 126 道，是你最稳的分，别耗在计算题上。</li>
+<li><b>计算题超过 40 秒没思路就跳过</b>，标记后回头再看。卷面代码题只看空的位置，别读代码逻辑。</li>
+<li><b>多选题不确定时，只选你 100% 确定的项。</b>多选错选漏选都算错，赌一个不确定的选项是负收益。</li>
+<li><b>判断题遇到绝对词就选"错"</b>，遇到"可能/一般/通常"就选"对"。这是刚才那 106 道的统计规律。</li>
+<li><b>最后 5 分钟检查空题。</b>填空和代码题空着是 0 分，写个词至少有概率。</li>
+</ol>
+</div>
+
+<h2>⑥ 睡前 10 分钟：只做这一件事</h2>
+<div class="hint">把上面<b>第 ① 块</b>用手机截屏，明早起床第一眼就看它。别的都别看——<b>睡前看新内容只会有挫败感，看一遍 20 个单词是有效记忆。</b></div>
+
+</main>
+</body>
+</html>
