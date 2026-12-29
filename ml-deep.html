@@ -2276,10 +2276,10 @@ document.querySelectorAll('#ch8 .qbox').forEach(function(box){
 <div class="qbox" data-answer="1">
 <div class="qq">例题 1：SVD 把矩阵分解成</div>
 <button class="opt" data-i="0">A. 两个矩阵相加</button>
-<button class="opt" data-i="1">B. 三个矩阵相乘 UΣVᵀ</button>
+<button class="opt" data-i="1">B. 拆成左矩阵、对角矩阵、右矩阵三个相乘</button>
 <button class="opt" data-i="2">C. 一个矩阵的转置</button>
 <button class="opt" data-i="3">D. 四个矩阵相除</button>
-<div class="fb"><b>答案：B。</b>SVD 的标准形式就是 A = UΣVᵀ，中间 Σ 是对角矩阵，装奇异值。</div>
+<div class="fb"><b>答案：B。</b>SVD 的标准做法就是把矩阵拆成三个相乘，中间那个是对角矩阵，专门装奇异值。</div>
 </div>
 
 <div class="qbox" data-answer="2">
@@ -2982,7 +2982,7 @@ document.querySelectorAll('#ch12 .qbox').forEach(function(box){
 <tr><td>SSE 中文</td><td><b>误差平方和</b></td></tr>
 <tr><td>结合凝聚度和分离度的指标</td><td><b>轮廓系数</b></td></tr>
 <tr><td>PCA 找什么方向</td><td>方差<b>最大</b>的方向；主成分相互<b>正交</b></td></tr>
-<tr><td>SVD 分解式</td><td><code>A = U · Σ · Vᵀ</code>；秩 = 非零<b>奇异值</b>个数</td></tr>
+<tr><td>SVD 分解式</td><td>拆成左矩阵、对角矩阵、右矩阵三个相乘；秩 = 非零<b>奇异值</b>的个数</td></tr>
 <tr><td>Bagging 每个基学习器拿多少样本</td><td>约 <b>63.2%</b></td></tr>
 <tr><td>Boosting 的另一半名字</td><td><b>Boosting</b>（Bagging 和 Boosting 是两大主流）</td></tr>
 <tr><td>独热编码英文</td><td><b>One-Hot</b> Encoding</td></tr>
