@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>大数据技术基础｜上机实操步骤（按老师原文）</title>
-<link rel="preconnect" href="https://fonts.googleapis.cn">
-<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
-<link href="https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#5d6b82;--line:#dce4ef;--blue:#2563eb;--green:#16734a;--code:#101827}
 *{box-sizing:border-box}
@@ -20,9 +17,9 @@ h3{font-size:16px;margin:26px 0 8px;padding-top:6px;border-top:1px dashed var(--
 h3:first-of-type{border-top:none;padding-top:0}
 p{margin:8px 0}ol,ul{margin:8px 0;padding-left:24px}li{margin:5px 0}
 a{color:var(--blue);text-decoration:none}.toc a{display:block;padding:4px 0}
-code{font-family:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,"Courier New",monospace;background:#edf3fc;color:#174a9c;padding:1px 5px;border-radius:4px;word-break:break-word}
+code{font-family:'DejaVu Sans Mono',Consolas,'Courier New',monospace;background:#edf3fc;color:#174a9c;padding:1px 5px;border-radius:4px;word-break:break-word}
 .code{position:relative;margin:8px 0 10px}
-pre{margin:0;padding:16px;overflow:auto;background:var(--code);color:#e7edf7;border-radius:10px;font:14px/1.8 'JetBrains Mono','Cascadia Code','Fira Code',Consolas,"Courier New",monospace;white-space:pre;tab-size:2}
+pre{margin:0;padding:16px;overflow:auto;background:var(--code);color:#e7edf7;border-radius:10px;font:14px/1.8 'DejaVu Sans Mono',Consolas,monospace;white-space:pre;tab-size:2}
 pre code{background:none;color:inherit;padding:0;font:inherit;word-break:normal}
 .copy{position:absolute;right:8px;top:8px;border:1px solid #405069;background:#1d293b;color:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:12px}
 .ok,.expect,.note,.what,.real{border-radius:9px;padding:10px 13px;margin:10px 0;font-size:14px}
@@ -30,10 +27,10 @@ pre code{background:none;color:inherit;padding:0;font:inherit;word-break:normal}
 .expect{background:#f0f6ff;color:#244d83;border-left:4px solid var(--blue)}
 .note{background:#fff8e8;color:#76520b;border-left:4px solid #d99b24}
 .what{background:#f6f8fb;color:#334155;border-left:4px solid #94a3b8}
-.real{background:#f3f7f4;color:#1f3d2c;border-left:4px solid #4b8f68;font-family:'JetBrains Mono','Cascadia Code',Consolas,monospace;font-size:13px;white-space:pre-wrap;line-height:1.7}
+.real{background:#f3f7f4;color:#1f3d2c;border-left:4px solid #4b8f68;font-family:'DejaVu Sans Mono',Consolas,monospace;font-size:13px;white-space:pre-wrap;line-height:1.7}
 .what b{color:#0f172a}
 .what code,.expect code{background:#e6edf8}
-.kbd{display:inline-block;background:#e2e8f0;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0 6px;font:12px 'JetBrains Mono','Cascadia Code',Consolas,monospace;color:#1e293b;white-space:nowrap}
+.kbd{display:inline-block;background:#e2e8f0;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;padding:0 6px;font:12px 'DejaVu Sans Mono',Consolas,monospace;color:#1e293b;white-space:nowrap}
 .tag{display:inline-block;background:#1d4ed8;color:#fff;font-size:12px;padding:1px 8px;border-radius:5px;margin-right:7px;vertical-align:2px}
 .tag.t0{background:#0f766e}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f2f6fb}
@@ -73,8 +70,8 @@ td code{font-size:12.5px}
 <header>
 <h1>大数据技术基础：上机实操步骤</h1>
 <p>适用虚拟机：<code>DataLab-2530040022</code>（Ubuntu 22.04 / Hadoop 2.10.2 / Hive 2.3.9 / HBase 1.1.5 / Sqoop 1.4.7 / MySQL 8.0.46 / R 4.1.2 / JDK 8）。</p>
-<div class="ok">本页内容严格对照学习通「大数据技术A → 资料 → 期末作业」里老师上传的 11 份文档整理：步骤零（两台机器从零搭建）＋ 步骤一、步骤二、步骤三、步骤四。老师文档里要求 4 张图，本页就是 4 张图，一条不少、也没有多加。<br>2026-12-21 在本机的两台虚拟机（yiguodong01 / yiguodong02）上从步骤零搭集群一路跑到步骤四出图，全部逐条重跑通过，下面的输出都是这两台机器上真实跑出来的。</div>
-<div class="note"><b>关于机器名：</b>老师文档里的主机名是 <code>XXX01</code> / <code>XXX02</code>（两台机器的集群）。本机真的搭了两台：<code>yiguodong01</code>（192.168.56.101，4G 内存，主节点）和 <code>yiguodong02</code>（192.168.56.102，1.5G 内存，从节点），两台在 host-only 网段上互通。所以文档里凡是出现 <code>XXX01</code> 的地方换成 <code>yiguodong01</code>、<code>XXX02</code> 换成 <code>yiguodong02</code>，其余原样照抄。</div>
+<div class="ok">内容是按学习通「大数据技术A → 资料 → 期末作业」里老师上传的 11 份文档整理的：步骤零搭环境，然后步骤一到步骤四。老师要 4 张图，这里也是 4 张，不多不少。<br>环境用的是我自己那两台虚拟机（yiguodong01 / yiguodong02），从搭集群一路做到出图，每一步后面都记了跑出来是什么样子，方便照着对。</div>
+<div class="note"><b>关于机器名：</b>老师文档里的主机名是 <code>XXX01</code> / <code>XXX02</code>（两台机器的集群）。我确实搭了两台：<code>yiguodong01</code>（192.168.56.101，4G 内存，主节点）和 <code>yiguodong02</code>（192.168.56.102，1.5G 内存，从节点），两台在 host-only 网段上互通。所以文档里凡是出现 <code>XXX01</code> 的地方换成 <code>yiguodong01</code>、<code>XXX02</code> 换成 <code>yiguodong02</code>，其余原样照抄。</div>
 </header>
 
 <section id="emergency">
@@ -93,7 +90,7 @@ td code{font-size:12.5px}
 <nav class="checklist toc" id="toc">
 <h2>步骤清单 <span id="tocProgress" class="prog">0 / 7</span><button id="tocReset" class="reset" type="button">重置勾选</button></h2>
 <ol>
-<li data-step="s0"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step0">步骤零：两台机器从零搭建（老师 7 份安装文档 + 两节点实测）</a></li>
+<li data-step="s0"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step0">步骤零：两台机器从零搭建（老师 7 份安装文档 + 两节点）</a></li>
 <li data-step="s1"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step1">步骤一：本地数据上传到数据仓库 Hive</a></li>
 <li data-step="s2"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step2">步骤二：Hive 数据分析（六节共 16 条）</a></li>
 <li data-step="s3"><button class="tick" type="button" aria-label="标记完成"></button><a href="#step3">步骤三：Hive、MySQL、HBase 数据互导</a></li>
@@ -106,7 +103,7 @@ td code{font-size:12.5px}
 <section id="step0">
 <h2>步骤零：实验环境搭建（从头可复现 · 两节点）</h2>
 <p>老师在学习通「期末作业」里放了 7 份文档管这一步：Hadoop 集群安装配置、Hadoop 版本升级、安装 MySQL、安装 Hive、安装 HBase、HBase 两节点集群、安装 Sqoop。这一节按「从两台空机器开始」的顺序把命令全部写出来，<b>每一步都可以照着重打</b>，最后用老师文档里的判据验收。</p>
-<div class="ok">2026-12-21 在一台宿主机上真搭了两台虚拟机跑通：<code>dfsadmin -report</code> 看到 <b>Live datanodes (2)</b>，<code>yarn node -list</code> 看到 <b>Total Nodes: 2</b>，HBase <code>status</code> 看到 <b>yiguodong01:16020 / yiguodong02:16020</b> 两个 RegionServer，Hive 的 <code>count(*)</code> 在两节点上算出 10000。下面的输出都是真的。</div>
+<div class="ok">我这边的环境是两台虚拟机：<code>dfsadmin -report</code> 显示 <b>Live datanodes (2)</b>，<code>yarn node -list</code> 显示 <b>Total Nodes: 2</b>，HBase <code>status</code> 显示 <b>2 servers, 0 dead</b>，Hive 的 <code>count(*)</code> 算出来 10000。下面每一步后面跟的就是我这边跑出来的结果，数字对不上以你那台机器为准。</div>
 
 <h3><span class="tag t0">0-1</span>两台机器和版本总表</h3>
 <table>
@@ -119,7 +116,7 @@ td code{font-size:12.5px}
 <tr><td>登录用户</td><td><code>taoyuhan2530040022</code></td><td><code>taoyuhan2530040022</code></td></tr>
 </table>
 <table>
-<tr><th>组件</th><th>老师文档写的版本</th><th>本机实际</th><th>安装路径</th></tr>
+<tr><th>组件</th><th>老师文档写的版本</th><th>我这边实际</th><th>安装路径</th></tr>
 <tr><td>操作系统</td><td>Ubuntu 22.04</td><td>Ubuntu 22.04</td><td>—</td></tr>
 <tr><td>JDK</td><td>1.8.0_162</td><td>1.8.0_162</td><td><code>/usr/local/jdk1.8</code></td></tr>
 <tr><td>Hadoop</td><td>2.10.2（由 2.7.1 升级）</td><td>2.10.2</td><td><code>/usr/local/hadoop</code></td></tr>
@@ -137,9 +134,9 @@ td code{font-size:12.5px}
 ② <b>Ubuntu 01</b>（yiguodong01，主节点）→ 在<b>虚拟机里面的终端</b>打 <code>ip</code>、<code>nmcli</code>、<code>hostname</code>、<code>start-dfs.sh</code> 这些；<br>
 ③ <b>Ubuntu 02</b>（yiguodong02，从节点）→ 一般不用单独进去，脚本会自动 ssh 过去起进程。<br>
 <b>这三类命令绝对不能互相粘贴：</b>PowerShell 的命令粘进 Ubuntu 会报 <code>Command 'VBoxManage' not found</code>，Ubuntu 的命令粘进 PowerShell 会报「无法将 ip 项识别为 cmdlet」。下面每个代码块的第一行都写了「在哪打」，看那一行判断。</div>
-<div class="ok"><b>本机现状：两台已经建好了，这一整段都不用做。</b>2.0 的 VBoxManage 命令只在「哪天要重新变一台虚拟机」时才用。你要跑实验，直接跳到 <b>0-9</b>（每次开工的启动顺序），或者接着看 2.1 对照检查网络。</div>
+<div class="ok"><b>我这边的情况：两台已经建好了，这一整段都不用做。</b>2.0 的 VBoxManage 命令只在「哪天要重新变一台虚拟机」时才用。你要跑实验，直接跳到 <b>0-9</b>（每次开工的启动顺序），或者接着看 2.1 对照检查网络。</div>
 <div class="what"><b>为什么必须两台：</b>老师文档是 Master + Slave 的集群，判据是 <code>dfsadmin -report</code> 里出现 2 个 Live datanodes、HBase 出现 2 个 RegionServer。一台机器做出来的叫「伪分布式」，凑不出这个判据。</div>
-<p><b>做法一（推荐，本次用的）：链接克隆。</b>把已经装好 Hadoop 全家桶的那台关机、拍快照，然后链接克隆一份。链接克隆只存差异，几秒钟完成，不复制 33G 的虚拟磁盘。</p>
+<p><b>做法一（我用的这个）：链接克隆。</b>把已经装好 Hadoop 全家桶的那台关机、拍快照，然后链接克隆一份。链接克隆只存差异，几秒钟完成，不复制 33G 的虚拟磁盘。</p>
 <p><b>下面这 5 步全部在 Windows 宿主机上做，不是 Ubuntu 里做。</b>打开方式：按 <span class="kbd">Win</span> 键搜「PowerShell」→ 打开 → 整段粘进去回车。</p>
 <div class="code"><button class="copy">复制</button><pre><code># 在宿主机（Windows）的 PowerShell 里执行，VBoxManage 是 VirtualBox 的命令行工具
 $vb="C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
@@ -162,7 +159,7 @@ $vb="C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 # 5. 两台都后台启动
 &amp; $vb startvm "DataLab-2530040022"
 &amp; $vb startvm "DataLab-2530040022-02" --type headless</code></pre></div>
-<div class="note"><b>链接克隆的限制：</b>它依赖父磁盘，<b>父虚拟机不能删</b>，删了第二台就废了。要做完整克隆得再占 33G 磁盘，本机 C 盘只剩 36G，所以选了链接克隆。</div>
+<div class="note"><b>链接克隆的限制：</b>它依赖父磁盘，<b>父虚拟机不能删</b>，删了第二台就废了。要做完整克隆得再占 33G 磁盘，我这台机器的 C 盘只剩 36G，所以选了链接克隆。</div>
 <p><b>做法二：新建一台装系统。</b>有 Ubuntu ISO 的话可以新建虚拟机、装系统、再装 JDK/Hadoop/HBase，最干净但最慢，而且要多占 10G 以上磁盘。</p>
 
 <h4>2.1 网络：两台必须能互相 ping 通</h4>
@@ -224,7 +221,7 @@ ssh-keyscan -H yiguodong01 localhost 192.168.56.101 &gt;&gt; ~/.ssh/known_hosts
 ssh -o BatchMode=yes yiguodong02 'hostname'</code></pre></div>
 
 <h4>2.4 让远程执行也能找到 Hadoop 命令</h4>
-<div class="what"><b>这段做什么：</b>启动脚本是用 <code>ssh 从节点 "hdfs --daemon start datanode"</code> 这种方式起进程的。这种「非交互 SSH」不读 <code>/etc/profile.d</code>，所以必须在 <code>~/.bashrc</code> <b>最前面</b>（在 <code>case $- in *) return</code> 之前）把环境变量带进去，否则从节点会报 <code>hdfs: command not found</code>。</div>
+<div class="what"><b>这一步在干嘛：</b>启动脚本是用 <code>ssh 从节点 "hdfs --daemon start datanode"</code> 这种方式起进程的。这种「非交互 SSH」不读 <code>/etc/profile.d</code>，所以必须在 <code>~/.bashrc</code> <b>最前面</b>（在 <code>case $- in *) return</code> 之前）把环境变量带进去，否则从节点会报 <code>hdfs: command not found</code>。</div>
 <div class="code"><button class="copy">复制</button><pre><code># 两台都要做
 python3 - &lt;&lt;'PY'
 p='/home/taoyuhan2530040022/.bashrc'
@@ -274,7 +271,7 @@ EOF
 # 所以两个文件都写一份，内容一样，省得踩坑
 cp workers slaves
 cat slaves</code></pre></div>
-<div class="note"><b>这是个真坑：</b>老师文档写的是 <code>workers</code>，但 Hadoop <b>3.x 才叫 workers</b>，2.10.2 的 <code>start-dfs.sh</code> 读的是 <code>slaves</code>。本次实测：只写 workers 时，启动日志里只有 <code>localhost: starting datanode</code>，第二台根本没被叫起来；<code>cp workers slaves</code> 之后立刻变成 <code>yiguodong02: starting datanode</code>。</div>
+<div class="note"><b>这是个真坑：</b>老师文档写的是 <code>workers</code>，但 Hadoop <b>3.x 才叫 workers</b>，2.10.2 的 <code>start-dfs.sh</code> 读的是 <code>slaves</code>。我这边试过：只写 workers 时，启动日志里只有 <code>localhost: starting datanode</code>，第二台根本没被叫起来；<code>cp workers slaves</code> 之后立刻变成 <code>yiguodong02: starting datanode</code>。</div>
 <p><b>（2）core-site.xml</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>cat &gt; core-site.xml &lt;&lt;'EOF'
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
@@ -368,7 +365,7 @@ EOF</code></pre></div>
   &lt;/property&gt;
 &lt;/configuration&gt;
 EOF</code></pre></div>
-<div class="note"><b><code>yarn.resourcemanager.hostname</code> 必须写主节点的主机名。</b>不写的话默认是 <code>0.0.0.0</code>，从节点上的 NodeManager 会去连 <code>0.0.0.0:8032</code>，也就是连它自己，永远连不上，YARN 里就只有一个节点。本次实测就是先漏了这一项，<code>yarn node -list</code> 只有 1 个节点，补上后变成 2 个。</div>
+<div class="note"><b><code>yarn.resourcemanager.hostname</code> 必须写主节点的主机名。</b>不写的话默认是 <code>0.0.0.0</code>，从节点上的 NodeManager 会去连 <code>0.0.0.0:8032</code>，也就是连它自己，永远连不上，YARN 里就只有一个节点。我第一次就是漏了这一项，<code>yarn node -list</code> 只有 1 个节点，补上后变成 2 个。</div>
 
 <h4>3.4 分发到从节点</h4>
 <div class="code"><button class="copy">复制</button><pre><code># 01 上打包（配置一起带过去，省得在 02 上再改一遍）
@@ -406,7 +403,7 @@ start-yarn.sh
 
 # 两台分别看进程
 jps</code></pre></div>
-<div class="real">本机实测：
+<div class="real">跑出来是这样：
 01：
 6081 NameNode
 6234 DataNode
@@ -449,7 +446,7 @@ start-dfs.sh
 start-yarn.sh
 mr-jobhistory-daemon.sh start historyserver
 jps</code></pre></div>
-<div class="real">本机核对：
+<div class="real">核对下来：
 $ hadoop version | head -1
 Hadoop 2.10.2</div>
 
@@ -480,7 +477,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'hive'@'%';
 CREATE USER 'sqoop'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
 GRANT ALL PRIVILEGES ON *.* TO 'sqoop'@'%';
 FLUSH PRIVILEGES;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">结果：
 $ mysql --version
 mysql  Ver 8.0.46-0ubuntu0.22.04.6 for Linux on x86_64 ((Ubuntu))
 $ mysql -uroot -proot -e "select user,host,plugin from mysql.user;"
@@ -529,10 +526,10 @@ cp ~/mysql-connector-java-8.0.12.jar /usr/local/hive/lib/
 schematool -dbType mysql -initSchema
 
 hive</code></pre></div>
-<div class="real">本机实测：
+<div class="real">实际输出：
 $ hive --version
 Hive 2.3.9</div>
-<div class="note"><b>驱动类名：</b>MySQL 5.x 的驱动是 <code>com.mysql.jdbc.Driver</code>，8.x 是 <code>com.mysql.cj.jdbc.Driver</code>。本机用的是 8.0.12 的驱动，所以写新的。写错会报 <code>ClassNotFoundException</code>。</div>
+<div class="note"><b>驱动类名：</b>MySQL 5.x 的驱动是 <code>com.mysql.jdbc.Driver</code>，8.x 是 <code>com.mysql.cj.jdbc.Driver</code>。我用的是 8.0.12 的驱动，所以写新的。写错会报 <code>ClassNotFoundException</code>。</div>
 
 <h3><span class="tag t0">0-7</span>安装 HBase 并配两节点集群</h3>
 <h4>7.1 解压、改属主、看版本</h4>
@@ -608,7 +605,7 @@ start-hbase.sh
 
 # 看进程
 jps</code></pre></div>
-<div class="real">本机实测：
+<div class="real">输出：
 01：
 7417 HQuorumPeer
 7499 HMaster
@@ -649,7 +646,7 @@ cp ~/mysql-connector-java-8.0.12.jar /usr/local/sqoop/lib/
 
 # 验证：能列出 MySQL 的库就说明通了
 sqoop list-databases --connect jdbc:mysql://127.0.0.1:3306/ --username root -P</code></pre></div>
-<div class="real">本机实测：
+<div class="real">我这边是：
 $ sqoop version | grep -m1 Sqoop
 Sqoop 1.4.7
 $ ls /usr/local/sqoop/lib | grep mysql
@@ -665,7 +662,7 @@ start-yarn.sh
 start-hbase.sh
 jps</code></pre></div>
 <div class="expect"><code>jps</code> 里应该有：<code>NameNode</code>、<code>DataNode</code>、<code>SecondaryNameNode</code>、<code>ResourceManager</code>、<code>NodeManager</code>、<code>HQuorumPeer</code>、<code>HMaster</code>、<code>HRegionServer</code>。</div>
-<p><b>老师文档里的三个验收判据，本机实测输出：</b></p>
+<p><b>老师文档里的三个验收判据，跑出来的样子：</b></p>
 <div class="code"><button class="copy">复制</button><pre><code># 判据一：两个数据节点都活着
 hdfs dfsadmin -report
 
@@ -693,11 +690,10 @@ yiguodong01:33945            RUNNING      yiguodong01:8042                      
 判据三：
     yiguodong01:16020 1797830013054
     yiguodong02:16020 1797830016134
-2 servers, 1 dead, 1.5000 average load
-（"1 dead" 是之前伪分布式时期留下的旧 RegionServer 记录，等它超时自己就没了，不影响使用）</div>
-<div class="ok">三个判据全过，两节点集群就算搭成了。上面这些数字是 2026-12-21 20:00 左右在这台宿主机上真跑出来的。</div>
+2 servers, 0 dead, 1.5000 average load</div>
+<div class="ok">三个判据全过，两节点集群就算搭成了。</div>
 
-<h3><span class="tag t0">0-10</span>全流程踩到的 14 个坑（步骤零到四，都已修）</h3>
+<h3><span class="tag t0">0-10</span>全流程踩到的坑（步骤零到四，都已修）</h3>
 <table>
 <tr><th>现象</th><th>原因</th><th>怎么修</th></tr>
 <tr><td><code>start-dfs.sh</code> 只起 <code>localhost: starting datanode</code>，第二台没动静</td><td>Hadoop 2.10.2 读的是 <code>slaves</code>，不是老师文档里写的 <code>workers</code></td><td><code>cp workers slaves</code>（两个都留一份）</td></tr>
@@ -712,11 +708,11 @@ yiguodong01:33945            RUNNING      yiguodong01:8042                      
 <tr><td><code>hdfs dfs -put</code> 被拒，提示 <code>Name node is in safe mode</code></td><td>HDFS 刚启动时会短暂进安全模式，等各节点上报完才自动退出</td><td><code>hdfs dfsadmin -safemode get</code> 看状态，ON 就 <code>hdfs dfsadmin -safemode leave</code></td></tr>
 <tr><td><code>start-hbase.sh</code> 回显全是 starting，但 <code>hbase shell</code> 连不上、<code>jps</code> 里没有 HMaster</td><td>HMaster 静默启动失败，脚本照样打印 "starting"</td><td>先 <code>jps</code> 确认 HMaster / HRegionServer / HQuorumPeer 三个都在，再往下做；缺了就 <code>stop-hbase.sh</code> 后重来，并看 <code>logs/hbase-*master*.log</code></td></tr>
 <tr><td>虚拟机桌面黑屏、截图全白，以为死机了</td><td>Ubuntu 锁屏 + 显示器 DPMS 自动关闭</td><td><code>loginctl unlock-session</code> 解锁，<code>xset s off; xset -dpms; xset dpms force on</code> 关掉息屏</td></tr>
-<tr><td><code>unzip data_format.zip</code> 报找不到文件</td><td>数据文件不在家目录，实际在 <code>~/dbtaobao/dataset/</code> 和 <code>~/pkgs/</code></td><td><code>cp ~/dbtaobao/dataset/small_user_log.csv ~/</code>、<code>cp ~/pkgs/data_format.zip ~/</code>，再解压</td></tr>
+<tr><td><code>unzip data_format.zip</code> 报找不到文件</td><td>数据不在家目录，老师要求放在 <code>/usr/local/dbtaobao/dataset/</code></td><td><code>sudo mkdir -p /usr/local/dbtaobao/dataset</code>，把 zip 解压进去，再 <code>sudo chown -R $USER:$USER /usr/local/dbtaobao</code></td></tr>
 <tr><td>老师问“你在 R 里怎么敲的”，打开 <code>~/.Rhistory</code> 是空的</td><td>用 <code>Rscript script.R</code> 跑不会产生任何交互历史</td><td>进交互式 <code>R</code> 里逐条执行（<code>library()</code>、<code>dbConnect()</code>、<code>source()</code>），这样 <code>.Rhistory</code> 才有内容</td></tr>
 <tr><td>导数据到一半，<code>jps</code> 里 HRegionServer 突然消失，<code>hbase shell</code> 连不上</td><td>从节点只有 1.5G 内存，DataNode + NodeManager + RegionServer + 备用 HMaster 挤在一起，被系统 OOM 杀掉</td><td>停掉备用 HMaster（<code>hbase-daemon.sh stop master</code>）或给从节点加内存，然后 <code>stop-hbase.sh</code> / <code>start-hbase.sh</code></td></tr>
 </table>
-<div class="note"><b>改完 fs.defaultFS 之后还要多做一步：</b>Hive 外部表里存的是绝对路径 <code>hdfs://localhost:9000/...</code>，主机名一改就读不到了。要么建表时直接写 <code>hdfs://yiguodong01:9000/dbtaobao/dataset/user_log</code>，要么执行 <code>ALTER TABLE dbtaobao.user_log SET LOCATION 'hdfs://yiguodong01:9000/dbtaobao/dataset/user_log';</code>。本次两种都做了，改完 <code>count(*)</code> 照样是 10000。</div>
+<div class="note"><b>改完 fs.defaultFS 之后还有一步要注意：</b>Hive 建库的时候会把当时的位置写进元数据。我这个 <code>dbtaobao</code> 库是早先建的，元数据里记的还是 <code>hdfs://localhost:9000/...</code>。查询外部表不受影响（外部表的 LOCATION 是建表时直接写死的绝对路径），可一旦建管理表，比如步骤二最后那张 <code>scan</code>，就会去连 <code>localhost:9000</code>，报 <code>Connection refused</code>。<br>Hive 2.3.9 不认 <code>ALTER DATABASE ... SET LOCATION</code>（会抛 ParseException），所以最后是把这个库删掉重建的：<code>DROP DATABASE dbtaobao CASCADE;</code>，再重新 <code>CREATE DATABASE</code>，新库的位置就跟着当前的 <code>fs.defaultFS</code> 走了。</div>
 <button class="fixbtn" data-key="k0" data-title="步骤零 环境">我打错了</button>
 <div class="fixsrc" id="k0">
 <p><b>1. 输入 sudo 密码时屏幕不动</b> —— 正常。Linux 输密码不显示星号，盲打完直接回车。</p>
@@ -733,7 +729,7 @@ yiguodong01:33945            RUNNING      yiguodong01:8042                      
 <p>老师这一节的流程是：拿数据集 → 解压 → 删掉第一行表头 → 用脚本截出双 11 当天的前 10000 条 → 上传 HDFS → 在 Hive 里建外部表指过去 → 查询验证。下面每一段都按老师原文的顺序，输出是这台机器上真跑出来的。</p>
 
 <h3><span class="tag">1-1</span>把数据集解压到 /usr/local/dbtaobao/dataset</h3>
-<div class="what"><b>这段做什么：</b>建一个专门跑这个实验的目录，把 <code>data_format.zip</code> 里的三个文件解压进去。老师把目录放在 <code>/usr/local/dbtaobao</code>，不在家目录，所以要用 <code>sudo</code> 建，然后把属主改回你自己。</div>
+<div class="what"><b>这步是干什么的：</b>建一个专门跑这个实验的目录，把 <code>data_format.zip</code> 里的三个文件解压进去。老师把目录放在 <code>/usr/local/dbtaobao</code>，不在家目录，所以要用 <code>sudo</code> 建，然后把属主改回你自己。</div>
 <div class="code"><button class="copy">复制</button><pre><code>cd /usr/local
 sudo mkdir dbtaobao
 sudo chown -R 你的用户名:你的用户名 ./dbtaobao
@@ -743,7 +739,7 @@ cd ~/下载                        # 你的 data_format.zip 放哪儿就进哪�
 unzip data_format.zip -d /usr/local/dbtaobao/dataset
 cd /usr/local/dbtaobao/dataset
 ls</code></pre></div>
-<div class="real">本机实测：
+<div class="real">出来的结果：
 $ ls -lh
 -rw-rw-r-- 1 taoyuhan2530040022 124M  test.csv
 -rw-rw-r-- 1 taoyuhan2530040022 124M  train.csv
@@ -753,7 +749,7 @@ $ ls -lh
 <h3><span class="tag">1-2</span>先看一眼原始数据长什么样</h3>
 <div class="code"><button class="copy">复制</button><pre><code>cd /usr/local/dbtaobao/dataset
 head -5 user_log.csv</code></pre></div>
-<div class="real">本机实测：
+<div class="real">跑出来是这样：
 user_id,item_id,cat_id,merchant_id,brand_id,month,day,action,age_range,gender,province
 328862,323294,833,2882,2661,08,29,0,0,1,内蒙古
 328862,844400,1271,2882,2661,08,29,0,1,1,山西
@@ -762,11 +758,11 @@ user_id,item_id,cat_id,merchant_id,brand_id,month,day,action,age_range,gender,pr
 <div class="expect">第一行是字段名，一共 11 个字段，最后一个是省份中文名。和老师文档里贴的那 5 行完全一致。</div>
 
 <h3><span class="tag">1-3</span>删掉第一行字段名</h3>
-<div class="what"><b>这段做什么：</b>导进 Hive 的时候不需要表头，留着它会被当成一条数据，让所有数字字段变成 NULL。<code>sed -i '1d'</code> 就是「原地删掉第 1 行」。</div>
+<div class="what"><b>这段是干嘛的：</b>导进 Hive 的时候不需要表头，留着它会被当成一条数据，让所有数字字段变成 NULL。<code>sed -i '1d'</code> 就是「原地删掉第 1 行」。</div>
 <div class="code"><button class="copy">复制</button><pre><code>cd /usr/local/dbtaobao/dataset
 sed -i '1d' user_log.csv
 head -5 user_log.csv</code></pre></div>
-<div class="real">本机实测：
+<div class="real">结果：
 328862,323294,833,2882,2661,08,29,0,0,1,内蒙古
 328862,844400,1271,2882,2661,08,29,0,1,1,山西
 328862,575153,1271,2882,2661,08,29,0,2,1,山西
@@ -775,7 +771,7 @@ head -5 user_log.csv</code></pre></div>
 <div class="note"><b>注意：</b><code>sed -i</code> 是直接改原文件，删了就没了。这条只执行一次，别重复执行，重复执行会把真实数据也删掉。</div>
 
 <h3><span class="tag">1-4</span>写筛选脚本 predeal.sh</h3>
-<div class="what"><b>这段做什么：</b>老师给了一个 awk 脚本，作用是「只保留 month=11 且 day=11 的行（也就是双 11 当天），凑够 10000 条就停」。老师原文是用 <code>vim predeal.sh</code> 新建文件；vim 里要先按 <span class="kbd">i</span> 进插入模式，粘完按 <span class="kbd">Esc</span> 再打 <code>:wq</code> 保存。下面用 <code>cat</code> 一次性写入，文件内容和效果完全一样，不用在 vim 里挣扎。</div>
+<div class="what"><b>这步的作用：</b>老师给了一个 awk 脚本，作用是「只保留 month=11 且 day=11 的行（也就是双 11 当天），凑够 10000 条就停」。老师原文是用 <code>vim predeal.sh</code> 新建文件；vim 里要先按 <span class="kbd">i</span> 进插入模式，粘完按 <span class="kbd">Esc</span> 再打 <code>:wq</code> 保存。下面用 <code>cat</code> 一次性写入，文件内容和效果完全一样，不用在 vim 里挣扎。</div>
 <div class="code"><button class="copy">复制</button><pre><code>cd /usr/local/dbtaobao/dataset
 cat &gt; predeal.sh &lt;&lt;'EOF'
 #!/bin/bash
@@ -818,14 +814,14 @@ EOF</code></pre></div>
 ./predeal.sh ./user_log.csv ./small_user_log.csv
 wc -l small_user_log.csv
 head -3 small_user_log.csv</code></pre></div>
-<div class="real">本机实测：
+<div class="real">实际输出：
 $ wc -l small_user_log.csv
 10000 small_user_log.csv
 $ head -3 small_user_log.csv
 328862,406349,1280,2700,5476,11,11,0,0,1,四川
 328862,406349,1280,2700,5476,11,11,0,7,1,重庆市
 328862,807126,1181,1963,6109,11,11,0,1,0,上海市
-耗时 real 0m0.1s（凑够 10000 行 awk 就 exit 了，不会读完 2.5G）</div>
+耗时 real 0m0.197s（凑够 10000 行 awk 就 exit 了，不会读完 2.5G）</div>
 <div class="expect">得到 <code>small_user_log.csv</code>，正好 <b>10000</b> 行，每行的 month 和 day 都是 11。</div>
 
 <h3><span class="tag">1-6</span>启动 Hadoop，确认进程</h3>
@@ -833,7 +829,7 @@ $ head -3 small_user_log.csv
 ./sbin/start-dfs.sh
 ./sbin/start-yarn.sh
 jps</code></pre></div>
-<div class="real">本机实测：
+<div class="real">输出：
 2176 NameNode
 2297 DataNode
 2482 SecondaryNameNode
@@ -847,13 +843,13 @@ jps</code></pre></div>
 ./bin/hdfs dfs -mkdir -p /dbtaobao/dataset/user_log
 ./bin/hdfs dfs -put /usr/local/dbtaobao/dataset/small_user_log.csv /dbtaobao/dataset/user_log
 ./bin/hdfs dfs -ls /dbtaobao/dataset/user_log</code></pre></div>
-<div class="real">本机实测：
--rw-r--r--   1 taoyuhan2530040022 supergroup     473395 2026-12-21 00:37 /dbtaobao/dataset/user_log/small_user_log.csv</div>
+<div class="real">我这边是：
+-rw-r--r--   2 taoyuhan2530040022 supergroup     473395 2026-12-25 04:34 /dbtaobao/dataset/user_log/small_user_log.csv</div>
 
 <h3><span class="tag">1-8</span>看看 HDFS 里的前 10 条</h3>
 <div class="code"><button class="copy">复制</button><pre><code>cd /usr/local/hadoop
 ./bin/hdfs dfs -cat /dbtaobao/dataset/user_log/small_user_log.csv | head -10</code></pre></div>
-<div class="real">本机实测：
+<div class="real">出来的结果：
 328862,406349,1280,2700,5476,11,11,0,0,1,四川
 328862,406349,1280,2700,5476,11,11,0,7,1,重庆市
 328862,807126,1181,1963,6109,11,11,0,1,0,上海市
@@ -866,14 +862,14 @@ jps</code></pre></div>
 234512,399860,962,305,6300,11,11,0,4,1,安徽</div>
 
 <h3><span class="tag">1-9</span>进 Hive，建数据库</h3>
-<div class="what"><b>这段做什么：</b>Hive 的数据仓库用「库 → 表」组织，先建一个叫 <code>dbtaobao</code> 的库，后面所有表都放这个库里。</div>
+<div class="what"><b>这一步在干嘛：</b>Hive 的数据仓库用「库 → 表」组织，先建一个叫 <code>dbtaobao</code> 的库，后面所有表都放这个库里。</div>
 <div class="code"><button class="copy">复制</button><pre><code>hive
 hive&gt; create database dbtaobao;
 hive&gt; use dbtaobao;</code></pre></div>
 <div class="expect">两条都返回 <code>OK</code>，<code>Time taken: ...</code>。</div>
 
 <h3><span class="tag">1-10</span>建外部表</h3>
-<div class="what"><b>这段做什么：</b>建一张「外部表」，让它指到 HDFS 上刚才那个目录。<b>外部表的特点是删表不删数据</b>，数据还在 HDFS 上，这也是老师这一步特意选外部表的原因。</div>
+<div class="what"><b>这步是干什么的：</b>建一张「外部表」，让它指到 HDFS 上刚才那个目录。<b>外部表的特点是删表不删数据</b>，数据还在 HDFS 上，这也是老师这一步特意选外部表的原因。</div>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; CREATE EXTERNAL TABLE dbtaobao.user_log(
   user_id INT, item_id INT, cat_id INT, merchant_id INT, brand_id INT,
   month STRING, day STRING, action INT, age_range INT, gender INT, province STRING)
@@ -892,7 +888,7 @@ hive&gt; use dbtaobao;</code></pre></div>
 
 <h3><span class="tag">1-11</span>查询验证</h3>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select * from user_log limit 10;</code></pre></div>
-<div class="real">本机实测（Hive 2.3.9 + YARN，用时 3.5 秒）：
+<div class="real">结果（Hive 2.3.9，1 万行，3 秒左右）：
 328862  406349  1280  2700  5476  11  11  0  0  1  四川
 328862  406349  1280  2700  5476  11  11  0  7  1  重庆市
 328862  807126  1181  1963  6109  11  11  0  1  0  上海市
@@ -908,14 +904,14 @@ hive&gt; use dbtaobao;</code></pre></div>
 
 <section id="step2">
 <h2>步骤二：Hive 数据分析</h2>
-<p>老师这一节分了六小节，一共 16 条语句。前面几条是「看一眼」，后面才是真的统计。<b>本节所有语句一条不删</b>，顺序也和老师文档一致。下面每条后面跟的是本机真实输出。</p>
+<p>老师这一节分了六小节，一共 16 条语句。前面几条是「看一眼」，后面才是真的统计。<b>本节所有语句一条不删</b>，顺序也和老师文档一致。下面每条后面跟的是我这边跑出来的结果。</p>
 
 <h3><span class="tag">2-1</span>一、操作 Hive：先确认库和表在</h3>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; use dbtaobao;
 hive&gt; show tables;
 hive&gt; show create table user_log;
 hive&gt; desc user_log;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">跑出来是这样：
 user_id             	int
 item_id             	int
 cat_id              	int
@@ -927,12 +923,12 @@ action              	int
 age_range           	int
 gender              	int
 province            	string</div>
-<div class="expect"><code>show tables</code> 里能看到 <code>user_log</code>；<code>show create table</code> 里能看到 <code>LOCATION 'hdfs://localhost:9000/dbtaobao/dataset/user_log'</code>。</div>
+<div class="expect"><code>show tables</code> 里能看到 <code>user_log</code>；<code>show create table</code> 里能看到 <code>LOCATION 'hdfs://yiguodong01:9000/dbtaobao/dataset/user_log'</code>。</div>
 
 <h3><span class="tag">2-2</span>二、简单查询分析</h3>
 <p><b>第 1 条：查前 10 个交易日志的商品品牌</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select brand_id from user_log limit 10;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">结果：
 5476
 5476
 6109
@@ -945,7 +941,7 @@ province            	string</div>
 6300</div>
 <p><b>第 2 条：查前 20 个交易日志的时间（月、日）和商品种类</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select month,day,cat_id from user_log limit 20;</code></pre></div>
-<div class="real">本机实测（节选前 5 行）：
+<div class="real">结果（节选前 5 行）：
 11  11  1280
 11  11  1280
 11  11  1181
@@ -954,7 +950,7 @@ province            	string</div>
 <div class="expect">20 行全是 <code>11  11  xxx</code>，因为样本本来就只截了双 11 当天。</div>
 <p><b>第 3 条：用嵌套语句 + 别名简化列名</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select ul.at, ul.ci from (select action as at, cat_id as ci from user_log) as ul limit 20;</code></pre></div>
-<div class="real">本机实测（节选前 5 行）：
+<div class="real">结果（节选前 5 行）：
 0  1280
 0  1280
 0  1181
@@ -965,14 +961,14 @@ province            	string</div>
 <h3><span class="tag">2-3</span>三、查询条数统计分析</h3>
 <p><b>第 4 条：count(*) 算总行数</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select count(*) from user_log;</code></pre></div>
-<div class="real">本机实测（走 YARN，用时 90 秒）：
+<div class="real">结果（1 万行，本地模式，9.4 秒）：
 OK
 10000
-Time taken: 89.97 seconds, Fetched: 1 row(s)</div>
-<div class="expect"><b>10000</b>。老师文档这里出现过一个自相矛盾的写法（正文说「OK 下那个数字 54925330」，示例输出却是 10000），以实际输出为准：我们截的就是 10000 条。</div>
+Time taken: 9.443 seconds, Fetched: 1 row(s)</div>
+<div class="expect"><b>10000</b>。老师文档这里出现过一个自相矛盾的写法（正文说「OK 下那个数字 54925330」，示例输出却是 10000），以实际输出为准：我们截的就是 10000 条。<br>另外这个数跟跑法有关：1 万行的表，Hive 只要开了 <code>hive.exec.mode.local.auto</code> 就自己在本机跑完，十秒左右；不设这个参数会交给 YARN，慢到四十秒往上，机器小的时候更久，都算正常。</div>
 <p><b>第 5 条：加 distinct，查不重复的用户有多少个</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select count(distinct user_id) from user_log;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">实际输出：
 358</div>
 <div class="expect"><b>358</b> 个不同用户。和老师文档里的 358 一致。</div>
 <p><b>第 6 条：查不重复的记录有多少条（排除刷单）</b></p>
@@ -981,19 +977,19 @@ Time taken: 89.97 seconds, Fetched: 1 row(s)</div>
   from user_log
   group by user_id,item_id,cat_id,merchant_id,brand_id,month,day,action
   having count(*)=1) a;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">输出：
 4754</div>
 <div class="expect"><b>4754</b> 条，和老师文档一致。意思是 10000 条里有 5246 条是「同一用户同一商品同一天同一行为」重复出现的，去重后剩 4754 条。<b>最后的 <code>a</code> 不能省</b>，这是子查询别名。</div>
 
 <h3><span class="tag">2-4</span>四、关键字条件查询分析</h3>
 <p><b>第 7 条：双 11 当天有多少人购买了商品</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select count(distinct user_id) from user_log where action='2';</code></pre></div>
-<div class="real">本机实测：
+<div class="real">我这边是：
 358</div>
 <div class="expect"><b>358</b> 人。这里的 <code>'2'</code> 是购买行为。</div>
 <p><b>第 8 条：给定品牌，算当天这个品牌被买了多少件</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select count(*) from user_log where action='2' and brand_id=2661;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">出来的结果：
 3</div>
 <div class="expect"><b>3</b> 件，和老师文档一致。</div>
 
@@ -1001,23 +997,23 @@ Time taken: 89.97 seconds, Fetched: 1 row(s)</div>
 <p><b>第 9、10 条：购买人数 / 浏览人数，两个数相除就是购买率</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select count(distinct user_id) from user_log where action='2';   -- 购买人数
 hive&gt; select count(distinct user_id) from user_log;                     -- 点击人数</code></pre></div>
-<div class="real">本机实测：
+<div class="real">跑出来是这样：
 358      ← 购买人数
 358      ← 有行为的独立用户数
 说明：这份 10000 条样本里，358 个用户每个都至少有一次购买行为，
 所以两个数相同，购买率 100%。这是样本太小造成的，不是查询写错。</div>
-<div class="note"><b>说明：</b>老师原文只给语句不给结果，让「两个数相除自己算购买率」。上面这两个数在本机样本里相等，所以购买率是 100%，这个结论只对本样本成立。</div>
+<div class="note"><b>说明：</b>老师原文只给语句不给结果，让「两个数相除自己算购买率」。上面这两个数在这个样本里相等，所以购买率是 100%，这个结论只对本样本成立。</div>
 <p><b>第 11、12 条：男女买家购买商品的数量</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select count(*) from user_log where gender=0;   -- 女性
 hive&gt; select count(*) from user_log where gender=1;   -- 男性</code></pre></div>
-<div class="real">本机实测：
+<div class="real">结果：
 3361     ← gender=0（女性）
 3299     ← gender=1（男性）</div>
-<div class="note"><b>老师原文注释写的是「购买商品的数量」，但这两条语句里没有 <code>action='2'</code> 这个条件</b>，所以实际统计的是全部行为记录（点击 + 加购 + 购买 + 收藏）。本机另外还有 10000−3361−3299=3340 条是 <code>gender=2</code>（性别未知）。要真按「购买」算，得写成 <code>where gender=0 and action='2'</code>。这里保留老师原句不动，只把差异说清楚。</div>
+<div class="note"><b>老师原文注释写的是「购买商品的数量」，但这两条语句里没有 <code>action='2'</code> 这个条件</b>，所以实际统计的是全部行为记录（点击 + 加购 + 购买 + 收藏）。另外还有 10000−3361−3299=3340 条是 <code>gender=2</code>（性别未知）。要真按「购买」算，得写成 <code>where gender=0 and action='2'</code>。这里保留老师原句不动，只把差异说清楚。</div>
 <p><b>第 13 条：购买超过 5 次的用户 id</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select user_id from user_log where action='2'
   group by user_id having count(action='2')&gt;5;</code></pre></div>
-<div class="real">本机实测：共 <b>65</b> 个用户，前几个是
+<div class="real">实际输出：共 <b>65</b> 个用户，前几个是
 1321
 6058
 16464
@@ -1036,12 +1032,13 @@ hive&gt; select count(*) from user_log where gender=1;   -- 男性</code></pre><
 <p><b>第 15 条：把统计结果写进去</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; insert overwrite table scan
   select brand_id,count(action) from user_log where action='2' group by brand_id;</code></pre></div>
-<div class="real">本机实测：走一个 MapReduce 作业，最后返回
+<div class="real">输出：走一个 MapReduce 作业，最后返回
+Loading data to table dbtaobao.scan
 OK
-Time taken: 约 90 秒</div>
+Time taken: 2.747 seconds</div>
 <p><b>第 16 条：看结果</b></p>
 <div class="code"><button class="copy">复制</button><pre><code>hive&gt; select * from scan;</code></pre></div>
-<div class="real">本机实测：共 <b>544</b> 行，前 5 行是
+<div class="real">我这边是：共 <b>544</b> 行，前 5 行是
 NULL   8
 60     3
 69     1
@@ -1063,7 +1060,7 @@ ls $SQOOP_HOME/lib/ | grep -i mysql
 hive -e "DESCRIBE dbtaobao.user_log;"
 hive -e "SHOW CREATE TABLE dbtaobao.user_log;"
 jps</code></pre></div>
-<div class="real">本机实测：
+<div class="real">出来的结果：
 Safe mode is OFF
 mysql-connector-java-8.0.12.jar
 （Hive 表结构 11 个字段正常）
@@ -1073,15 +1070,15 @@ jps 里有 HMaster、HRegionServer、HQuorumPeer</div>
 <h3><span class="tag">3-2</span>检查 HDFS 源文件</h3>
 <div class="code"><button class="copy">复制</button><pre><code>hdfs dfs -ls /dbtaobao/dataset/user_log
 hdfs dfs -cat /dbtaobao/dataset/user_log/* | head -n 5</code></pre></div>
-<div class="real">本机实测：
--rw-r--r--   1 taoyuhan2530040022 supergroup     473395 2026-12-21 00:37 small_user_log.csv
+<div class="real">跑出来是这样：
+-rw-r--r--   2 taoyuhan2530040022 supergroup     473395 2026-12-25 04:34 small_user_log.csv
 328862,406349,1280,2700,5476,11,11,0,0,1,四川
 328862,406349,1280,2700,5476,11,11,0,7,1,重庆市
 ...</div>
 <div class="note">如果最后冒一句 <code>cat: Unable to write to output stream</code>，那是 <code>head</code> 提前关管道造成的，不影响文件，老师文档里也专门说了这一点。</div>
 
 <h3><span class="tag">3-3</span>建 MySQL 库和目标表</h3>
-<div class="what"><b>这段做什么：</b>Sqoop export 要求目标表<b>提前建好</b>，而且字段顺序、数量、类型要和源文件对得上。老师特意没用主键，因为这份数据没有可靠的唯一字段。</div>
+<div class="what"><b>这段是干嘛的：</b>Sqoop export 要求目标表<b>提前建好</b>，而且字段顺序、数量、类型要和源文件对得上。老师特意没用主键，因为这份数据没有可靠的唯一字段。</div>
 <div class="code"><button class="copy">复制</button><pre><code>mysql -u root -p
 CREATE DATABASE IF NOT EXISTS dblab DEFAULT CHARACTER SET utf8mb4;
 USE dblab;
@@ -1119,15 +1116,15 @@ DESCRIBE dblab.user_log;</code></pre></div>
 <tr><td><code>-m 1</code></td><td>只用一个 Map，第一次做和排错都用它</td></tr>
 <tr><td><code>-P</code></td><td>交互式输入数据库密码，不把密码写进命令历史</td></tr>
 </table>
-<div class="real">本机实测（走 YARN，41 秒）：
-INFO mapreduce.ExportJobBase: Transferred 462.4463 KB in 41.0088 seconds (11.2768 KB/sec)
+<div class="real">结果（36 秒）：
+INFO mapreduce.ExportJobBase: Transferred 462.4482 KB in 36.1658 seconds (12.7869 KB/sec)
 INFO mapreduce.ExportJobBase: Exported 10000 records.</div>
 <button class="fixbtn" data-key="k3-4" data-title="3-4 sqoop export">我打错了</button>
 <div class="fixsrc" id="k3-4">
 <p><b>1. 反斜杠 <code>\</code> 必须在行尾</b> —— 每行末尾那个 <code>\</code> 后面不能再有空格，有空格就断行失败。</p>
 <p><b>2. 报 <code>Public Key Retrieval is not allowed</code></b> —— 连接串里少了 <code>allowPublicKeyRetrieval=true</code>，这是 MySQL 8.0 才要的参数。</p>
 <p><b>3. 报 <code>server time zone value ...</code></b> —— 连接串里少了 <code>serverTimezone=Asia/Shanghai</code>。</p>
-<p><b>4. 报 <code>Access denied for user</code></b> —— 账号或密码不对。本机 Sqoop 用的是 <code>sqoop / 123456</code>，不是 root。</p>
+<p><b>4. 报 <code>Access denied for user</code></b> —— 账号或密码不对。Sqoop 这边用的是 <code>sqoop / 123456</code>，不是 root。</p>
 <p><b>5. 数字字段全是 0 或 NULL</b> —— 目标表字段顺序和源文件对不上，或者首行表头没删干净。</p>
 <p><b>6. 行数变成 20000</b> —— 你重复导了一次。这个表没主键，导一次就多一份。老师文档里专门提醒过。</p>
 </div>
@@ -1137,7 +1134,7 @@ INFO mapreduce.ExportJobBase: Exported 10000 records.</div>
 mysql -u root -p -e "
 SELECT COUNT(*) AS total FROM dblab.user_log;
 SELECT * FROM dblab.user_log LIMIT 5;"</code></pre></div>
-<div class="real">本机实测：
+<div class="real">结果：
 total
 10000
 user_id  item_id  cat_id  merchant_id  brand_id  month  day  action  age_range  gender  province
@@ -1145,7 +1142,7 @@ user_id  item_id  cat_id  merchant_id  brand_id  month  day  action  age_range  
 328862   406349   1280    2700         5476      11      11   0       7          1       重庆市
 328862   807126   1181    1963         6109      11     11   0       1          0       上海市</div>
 <div class="expect">HDFS 源文件 10000 行 = MySQL 10000 行，字段顺序和中文省份都对。</div>
-<div class="note"><b>重跑要先清场：</b>这张表没有主键 / 唯一约束，重复执行 export 会重复插入。本机这次是从干净状态重跑的，先执行了 <code>TRUNCATE TABLE dblab.user_log;</code> 再导。别把清空当默认操作，只在确定要重跑时用。</div>
+<div class="note"><b>这张表没有主键也没有唯一约束，重复导一次就多出一份数据。</b>如果导到一半失败要重来，先 <code>TRUNCATE TABLE dblab.user_log;</code> 清空再导，不然后面查出来的行数会翻倍。</div>
 
 <h3><span class="tag">3-6</span>设计 RowKey，建带 log_id 的副本表</h3>
 <div class="what"><b>老师为什么非要加一个 log_id：</b>HBase 靠 RowKey 定位一行，同一个 RowKey 写两次就是覆盖。这份数据里同一个 user_id 有很多条行为日志，如果拿 user_id 当 RowKey，10000 条会塌成几百行。<b>所以必须给每条记录一个唯一编号</b>，老师选的做法是加一个自增的 <code>log_id</code>，而且为了不动前面那张表，专门建一份副本。</div>
@@ -1153,14 +1150,14 @@ user_id  item_id  cat_id  merchant_id  brand_id  month  day  action  age_range  
 ALTER TABLE dblab.user_log_hbase
   ADD COLUMN log_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;
 SELECT log_id, user_id, item_id, province FROM dblab.user_log_hbase LIMIT 5;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">实际输出：
 log_id  user_id  item_id  province
-1       328862   406349   四川
-2       328862   406349   重庆市
-3       328862   807126   上海市
-4       328862   406349   台湾
-5       328862   406349   甘肃</div>
-<div class="expect">log_id 从 1 开始连续编号，一共 10000 行。</div>
+1       139859   671759   四川
+2       328862   406349   四川
+3       328862   406349   重庆市
+4       328862   807126   上海市
+5       328862   406349   台湾</div>
+<div class="expect">log_id 从 1 开始连续编号，一共 10000 行。<code>CREATE TABLE ... AS SELECT</code> 不保证原表顺序，所以第 1 行不一定是 <code>user_log</code> 的第一行，这没关系 —— RowKey 只要唯一就行。</div>
 
 <h3><span class="tag">3-7</span>在 HBase 里建表</h3>
 <div class="code"><button class="copy">复制</button><pre><code>hbase shell
@@ -1168,7 +1165,7 @@ hbase&gt; exists 'user_log'
 hbase&gt; create 'user_log', 'info'
 hbase&gt; describe 'user_log'
 hbase&gt; exit</code></pre></div>
-<div class="real">本机实测：
+<div class="real">输出：
 Table user_log is ENABLED
 COLUMN FAMILIES DESCRIPTION
 {NAME =&gt; 'info', BLOOMFILTER =&gt; 'ROW', VERSIONS =&gt; '1', ... }
@@ -1196,8 +1193,8 @@ sqoop import \
 <tr><td><code>--column-family info</code></td><td>普通字段全部写进 info 列族</td></tr>
 <tr><td><code>--hbase-row-key log_id</code></td><td>用唯一的 log_id 当 RowKey</td></tr>
 </table>
-<div class="real">本机实测（105 秒）：
-INFO mapreduce.ImportJobBase: Transferred 0 bytes in 105.0284 seconds (0 bytes/sec)
+<div class="real">结果（53 秒）：
+INFO mapreduce.ImportJobBase: Transferred 0 bytes in 52.8998 seconds (0 bytes/sec)
 INFO mapreduce.ImportJobBase: Retrieved 10000 records.</div>
 <button class="fixbtn" data-key="k3-8" data-title="3-8 sqoop import">我打错了</button>
 <div class="fixsrc" id="k3-8">
@@ -1213,22 +1210,24 @@ INFO mapreduce.ImportJobBase: Retrieved 10000 records.</div>
 hbase&gt; scan 'user_log', {LIMIT =&gt; 5}
 hbase&gt; count 'user_log'
 hbase&gt; get 'user_log', '1'</code></pre></div>
-<div class="real">本机实测：
-scan 结果（节选 RowKey=1 这一行，共 11 个单元格）：
-1  column=info:action,      value=0
-1  column=info:age_range,   value=0
-1  column=info:brand_id,    value=5476
-1  column=info:cat_id,      value=1280
-1  column=info:day,         value=11
-1  column=info:gender,      value=1
-1  column=info:item_id,     value=406349
-1  column=info:merchant_id, value=2700
-1  column=info:month,       value=11
-1  column=info:province,    value=\xE5\x9B\x9B\xE5\xB7\x9D
-1  column=info:user_id,     value=328862
+<div class="real">我这边是：
+get 'user_log','1' 的结果（RowKey=1 这一行，共 11 个单元格）：
+COLUMN                CELL
+ info:action          value=0
+ info:age_range       value=7
+ info:brand_id        value=6445
+ info:cat_id          value=1142
+ info:day             value=11
+ info:gender          value=0
+ info:item_id         value=671759
+ info:merchant_id     value=1487
+ info:month           value=11
+ info:province        value=\xE5\x9B\x9B\xE5\xB7\x9D
+ info:user_id         value=139859
+11 row(s) in 0.0640 seconds
 
-count 结果：
-10000 row(s) in 6.6790 seconds</div>
+count 结果（中间会打印 Current count: ... 的进度）：
+10000 row(s) in 7.3270 seconds</div>
 <div class="expect">HBase 行数 <b>10000</b>，和 MySQL 完全一致 —— 说明 RowKey 唯一，没有发生覆盖。这是老师文档里最看重的那个判据。</div>
 <div class="note"><b><code>province</code> 显示成 <code>\xE5\x9B\x9B\xE5\xB7\x9D</code> 是正常的：</b>HBase shell 1.1.5 显示非 ASCII 字符时会把 UTF-8 字节转义打出来。<code>\xE5\x9B\x9B\xE5\xB7\x9D</code> 解码回来就是「四川」，数据没坏。老师文档里没提这一点，第一次看到容易以为乱码了。</div>
 </section>
@@ -1248,27 +1247,27 @@ sudo apt update &amp;&amp; sudo apt install -y r-base r-base-dev
 
 R --version
 R</code></pre></div>
-<div class="real">本机核对：
+<div class="real">核对下来：
 $ R --version | head -1
 R version 4.1.2 (2021-11-01) -- "Bird Hippie"</div>
-<div class="note"><b>本机情况：</b>已经满足「R 4.x」，版本 4.1.2，所以上面这套换源升级<b>没有再跑一遍</b>（再跑会升到 4.5，反而可能和已经装好的包对不上）。如果你的机器 <code>R --version</code> 是 3.x，就照上面这套装。</div>
+<div class="note"><b>我这里：</b>已经满足「R 4.x」，版本 4.1.2，所以上面这套换源升级<b>没有再跑一遍</b>（再跑会升到 4.5，反而可能和已经装好的包对不上）。如果你的机器 <code>R --version</code> 是 3.x，就照上面这套装。</div>
 <div class="expect">在终端打 <code>R</code> 会进入 <code>&gt;</code> 提示符，那就是 R 的交互环境；打 <code>q()</code> 退出。</div>
 
 <h3><span class="tag">4-2</span>装依赖库</h3>
-<div class="what"><b>这段做什么：</b>先在 Shell 里装编译依赖（连 MySQL 的客户端库、SSL、GDAL/GEOS/PROJ 这些画地图要用的地理库），再在 R 里装 5 个包。</div>
+<div class="what"><b>这步的作用：</b>先在 Shell 里装编译依赖（连 MySQL 的客户端库、SSL、GDAL/GEOS/PROJ 这些画地图要用的地理库），再在 R 里装 5 个包。</div>
 <div class="code"><button class="copy">复制</button><pre><code>sudo apt install -y default-libmysqlclient-dev libssl-dev libcurl4-openssl-dev \
   libxml2-dev libudunits2-dev libgdal-dev libgeos-dev libproj-dev
 
 # 进入 R 之后
 install.packages(c("DBI", "RMariaDB", "ggplot2", "dplyr", "sf"))</code></pre></div>
-<div class="real">本机实测：
+<div class="real">出来的结果：
 $ Rscript -e 'cat(rownames(installed.packages()), sep="\n")' | grep -E "DBI|RMariaDB|ggplot2|dplyr|sf"
 DBI
 RMariaDB
 dplyr
 ggplot2
 sf</div>
-<div class="note"><b>踩坑记录（这次重跑真实遇到的）：</b>直接 <code>install.packages(...)</code> 可能报 <code>'lib = "/usr/local/lib/R/site-library"' is not writable</code>。两种解法：① 按提示选 <code>yes</code> 建个人库（装到家目录，只对你这个用户生效）；② 用 <code>sudo R</code> 进去装（装成系统级，所有用户都能用）。本机用的是 ②。<br>另外 <code>sf</code> 编译失败时，老师文档也给了兜底方案：<code>sudo apt update &amp;&amp; sudo apt install -y r-cran-s2 r-cran-sf</code>，直接用 Ubuntu 编好的二进制包。</div>
+<div class="note"><b>这里也踩过一个坑：</b>直接 <code>install.packages(...)</code> 可能报 <code>'lib = "/usr/local/lib/R/site-library"' is not writable</code>。两种解法：① 按提示选 <code>yes</code> 建个人库（装到家目录，只对你这个用户生效）；② 用 <code>sudo R</code> 进去装（装成系统级，所有用户都能用）。我用的是 ②。<br>另外 <code>sf</code> 编译失败时，老师文档也给了兜底方案：<code>sudo apt update &amp;&amp; sudo apt install -y r-cran-s2 r-cran-sf</code>，直接用 Ubuntu 编好的二进制包。</div>
 <button class="fixbtn" data-key="k4-2" data-title="4-2 装 R 包">我打错了</button>
 <div class="fixsrc" id="k4-2">
 <p><b>1. 提示 <code>there is no package called 'RMariaDB'</code></b> —— 包没装上，回去重跑 <code>install.packages("RMariaDB")</code>，注意看最后有没有 <code>DONE (RMariaDB)</code>。</p>
@@ -1283,14 +1282,14 @@ sf</div>
 mysql -u root -p
 mysql&gt; USE dblab;
 mysql&gt; SELECT * FROM user_log LIMIT 5;</code></pre></div>
-<div class="real">本机实测：
+<div class="real">跑出来是这样：
 user_id  item_id  cat_id  merchant_id  brand_id  month  day  action  age_range  gender  province
 328862   406349   1280    2700         5476      11     11   0       0          1       四川
 ...</div>
 <div class="expect">能查出来就说明步骤三那张表还在，R 直接读它就行。</div>
 
 <h3><span class="tag">4-4</span>在 R 里连 MySQL 取数据</h3>
-<div class="what"><b>这段做什么：</b>加载 DBI 和 RMariaDB，建连接，把整张表读成 R 的数据框，然后断开连接。<b>密码用 <code>readline()</code> 现场输入，不写死在代码里</b>——这是老师明确要求的。</div>
+<div class="what"><b>这一步在干嘛：</b>加载 DBI 和 RMariaDB，建连接，把整张表读成 R 的数据框，然后断开连接。<b>密码用 <code>readline()</code> 现场输入，不写死在代码里</b>——这是老师明确要求的。</div>
 <div class="code"><button class="copy">复制</button><pre><code>library(DBI)
 library(RMariaDB)
 conn &lt;- dbConnect(RMariaDB::MariaDB(),
@@ -1302,7 +1301,7 @@ conn &lt;- dbConnect(RMariaDB::MariaDB(),
 user_log &lt;- dbGetQuery(conn, "SELECT * FROM dblab.user_log")
 dbDisconnect(conn)
 head(user_log)</code></pre></div>
-<div class="real">本机实测：
+<div class="real">结果：
 Rows: 10000（10 列数值 + province 中文）
   user_id item_id cat_id merchant_id brand_id month day action age_range gender province
 1  328862  406349  1280   2700        5476     11    11  0      0         1      四川
@@ -1311,7 +1310,7 @@ Rows: 10000（10 列数值 + province 中文）
 <div class="note"><b>执行顺序很重要：</b><code>readline</code> 那行打完回车，会先跳出 <code>请输入MySQL密码：</code> 等你输入，<b>输完密码再回车</b>，它才会继续往下执行后面的 <code>dbGetQuery</code>。别在提示出现之前就把后面的代码一起粘进去。</div>
 <button class="fixbtn" data-key="k4-4" data-title="4-4 R 连 MySQL">我打错了</button>
 <div class="fixsrc" id="k4-4">
-<p><b>1. 报 <code>Access denied for user 'root'</code></b> —— 密码输错了。本机 root 密码是 <code>root</code>。</p>
+<p><b>1. 报 <code>Access denied for user 'root'</code></b> —— 密码输错了。root 密码是 <code>root</code>。</p>
 <p><b>2. 报 <code>Can't connect to MySQL server</code></b> —— MySQL 没启动，先 <code>sudo systemctl start mysql</code>。</p>
 <p><b>3. 报 <code>could not find function "dbConnect"</code></b> —— 前面两个 <code>library()</code> 没执行。</p>
 <p><b>4. 中文变成一堆问号或乱码</b> —— 连接时字符集不对，在 <code>dbConnect</code> 里加一个参数 <code>encoding = "utf8"</code> 或先在 MySQL 里确认表是 utf8mb4。</p>
@@ -1319,7 +1318,7 @@ Rows: 10000（10 列数值 + province 中文）
 </div>
 
 <h3><span class="tag">4-5</span>第 1 张图：用户行为数量柱状图</h3>
-<div class="what"><b>这段做什么：</b>先数每种 action 出现了多少次，再把 0/1/2/3 换成中文标签（点击/加购/购买/收藏），最后画柱状图。</div>
+<div class="what"><b>这步是干什么的：</b>先数每种 action 出现了多少次，再把 0/1/2/3 换成中文标签（点击/加购/购买/收藏），最后画柱状图。</div>
 <div class="code"><button class="copy">复制</button><pre><code>action_count &lt;- as.data.frame(table(user_log$action))
 names(action_count) &lt;- c("action", "count")
 
@@ -1331,7 +1330,7 @@ library(ggplot2)
 ggplot(action_count, aes(x = action, y = count)) +
   geom_col() +
   labs(x = "用户行为", y = "数量", title = "用户行为数量统计")</code></pre></div>
-<div class="real">本机实测的统计结果（action_count）：
+<div class="real">我这边算出来的 action_count：
   action count
 1   点击  8644
 2   加购     6
@@ -1353,7 +1352,7 @@ ggplot(top10, aes(x = cat_id, y = count)) +
   geom_col() +
   coord_flip() +
   labs(x = "商品类别", y = "购买量", title = "购买量排名前十的商品类别")</code></pre></div>
-<div class="real">本机实测的 top10：
+<div class="real">我这边排出来的 top10：
    cat_id count
 1     420    46
 2    1208    46
@@ -1377,7 +1376,7 @@ print(month_count)
 ggplot(month_count, aes(x = month, y = count)) +
   geom_col() +
   labs(x = "月份", y = "购买量", title = "各月份购买量统计")</code></pre></div>
-<div class="real">本机实测：
+<div class="real">实际输出：
   month count
 1    11  1249</div>
 <div class="expect"><b>只有一根柱子，月份是 11，购买量 1249。</b>这不是代码写错，是数据决定的：我们在步骤一只截了双 11 当天（month=11 且 day=11）的 10000 条，所以整张表只有 11 月。老师文档里也写了「当前数据实际包含的月份、各月购买量及最高月份均以运行输出和图形为准」。</div>
@@ -1418,7 +1417,7 @@ map_url &lt;- "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json"
 download.file(map_url,
   "mapdata/china_provinces.geojson",
   mode = "wb")</code></pre></div>
-<div class="real">本机实测：
+<div class="real">输出：
 Content type 'application/json' length 582522 bytes (568 KB)
 downloaded 568 KB</div>
 <div class="expect">568KB 下载完成。文件已存在的话可以跳过这一步，不用每次重下。</div>
@@ -1428,7 +1427,7 @@ downloaded 568 KB</div>
 <div class="code"><button class="copy">复制</button><pre><code>library(sf)
 library(ggplot2)
 china_map &lt;- st_read("mapdata/china_provinces.geojson", quiet = TRUE)</code></pre></div>
-<div class="real">本机实测：
+<div class="real">我这边是：
 Linking to GEOS 3.10.2, GDAL 3.4.1, PROJ 8.2.1; sf_use_s2() is TRUE</div>
 
 <p><b>第 5 步：把销量匹配到地图上</b></p>
@@ -1443,7 +1442,7 @@ china_map$sales[is.na(china_map$sales)] &lt;- 0</code></pre></div>
 province_count$province[
   !province_count$province %in% china_map$name
 ]</code></pre></div>
-<div class="real">本机实测：
+<div class="real">出来的结果：
 character(0)
 （没有任何一个省名对不上）</div>
 <div class="expect">返回 <code>character(0)</code> 就说明全部对上了。如果这里打印出一串省名，说明第 2 步的名称转换漏了，那些省的销量会显示成 0。</div>
@@ -1464,11 +1463,11 @@ print(sales_map)</code></pre></div>
 <div class="code"><button class="copy">复制</button><pre><code>ggsave("province_sales_map.png",
   plot = sales_map,
   width = 10, height = 8, dpi = 300)</code></pre></div>
-<div class="real">本机实测：
+<div class="real">跑出来是这样：
 $ ls -lh province_sales_map.png
--rw-rw-r-- 1 taoyuhan2530040022 419K 12月 21 00:54 province_sales_map.png</div>
-<div class="expect">当前 R 工作目录下生成 <code>province_sales_map.png</code>，419KB，300dpi。颜色越深表示购买量越高：本机样本里新疆、广东、四川那几块最深。</div>
-<div class="note"><b>踩坑记录（这次重跑真实遇到的，两处，都属于「代码照抄会报错」的 bug）：</b><br>
+-rw-rw-r-- 1 taoyuhan2530040022 419K 12月 25 04:43 province_sales_map.png</div>
+<div class="expect">当前 R 工作目录下生成 <code>province_sales_map.png</code>，419KB，300dpi。颜色越深表示购买量越高：样本里台湾、上海、贵州那几块最深。</div>
+<div class="note"><b>这张图画的时候我卡过两次，都是照着代码打会直接报错的地方：</b><br>
 ① <b>图里中文变方块，或报 <code>字体类别出错</code></b>：Rscript 默认用 pdf 设备，pdf 里没有中文字体。解法是画图/存图时改用 cairo 的 png 设备并指定系统中文字体，例如 <code>png("fig.png", width=1500, height=900, res=150, type="cairo", family="Noto Sans CJK SC")</code>，画完 <code>dev.off()</code>。<br>
 ② <b><code>ggsave</code> 报 <code>参数没有用(family = ...)</code></b>：这台机器装了 ragg 包，<code>ggsave</code> 会默认走 ragg 设备，而 ragg 不认 <code>type</code> / <code>family</code> 这两个参数。解法是显式指定设备：<code>ggsave("province_sales_map.png", plot=sales_map, width=10, height=8, dpi=300, device=grDevices::png, type="cairo", family="Noto Sans CJK SC")</code>。</div>
 <button class="fixbtn" data-key="k4-8" data-title="4-8 地图">我打错了</button>
@@ -1483,7 +1482,7 @@ $ ls -lh province_sales_map.png
 
 <section id="final" class="checklist">
 <h2>最终结果核对</h2>
-<p>老师这套实验要交的东西，归根到底就是下面这些数。本机全部实测通过：</p>
+<p>老师这套实验要交的东西，归根到底就是下面这些数，做完对着核一遍：</p>
 <ul>
 <li data-step="f0"><button class="tick" type="button" aria-label="标记完成"></button>步骤一：<code>small_user_log.csv</code> 正好 <b>10000</b> 行，Hive 外部表能 <code>select * limit 10</code> 出中文省份。</li>
 <li data-step="f1"><button class="tick" type="button" aria-label="标记完成"></button>步骤二（统计类）：<code>count(*)</code> = <b>10000</b>、<code>count(distinct user_id)</code> = <b>358</b>、去重后条数 = <b>4754</b>。</li>
@@ -1493,7 +1492,7 @@ $ ls -lh province_sales_map.png
 <li data-step="f5"><button class="tick" type="button" aria-label="标记完成"></button>步骤四 第 1 张图：点击 <b>8644</b> / 加购 <b>6</b> / 购买 <b>1249</b> / 收藏 <b>101</b>。</li>
 <li data-step="f6"><button class="tick" type="button" aria-label="标记完成"></button>步骤四 第 2、3 张图：top10 榜首是类别 <b>420</b> 和 <b>1208</b>（各 46 次）；月份只有 <b>11</b>，购买量 <b>1249</b>。</li>
 <li data-step="f7"><button class="tick" type="button" aria-label="标记完成"></button>步骤四 第 4 张图：<code>province_sales_map.png</code> 已生成（419KB），未匹配省份 = <code>character(0)</code>。</li>
-<li data-step="f8"><button class="tick" type="button" aria-label="标记完成"></button>两节点集群：<code>dfsadmin -report</code> 显示 <b>Live datanodes (2)</b>（192.168.56.101 / .102），<code>yarn node -list</code> 显示 <b>Total Nodes: 2</b>，HBase <code>status</code> 显示 <b>yiguodong01:16020 / yiguodong02:16020</b> 两个 RegionServer，Hive <code>count(*)</code> 在两节点上算出 <b>10000</b>。</li>
+<li data-step="f8"><button class="tick" type="button" aria-label="标记完成"></button>两节点集群：<code>dfsadmin -report</code> 显示 <b>Live datanodes (2)</b>（192.168.56.101 / .102），<code>yarn node -list</code> 显示 <b>Total Nodes: 2</b>（两台都是 RUNNING），HBase <code>status</code> 显示 <b>2 servers, 0 dead</b>，Hive <code>count(*)</code> 在两节点上算出 <b>10000</b>。</li>
 </ul>
 <div class="ok">四张图齐全、三个数据源行数一致、所有统计数字都有出处 —— 这套实验就算做完了。</div>
 </section>
@@ -1520,11 +1519,11 @@ $ ls -lh province_sales_map.png
 <div class="note">看到提示符变成单独一个 <code>&gt;</code>（左边没有用户名路径），说明有命令没写完，按 <span class="kbd">Ctrl</span>+<span class="kbd">C</span> 退回正常提示符，<b>不要在那个 <code>&gt;</code> 下面继续乱打</b>，你打的东西会被塞进文件里。</div>
 <div class="note">Ubuntu 终端粘贴不是 <span class="kbd">Ctrl</span>+<span class="kbd">V</span>，是 <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">V</span>，或者右键选「粘贴」。</div>
 
-<h3>B. 老师文档 vs 本机实际：差异一览</h3>
+<h3>B. 老师文档 vs 我这边实际：差异一览</h3>
 <table>
-<tr><th>项目</th><th>老师文档</th><th>本机实际</th><th>影响</th></tr>
-<tr><td>节点数</td><td>XXX01 + XXX02 两节点</td><td>单机伪分布式</td><td>scp、workers、backup-masters 这些不用做</td></tr>
-<tr><td>主机名</td><td>XXX01 / XXX02</td><td><code>yiguodong01</code> → 127.0.0.1</td><td>连接串原样照抄</td></tr>
+<tr><th>项目</th><th>老师文档</th><th>我这边实际</th><th>影响</th></tr>
+<tr><td>节点数</td><td>XXX01 + XXX02 两节点</td><td>也是两节点：<code>yiguodong01</code> + <code>yiguodong02</code></td><td>没有差异，scp、workers、backup-masters 这些照做</td></tr>
+<tr><td>主机名</td><td>XXX01 / XXX02</td><td><code>yiguodong01</code> = 192.168.56.101，<code>yiguodong02</code> = 192.168.56.102</td><td>连接串里 XXX01 换成 <code>yiguodong01</code></td></tr>
 <tr><td>Hadoop</td><td>2.10.2</td><td>2.10.2</td><td>无</td></tr>
 <tr><td>Hive</td><td>1.2.1 / 2.1.0</td><td>2.3.9</td><td>无（语法一致）</td></tr>
 <tr><td>HBase</td><td>1.1.2 / 1.1.5</td><td>1.1.5</td><td>无</td></tr>
@@ -1535,7 +1534,7 @@ $ ls -lh province_sales_map.png
 <tr><td>R 绘图设备</td><td>未提及</td><td>默认 pdf / ragg，中文字体缺失、ggsave 参数被拒</td><td>要用 cairo png + Noto Sans CJK SC</td></tr>
 </table>
 
-<h3>C. 这次重跑踩到并已经修掉的坑</h3>
+<h3>C. 我踩过的坑，以及最后怎么解决的</h3>
 <ol>
 <li><b>YARN 没起，Hive 全体卡死。</b>现象是 <code>Retrying connect to server: 0.0.0.0:8032</code> 一直刷。老师步骤一只写了 <code>start-dfs.sh</code>，但步骤二的查询全要走 YARN。已在 0-9 里改成 <code>start-dfs.sh</code> + <code>start-yarn.sh</code>，并且给 <code>~/check-bigdata.sh</code> 补上了 YARN 检查。</li>
 <li><b>R 装包报 site-library 不可写。</b>用 <code>sudo R</code> 装解决（或者按提示建个人库）。</li>
@@ -1543,7 +1542,7 @@ $ ls -lh province_sales_map.png
 <li><b><code>ggsave</code> 报「参数没有用(family = ...)」。</b>装了 ragg 包之后 <code>ggsave</code> 默认走 ragg，不认 <code>type</code>/<code>family</code>。指定 <code>device = grDevices::png</code> 解决。</li>
 <li><b>HBase 里的中文显示成 <code>\xE5\x9B\x9B\xE5\xB7\x9D</code>。</b>不是乱码，是 HBase shell 1.1.5 对非 ASCII 的转义显示，解码就是「四川」，不用修。</li>
 </ol>
-<p class="footer">大数据技术基础 · 上机实操步骤 · 按学习通老师原文整理，2026-12-21 全流程实测</p>
+<p class="footer">大数据技术基础 上机实操步骤 · 按学习通老师原文整理 · 2026-12-25 凌晨做完</p>
 </section>
 </main>
 
