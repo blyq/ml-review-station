@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据库 · 开卷作战卡（抄进书皮）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#111;font:13px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:10px 8px 60px}
+.bar{background:#0f172a;color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.bar h1{margin:0 0 4px;font-size:16px}
+.bar p{margin:0;font-size:11.5px;color:#cbd5e1;line-height:1.6}
+.bar b{color:#fbbf24}
+.card{background:#fff;border:1.5px solid #94a3b8;border-radius:6px;padding:9px 11px;margin-bottom:9px}
+.card h2{margin:0 0 6px;font-size:13.5px;color:#0f172a;border-bottom:1.5px solid #0f172a;padding-bottom:3px}
+.card h2 span{float:right;font-size:10.5px;font-weight:400;color:#b91c1c}
+.q{margin:0 0 7px;padding-left:8px;border-left:3px solid #2563eb}
+.q b.t{display:block;font-size:12.5px;color:#1e40af;margin-bottom:2px}
+.q p{margin:1px 0;font-size:12px}
+.k{color:#b91c1c;font-weight:700}
+pre{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:6px 8px;margin:4px 0;font-family:Consolas,Menlo,monospace;font-size:10.5px;line-height:1.5;overflow-x:auto;white-space:pre-wrap}
+pre b{color:#b91c1c}
+pre i{color:#6b7280;font-style:normal}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{border:1px solid #cbd5e1;padding:3px 5px;vertical-align:top}
+th{background:#e2e8f0;text-align:left;font-size:11px}
+td.w{width:42%;font-weight:700;color:#1e3a8a}
+.no{background:#fef2f2;border:1px solid #fca5a5;border-radius:4px;padding:6px 9px;font-size:11.5px;line-height:1.7}
+.no b{color:#b91c1c}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:4px;padding:6px 9px;font-size:11.5px;line-height:1.7;margin-top:6px}
+ol{margin:3px 0;padding-left:17px}
+ol li{margin:2px 0;font-size:12px}
+@media print{
+ body{background:#fff}
+ .wrap{max-width:none;padding:0}
+ .bar{background:#fff;color:#000;border:1.5px solid #000}
+ .bar p{color:#000}
+ .bar b{color:#000}
+ .card{break-inside:avoid;border:1px solid #000}
+ @page{size:A4;margin:8mm}
+}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+<h1>数据库 · 开卷作战卡</h1>
+<p>卷面：单选 20×2＝40 分 ／ 判断 8 题 ／ 简答 4 题 ／ 实训 1 题（4 关）。<b>客观题 28 题不丢分，及格就稳了。</b><br>
+页码按 <b>王珊《数据库系统概论》第 5 版</b>；如果你的版本不同，<b>按节号</b>（如 3.6）翻到同名小节，页码差 1–3 页没关系。<br>
+<b>这张卡抄进书的前后空白页</b>——考场上散页可能被收，写在书上才是自己的。</p>
+</div>
+
+<div class="card">
+<h2>一、四道简答：背这四句就够<span>40 分里的 20–24 分</span></h2>
+
+<div class="q">
+<b class="t">① 哪些情况允许取空值？　p117 · 3.6</b>
+<p>空值＝「不知道」「不存在」「无意义」。三种情况：</p>
+<p>1. <span class="k">应该有一个值但现在不知道</span>（学生年龄漏填）；</p>
+<p>2. <span class="k">不应该有值</span>（缺考学生成绩为空）；</p>
+<p>3. <span class="k">不便于填写</span>（电话号码不想让人知道）。</p>
+<p>补充：有 NOT NULL、UNIQUE、码属性都不能取空；判断用 <b>IS NULL / IS NOT NULL</b>。</p>
+</div>
+
+<div class="q">
+<b class="t">② 数据字典的内容和作用？　p87 · 3.3.4 ／ p213 · 7.2.3</b>
+<p><span class="k">内容五部分：数据项、数据结构、数据流、数据存储、处理过程。</span>数据项是最小组成单位，若干数据项组成一个数据结构。</p>
+<p><span class="k">作用：</span>它是系统中各类数据描述的集合，是关于数据库中数据的描述；在<span class="k">需求分析阶段建立</span>，是下一步概念设计的基础，并在设计过程中不断修改、充实、完善。</p>
+</div>
+
+<div class="q">
+<b class="t">③ 代价估算（照这个格式写）　p285–287 · 9.4.2</b>
+<p>R 20000 元组、每块 40 个 → <b>bR = 500 块</b>；S 1200 元组、每块 30 个 → <b>bS = 40 块</b>。</p>
+<p>（1）R 无索引 <code>select * from R</code> → 全表扫描 → <b>500 块</b></p>
+<p>（2）A 为主码＋3 层 B+ 树，<code>where A=10</code> → <b>3＋1＝4 块</b></p>
+<p>（3）排序合并连接、两表已按 B 有序 → 不用排序 → <b>500＋40＝540 块</b></p>
+<p><span class="k">口诀：全表扫描＝元组数÷每块元组数；B+树等值＝层数＋1；已有序的排序合并＝bR＋bS。</span></p>
+</div>
+
+<div class="q">
+<b class="t">④ 基本表与视图的区别和联系？　p80 · 3.3.2 ／ p119 · 3.7</b>
+<p><b>基本表</b>：本身独立存在的表，一个关系对应一个基本表，数据<span class="k">实际存储</span>在数据库中（实表）。</p>
+<p><b>视图</b>：从一个或几个基本表（或视图）导出的表，是<span class="k">虚表</span>；数据库只存视图的<span class="k">定义</span>，不存数据。</p>
+<p><b>区别一句话：</b>基本表是实表、存数据；视图是虚表、只存定义。</p>
+<p><b>联系四条：</b>① 视图定义建立在基本表之上，数据来源于基本表；② 视图定义后可像基本表一样被查询；③ 对视图的更新最终要转换成对基本表的更新（有限制）；④ 视图能简化操作、提供逻辑数据独立性、提供安全保护（屏蔽保密数据）。</p>
+</div>
+</div>
+
+<div class="card">
+<h2>二、实训题 SQL 模板<span>4 关，抄这段就够</span></h2>
+<div class="two">
+<div>
+<p style="margin:0 0 3px"><b>1. 建表</b>（含主码、外码）</p>
+<pre>CREATE TABLE <i>表名</i>(
+  <i>列名</i> CHAR(10) <b>PRIMARY KEY</b>,
+  <i>列名</i> VARCHAR(20) <b>NOT NULL</b>,
+  <i>列名</i> INT,
+  <b>FOREIGN KEY</b>(<i>外码列</i>) <b>REFERENCES</b> <i>主表</i>(<i>主码列</i>)
+);</pre>
+<p style="margin:0 0 3px"><b>2. 插入</b></p>
+<pre>INSERT INTO <i>表名</i>(<i>列1,列2</i>)
+<b>VALUES</b>(<i>值1</i>,<i>值2</i>);</pre>
+<p style="margin:0 0 3px"><b>3. 更新</b>（含批量改）</p>
+<pre>UPDATE <i>表名</i> <b>SET</b> <i>列</i>=<i>新值</i>
+<b>WHERE</b> <i>条件</i>;
+
+UPDATE <i>表名</i> <b>SET</b> <i>列</i>=<i>列</i>*1.1
+<b>WHERE</b> <i>条件</i>;</pre>
+</div>
+<div>
+<p style="margin:0 0 3px"><b>4. 多条件查询</b>（AND / OR）</p>
+<pre><b>SELECT</b> <i>列</i> <b>FROM</b> <i>表</i>
+<b>WHERE</b> <i>条件1</i> <b>AND</b> <i>条件2</i>
+   <b>OR</b> <i>条件3</i>;</pre>
+<p style="margin:0 0 3px"><b>5. 聚合 + 分组</b></p>
+<pre><b>SELECT</b> <i>分组列</i>, <b>SUM</b>(<i>列</i>), <b>AVG</b>(<i>列</i>),
+       <b>COUNT</b>(*), <b>MAX</b>(<i>列</i>), <b>MIN</b>(<i>列</i>)
+<b>FROM</b> <i>表</i>
+<b>GROUP BY</b> <i>分组列</i>
+<b>HAVING</b> <i>组条件</i>;</pre>
+<p style="margin:0 0 3px"><b>6. 连接 / 子查询</b></p>
+<pre><b>SELECT</b> * <b>FROM</b> A, B
+<b>WHERE</b> A.<i>列</i>=B.<i>列</i>;
+
+<b>WHERE</b> <i>列</i> <b>IN</b>
+ (<b>SELECT</b> <i>列</i> <b>FROM</b> ...);</pre>
+</div>
+</div>
+<div class="warn"><b>老师原话的三个扣分点：</b>① <b>关键字之间必须有空格</b>，该空的地方不空会被标错；② <b>表名、列名照题面抄</b>，别自己改；③ 分号别忘。<br>
+其他现成语句：建视图 <code>CREATE VIEW 视图名 AS SELECT …;</code>　建索引 <code>CREATE INDEX 索引名 ON 表(列);</code>　授权 <code>GRANT SELECT ON 表 TO 用户;</code></div>
+</div>
+
+<div class="card">
+<h2>三、客观题翻书路径<span>看到这个词，直接翻这一章</span></h2>
+<table>
+<tr><th>题干里出现这些词</th><th>翻</th><th>找什么</th></tr>
+<tr><td class="w">数据模型、三级模式、两级映像、DBA、DBMS、数据独立性、数据管理三阶段</td><td>第 1 章</td><td>p.4–13 的定义句</td></tr>
+<tr><td class="w">关系代数、笛卡尔积、投影、选择、连接、除</td><td>第 2 章</td><td>p.44–53 的运算符号表</td></tr>
+<tr><td class="w">任何 SQL 语句、视图、索引、空值、数据字典</td><td><b>第 3 章</b></td><td>全书最重，p.73–128</td></tr>
+<tr><td class="w">GRANT、REVOKE、角色、自主存取控制、强制存取</td><td>第 4 章</td><td>p.131–154（4.1–4.3）</td></tr>
+<tr><td class="w">PRIMARY KEY、FOREIGN KEY、CHECK、触发器、断言、实体完整性</td><td>第 5 章</td><td>p.156–172</td></tr>
+<tr><td class="w">函数依赖、候选码、1NF/2NF/3NF/BCNF、最小依赖集、保持无损</td><td><b>第 6 章</b></td><td>p.177–204 的范式判定表</td></tr>
+<tr><td class="w">E-R 图、概念设计、逻辑设计、数据字典、实体 vs 属性</td><td>第 7 章</td><td>p.205–242</td></tr>
+<tr><td class="w">游标、存储过程、ODBC</td><td>第 8 章</td><td>p.244–270</td></tr>
+<tr><td class="w">代价估算、连接算法、索引选择、代数优化</td><td>第 9 章</td><td>p.273–288（9.4.2）</td></tr>
+<tr><td class="w">故障、日志、检查点、REDO/UNDO、备份、介质故障</td><td><b>第 10 章</b></td><td>p.291–303（全考）</td></tr>
+<tr><td class="w">封锁、共享锁 S、排他锁 X、三级封锁协议、死锁、活锁</td><td>第 11 章</td><td>p.306–322（<b>只到 11.4</b>）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>四、不考清单（这些节直接跳过）</h2>
+<div class="no">
+<b>第 2 章</b> 2.5 关系演算（ALPHA／元组演算／QBE，p54–66）　
+<b>第 4 章</b> 4.4 审计、4.5 加密、4.6 其他　
+<b>第 5 章</b> 5.5 域中的完整性限制　
+<b>第 6 章</b> 6.2.7 多值依赖、6.2.8 4NF、6.4 模式的分解　
+<b>第 7 章</b> 7.5 物理结构设计、7.6 实施与维护　
+<b>第 8 章</b> 8.3.3 游标、8.5 OLE DB、8.6 JDBC　
+<b>第 9 章</b> 9.5 查询计划的执行　
+<b>第 11 章</b> 11.5 及之后（可串行性、两段锁、封锁粒度）　
+<b>第 12 章及以后</b> 数据库管理系统、大数据、内存数据库、数据仓库——老师没讲，全不考<br>
+<b>注意：不考＝不考简答和大题，概念选择题仍可能出</b>（比如单选考过 7.5 的"索引在物理设计阶段建立"）。
+</div>
+</div>
+
+<div class="card">
+<h2>五、开卷五条纪律</h2>
+<ol>
+<li><b>先做简答</b>——四道题的页码就写在这张卡上，翻到抄要点，20 分先落袋。</li>
+<li><b>单选判断遇到卡壳，立刻翻第 3 章或第 6 章</b>——这两章是概念题的票仓。</li>
+<li><b>实训题先写建表，再写插入，最后写查询</b>——建表错了后面全塌，先把它写对。</li>
+<li><b>每道题最多翻 45 秒。</b>翻不到就先蒙一个标记，回头再找——空着是 0 分。</li>
+<li><b>SQL 关键字之间一定留空格</b>，写完眼睛扫一遍：SELECT／FROM／WHERE 是不是都独立成词。</li>
+</ol>
+</div>
+
+</div>
+</body>
+</html>
