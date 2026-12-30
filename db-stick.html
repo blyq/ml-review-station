@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据库 · 剪贴版（机房上机考）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#000;font:13px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:10px 8px 60px}
+.top{background:#0f172a;color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.top h1{margin:0 0 5px;font-size:16px}
+.top p{margin:2px 0;font-size:11.5px;color:#cbd5e1;line-height:1.6}
+.top b{color:#fbbf24}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.blk{border:1.5px dashed #64748b;border-radius:5px;background:#fff;padding:6px 8px;break-inside:avoid}
+.blk h3{margin:0 0 4px;font-size:11.5px;color:#b91c1c;border-bottom:1px solid #cbd5e1;padding-bottom:3px;line-height:1.4}
+.blk h3 em{font-style:normal;float:right;font-size:10px;color:#0f172a;background:#fef9c3;padding:0 4px;border-radius:3px}
+.blk p{margin:2px 0;font-size:11.5px;line-height:1.5}
+.blk .k{color:#b91c1c;font-weight:700}
+.blk ol,.blk ul{margin:2px 0;padding-left:15px}
+.blk li{margin:1px 0;font-size:11.5px;line-height:1.5}
+.blk pre{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:3px;padding:4px 6px;margin:3px 0;font-family:Consolas,Menlo,monospace;font-size:9.5px;line-height:1.45;white-space:pre-wrap}
+.blk pre b{color:#b91c1c}
+.blk pre i{color:#6b7280;font-style:normal}
+.full{grid-column:1 / -1}
+.warnblk{border-color:#b91c1c;border-width:2px}
+.warnblk h3{color:#7f1d1d}
+@media print{
+ body{background:#fff}
+ .wrap{max-width:none;padding:0;max-width:100%}
+ .top{background:#fff;color:#000;border:1.5px solid #000}
+ .top p{color:#000}.top b{color:#000}
+ .blk{box-shadow:none}
+ @page{size:A4;margin:6mm}
+}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+<h1>数据库 · 剪贴版（机房上机考专用）</h1>
+<p>打印 → Ctrl+P，A4、缩放 100%。每块是虚线框，<b>沿虚线剪下来，按右上角标的页码贴</b>。</p>
+<p><b>为什么上机考必须贴：</b>桌面只有一本书，翻书还得腾手敲键盘。贴在对应页的页边，翻到那页直接用眼睛扫，不用来回翻。</p>
+<p><b>上机最大的坑不是不会写，是符号打错</b>——见最后那块红框，进考场前先看它。</p>
+</div>
+
+<div class="grid">
+
+<div class="blk warnblk full">
+<h3>★ 上机打字纪律（贴书本最前面扉页）<em>贴扉页</em></h3>
+<ol>
+<li><b>所有符号必须是英文半角</b>：逗号 <code>,</code> 不是 <code>，</code>；括号 <code>()</code> 不是 <code>（）</code>；引号 <code>'</code> 不是 <code>'</code> 也不是 <code>"</code>。中文全角符号判题系统直接报错。</li>
+<li><b>字符串用单引号</b>：<code>'男'</code>、<code>'2026-01-01'</code>。别用双引号，别用中文引号。</li>
+<li><b>关键字之间必须有空格</b>：<code>SELECT * FROM 表 WHERE 条件</code>。连成 <code>SELECT*FROM</code> 可能被判错。</li>
+<li><b>语句结尾加分号</b> <code>;</code>（半角）。</li>
+<li><b>表名、列名照题面抄</b>，大小写按题面，别自己换简称。</li>
+<li><b>输完先看一遍标点</b>——错一个逗号整题 0 分，检查 10 秒比改 5 分钟划算。</li>
+</ol>
+</div>
+
+<div class="blk full">
+<h3>① 哪些情况允许取空值<em>贴 p.117 · 3.6</em></h3>
+<p>空值 ＝ <span class="k">不知道</span>／<span class="k">不存在</span>／<span class="k">无意义</span>。三种情况：</p>
+<ol>
+<li><span class="k">应该有一个值但目前不知道</span>——学生年龄漏填。</li>
+<li><span class="k">不应该有值</span>——缺考学生成绩为空。</li>
+<li><span class="k">不便于填写</span>——电话号码不想让人知道。</li>
+</ol>
+<p>补充：NOT NULL、UNIQUE、码属性都不能取空；判断用 <b>IS NULL ／ IS NOT NULL</b>。</p>
+</div>
+
+<div class="blk full">
+<h3>② 数据字典的内容和作用<em>贴 p.87 · 3.3.4</em></h3>
+<p><span class="k">内容五部分：数据项、数据结构、数据流、数据存储、处理过程。</span>数据项是最小组成单位，若干数据项组成一个数据结构。</p>
+<p><span class="k">作用：</span>是系统中各类数据描述的集合，是关于数据库中数据的描述；在<span class="k">需求分析阶段建立</span>，是下一步概念设计的基础，并在设计过程中不断修改、充实、完善。</p>
+</div>
+
+<div class="blk full">
+<h3>③ 代价估算（三个数背下来）<em>贴 p.285 · 9.4.2</em></h3>
+<p>R 20000 元组、每块 40 个 → <b>bR＝500 块</b>；S 1200 元组、每块 30 个 → <b>bS＝40 块</b>。</p>
+<ol>
+<li>R 无索引 <code>select * from R</code> → 全表扫描 → <span class="k">500 块</span></li>
+<li>A 为主码＋3 层 B+ 树，<code>where A=10</code> → <span class="k">3＋1＝4 块</span></li>
+<li>排序合并连接、两表按 B 已有序 → 不排序 → <span class="k">500＋40＝540 块</span></li>
+</ol>
+<p><span class="k">口诀：</span>全表扫描＝元组数÷每块元组数；B+ 树等值＝层数＋1；已有序的排序合并＝bR＋bS。</p>
+</div>
+
+<div class="blk full">
+<h3>④ 基本表与视图的区别和联系<em>贴 p.80 · 3.3.2</em></h3>
+<p><b>基本表：</b>本身独立存在的表，一个关系对应一个基本表，数据<span class="k">实际存储</span>在数据库中（实表）。</p>
+<p><b>视图：</b>从一个或几个基本表（或视图）导出的表，是<span class="k">虚表</span>；只存视图的<span class="k">定义</span>，不存数据。</p>
+<p><b>区别：</b>基本表是实表、存数据；视图是虚表、只存定义。</p>
+<p><b>联系四条：</b>① 视图定义建立在基本表之上，数据来源于基本表；② 定义后可像基本表一样被查询；③ 对视图的更新最终转换成对基本表的更新（有限制）；④ 能简化操作、提供逻辑数据独立性、提供安全保护（屏蔽保密数据）。</p>
+</div>
+
+<div class="blk">
+<h3>⑤ 建表（主码＋外码）<em>贴 p.85 · 3.3.1</em></h3>
+<pre>CREATE TABLE <i>表名</i>(
+  <i>列名</i> CHAR(10) <b>PRIMARY KEY</b>,
+  <i>列名</i> VARCHAR(20) <b>NOT NULL</b>,
+  <i>列名</i> INT,
+  <b>FOREIGN KEY</b>(<i>外码列</i>)
+    <b>REFERENCES</b> <i>主表</i>(<i>主码列</i>)
+);</pre>
+<p style="font-size:10.5px;color:#7f1d1d"><b>最易错：</b>外码那行 <code>REFERENCES 主表(主码列)</code> 括号别漏。</p>
+</div>
+
+<div class="blk">
+<h3>⑥ 增 / 删 / 改<em>贴 p.89 · 3.4</em></h3>
+<pre><b>INSERT INTO</b> <i>表</i>(<i>列1,列2</i>)
+<b>VALUES</b>(<i>值1,值2</i>);
+
+<b>UPDATE</b> <i>表</i> <b>SET</b> <i>列</i>=<i>新值</i>
+<b>WHERE</b> <i>条件</i>;
+
+<b>DELETE FROM</b> <i>表</i>
+<b>WHERE</b> <i>条件</i>;</pre>
+</div>
+
+<div class="blk">
+<h3>⑦ 查询 + 聚合<em>贴 p.95 · 3.5</em></h3>
+<pre><b>SELECT</b> <i>列</i> <b>FROM</b> <i>表</i>
+<b>WHERE</b> <i>条件1</i> <b>AND</b> <i>条件2</i>
+   <b>OR</b> <i>条件3</i>;
+
+<b>SELECT</b> <i>组列</i>,<b>SUM</b>(<i>列</i>),<b>AVG</b>(<i>列</i>),
+  <b>COUNT</b>(*),<b>MAX</b>(<i>列</i>),<b>MIN</b>(<i>列</i>)
+<b>FROM</b> <i>表</i>
+<b>GROUP BY</b> <i>组列</i>
+<b>HAVING</b> <i>组条件</i>;</pre>
+</div>
+
+<div class="blk">
+<h3>⑧ 连接 / 子查询<em>贴 p.99 · 3.5</em></h3>
+<pre><b>SELECT</b> * <b>FROM</b> A,B
+<b>WHERE</b> A.<i>列</i>=B.<i>列</i>;
+
+<b>WHERE</b> <i>列</i> <b>IN</b>
+ (<b>SELECT</b> <i>列</i> <b>FROM</b> ...);</pre>
+<p style="font-size:10.5px">其他现成：建视图 <code>CREATE VIEW 名 AS SELECT…;</code>　建索引 <code>CREATE INDEX 名 ON 表(列);</code></p>
+</div>
+
+<div class="blk">
+<h3>⑨ 范式判定（客观题高频）<em>贴 p.180 · 6.2</em></h3>
+<ul>
+<li><b>1NF</b>：每列都是原子的，不能再分。</li>
+<li><b>2NF</b>：1NF ＋ <span class="k">不存在非主属性对码的部分函数依赖</span>。</li>
+<li><b>3NF</b>：2NF ＋ <span class="k">不存在非主属性对码的传递函数依赖</span>。</li>
+<li><b>BCNF</b>：每个决定因素都包含码。</li>
+</ul>
+<p style="font-size:10.5px"><b>判定顺序：</b>先找码 → 看有没有部分依赖 → 再有没有传递依赖。</p>
+</div>
+
+<div class="blk">
+<h3>⑩ 不考章节（省时间用）<em>贴目录页</em></h3>
+<p style="font-size:10.5px">2.5 关系演算／4.4–4.6 审计加密／5.5 域完整性／6.2.7 多值依赖·6.2.8 4NF·6.4 模式分解／7.5 物理设计·7.6 实施维护／8.3.3 游标·8.5 OLE DB·8.6 JDBC／9.5 查询计划执行／11.5 及之后／第 12 章及以后。</p>
+<p style="font-size:10.5px"><b>不考＝不考简答大题，概念选择题仍可能出。</b></p>
+</div>
+
+</div>
+</div>
+</body>
+</html>
