@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据库 · 成品答案贴纸（可直接照抄）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#000;font:13px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:10px 8px 60px}
+.top{background:#0f172a;color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.top h1{margin:0 0 5px;font-size:16px}
+.top p{margin:2px 0;font-size:11.5px;color:#cbd5e1;line-height:1.6}
+.top b{color:#fbbf24}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.blk{border:1.5px dashed #64748b;border-radius:5px;background:#fff;padding:7px 9px;break-inside:avoid}
+.blk h3{margin:0 0 5px;font-size:12px;color:#b91c1c;border-bottom:1px solid #cbd5e1;padding-bottom:3px;line-height:1.4}
+.blk h3 em{font-style:normal;float:right;font-size:9.5px;color:#0f172a;background:#fef9c3;padding:0 4px;border-radius:3px;font-weight:400}
+.blk p{margin:3px 0;font-size:11.5px;line-height:1.55}
+.blk .k{color:#b91c1c;font-weight:700}
+.blk ol,.blk ul{margin:3px 0;padding-left:16px}
+.blk li{margin:2px 0;font-size:11.5px;line-height:1.55}
+.full{grid-column:1 / -1}
+.ans{border-left:3px solid #2563eb;padding-left:7px;margin:3px 0}
+.hint{background:#fef9c3;border:1px solid #fcd34d;border-radius:4px;padding:5px 8px;font-size:11px;line-height:1.6;margin-top:4px}
+@media print{
+ body{background:#fff}
+ .wrap{max-width:none;padding:0;max-width:100%}
+ .top{background:#fff;color:#000;border:1.5px solid #000}
+ .top p{color:#000}.top b{color:#000}
+ @page{size:A4;margin:6mm}
+}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+<h1>数据库 · 成品答案贴纸</h1>
+<p>这一页是给你<b>直接照抄</b>的，不是提纲。每块沿虚线剪下，按右上角标题贴到对应章页。</p>
+<p><b>贴在哪最保险：</b>四道简答（①②③④）<b>贴扉页或最后一页空白</b>——考场上要连写四道，集中在一处比分散找快得多。补充块按章贴。</p>
+</div>
+
+<div class="grid">
+
+<div class="blk full">
+<h3>① 简答题：SQL 允许某些属性的某些元组取空值的情况<em>贴扉页 · p.117 / 3.6</em></h3>
+<div class="ans">
+<p>空值是指「<span class="k">不知道</span>」「<span class="k">不存在</span>」或「<span class="k">无意义</span>」的值。SQL 中允许某些元组的某些属性取空值，一般有三种情况：</p>
+<p><b>（1）该属性应该有一个值，但目前不知道它的具体值。</b>例如某学生的年龄属性，因为学生登记表漏填，不知道该学生的年龄，因此取空值。</p>
+<p><b>（2）该属性不应该有值。</b>例如缺考学生的成绩为空，因为他没有参加考试。</p>
+<p><b>（3）由于某种原因不便于填写。</b>例如一个人的电话号码不想让大家知道，则取空值。</p>
+<p>补充：属性定义中有 <b>NOT NULL</b> 约束的不能取空值；加了 <b>UNIQUE</b> 限制的属性不能取空值；<b>码属性不能取空值</b>。判断是否为空值用 <b>IS NULL</b> 或 <b>IS NOT NULL</b>。</p>
+</div>
+</div>
+
+<div class="blk full">
+<h3>② 简答题：数据字典的内容和作用<em>贴扉页 · p.87 / 3.3.4</em></h3>
+<div class="ans">
+<p>数据字典是系统中各类数据描述的集合，是进行详细的数据收集和数据分析所获得的主要成果。</p>
+<p><b>内容通常包括五个部分：</b>（1）数据项；（2）数据结构；（3）数据流；（4）数据存储；（5）处理过程。其中<span class="k">数据项是数据的最小组成单位</span>，若干个数据项可以组成一个数据结构。数据字典通过对数据项和数据结构的定义来描述数据流、数据存储的逻辑内容。</p>
+<p><b>作用：</b>数据字典是关于数据库中数据的描述，即<span class="k">元数据</span>，而不是数据本身。数据字典在<span class="k">需求分析阶段建立</span>，是下一步进行<b>概念设计</b>的基础，并在数据库设计过程中不断修改、充实、完善。</p>
+</div>
+</div>
+
+<div class="blk full">
+<h3>③ 简答题：代价估算（三个小问，照这个写）<em>贴扉页 · p.285 / 9.4.2</em></h3>
+<div class="ans">
+<p><b>先算块数：</b>R 有 20000 个元组、每块装 40 个 → <b>bR = 500 块</b>；S 有 1200 个元组、每块装 30 个 → <b>bS = 40 块</b>。</p>
+<p><b>（1）R 上没有索引，<code>select * from R;</code></b><br>全表扫描，需要读取 R 的全部数据块 → <span class="k">500 块</span>。</p>
+<p><b>（2）R 中 A 为主码，其上有 3 层 B+ 树索引，<code>select * from R where A=10;</code></b><br>沿 B+ 树读 3 块索引块定位到记录指针；主码等值查询只有一条记录，再读 1 块数据块 → <span class="k">3＋1 = 4 块</span>。</p>
+<p><b>（3）排序合并连接（R 与 S 自然连接），只考虑 R 与 S 在 B 属性上有序的情况</b><br>两表已经有序，不需要排序；R 读一遍、S 读一遍 → <span class="k">500＋40 = 540 块</span>。</p>
+<p><b>口诀：</b>全表扫描＝元组数÷每块元组数；B+ 树等值＝层数＋1；已有序的排序合并＝bR＋bS。</p>
+</div>
+</div>
+
+<div class="blk full">
+<h3>④ 简答题：基本表与视图的区别和联系<em>贴扉页 · p.80 / 3.3.2、p.119 / 3.7</em></h3>
+<div class="ans">
+<p><b>基本表</b>是本身独立存在的表，在 SQL 中一个关系就对应一个基本表；基本表中的数据<span class="k">实际存储</span>在数据库中，是「实表」。</p>
+<p><b>视图</b>是从一个或几个基本表（或视图）导出的表，它是一个<span class="k">虚表</span>；数据库中只存放视图的<b>定义</b>，而不存放视图对应的数据，这些数据仍存放在原来的基本表中。</p>
+<p><b>区别：</b>基本表是实表，数据物理存放在数据库中；视图是虚表，只保存定义、不保存数据。</p>
+<p><b>联系：</b>（1）视图的定义建立在基本表（或视图）之上，视图的数据来源于基本表；（2）视图一经定义，就可以和基本表一样被查询；（3）对视图的更新最终要转换为对基本表的更新（有若干限制）；（4）视图能够简化用户的操作、使用户能以多种角度看待同一数据、提供逻辑数据独立性、提供安全保护。</p>
+</div>
+</div>
+
+<div class="blk">
+<h3>⑤ 三级封锁协议<em>贴第 11 章 · 11.3</em></h3>
+<ul>
+<li><b>一级封锁协议：</b>事务 T 在修改数据 R 之前必须先对其加 <b>X 锁</b>，直到事务结束才释放。<span class="k">可防止丢失修改。</span></li>
+<li><b>二级封锁协议：</b>一级 ＋ 事务 T 在读取数据 R 之前必须先加 <b>S 锁</b>，读完即可释放。<span class="k">可防止丢失修改和读「脏」数据。</span></li>
+<li><b>三级封锁协议：</b>一级 ＋ 事务 T 在读取数据 R 之前必须先加 <b>S 锁</b>，<b>直到事务结束才释放</b>。<span class="k">可防止丢失修改、读脏数据和不可重复读。</span></li>
+</ul>
+<p><b>口诀：</b>一级防丢改，二级再防脏读，三级再防不可重复读。</p>
+</div>
+
+<div class="blk">
+<h3>⑥ 完整性三类<em>贴第 5 章 · 5.1–5.3</em></h3>
+<ul>
+<li><b>实体完整性：</b>若属性 A 是基本表的主码，则 A <span class="k">不能取空值</span>，且取值<b>唯一</b>（PRIMARY KEY）。</li>
+<li><b>参照完整性：</b>若属性 F 是外码，则 F 的每个值必须<span class="k">等于被参照表中某个主码值，或者取空值</span>（FOREIGN KEY … REFERENCES）。</li>
+<li><b>用户定义完整性：</b>针对某一具体应用的数据必须满足的语义要求，如 <b>NOT NULL、UNIQUE、CHECK、DEFAULT</b>。</li>
+</ul>
+</div>
+
+<div class="blk">
+<h3>⑦ E-R 图向关系模式转换<em>贴第 7 章 · 7.4.1</em></h3>
+<ul>
+<li>一个<b>实体型</b>转换为一个关系模式：实体的属性就是关系的属性，实体的码就是关系的码。</li>
+<li><b>1:1 联系</b>：可以转换为一个独立的关系模式，也可以与任意一端对应的关系模式<b>合并</b>。</li>
+<li><b>1:n 联系</b>：可以转换为一个独立的关系模式，也可以与 <b>n 端</b>对应的关系模式合并。</li>
+<li><b>m:n 联系</b>：<b>必须</b>转换为一个关系模式，属性为两端实体的码加上联系本身的属性，<span class="k">码为两端实体码的组合</span>。</li>
+<li>三个或以上实体间的<b>多元联系</b>转换为一个关系模式。</li>
+<li>具有<b>相同码</b>的关系模式可以合并。</li>
+</ul>
+</div>
+
+<div class="blk">
+<h3>⑧ 关系代数五个基本运算<em>贴第 2 章 · p.44</em></h3>
+<ul>
+<li><b>基本运算（5 个）：</b>并 ∪、差 −、笛卡尔积 ×、选择 σ、投影 π。</li>
+<li><b>导出运算：</b>交 ∩、连接 ⋈（θ 连接、自然连接）、除 ÷。</li>
+<li><b>方向别记反：</b><span class="k">选择 σ 是挑「行」，投影 π 是挑「列」</span>。</li>
+<li>自然连接：在等值连接基础上<b>去掉重复属性列</b>。</li>
+</ul>
+</div>
+
+<div class="blk">
+<h3>⑨ 求候选码的步骤<em>贴第 6 章 · 6.2.2</em></h3>
+<p><b>四类属性：</b>L 类（只出现在函数依赖左边）、R 类（只在右边）、LR 类（左右都出现）、N 类（全不出现）。</p>
+<ul>
+<li>L 类属性：<span class="k">必属于</span>候选码。</li>
+<li>N 类属性：<span class="k">必属于</span>候选码。</li>
+<li>R 类属性：<span class="k">不属于</span>候选码。</li>
+<li>LR 类：待定，逐一加入试探，若加上后能推出全部属性，则为候选码。</li>
+</ul>
+</div>
+
+<div class="blk">
+<h3>⑩ 范式判定顺序<em>贴第 6 章 · p.180 / 6.2</em></h3>
+<ul>
+<li><b>1NF：</b>每一个分量都是不可再分的<b>原子值</b>。</li>
+<li><b>2NF：</b>1NF ＋ <span class="k">不存在非主属性对码的部分函数依赖</span>。</li>
+<li><b>3NF：</b>2NF ＋ <span class="k">不存在非主属性对码的传递函数依赖</span>。</li>
+<li><b>BCNF：</b>每一个决定因素都<span class="k">包含码</span>。</li>
+</ul>
+<p><b>判定顺序：</b>先求候选码 → 看有无部分依赖 → 再看有无传递依赖 → 最后看决定因素是否都含码。</p>
+</div>
+
+<div class="blk full">
+<h3>⑪ 上机判题最容易丢分的 6 处（贴扉页最显眼处）<em>贴扉页</em></h3>
+<div class="hint">
+<b>1. 符号必须半角：</b>逗号 <code>,</code> 不是 <code>，</code>；括号 <code>()</code> 不是 <code>（）</code>；引号 <code>'</code> 不是 <code>""</code>、不是中文引号。<br>
+<b>2. 字符串一律单引号：</b><code>'男'</code>、<code>'2026-01-01'</code>。<br>
+<b>3. 关键字之间必须有空格：</b><code>SELECT * FROM 表 WHERE 条件</code>。<br>
+<b>4. 语句结尾加半角分号</b> <code>;</code>。<br>
+<b>5. 表名、列名照题面抄</b>，别改简称、别改大小写。<br>
+<b>6. 外码那行括号别漏：</b><code>FOREIGN KEY(列) REFERENCES 主表(主码列)</code>。
+</div>
+</div>
+
+</div>
+</div>
+</body>
+</html>
