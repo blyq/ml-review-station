@@ -161,7 +161,16 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  })();
  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
  function norm(s){
-  return String(s||'').replace(/[\s\u3000]/g,'').replace(/[，,。.；;、：:！!？?“”"'‘’（）()《》<>【】\[\]-]/g,'').toLowerCase();
+  return String(s||'').replace(/[\s\u3000]/g,'').replace(/[，,。.；;、：:！!？?“”"'‘’（）()《》<>【】\[\]\-—－]/g,'').toLowerCase();
+ }
+ /* 填空题判定：标准答案或 alts 里任何一个写对都算对 */
+ function chkFill(q,v){
+  var nv=norm(v);
+  if(!nv) return false;
+  if(nv===norm(q.ans)) return true;
+  var alts=q.alts||[];
+  for(var i=0;i<alts.length;i++){ if(nv===norm(alts[i])) return true; }
+  return false;
  }
  var curCh='全部',curType='全部',curMode='all',list=[],idx=0,autoT=null;
  var chChips=document.getElementById('chChips');
@@ -263,10 +272,11 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
    var inp=card.querySelector('#fillInput'), ck=card.querySelector('#ckBtn');
    ck.onclick=function(){
     var v=inp.value.trim(); if(!v)return;
-    var ok=(norm(v)===norm(q.ans));
+    var ok=chkFill(q,v);
     inp.disabled=true;ck.disabled=true;
     fb.className='fb show '+(ok?'ok':'no');
-    fb.innerHTML=(ok?'✅ 正确。':'❌ 参考答案：<b>'+esc(q.ans)+'</b>。你写的是：'+esc(v)+'。')+'<br>'+esc(q.e);
+    var tips=(q.alts&&q.alts.length)?'（也可写作：'+q.alts.join(' / ')+'）':'';
+    fb.innerHTML=(ok?'✅ 正确。':'❌ 参考答案：<b>'+esc(q.ans)+'</b>。'+tips+'你写的是：'+esc(v)+'。')+'<br>'+esc(q.e);
     mark(id,ok);
    };
    inp.onkeydown=function(e){if(e.key==='Enter')ck.click();};
