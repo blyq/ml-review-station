@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>电子商务模式与创新 · 逐章精讲</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#f6f5ff 0%,#ebeaff 55%,#f6f5ff 100%);color:#1e293b;font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:70px}
+header{background:linear-gradient(135deg,#1e1b4b,#4f46e5 55%,#818cf8);color:#fff;padding:30px 20px 26px;text-align:center;box-shadow:0 8px 26px rgba(79,70,229,.25)}
+header h1{margin:0 0 8px;font-size:27px;letter-spacing:1px}
+header p{margin:0;font-size:14px;color:#fff;opacity:.94}
+.badge{display:inline-block;margin:12px 5px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:20px;font-size:12px}
+main{max-width:940px;margin:0 auto;padding:22px 18px}
+section.card{background:#fff;border:1px solid #c7d2fe;border-radius:16px;padding:24px 26px;margin-bottom:24px;box-shadow:0 4px 18px rgba(79,70,229,.07);scroll-margin-top:112px}
+section.card>h2{margin:0 0 4px;font-size:21px;color:#4338ca;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lv{font-size:11.5px;font-weight:700;padding:1px 9px;border-radius:20px;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;letter-spacing:.5px}
+.lv.hot{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.lv.mid{background:#fff7ed;color:#b45309;border-color:#fed7aa}
+.lv.low{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
+section.card.hot{border-left:6px solid #4f46e5}
+.where{font-size:12.8px;color:#64748b;margin:0 0 14px}
+h3{font-size:16.5px;margin:24px 0 8px;color:#0f172a;border-left:4px solid #818cf8;padding-left:10px}
+h4{font-size:14.8px;margin:14px 0 4px;color:#3730a3}
+p,li{font-size:15px;color:#334155}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.6px;background:#fff}
+th,td{border:1px solid #c7d2fe;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef2ff;color:#4338ca;font-weight:600}
+.tbl-wrap{overflow-x:auto}
+.lead{background:#eef2ff;border:1px solid #c7d2fe;border-left:5px solid #4f46e5;border-radius:10px;padding:13px 18px;margin:14px 0 20px;font-size:14.6px;color:#1e1b4b;line-height:1.9}
+.lead b{color:#3730a3}
+.lead p{margin:7px 0}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #22c55e;border-radius:10px;padding:11px 15px;margin:13px 0;font-size:14px;color:#14532d;line-height:1.85}
+.pit{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #ef4444;border-radius:10px;padding:11px 15px;margin:13px 0;font-size:14px;color:#7f1d1d;line-height:1.85}
+.ppt{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid #f97316;border-radius:10px;padding:10px 15px;margin:12px 0;font-size:14px;color:#7c2d12;line-height:1.85}
+.ppt table{font-size:13px;margin:8px 0}
+.ppt th{background:#ffedd5;color:#9a3412;border-color:#fed7aa}
+.ppt td{border-color:#fed7aa}
+.kw{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:5px;padding:0 5px;font-weight:600}
+.ex{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px 17px;margin:14px 0;font-size:14.4px;line-height:1.85}
+.ex b{color:#4338ca}
+.qbox{border:1px solid #c7d2fe;border-radius:12px;padding:14px 17px;margin:12px 0;background:#fff}
+.qbox .qq{font-weight:700;color:#0f172a;font-size:15.2px;margin-bottom:8px;line-height:1.65}
+.qbox .opt{display:block;width:100%;text-align:left;border:1px solid #c7d2fe;background:#f8fbff;color:#1e293b;border-radius:9px;padding:9px 13px;font-size:14.3px;margin:6px 0;cursor:pointer;font-family:inherit;line-height:1.6}
+.qbox .opt:hover{border-color:#a5b4fc;background:#eef2ff}
+.qbox .opt:disabled{cursor:default}
+.qbox .opt.right{border-color:#22c55e;background:#f0fdf4;color:#14532d;font-weight:700}
+.qbox .opt.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d;font-weight:700}
+.qbox .fb{display:none;margin-top:9px;padding:9px 13px;border-radius:9px;background:#f8fafc;border-left:4px solid #4f46e5;font-size:13.8px;color:#334155;line-height:1.8}
+.qbox .fb.show{display:block}
+.chnav{position:sticky;top:60px;z-index:70;display:flex;gap:6px;align-items:center;background:#1e1b4b;padding:7px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #1e1b4b}
+.chnav::-webkit-scrollbar{display:none}
+.chnav a{flex:0 0 auto;color:#c7d2fe;text-decoration:none;font-size:12.5px;padding:5px 10px;border-radius:7px;white-space:nowrap;border:1px solid transparent;opacity:.8}
+.chnav a:hover{background:#4338ca;color:#fff;opacity:1}
+.chnav a.on{background:#4f46e5;color:#fff;border-color:#818cf8;font-weight:700;opacity:1}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:236px;background:radial-gradient(150% 130% at var(--gx,92%) 108%,rgba(79,70,229,.62) 0%,rgba(79,70,229,.20) 40%,rgba(0,0,0,0) 66%),linear-gradient(180deg,#1e1b4b,#312e81 58%,#3730a3);padding:20px 12px 28px;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.sidebar .logo{color:#fff;font-weight:800;font-size:17px;padding:6px 10px 14px;letter-spacing:1px;border-bottom:1px solid rgba(148,163,184,.18);margin-bottom:8px}
+.sidebar .logo span{display:block;font-size:11px;color:#c7d2fe;font-weight:500;margin-top:4px;letter-spacing:2px}
+.sidebar .grp{font-size:11px;color:#64748b;padding:12px 10px 5px;letter-spacing:2px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;font-size:13.5px;padding:7px 10px;border-radius:8px;margin:1px 0;line-height:1.4}
+.sidebar a:hover{background:rgba(79,70,229,.25);color:#fff}
+.sidebar a.on{background:#4f46e5;color:#fff;font-weight:700}
+@media(max-width:820px){
+ .sidebar{position:static;width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar .logo,.sidebar .grp{display:none}
+ .sidebar a{flex:0 0 auto;font-size:12.5px;padding:6px 10px;border:1px solid rgba(148,163,184,.2)}
+ .chnav{top:52px}
+}
+:root{--toph:60px;--sbw:236px}
+@media(max-width:1180px) and (min-width:821px){:root{--sbw:190px}}
+@media(min-width:821px){body{padding-left:var(--sbw) !important;padding-top:var(--toph) !important}.sidebar{width:var(--sbw) !important}}
+.topstrip{position:fixed;top:0;left:0;right:0;height:var(--toph);background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:150;box-sizing:border-box;gap:12px}
+.topstrip .crumb{display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#64748b;scrollbar-width:none;min-width:0}
+.topstrip .crumb::-webkit-scrollbar{display:none}
+.topstrip .crumb b{color:#0f172a;font-weight:700}
+.topstrip .crumb em{font-style:normal;color:#94a3b8}
+.ts-badge{flex:0 0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:20px;padding:5px 13px;font-size:12px;color:#475569;white-space:nowrap}
+@media(min-width:821px){.topstrip{left:var(--sbw)}}
+@media(max-width:820px){.topstrip .crumb{font-size:12.5px}.ts-badge{font-size:11px;padding:4px 9px}}
+:root{--gx:92%}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:92%}
+.sidebar{animation:sbGlow 18s ease-in-out infinite alternate}
+@keyframes sbGlow{0%{--gx:72%}40%{--gx:106%}100%{--gx:86%}}
+@media (prefers-reduced-motion: reduce){.sidebar{animation:none}}
+#tabbitfade{position:fixed;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 58%,#ffffff 100%);pointer-events:none;z-index:9998;opacity:0;transition:opacity .28s ease}
+</style>
+</head>
+<body>
+<div class="topstrip">
+ <div class="crumb"><span>复习总站</span> <em>&gt;</em> <span>电子商务模式与创新</span> <em>&gt;</em> <b>逐章精讲</b></div>
+ <div class="ts-badge" id="tsBadge">逐章精讲 · 12 章</div>
+</div>
+<aside class="sidebar">
+ <div class="logo">电子商务模式与创新<span>逐章精讲</span></div>
+ <div class="grp">入口</div>
+ <a href="index.html">← 返回总入口</a>
+ <a href="ecom.html">电子商务主页</a>
+ <div class="grp">导航</div>
+ <a href="ecom-exam.html">考试情报</a>
+ <a href="ecom-jingjiang.html" class="on">逐章精讲</a>
+ <a href="ecom-deep.html">背诵手册</a>
+ <a href="ecom-quiz.html">题库刷题</a>
+ <div class="grp">逐章精讲</div>
+ <a href="#ch1">1 电子商务概述</a>
+ <a href="#ch2">2 技术基础及新业态</a>
+ <a href="#ch3">3 主要的商业模式</a>
+ <a href="#ch4">4 网上开店与管理</a>
+ <a href="#ch5">5 网络营销</a>
+ <a href="#ch6">6 新媒体运营</a>
+ <a href="#ch7">7 短视频与直播电商</a>
+ <a href="#ch8">8 安全与支付</a>
+ <a href="#ch9">9 物流及供应链管理</a>
+ <a href="#ch10">10 客户关系管理</a>
+ <a href="#ch11">11 农村电商</a>
+ <a href="#ch12">12 跨境电商</a>
+ <div class="grp">其他科目</div>
+ <a href="marx.html">马克思主义</a>
+ <a href="or.html">管理运筹学</a>
+ <a href="ml.html">机器学习</a>
+ <a href="db.html">数据库原理</a>
+ <a href="la.html">线性代数</a>
+ <a href="prob.html">概率论与数理统计</a>
+</aside>
+<div class="chnav" id="chnav">
+ <a href="#intro">怎么用</a>
+ <a href="#ch1">1 概述</a>
+ <a href="#ch2">2 技术新业态</a>
+ <a href="#ch3">3 商业模式</a>
+ <a href="#ch4">4 网上开店</a>
+ <a href="#ch5">5 网络营销</a>
+ <a href="#ch6">6 新媒体</a>
+ <a href="#ch7">7 短视频直播</a>
+ <a href="#ch8">8 安全支付</a>
+ <a href="#ch9">9 物流供应链</a>
+ <a href="#ch10">10 客户关系</a>
+ <a href="#ch11">11 农村电商</a>
+ <a href="#ch12">12 跨境电商</a>
+</div>
+<header>
+ <h1>电子商务模式与创新 · 逐章精讲</h1>
+ <p>从零开始，一章一章讲明白：这一章在解决什么问题 → 知识点怎么理解 → 有哪些坑 → 当场做 3 道例题 → 去刷本章题库</p>
+ <span class="badge">12 章全覆盖</span>
+ <span class="badge">教材：第 6 版（白东蕊、岳云康）</span>
+ <span class="badge">每章结尾配例题 + 题库直达</span>
+</header>
+<main>
+
+<section class="card" id="intro">
+<h2>先看这半页：这本精讲怎么用</h2>
+<p class="where">看完这一屏，能省你很多时间。</p>
+<div class="lead">
+<p><b>这页和「背诵手册」有什么不一样？</b>背诵手册是<b>答案清单</b>——要背的东西直接摆出来；这一页是<b>讲明白为什么</b>——每章先告诉你「这章在解决什么问题」，再用人话把概念讲通、给例子、给对比表，最后配 3 道例题让你当场做。看完一章，直接去刷这一章的题。</p>
+<p><b>建议的用法（五步）：</b>① 先读每章开头蓝色框的<b>「这一章在讲什么」</b>；② 正文遇到表格就记表格，表格就是考试的选项；③ 读红框<b>「最容易设坑」</b>；④ 做结尾 3 道例题；⑤ 点最下面的链接去刷本章题库。</p>
+</div>
+
+<h3>全书 12 章，其实就四块</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>板块</th><th>章</th><th>讲什么</th><th>怎么考</th></tr>
+<tr><td><b>入门</b></td><td>1、2</td><td>电商是什么、靠什么技术跑、长出了哪些新业态</td><td>客观题（单选/判断/填空）</td></tr>
+<tr><td><b>核心</b></td><td>3</td><td>商业模式：B2C、C2C、新零售、B2B</td><td><b>简答 + 分析题的主力</b></td></tr>
+<tr><td><b>运营</b></td><td>4、5、6、7</td><td>开店、网络营销、新媒体、短视频与直播</td><td>第 5 章出简答，其余偏客观题</td></tr>
+<tr><td><b>支撑与延伸</b></td><td>8、9、10、11、12</td><td>安全支付、物流、客户关系、农村电商、跨境电商</td><td>第 9、10、11 章可出简答，8、12 偏客观</td></tr>
+</table>
+</div>
+
+<h3>分值和重点：先看哪章，这张表说了算</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>档位</th><th>章</th><th>怎么对待</th></tr>
+<tr><td><b>重点必背</b></td><td>1 概述、3 商业模式、5 网络营销、11 农村电商</td><td>简答、分析题几乎从这四章出，定义分类要能默写</td></tr>
+<tr><td><b>需重点关注</b></td><td>2 技术新业态、9 物流供应链、10 客户关系</td><td>客观题高频，也可能出 1 道简答</td></tr>
+<tr><td>了解</td><td>4 开店、6 新媒体、7 短视频直播、8 安全支付、12 跨境电商</td><td>看一遍，记住数字和名字就行</td></tr>
+</table>
+</div>
+<div class="tip"><b>卷面：</b>单选 20×1 + 判断 10×1 + 填空 10×1 + 简答 4×10 + 分析 1×20 = 100 分。客观题 40 分靠「认」，简答 40 分靠「分点默写」，分析 20 分靠「术语 + 结合材料」。<b>只要不空题，过 60 不难。</b></div>
+</section>
+
+<section class="card hot" id="ch1">
+<h2>第 1 章 电子商务概述 <span class="lv hot">重点必背</span></h2>
+<p class="where">题库 40 题，全是概念题。老师原话：电子商务相关的概念要有一定理解，分类、模式、类型要掌握。这一章是送分区，也是后面所有章节的地基。</p>
+<div class="lead">
+<p><b>这一章在解决三个最基础的问题：电子商务是什么、由哪些东西组成、怎么分类。</b>把这三个问题答顺了，后面十几章都是在它上面加东西。</p>
+<p>拿一个场景串起来：你在京东下单买一本教材。你点「提交订单」到书送到手，中间发生的每一件事，这一章都给它起了名字——你付钱是<b>资金流</b>，京东仓库发货是<b>物流</b>，你确认收货商品归你叫<b>商流</b>，页面上写的「满减」「包邮」就是<b>信息流</b>。</p>
+</div>
+
+<h3>一、电子商务到底是什么：狭义和广义</h3>
+<p><b>狭义电子商务（E-Commerce）</b>：只算<b>在互联网上</b>做的那一笔交易。你下单、付款、收货，这一段就是狭义。</p>
+<p><b>广义电子商务（E-Business）</b>：除了上面那一段，还包括企业<b>内部</b>那些「用信息技术干活」的事——仓库怎么排货、客户资料存在哪、供应商怎么对接。这些你看不见，但都算广义。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>对比项</th><th>狭义电子商务</th><th>广义电子商务</th></tr>
+<tr><td>英文</td><td><b>E-Commerce</b></td><td><b>E-Business</b></td></tr>
+<tr><td>范围</td><td>互联网上开展的交易及与交易有关的活动</td><td>利用信息技术使<b>整个商务活动</b>实现电子化的所有活动（含内联网、外联网）</td></tr>
+<tr><td>面向外部</td><td>就指这一段</td><td>网络营销、电子支付、物流配送等</td></tr>
+<tr><td>面向内部</td><td>不含</td><td>ERP、MIS、CRM、SCM、HRM 等</td></tr>
+</table>
+</div>
+<p>考试就考一件事：<b>E-Commerce 是狭义，E-Business 是广义</b>，别记反。问「企业内部的那个系统算不算电子商务」——在<b>广义</b>里算。</p>
+<div class="pit"><b>三个必错点（都是判断题原题）：</b><br>
+① 「电子商务的本质是技术，而不是商务」——<b>错</b>。本质是<b>商务</b>，技术只是工具。<br>
+② 「电子商务是革命而非改良」——<b>错</b>。教材口径是<b>改良，不是革命</b>：它改的是做事方式，不是把商务整个推翻。<br>
+③ 「电子商务就是企业建个网站」——<b>错</b>，建网站只是它的一层壳。</div>
+
+<h3>二、概念模型：三个要素 + 四流</h3>
+<p><b>三个要素</b>：<span class="kw">电子商务实体、交易事务、电子市场</span>。你（消费者）是实体；「下单付款」这件事是交易事务；京东这个平台是电子市场。</p>
+<p><b>四流</b>：<span class="kw">信息流、资金流、商流、物流</span>。一笔订单里的四种流动：</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>流</th><th>包括哪些活动</th></tr>
+<tr><td><b>信息流</b></td><td>商品信息的提供、促销、技术支持、售后服务等</td></tr>
+<tr><td><b>资金流</b></td><td>付款、转账、结算、兑换等</td></tr>
+<tr><td><b>商流</b></td><td>商品交易、所有权的转移等</td></tr>
+<tr><td><b>物流</b></td><td>运输、储存、装卸搬运、包装、流通加工、配送、物流信息管理等</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>选项里出现的「<b>数字证书</b>」常被拿来冒充三要素——它属于<b>系统组成要素</b>（下面第六点），不是概念模型的三个要素。</div>
+
+<h3>三、按交易主体分七种类型（最常考）</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>类型</th><th>谁和谁</th><th>一句话 / 例子</th></tr>
+<tr><td><b>B2B</b></td><td>企业 ↔ 企业</td><td><b>目前应用最广泛</b>的一种；阿里巴巴 1688</td></tr>
+<tr><td><b>B2C</b></td><td>企业 ↔ 个人消费者</td><td>京东、天猫、唯品会、当当、亚马逊</td></tr>
+<tr><td><b>C2C</b></td><td>个人 ↔ 个人</td><td>淘宝个人店、卖闲置、闲鱼</td></tr>
+<tr><td><b>B2B2C</b></td><td>厂商 → 商家 → 消费者</td><td>生产厂商同时面对供应商和消费者</td></tr>
+<tr><td><b>C2B</b></td><td>消费者先提需求，企业按需生产</td><td>定制、先有订单再生产</td></tr>
+<tr><td><b>O2O</b></td><td>线下商务 + 互联网</td><td>让互联网成为<b>线下交易的前台</b>；团购到店、外卖</td></tr>
+<tr><td><b>电子政务</b></td><td>政府用信息技术优化流程</td><td>G2B（政企）、G2C（政民）、G2G（政府之间）</td></tr>
+</table>
+</div>
+<p>另一套分法是按<b>开展交易的地域范围</b>：本地电子商务、国（境）内电子商务、全球电子商务。</p>
+<div class="pit"><b>坑：</b>① 选项里的 <b>C2B2C</b> 是编的，七种里没有它；② <b>B2B 才是应用最广</b>，不是 B2C；③ C2B 是「消费者先提需求」，别和 B2C 弄反；④ O2O 的重点是「互联网成为线下交易的前台」，不是「在网上买东西」。</div>
+
+<h3>四、发展阶段：四个阶段 + 两个条件</h3>
+<p><b>按使用的网络分四个阶段（顺序别乱）：</b>基于<b>电子数据交换（EDI）</b>的电子商务 → 基于<b>互联网</b>的电子商务 → 基于 <b>3G/4G/5G 移动网络</b>的移动电商 → 基于<b>新兴技术</b>的智慧电子商务。</p>
+<p><b>产生和发展的两个条件：</b><span class="kw">信息技术的发展</span> + <span class="kw">社会经济的发展</span>。缺一个都不行——技术是「能做了」，经济是「有人买」。</p>
+<p><b>六条趋势（记关键词就行）：</b>数字经济助力新业态新模式；农村电商提质升级、电商兴农；跨境电商持续发力；数据驱动明显、数据争夺更激烈；互联网与传统产业融合、智慧电商是趋势；特色电商产业链和生态圈的构建，促进 B2B 电商发展。</p>
+
+<h3>五、系统组成六要素 + 一般框架（四层两支柱）</h3>
+<p><b>系统组成六要素：</b>①电子商务网络系统（互联网、内联网、外联网）②供应方和需求方 ③数字证书认证中心（<b>CA</b>）④支付系统 ⑤物流中心 ⑥电子商务服务商。</p>
+<div class="pit"><b>坑：</b>「证券交易所」不是组成要素，是编的干扰项；「电子商务网络系统」指的是<b>互联网、内联网、外联网</b>这三个。</div>
+<p><b>一般框架 = 四个层次 + 两大支柱：</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>结构</th><th>内容</th></tr>
+<tr><td><b>四个层次</b>（从下往上）</td><td>网络层 → 技术支持层 → 服务支持层 → <b>应用层</b></td></tr>
+<tr><td><b>两大支柱</b></td><td>国家政策及法律规范；技术标准和网络协议</td></tr>
+</table>
+</div>
+<p>记法：楼有<b>四层</b>，楼两边各有<b>一根柱子</b>撑着——一根是「政策法规」，一根是「技术标准」。填空最爱考「四个层次最后一个是什么」→ 应用层。</p>
+
+<h3>六、法律环境</h3>
+<p><b>主要法律问题（四个）：</b><span class="kw">电子合同、知识产权、个人隐私、管辖权</span>（另有税收等问题，所以「只有这四类」是错的）。</p>
+<p><b>《中华人民共和国电子商务法》</b>：<b>2019 年 1 月 1 日</b>起施行，是我国<b>第一部</b>电子商务领域的<b>综合性法律</b>。这两句话连在一起考（哪一天 + 什么地位）。</p>
+<div class="ppt"><b>顺便记住这几个时间（选择题爱考）：</b>
+<div class="tbl-wrap">
+<table>
+<tr><th>法律</th><th>施行时间</th></tr>
+<tr><td>《电子商务法》</td><td><b>2019 年 1 月 1 日</b></td></tr>
+<tr><td>《网络安全法》</td><td>2017 年 6 月 1 日</td></tr>
+<tr><td>《数据安全法》</td><td>2021 年 9 月 1 日</td></tr>
+<tr><td>《个人信息保护法》</td><td>2021 年 <b>11 月 1 日</b></td></tr>
+<tr><td>《非银行支付机构监督管理条例》</td><td>2024 年 5 月 1 日</td></tr>
+</table>
+</div>
+<b>跨境电商零售进口税收（数字要背）：</b>单次交易限值 <b>5000 元</b>，个人年度交易限值 <b>26000 元</b>；限值以内，<b>关税税率暂设为 0</b>，进口环节增值税、消费税按法定应纳税额的 <b>70%</b> 征收；放行之日起 <b>30 日内</b>退货可申请退税。
+</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">电子商务的本质是<b>商务</b>不是技术：<b>狭义 E-Commerce 是网上交易，广义 E-Business 是全部商务电子化</b>；概念模型 = <b>三要素 + 四流</b>；按主体分<b>七种</b>（B2B 最广、C2B 先需求、O2O 线上线下）；四阶段是 <b>EDI → 互联网 → 移动 → 智慧</b>；系统是<b>六要素</b>、框架是<b>四层两支柱</b>；《电子商务法》<b>2019.1.1</b> 施行。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分，选完显示解析。更多第 1 章习题去 <a href="ecom-quiz.html?ch=1">题库 · 第 1 章</a>。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1：狭义的电子商务（E-Commerce）指的是</div>
+<button class="opt" data-i="0">A. 人们利用信息技术使整个商务活动实现电子化的所有相关活动</button>
+<button class="opt" data-i="1">B. 人们在互联网上开展的交易或与交易有关的活动</button>
+<button class="opt" data-i="2">C. 企业内部的 ERP、CRM 等信息系统</button>
+<button class="opt" data-i="3">D. 企业之间用 EDI 传输订单</button>
+<div class="fb"><b>答案：B。</b>狭义只算互联网上的交易；A 是广义 E-Business 的定义，C、D 都在广义范围内。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 2：按交易主体分类，下列不属于七种类型的是</div>
+<button class="opt" data-i="0">A. B2B</button>
+<button class="opt" data-i="1">B. C2B</button>
+<button class="opt" data-i="2">C. C2B2C</button>
+<button class="opt" data-i="3">D. O2O</button>
+<div class="fb"><b>答案：C。</b>七种是 B2B、B2C、C2C、B2B2C、C2B、O2O、电子政务，没有「C2B2C」。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 3：判断：电子商务是革命而非改良。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><b>答案：B（错）。</b>教材口径是电子商务是<b>改良</b>，不是革命——它改变的是商务的运作方式，不是把商务彻底推翻。</div>
+</div>
+</section>
+
+<section class="card" id="ch2">
+<h2>第 2 章 电子商务技术基础及新业态 <span class="lv mid">需重点关注</span></h2>
+<p class="where">26 题。这一章分两半：前半讲「电商跑在什么技术上面」，考认名字；后半讲「电商长出了哪些新玩法」，考分类和举例。</p>
+<div class="lead">
+<p><b>这一章在解决两个问题：</b>一是<b>技术底座</b>——你打开一个购物网站，从浏览器到服务器，中间用了哪些协议、哪些语言、什么样的数据库；二是<b>新业态</b>——除了传统网购，这几年又冒出来哪些新玩法（社交电商、内容电商、直播等）。</p>
+<p><b>技术那半边不要试图理解原理</b>，只要做一件事：看到名字能说出它是干什么的（比如 HTTP 是传网页的、SMTP 是发邮件的）。新业态那半边要分清分类，并且能各举一个例子。</p>
+</div>
+
+<h3>一、网络协议：四个名字认下来</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>名字</th><th>一句话</th></tr>
+<tr><td><b>TCP/IP</b></td><td>互联网的基础协议（网络之间怎么连、怎么传）</td></tr>
+<tr><td><b>HTTP</b></td><td>超文本传输协议——浏览器和网站「说话」用的语言</td></tr>
+<tr><td><b>SMTP</b></td><td>发邮件用的协议</td></tr>
+<tr><td><b>POP3</b></td><td>收邮件：下载到本地收</td></tr>
+<tr><td><b>IMAP</b></td><td>收邮件：留在服务器上收（换设备也能看）</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「 HTTP 是不是电子邮件相关协议」——<b>不是</b>，它管网页。电子邮件三兄弟是 SMTP / POP3 / IMAP。</div>
+<p>另外常考的：<b>域名</b>（人记的地址，如 jd.com）和 <b>IP 地址</b>（机器认的数字地址）；<b>二维码</b>四个特点——信息量大、纠错能力强、识读速度快、全方位识读。</p>
+
+<h3>二、Web 怎么搭：B/S 结构 + 前端 + 后端</h3>
+<p><b>B/S 结构 = 浏览器 / 服务器</b>（Browser / Server），是典型的 Web 应用系统结构。对应的是老式的 <b>C/S 结构</b>（客户端 / 服务器，要装软件）。今天你在手机浏览器打开淘宝就是 B/S 思路。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>在哪一端</th><th>技术</th><th>干什么</th></tr>
+<tr><td>客户端</td><td><b>HTML</b></td><td>超文本标记语言；它是 <b>SGML</b>（标准通用标记语言）的简化实现</td></tr>
+<tr><td>客户端</td><td>脚本语言、XML、CSS、DOM</td><td>让页面能排版、能变色、能交互</td></tr>
+<tr><td>服务器端</td><td><b>CGI</b></td><td>公共网关接口</td></tr>
+<tr><td>服务器端</td><td><b>ASP</b></td><td>微软的技术</td></tr>
+<tr><td>服务器端</td><td><b>JSP</b></td><td>Java 的技术，跨平台</td></tr>
+<tr><td>服务器端</td><td><b>PHP</b></td><td>开源、中小型网站常用</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>HTML 是<b>客户端</b>的，不是服务器端；「属于服务器端技术的是」→ 选 JSP / ASP / PHP / CGI 那一类。</div>
+
+<h3>三、数据库：关系型 vs 非关系型</h3>
+<ul>
+<li><b>关系型数据库</b>：数据放在一张张表里，用 SQL 查。代表：Oracle、MySQL、SQL Server、Access。</li>
+<li><b>非关系型数据库（NoSQL）</b>：不按表格存，适合海量、结构不固定的数据。<b>NoSQL 的本义是 "Not Only SQL"（不仅仅是 SQL），不是「不要 SQL」</b>。</li>
+</ul>
+<div class="pit"><b>坑：</b>「NoSQL 就是不使用 SQL」——<b>错</b>。这句话本身就是一道判断题。</div>
+
+<h3>四、四样新技术：物联网、云计算、大数据、人工智能</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>技术</th><th>一句话</th><th>必记细节</th></tr>
+<tr><td><b>物联网</b></td><td>把物体连上网，让物和物能「说话」</td><td>三层体系：<b>感知层、网络层、应用层</b>；关键技术 <b>RFID</b>（射频识别，给每个物体贴电子标签）、传感器；<b>核心和基础仍然是互联网</b></td></tr>
+<tr><td><b>云计算</b></td><td>通过网络提供可伸缩的、廉价的分布式计算能力</td><td>强调「按需、可伸缩、便宜」</td></tr>
+<tr><td><b>大数据</b></td><td>在规定时间里常规软件抓不住、管不了、处理不了的数据集合</td><td>关键词「常规软件工具处理不了」</td></tr>
+<tr><td><b>人工智能</b></td><td>让机器干人脑的活</td><td>机器人、语音识别、图像识别、自然语言处理、专家系统</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>问「给每个物体贴标签、标识身份的技术」→ <b>RFID（射频识别）</b>；问物联网三层从下到上 → 感知层、<b>网络层</b>、应用层（填空常挖「网络层」）。</div>
+
+<h3>五、六类新业态 + 社交电商 + 内容电商</h3>
+<p><b>六类新业态：</b><span class="kw">社交电商、内容电商、共享经济、在线教育、互联网医疗、在线旅游</span>。（填空最爱挖「互联网医疗」。）</p>
+<p><b>社交电商的四种常见模式：</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>模式</th><th>怎么玩</th><th>代表</th></tr>
+<tr><td><b>拼购型</b></td><td>拉人组团，人越多越便宜</td><td>拼多多</td></tr>
+<tr><td><b>会员分销型</b></td><td>把消费者变会员，会员能代理商品、发展下级会员</td><td>云集</td></tr>
+<tr><td><b>社区团购型</b></td><td>以小区为单位、团长开团、次日自提</td><td>美团优选</td></tr>
+<tr><td><b>内容分享型</b></td><td>种草内容带动购买</td><td>小红书</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「竞价排名型」<b>不是</b>社交电商模式（它是搜索引擎营销里的东西）。另外，「拼多多、小红书、美团优选」对应的顺序必须是<b>拼购型、内容分享型、社区团购型</b>。</div>
+
+<p><b>内容电商，两套分法：</b></p>
+<ul>
+<li>按<b>内容创作者</b>分：<b>UGC</b>（用户生成内容，如小红书用户笔记）、<b>PGC</b>（专业生成内容，如商家拍的宣传片）、电商平台自己的内容运营。</li>
+<li>按<b>平台运营模式</b>分：<b>电商平台内容化</b>（原来是卖货的，加一个内容板块）↔ <b>内容平台电商化</b>（原来是做内容的，开始卖货）。两者方向<b>正好相反</b>。</li>
+</ul>
+<p>内容电商的供应链：<b>内容创作 → 内容分发 → 内容转化</b>。</p>
+<p>另外，<b>共享经济</b>的定义：整合<b>闲置资源</b>，供给方把资源<b>使用权</b>让渡给需求方，从而获得一定报酬的经济模式——重点在「闲置资源 + 使用权」。</p>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">技术那一半认名字：<b>HTTP 管网页、SMTP/POP3/IMAP 管邮件</b>、<b>B/S</b> 是浏览器/服务器、<b>HTML 是客户端（SGML 简化）</b>、<b>NoSQL 是 Not Only SQL</b>、<b>物联网三层是感知/网络/应用 + RFID</b>；新业态那一半记分类：<b>六类新业态</b>、社交电商<b>四模式</b>（拼购/会员分销/社区团购/内容分享）、内容电商按创作者 <b>UGC/PGC</b>、按平台 <b>电商平台内容化 ↔ 内容平台电商化</b>。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 2 章习题去 <a href="ecom-quiz.html?ch=2">题库 · 第 2 章</a>。</p>
+
+<div class="qbox" data-answer="3">
+<div class="qq">例题 1：下列不属于电子邮件相关协议的是</div>
+<button class="opt" data-i="0">A. SMTP</button>
+<button class="opt" data-i="1">B. POP3</button>
+<button class="opt" data-i="2">C. IMAP</button>
+<button class="opt" data-i="3">D. HTTP</button>
+<div class="fb"><b>答案：D。</b>HTTP 是超文本传输协议，管网页；SMTP 发邮件、POP3 和 IMAP 收邮件。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2：在物联网中，用于给每个物体贴标签、标识身份的关键技术是</div>
+<button class="opt" data-i="0">A. 云计算</button>
+<button class="opt" data-i="1">B. 射频识别技术（RFID）</button>
+<button class="opt" data-i="2">C. 大数据</button>
+<button class="opt" data-i="3">D. 传感器</button>
+<div class="fb"><b>答案：B。</b>RFID 靠电子标签标识物体身份。传感器是采集信息的，不是贴标签的。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 3：判断：NoSQL 就是「不使用 SQL」的意思。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><b>答案：B（错）。</b>NoSQL 的本义是 <b>Not Only SQL</b>（不仅仅是 SQL），不是「不要 SQL」。</div>
+</div>
+</section>
+
+<section class="card hot" id="ch3">
+<h2>第 3 章 电子商务主要的商业模式 <span class="lv hot">重点必背 · 分值最重</span></h2>
+<p class="where">48 题，全书最多。B2C、C2C、新零售、B2B 四块都可能单独出简答，也可能揉进分析题的材料里。</p>
+<div class="lead">
+<p><b>这一章在解决一个问题：网上这些生意，钱是怎么赚的、和传统生意差在哪。</b>四块各讲一种「谁卖给谁」：<b>B2C</b>（企业卖个人）、<b>C2C</b>（个人卖个人）、<b>新零售</b>（线上线下融合）、<b>B2B</b>（企业卖企业）。</p>
+<p>读的时候抓住一个套路：<b>每一种模式，都等于「定义 + 分类 + 特征 + 赢利模式」。</b>考简答时它就从这四个里挑一个问；考分析题时，给你一个公司案例，让你判断它属于哪种模式、有什么特征。</p>
+</div>
+
+<h3>一、B2C：企业卖给个人消费者</h3>
+<p><b>按网购模式分四类：</b>综合平台商城模式、综合独立商城模式、网络品牌商城模式、连锁购销商城模式。</p>
+<p><b>按商品品类多少分两类：</b><b>垂直 B2C</b>（只做一个品类，如专卖鞋、专卖母婴）和<b>综合 B2C</b>（什么都卖，如京东、天猫）。</p>
+<div class="pit"><b>坑：</b>「<b>网络拍卖商城模式</b>」<b>不是</b> B2C 的分类，拍卖归 C2C；问「垂直和综合是按什么分的」→ <b>商品品类多少</b>，不是按规模。</div>
+<p><b>B2C 的四种赢利模式：</b>①网络广告收益 ②商品销售营业收入 ③出租虚拟店铺和提供服务收费 ④网站的间接收益。</p>
+<div class="pit"><b>坑：</b>「收取用户注册会员费」不在 B2C 的赢利模式里，是编的选项（会员费是 C2C/其他平台常想到的干扰）。</div>
+
+<h3>二、C2C：个人卖给个人</h3>
+<p><b>按平台运作模式分两类：</b><b>拍卖平台</b>（卖家挂出物品，买家出价竞标，如阿里司法拍卖）和<b>店铺平台</b>（个人开店自己卖，如淘宝个人店）。</p>
+<p><b>交易流程五步（顺序要背）：</b><span class="kw">会员注册 → 搜索商品 → 联系卖家 → 出价和付款 → 收货和评价</span>。</p>
+<p><b>赢利模式：</b>广告收入 + 增值服务收入。</p>
+<div class="ppt"><b>网络拍卖的四个价（容易混，单独记）：</b>
+<ul>
+<li><b>起始价</b>：拍卖品最初挂出来的价格。</li>
+<li><b>底价</b>：委托人能接受的成交最低价（心理底线）。</li>
+<li><b>一口价</b>：谁出到这个价，立刻成交。</li>
+<li><b>加价幅度</b>：每次加价最少加多少。</li>
+</ul>
+<p>三者关系：<span class="kw">一口价 ≥ 底价 &gt; 起始价</span>。填空常挖中间那个「底价」。</p>
+<b>淘宝评价规则：</b>交易成功后才能评价；好评 <b>+1</b> 分、差评 <b>−1</b> 分、中评不得分；每个自然月相同买卖家之间评价分不超过 6 分；14 天内同一商品多个好评只计 1 分、多个差评只计 −1 分。<br>
+<b>威客两种流程：</b>金额小、点子类的用<b>现金悬赏</b>（先全额预付定金给网站，作品最好的一名拿奖金）；金额大、难度高的用<b>招标任务</b>（先报名，选定后按进度付款）。
+</div>
+
+<h3>三、新零售（最可能考）</h3>
+<p><b>定义一句话：</b>以<b>消费者体验</b>为中心，进行<b>人、货、场</b>三要素重构，真正发挥「<b>线上 + 线下 + 数据 + 物流</b>」的系统化优势，满足消费升级需求、提升行业效率。</p>
+<p><b>四大特征：</b>①<b>渠道一体化</b>（线上线下融合）②<b>经营数字化</b>（其中<b>顾客数字化</b>是基础和前提）③<b>门店智能化</b> ④<b>物流智能化</b>。</p>
+<p><b>本质：</b>对<b>人、货、场</b>三者关系的重构。人 = 消费者画像、数据；货 = 「商品 + 服务 + 内容 + 其他」及供应链组织关系；场 = 场景、商场表现形式。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>概念</th><th>内容</th></tr>
+<tr><td><b>三通</b>（阿里巴巴总结）</td><td>商品通、会员通、服务通</td></tr>
+<tr><td><b>六通</b></td><td>三通 + <b>数据通</b>（新零售运作的「情报站」）、分销通、区域通</td></tr>
+</table>
+</div>
+<p><b>技术赋能：</b>智能制造、<b>VR</b>（虚拟现实，纯数字画面）、<b>AR</b>（增强现实，虚拟画面 + 现实）、物联网与传感器（自动结账、布局优化、消费者追踪、个性化促销、库存优化）、人工智能。</p>
+<div class="pit"><b>坑：</b>① 「生产规模化」<b>不是</b>新零售的特征，是编的；② 新零售的本质是<b>重构人货场</b>，不是「把店搬到线上」；③ 「情报站」指的是<b>数据通</b>；④ 先有<b>顾客</b>数字化，才有经营数字化。</div>
+
+<h3>四、B2B：企业卖给企业</h3>
+<p><b>四个特点：</b>①交易金额较大 ②交易操作规范 ③交易过程复杂 ④交易对象广泛。</p>
+<div class="pit"><b>坑：</b>选项写「交易对象绝大多数是个人消费者」是错的——那是 B2C。</div>
+<p><b>按交易平台构建主体分两类：</b></p>
+<ul>
+<li><b>基于企业自有网站</b>的 B2B：基于<b>采购商</b>网站 = 买方主导（典型是<b>网上招投标</b>）；基于<b>供应商</b>网站 = 卖方主导。</li>
+<li><b>基于第三方平台</b>的 B2B：平台是搭台的，<b>自己不做买卖、不赚差价</b>（所以「平台靠低买高卖赚差价」是错的）。</li>
+</ul>
+<p><b>网上招投标的人数要求（数字别记反）：</b>公开招投标不少于 <b>7 家</b>；邀请招投标不少于 <b>3 家</b>。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th></th><th>垂直 B2B</th><th>水平 B2B</th></tr>
+<tr><td>面向</td><td><b>某一个专业市场</b>（如化工、纺织）</td><td><b>多个行业</b>，也叫综合类</td></tr>
+<tr><td>四种模式</td><td>供求信息为主、行业资讯为主、招商加盟为主、在线交易为主</td><td>外贸服务为主、内贸服务为主、「行业门户 + 联盟」为主、交易服务为主</td></tr>
+<tr><td>优点</td><td>专业性强，用户针对性强，容易建立忠实用户群</td><td>追求「全」，获利机会多，潜在用户群大，能迅速获得收益</td></tr>
+<tr><td>缺点</td><td>短期不能迅速获益，较难转向多元化</td><td>用户群不稳定，被模仿的风险大</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>垂直 = 一个专业市场，水平 = 多个行业，<b>别记反</b>；「以收取会员费为主的综合外贸服务」是<b>水平</b> B2B 的模式，不是垂直的（选择题就靠这句设坑）。</div>
+
+<div class="ppt"><b>PPT 里另外讲到的几个点（选择题考过）：</b>
+<ul>
+<li><b>网盛生意宝</b>：运营化工网（1997.12 成立，国内最早的垂直 B2B）、纺织网、医药网，实现信息流、资金流、<b>物流</b>「三流合一」。</li>
+<li>阿里巴巴 1688 的「<b>诚信通</b>」会员费 <b>6688 元/年</b>。</li>
+<li><b>工业 4.0</b>：德国提出的战略，用两个词概括就是「<b>互联</b>」与「<b>融合</b>」。</li>
+<li><b>人工智能三大基石</b>：数据、<b>计算</b>、算法。</li>
+<li>第三方 B2B 平台的 7 项功能：供求信息服务、附加信息服务、电子目录管理、与交易配套的服务、客户关系管理、定价机制、供应链管理。</li>
+</ul>
+</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip"><b>B2C</b> 四类网购模式 + 四种赢利（广告、商品销售、出租虚拟店铺、间接收益）；<b>C2C</b> 拍卖/店铺两种平台 + 五步流程 + 一口价 ≥ 底价 &gt; 起始价；<b>新零售</b> 以消费者体验为中心、重构人货场、四特征是渠道一体化/经营数字化（顾客数字化是前提）/门店智能化/物流智能化、三通（商品会员服务）加数据通分销通区域通成六通；<b>B2B</b> 四特点、自有网站 vs 第三方平台、公开招标 ≥7 家、邀请 ≥3 家、垂直=一个专业市场、水平=多个行业。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 3 章习题去 <a href="ecom-quiz.html?ch=3">题库 · 第 3 章</a>。</p>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 1：新零售的本质是</div>
+<button class="opt" data-i="0">A. 在生产端实现规模化生产</button>
+<button class="opt" data-i="1">B. 把线下门店搬到网上开商城</button>
+<button class="opt" data-i="2">C. 对人、货、场三者关系的重构</button>
+<button class="opt" data-i="3">D. 只做线上一条渠道</button>
+<div class="fb"><b>答案：C。</b>新零售的定义是「以消费者体验为中心，进行人、货、场三要素重构」，本质就是重构这三者的关系。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2：关于网上招投标，下列说法正确的是</div>
+<button class="opt" data-i="0">A. 公开招投标的投标人应不少于三家</button>
+<button class="opt" data-i="1">B. 公开招投标的投标人应不少于七家，邀请招投标应不少于三家</button>
+<button class="opt" data-i="2">C. 邀请招投标应不少于七家</button>
+<button class="opt" data-i="3">D. 两种方式都要求不少于五家</button>
+<div class="fb"><b>答案：B。</b>公开 7 家、邀请 3 家。记法：公开要求更严，数字更大。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">例题 3：垂直 B2B 电商平台的特点是</div>
+<button class="opt" data-i="0">A. 面向某一专业市场，做深做专</button>
+<button class="opt" data-i="1">B. 面向多个行业，追求「全」</button>
+<button class="opt" data-i="2">C. 只做个人消费者生意</button>
+<button class="opt" data-i="3">D. 只提供行业资讯</button>
+<div class="fb"><b>答案：A。</b>垂直 = 一个专业市场（如化工网）；面向多个行业的是<b>水平</b> B2B。</div>
+</div>
+</section>
+
+
+<section class="card" id="ch4">
+<h2>第 4 章 网上开店与管理 <span class="lv low">了解</span></h2>
+<p class="where">题库只有 8 题，但全是操作细节和数字。这一章不用理解，记住数字就行。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>前面几章讲的都是「平台怎么赚钱」，这一章换到<b>卖家视角</b>——你想在淘宝上开个店卖东西，从头到尾要走哪几步：开店 → 发商品 → 选品找货源 → 想办法让人看见（流量）。</p>
+<p>它考得很碎，都是<b>数字和步骤</b>：标题限多少字、主图放几张、SKU 是什么意思。这些背下来就是白送的分。</p>
+</div>
+
+<h3>一、开店三步 + 发布商品四步</h3>
+<ul>
+<li><b>淘宝开店 3 步：</b>选择开店身份 → 选择网店主体类型 → 完成相关认证和登记主体信息。</li>
+<li><b>商品发布 4 步：</b>准备商品发布的素材 → 进入商品发布页面 → 完善信息 → 发布上架。</li>
+</ul>
+
+<h3>二、选品和货源：卖什么、从哪来</h3>
+<p><b>选品的五个角度：</b>搜索指数、人群画像、适销商品、自己熟悉的商品、有货源优势的商品。</p>
+<p><b>货源四类：</b>阿里巴巴 <b>1688</b>、分销网站、线下批发市场、其他（库存积压、外贸尾货、国外打折品、当地特色农产品）。</p>
+
+<h3>三、几个必须记住的数字</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>项目</th><th>数字 / 含义</th></tr>
+<tr><td>商品标题</td><td>≤ <b>30 个汉字</b>，也就是 <b>60 个字符</b></td></tr>
+<tr><td>主图</td><td>一般 <b>5 张</b>（女装 6 张）</td></tr>
+<tr><td><b>SKU</b></td><td><b>存货单位</b>（Stock Keeping Unit），库存管理的最小单位</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「标题里没有买家搜的关键词，商品就不会出现在搜索结果里」——<b>对</b>；「自主流量（买家主动来店里逛）转化率通常比较高」——<b>对</b>。</div>
+
+<h3>四、流量：人怎么被引到店里来</h3>
+<p>按收费方式分<b>免费流量</b>和<b>付费流量</b>。免费流量又分：</p>
+<ul>
+<li><b>关键词搜索流量</b>：买家搜词，你被搜到；</li>
+<li><b>自主流量</b>：买家自己主动来（收藏、直接进店），转化率高；</li>
+<li><b>站外免费流量</b>：从站外社交平台等来的。</li>
+</ul>
+<p>常用工具：<b>生意参谋</b>。</p>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">开店 3 步、发布 4 步；标题 <b>30 汉字（60 字符）</b>、主图 <b>5 张</b>、<b>SKU 是存货单位</b>；流量分免费和付费，免费里有<b>关键词搜索、自主流量、站外免费</b>三种。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 4 章习题去 <a href="ecom-quiz.html?ch=4">题库 · 第 4 章</a>。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1：淘宝网商品标题应限定在 30 个汉字，即多少个字符以内？</div>
+<button class="opt" data-i="0">A. 30</button>
+<button class="opt" data-i="1">B. 60</button>
+<button class="opt" data-i="2">C. 50</button>
+<button class="opt" data-i="3">D. 100</button>
+<div class="fb"><b>答案：B。</b>一个汉字算 2 个字符，30 汉字 = 60 字符。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 2：SKU 指的是</div>
+<button class="opt" data-i="0">A. 商品标题</button>
+<button class="opt" data-i="1">B. 促销价格</button>
+<button class="opt" data-i="2">C. 存货单位（库存最小单位）</button>
+<button class="opt" data-i="3">D. 店铺等级</button>
+<div class="fb"><b>答案：C。</b>SKU = Stock Keeping Unit，存货单位，比如一件衣服的「红色—M 码」就是一个 SKU。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">例题 3：按收费方式，网店流量可以分为</div>
+<button class="opt" data-i="0">A. 免费流量和付费流量</button>
+<button class="opt" data-i="1">B. 站内流量和站外流量</button>
+<button class="opt" data-i="2">C. 新客流量和老客流量</button>
+<button class="opt" data-i="3">D. 搜索流量和推荐流量</button>
+<div class="fb"><b>答案：A。</b>按<b>收费方式</b>分就是免费和付费两类；站内/站外是另一种分法，不是按收费。</div>
+</div>
+</section>
+
+<section class="card hot" id="ch5">
+<h2>第 5 章 网络营销 <span class="lv hot">重点必背</span></h2>
+<p class="where">35 题。老师花了近 6 分钟专门回顾这一章：4P→4C、八大职能、市场调研五步、广告收费模式（CPM/CPC/CPA/CPS）全是考点。</p>
+<div class="lead">
+<p><b>这一章在解决一个问题：在网上，怎么把东西卖出去。</b>传统营销讲 4P（产品、价格、渠道、促销），到了网上，商家和顾客的关系变了——顾客能找到你也能找到别人，信息不再不对称。于是教材把它换成 <b>4C</b>，并且加了一套只有网络才有的手段（搜索引擎、病毒营销、网络广告按效果收费）。</p>
+<p>这一章要背的东西多，但结构很清楚：<b>含义 → 4C → 八大职能 → 调研五步 → 策略四块 → 广告收费 → 常用方法</b>。按这个顺序过一遍就够了。</p>
+</div>
+
+<h3>一、含义 + 4P 变 4C</h3>
+<p><b>网络营销</b>：企业为了满足用户获取有价值的信息和服务的需求，通过互联网及社会关系网络连接企业、用户及公众，为实现用户价值及企业营销目标所进行的<b>规划、实施及运营管理活动</b>。</p>
+<div class="pit"><b>最重要的一句判断题：</b>「网络营销就是网上销售」——<b>错</b>。网络营销<b>包含</b>网络销售，还包括品牌、推广、调研这些不一定直接卖东西的事。</div>
+<div class="tbl-wrap">
+<table>
+<tr><th>传统 4P</th><th>对应网络 4C</th><th>换了什么</th></tr>
+<tr><td>产品 Product</td><td><b>顾客需求与欲望</b> Customer</td><td>从「我有什么」变成「你要什么」</td></tr>
+<tr><td>价格 Price</td><td><b>成本</b> Cost</td><td>从定价变成顾客愿付的总成本</td></tr>
+<tr><td>渠道 Place</td><td><b>便利性</b> Convenience</td><td>顾客能不能方便买到</td></tr>
+<tr><td>促销 Promotion</td><td><b>沟通</b> Communication</td><td>从单向宣传变成双向沟通</td></tr>
+</table>
+</div>
+<p>补：4P 与 4C 的整合是<b>传播统一性、双向沟通、目标营销</b>三样。</p>
+
+<h3>二、八大职能（背全，填空/简答常考）</h3>
+<p><span class="kw">网络品牌建设、网站推广、信息发布、网上销售、销售促进、客户服务、客户关系管理、网络调研</span>。</p>
+<div class="pit"><b>坑：</b>选项里的「产品生产管理」不是网络营销的职能——营销管的是「卖」，不管生产。</div>
+
+<h3>三、网络市场调研：五步 + 两法</h3>
+<p><b>五步（顺序不能乱）：</b>①明确问题与确定调研目标 → ②制定调查计划 → ③收集信息 → ④分析信息 → ⑤提交报告。</p>
+<div class="pit"><b>坑：</b>第一步不是「收集信息」，是<b>明确问题与确定调研目标</b>（填空考过）。</div>
+<p><b>两种方法：</b><b>直接调研</b>（一手资料：网络问卷、网络访谈、在线观察、邮件调查、抽样）和<b>间接调研</b>（二手资料：网上搜索、网站跟踪、订阅邮件）。</p>
+
+<h3>四、网络营销策略：四块</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>策略</th><th>具体内容</th></tr>
+<tr><td><b>产品策略</b></td><td>产品整体概念<b>五个层次</b>：核心利益 → 有形产品 → 期望产品 → 延伸产品 → <b>潜在产品</b></td></tr>
+<tr><td><b>价格策略</b></td><td>竞争定价、个性化定价、自动调价议价、特有产品的特殊价格、捆绑销售、免费策略</td></tr>
+<tr><td><b>渠道策略</b></td><td>推式策略、拉式策略、线上线下融合策略</td></tr>
+<tr><td><b>促销策略</b></td><td>四种形式：网络广告、站点推广、网络销售促进、<b>网络公关</b></td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>产品五层次里没有「竞争产品层次」；促销四形式里没有「网络分销」。</div>
+
+<h3>五、网络广告：诞生 + 形式 + 收费（收费必考）</h3>
+<p><b>诞生标志：</b>1994 年 10 月 27 日，美国 Wired 杂志网络版 Hotwired 主页上的横幅广告；我国第一个商业性网络广告出现在 <b>1997 年 3 月</b>。</p>
+<p><b>形式（10 种）：</b>横幅广告、文本链接广告、网络视频广告、搜索引擎广告、信息流广告、电子邮件广告、插播式广告、游动式广告、社会化媒体广告、手机网络广告。</p>
+<div class="tbl-wrap">
+<table>
+<tr><th>缩写</th><th>中文</th><th>怎么算钱</th></tr>
+<tr><td><b>CPM</b></td><td>每千人印象成本</td><td>广告被看见一千次多少钱</td></tr>
+<tr><td><b>CPC</b></td><td>每点击成本</td><td>被人点一次多少钱（关键词竞价排名用这个）</td></tr>
+<tr><td><b>CPA</b></td><td>每行动成本</td><td>用户完成一个动作（注册、下载）多少钱</td></tr>
+<tr><td><b>CPS</b></td><td>按实际销售数量换算</td><td>卖出一件算一件的提成</td></tr>
+<tr><td><b>CPT</b></td><td>按时长</td><td>挂多久算多久</td></tr>
+</table>
+</div>
+<div class="pit"><b>最容易错：</b><b>CPM 是「每千人印象」，CPC 才是「每点击」</b>。判断题最爱把两个调换。</div>
+
+<h3>六、常用的网络营销方法</h3>
+<ul>
+<li><b>搜索引擎营销（SEM）</b>：①<b>搜索引擎优化（SEO）</b>——让网站<b>被收录</b>且<b>排名靠前</b>（分内部优化、外部优化）；②登录分类目录网站；③<b>关键词竞价排名</b>——按<b>点击量</b>收费。</li>
+<li><b>病毒营销</b>：让目标受众把信息像病毒一样传给周围的人，每个受众都成为传播者。</li>
+<li><b>网络社群营销</b>：把有共同兴趣的人聚在一起，把兴趣圈打造成消费家园。</li>
+<li><b>软文营销</b>：用新闻、访谈、口碑等做针对性的心理引导。</li>
+</ul>
+<div class="pit"><b>坑：</b>「传销」不是网络营销方法（选项里编的）。另：一个好的 FAQ 系统至少能回答用户 <b>80%</b> 的常见问题。</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">网络营销 ≠ 网上销售；4P 转 <b>4C</b>（顾客需求、成本、便利、沟通）；<b>八大职能</b>记「品牌、推广、发布、销售、促销、客服、CRM、调研」；调研五步第一步是<b>明确问题与确定调研目标</b>，方法分直接/间接；策略四块（产品五层次、价格六策略、渠道推拉融合、促销四形式）；广告诞生 1994.10.27；<b>CPM 千人印象、CPC 点击、CPA 行动、CPS 销售、CPT 时长</b>；方法记 SEM（SEO + 分类目录 + 关键词竞价）、病毒、社群、软文。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 5 章习题去 <a href="ecom-quiz.html?ch=5">题库 · 第 5 章</a>。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1：CPM 收费模式指的是</div>
+<button class="opt" data-i="0">A. 每点击成本</button>
+<button class="opt" data-i="1">B. 每千人印象成本</button>
+<button class="opt" data-i="2">C. 每行动成本</button>
+<button class="opt" data-i="3">D. 按销售数量换算</button>
+<div class="fb"><b>答案：B。</b>CPM = Cost Per Mille（千次印象）；每点击成本是 CPC，每年都有人在这里失分。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 2：网络市场调研的第一步是</div>
+<button class="opt" data-i="0">A. 收集信息</button>
+<button class="opt" data-i="1">B. 制定调查计划</button>
+<button class="opt" data-i="2">C. 明确问题与确定调研目标</button>
+<button class="opt" data-i="3">D. 提交报告</button>
+<div class="fb"><b>答案：C。</b>顺序：明确问题与确定调研目标 → 制定调查计划 → 收集信息 → 分析信息 → 提交报告。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 3：判断：网络营销就是网上销售。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><b>答案：B（错）。</b>网络营销包含网上销售，还包括品牌建设、网站推广、调研、客户关系管理等；网上销售只是其中一个职能。</div>
+</div>
+</section>
+
+<section class="card" id="ch6">
+<h2>第 6 章 新媒体运营 <span class="lv low">了解</span></h2>
+<p class="where">13 题。考四个模块谁是核心、平台分几类、PV/UV 是什么、数据指标分五类。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>「新媒体」就是公众号、小红书、抖音、知乎这些平台。这一章讲的是运营一个账号要干哪几件事，以及怎么用数据判断做得好不好。</p>
+<p>记住一句话就够了：<b>用户运营是核心，活动运营是手段</b>。数据那块记住 <b>PV 是页面浏览量、UV 是独立访客数</b>。</p>
+</div>
+
+<h3>一、四大模块：谁是核心、谁是手段</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>模块</th><th>干什么</th><th>地位</th></tr>
+<tr><td><b>用户运营</b></td><td>以用户为中心，搭用户体系、开发需求产品、策划活动与内容</td><td><b>核心</b></td></tr>
+<tr><td><b>产品运营</b></td><td>从内容建设、用户维护、活动策划三方面连接用户和产品</td><td>——</td></tr>
+<tr><td><b>内容运营</b></td><td>生产、组织、分发内容</td><td>——</td></tr>
+<tr><td><b>活动运营</b></td><td>靠活动拉新、促活、转化</td><td><b>手段</b></td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「用户运营是核心」「活动运营是手段」这两句是判断题原话，别再调换。</div>
+
+<h3>二、平台五类</h3>
+<p><span class="kw">视频和音频平台</span>（短视频、长视频、喜马拉雅等）· <b>直播平台</b>（斗鱼、虎牙、抖音、快手、淘宝等）· <b>社交平台</b>（微信、微博）· <b>自媒体平台</b>（公众号、头条号）· <b>问答平台</b>（知乎）。</p>
+<div class="pit"><b>坑：</b>「纸质报刊平台」不是新媒体平台类型。</div>
+<p>顺带记：公众号的类型——<b>订阅号、服务号</b>（教材口径还列了小程序、企业微信），一句话：<b>「论坛号」是编的</b>。微信里还有订阅号、服务号、小程序、企业微信这几样东西。</p>
+
+<h3>三、数据指标体系：五类 + PV/UV</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>类别</th><th>里面有什么</th></tr>
+<tr><td><b>基础数据</b></td><td><b>PV（页面浏览量）、UV（独立访客数）</b>、人均浏览量</td></tr>
+<tr><td><b>内容数据</b></td><td>阅读量、播放量、完播率、平均播放时长</td></tr>
+<tr><td><b>互动数据</b></td><td>点赞、评论、转发、收藏</td></tr>
+<tr><td><b>转化数据</b></td><td>下单、付费、转化率</td></tr>
+<tr><td><b>渠道数据</b></td><td>各渠道带来的流量</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>五类里没有「供应链数据」。另外分清：<b>PV 是页面浏览量</b>（同一个人看两次算两次），<b>UV 是独立访客数</b>（同一个人看两次只算一个）。</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip"><b>用户运营（核心）、产品运营、内容运营、活动运营（手段）</b>；平台五类是视频音频、直播、社交、自媒体、问答；数据五类是基础、内容、互动、转化、渠道；<b>PV 页面浏览量，UV 独立访客数</b>。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 6 章习题去 <a href="ecom-quiz.html?ch=6">题库 · 第 6 章</a>。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1：新媒体运营的四大模块中，被称为「核心」的是</div>
+<button class="opt" data-i="0">A. 内容运营</button>
+<button class="opt" data-i="1">B. 用户运营</button>
+<button class="opt" data-i="2">C. 活动运营</button>
+<button class="opt" data-i="3">D. 产品运营</button>
+<div class="fb"><b>答案：B。</b>用户运营是核心，活动运营是手段。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">例题 2：PV 指的是</div>
+<button class="opt" data-i="0">A. 页面浏览量</button>
+<button class="opt" data-i="1">B. 独立访客数</button>
+<button class="opt" data-i="2">C. 人均停留时长</button>
+<button class="opt" data-i="3">D. 转化率</button>
+<div class="fb"><b>答案：A。</b>PV = Page View，页面浏览量；UV = Unique Visitor，独立访客数。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 3：判断：活动运营是新媒体运营的手段。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><b>答案：A（对）。</b>这句是教材原话：用户运营是核心，活动运营是手段。</div>
+</div>
+</section>
+
+<section class="card" id="ch7">
+<h2>第 7 章 短视频与直播电商 <span class="lv low">了解</span></h2>
+<p class="where">10 题。短视频四特点、脚本三类、直播电商四特点、产业链上中下游、变现四种。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>一条短视频从「有脚本」到「被拍出来」再到「靠它赚钱」，中间有哪些环节和角色；直播间里又是谁在供货、谁在卖、谁在买。</p>
+<p>这一章最容易考的是<b>产业链的上中下游</b>——上游供货，中游主播和机构，下游是消费者。</p>
+</div>
+
+<h3>一、短视频：特点 + 脚本 + 变现</h3>
+<p><b>短视频四个特点：</b>①门槛低、制作简单 ②内容个性化 ③传播迅速、社交属性强 ④多样化和碎片化。</p>
+<div class="pit"><b>坑：</b>「篇幅宏大，信息完整」不是短视频特点，是编的（短视频恰恰相反，是碎片化的）。</div>
+<p><b>短视频脚本三类：</b><b>提纲脚本</b>、<b>分镜头脚本</b>、<b>文学脚本</b>。</p>
+<p><b>内容表现形式四类：</b>解说类、剧情类、Vlog 类、<b>剪辑类</b>（填空考过「剪辑类」）。</p>
+<p><b>流量变现四种：</b>电商变现、内容变现、知识变现、商业广告变现。</p>
+<div class="pit"><b>坑：</b>「国债变现」是编的，别选。</div>
+
+<h3>二、直播电商：四特点 + 产业链 + 平台</h3>
+<p><b>四个特点：</b><span class="kw">实时性、互动性、真实性、商业性</span>。</p>
+<div class="pit"><b>坑：</b>「匿名性」不是直播电商的特点（直播恰恰是露脸的）。</div>
+<p><b>产业链三段：</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>环节</th><th>有谁</th></tr>
+<tr><td><b>上游</b></td><td>提供货源的商家：品牌商、代理商、经销商、制造商、农业生产者</td></tr>
+<tr><td><b>中游</b></td><td><b>主播、MCN 机构、直播平台</b></td></tr>
+<tr><td><b>下游</b></td><td>消费者</td></tr>
+</table>
+</div>
+<p><b>直播电商平台三类：</b>①嵌入直播的<b>电商平台</b>（淘宝直播）②嵌入直播的<b>视频内容平台</b>（抖音、快手）③<b>私域流量直播平台</b>（如微信视频号）。</p>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">短视频四特点是<b>门槛低、个性化、传播快、碎片化</b>；脚本三类是<b>提纲、分镜头、文学</b>；直播电商四特点是<b>实时、互动、真实、商业</b>；产业链<b>上游商家 → 中游主播/MCN/平台 → 下游消费者</b>；变现四种是<b>电商、内容、知识、商业广告</b>。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 7 章习题去 <a href="ecom-quiz.html?ch=7">题库 · 第 7 章</a>。</p>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 1：下列不属于短视频特点的是</div>
+<button class="opt" data-i="0">A. 门槛低，制作简单</button>
+<button class="opt" data-i="1">B. 内容个性化</button>
+<button class="opt" data-i="2">C. 篇幅宏大，信息完整</button>
+<button class="opt" data-i="3">D. 多样化和碎片化</button>
+<div class="fb"><b>答案：C。</b>短视频是碎片化的，不可能是「篇幅宏大、信息完整」。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2：在直播电商产业链中，属于「中游」的是</div>
+<button class="opt" data-i="0">A. 品牌商、制造商</button>
+<button class="opt" data-i="1">B. 主播、MCN 机构和直播平台</button>
+<button class="opt" data-i="2">C. 消费者</button>
+<button class="opt" data-i="3">D. 物流公司</button>
+<div class="fb"><b>答案：B。</b>上游是供货商家，中游是主播、MCN 机构和平台，下游是消费者。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">例题 3：直播电商的四个特点是</div>
+<button class="opt" data-i="0">A. 实时性、互动性、真实性、商业性</button>
+<button class="opt" data-i="1">B. 实时性、匿名性、真实性、商业性</button>
+<button class="opt" data-i="2">C. 互动性、个性化、匿名性、商业性</button>
+<button class="opt" data-i="3">D. 门槛低、碎片化、社交性、商业性</button>
+<div class="fb"><b>答案：A。</b>直播是露脸的、能互动的、实时的、卖货的——没有「匿名性」。</div>
+</div>
+</section>
+
+
+<section class="card" id="ch8">
+<h2>第 8 章 电子商务安全与支付 <span class="lv low">了解</span></h2>
+<p class="where">14 题。四个安全威胁、身份认证三种物理基础、CA 是什么、电子支付五个参与者、第三方支付三类。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>网上的钱怎么安全地付出去。它分两半：前半是<b>安全</b>——网上交易会遇到哪几种危险、怎么证明「你是你」；后半是<b>支付</b>——一笔网上付款背后有哪几方在动。</p>
+<p>理解的办法就一个场景：你在网上买东西，怕身份被冒用、怕信息被改、怕付了钱对方不认账——这一章就是针对这些怕，一样一样给对策。</p>
+</div>
+
+<h3>一、四种安全威胁</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>威胁</th><th>是什么意思</th></tr>
+<tr><td><b>信息被截获或被窃取</b></td><td>传输途中被人偷看（偷密码、偷卡号）</td></tr>
+<tr><td><b>信息被篡改</b></td><td>途中被人改掉（把收款账号改了）</td></tr>
+<tr><td><b>信息被伪造</b></td><td>冒充别人发消息（假冒网站、假冒卖家）</td></tr>
+<tr><td><b>交易抵赖</b></td><td>事后不认账（「我没下过这个单」）</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「物流速度慢」不是安全威胁。</div>
+
+<h3>二、身份认证 + 消息认证 + CA</h3>
+<p><b>身份认证是安全系统的第一道关卡</b>。它的三种物理基础：</p>
+<ul>
+<li><b>用户所知道的</b>：密码、口令；</li>
+<li><b>用户所拥有的</b>：U 盾、手机验证码；</li>
+<li><b>用户所具有的特征</b>：指纹、人脸、虹膜。</li>
+</ul>
+<div class="pit"><b>坑：</b>「用户所在的地点」不是三种物理基础之一。</div>
+<p><b>消息认证的常用方法：</b><b>消息摘要</b>；另有<b>数字签名</b>、<b>数字时间戳</b>。</p>
+<p><b>CA（认证中心）</b>：负责<b>发放、查询、更新、作废、归档数字证书</b>的机构。<b>数字证书</b>不是实体证照，是认证中心审核签发的<b>电子数据</b>。</p>
+
+<h3>三、电子支付：五个参与者 + 银行卡 + 第三方支付</h3>
+<p><b>电子支付系统的五个参与者：</b><span class="kw">发行银行、支付者、商家、接收银行、清算中心</span>。</p>
+<div class="pit"><b>坑：</b>「广告公司」不在参与者里；填空最爱挖最后一个「清算中心」。</div>
+<p><b>银行卡按结算方式分：</b>信用卡（贷记卡、准贷记卡）和借记卡。</p>
+<p><b>第三方支付</b>：<b>非金融机构</b>作为卖家与买家的支付中介，通过网络对接促成交易的网络支付模式（支付宝、微信支付就是）。它分三类：</p>
+<ul>
+<li><b>中国银联</b>；</li>
+<li><b>互联网公司支付产品</b>（支付宝、财付通）；</li>
+<li><b>独立第三方支付机构</b>。</li>
+</ul>
+<div class="pit"><b>坑：</b>「商业银行的线下 ATM 机」不属于第三方支付类别。</div>
+<p><b>互联网金融产品四类：</b>第三方支付类、贷款类、互联网理财类、传统金融机构的互联网化。</p>
+<div class="pit"><b>坑：</b>「实体商铺类」不在四类里。</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">四个威胁：<b>被截获/窃取、被篡改、被伪造、交易抵赖</b>；身份认证三种基础：<b>知道的、拥有的、具有的特征</b>；消息认证常用<b>消息摘要</b>；<b>CA</b> 管数字证书（电子数据，不是实体证照）；电子支付五方：<b>发行银行、支付者、商家、接收银行、清算中心</b>；第三方支付是<b>非金融机构</b>做中介，三类是银联、互联网公司支付产品、独立机构。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 8 章习题去 <a href="ecom-quiz.html?ch=8">题库 · 第 8 章</a>。</p>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 1：电子商务面临的安全威胁不包括</div>
+<button class="opt" data-i="0">A. 信息被截获或被窃取</button>
+<button class="opt" data-i="1">B. 信息被篡改</button>
+<button class="opt" data-i="2">C. 物流速度慢</button>
+<button class="opt" data-i="3">D. 交易抵赖</button>
+<div class="fb"><b>答案：C。</b>四种威胁是截获、篡改、伪造、抵赖，「物流慢」是服务问题，不是安全问题。</div>
+</div>
+
+<div class="qbox" data-answer="3">
+<div class="qq">例题 2：下列不属于身份认证三种物理基础的是</div>
+<button class="opt" data-i="0">A. 用户所知道的（密码）</button>
+<button class="opt" data-i="1">B. 用户所拥有的（U 盾）</button>
+<button class="opt" data-i="2">C. 用户所具有的特征（指纹）</button>
+<button class="opt" data-i="3">D. 用户所在的地点</button>
+<div class="fb"><b>答案：D。</b>三种基础只认「知道的、拥有的、身体特征」，没有「地点」。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">例题 3：消息认证常用的方法是</div>
+<button class="opt" data-i="0">A. 消息摘要</button>
+<button class="opt" data-i="1">B. 防火墙</button>
+<button class="opt" data-i="2">C. 数据备份</button>
+<button class="opt" data-i="3">D. 负载均衡</button>
+<div class="fb"><b>答案：A。</b>消息认证常用「消息摘要」，另外还有数字签名、数字时间戳。</div>
+</div>
+</section>
+
+<section class="card" id="ch9">
+<h2>第 9 章 电子商务物流及供应链管理 <span class="lv mid">需重点关注</span></h2>
+<p class="where">28 题。老师原话：物流的基本功能、基本概念要会，还有应用场景。七个功能、两种模式、七个特点、四段流程、三种方法都得背。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>你在网上下单，东西怎么从仓库到你手上——这就是物流；以及在这条链条上，从原料到消费者，各个环节怎么配合——这就是供应链。</p>
+<p>它出题的方式特别固定：<b>「物流的七个基本功能有哪些」「电子商务物流的七个特点有哪些」「配送流程四段是哪四段」</b>。全部是列点题，背全就行。这一章出简答的概率高，一定不能空。</p>
+</div>
+
+<h3>一、物流的基本功能（七个，必须背全）</h3>
+<p><span class="kw">包装、装卸搬运、运输、储存、流通加工、配送、物流信息管理</span>。</p>
+<div class="pit"><b>坑：</b>「网络营销」不在物流功能里（选项常拿它凑数）。</div>
+<p><b>两种分类：</b></p>
+<ul>
+<li>按<b>活动空间</b>分：地区物流、国家物流、国际物流；</li>
+<li>按<b>作用</b>分：供应物流、生产物流、销售物流、回收物流、废弃物物流。</li>
+</ul>
+<div class="pit"><b>坑：</b>「国际物流」是按<b>空间</b>分的，不是按作用分的。</div>
+
+<h3>二、两种实现模式</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>模式</th><th>是什么</th><th>优缺点</th></tr>
+<tr><td><b>企业自营物流</b></td><td>企业自己拥有全资或控股的物流公司</td><td>可控性强；<b>弊端</b>：投资成本大、不利于企业专注主业、不利于企业灵活作战</td></tr>
+<tr><td><b>第三方物流（3PL）</b></td><td>由独立于物流服务供需双方之外、以物流服务为主营业务的组织提供物流服务</td><td>省心、专业；但对外部依赖</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「容易泄露客户信息」不是企业自营物流的弊端；「独立于供需双方之外」是第三方物流的关键定义。</div>
+
+<h3>三、电子商务物流的七个特点</h3>
+<p><span class="kw">信息化、自动化、网络化、柔性化、集成化、智能化、智慧化</span>。</p>
+<div class="pit"><b>坑：</b>「大规模人工化」是反的——电商物流恰恰是去人工化。</div>
+
+<h3>四、配送流程：四段，谁基础、谁核心</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>环节</th><th>地位</th></tr>
+<tr><td><b>采购作业流程</b></td><td>准备阶段，配送中心运转的<b>基础环节</b></td></tr>
+<tr><td><b>仓储作业流程</b></td><td>采购的延续</td></tr>
+<tr><td><b>配送作业流程</b></td><td><b>核心环节</b></td></tr>
+<tr><td><b>退货及后续处理作业流程</b></td><td>最后环节</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「基础」是采购、「核心」是配送，两个地位经常被互换着考。</div>
+
+<h3>五、供应链管理三种方法</h3>
+<ul>
+<li><b>VMI（供应商管理库存）</b>：供应商看着需求方的库存和销量，自己决定什么时候补、补多少，连续补货。</li>
+<li><b>QR（快速响应）</b>：起源于<b>美国纺织服装业</b>；靠信息共享、协同运作、流程优化，快速反应客户需求、缩短时间、降低库存。</li>
+<li><b>ECR（有效客户响应）</b>：以客户需求为中心，最大限度降低物流费用，形成快速准确反应的协作系统。</li>
+</ul>
+<div class="pit"><b>坑：</b><b>VMI 是供应商管理库存、QR 是快速响应</b>，判断题最爱把它们对调；「QR 起源于美国纺织服装业」也考过。</div>
+<p><b>新零售时代的供应链：</b>由<b>消费者驱动</b>（不是生产者！）；特征是供应链<b>可视化</b>、<b>人工智能化</b>、<b>指挥智慧化</b>。</p>
+
+<div class="ppt"><b>PPT 补充：托盘。</b>托盘是用于机械化装卸搬运和堆存的集装单元工具，是一种特殊的包装形式；它和<b>集装箱</b>一起被誉为「21 世纪最伟大的物流发明」。我国 2006 年确定了两种托盘国家标准：<b>1000mm×1200mm</b> 和 <b>1100mm×1100mm</b>（填空考过第二种）。</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">物流七功能：<b>包装、装卸搬运、运输、储存、流通加工、配送、物流信息管理</b>；两种模式：<b>自营</b>（投资大、不专注、不灵活）和 <b>3PL</b>（独立于供需双方）；电商物流七特点：信息化到智慧化；配送四段：<b>采购（基础）→ 仓储 → 配送（核心）→ 退货</b>；供应链三法：<b>VMI 供应商管理库存、QR 快速响应（源自美国纺织服装业）、ECR 有效客户响应</b>；新零售供应链是<b>消费者驱动</b>。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 9 章习题去 <a href="ecom-quiz.html?ch=9">题库 · 第 9 章</a>。</p>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 1：电子商务物流配送流程的核心环节是</div>
+<button class="opt" data-i="0">A. 采购作业流程</button>
+<button class="opt" data-i="1">B. 仓储作业流程</button>
+<button class="opt" data-i="2">C. 配送作业流程</button>
+<button class="opt" data-i="3">D. 退货及后续处理作业流程</button>
+<div class="fb"><b>答案：C。</b>配送作业是<b>核心</b>，采购作业是<b>基础</b>，这两个地位别记反。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2：VMI 指的是</div>
+<button class="opt" data-i="0">A. 快速响应</button>
+<button class="opt" data-i="1">B. 供应商管理库存</button>
+<button class="opt" data-i="2">C. 有效客户响应</button>
+<button class="opt" data-i="3">D. 第三方物流</button>
+<div class="fb"><b>答案：B。</b>VMI = Vendor Managed Inventory，供应商管理库存；QR 是快速响应，ECR 是有效客户响应。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 3：判断：新零售时代的供应链是由生产者的产能驱动的。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><b>答案：B（错）。</b>新零售时代的供应链是<b>消费者驱动</b>的，不是生产者驱动。</div>
+</div>
+</section>
+
+<section class="card" id="ch10">
+<h2>第 10 章 电子商务客户关系管理 <span class="lv mid">需重点关注</span></h2>
+<p class="where">22 题。老师原话：CRM 相关的知识也要看一下。考定义、三个层面、三个问题、客户数据三类型、客户细分四类、服务三段。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>把「客户」当成要长期经营的对象，而不是一锤子买卖。CRM 的意思就是：用数据和系统记住每个客户，让他满意、让他回来。</p>
+<p>这一章全是「三 / 四」结构：「三个层面」「三个问题」「三类数据」「四类客户」「三段服务」。凡是「几个」的题，几乎都从这里出，背数字和词就行。</p>
+</div>
+
+<h3>一、CRM 是什么：定义 + 三个层面 + 三个问题</h3>
+<p><b>定义：</b>企业为了增强核心竞争力，<b>以客户为中心</b>，利用信息技术及互联网技术提高客户服务水平、提高客户满意度与忠诚度，进而增强企业赢利能力的一种<b>管理理念</b>。</p>
+<ul>
+<li><b>三个层面理解：</b>一种<b>管理理念</b>；一种<b>管理系统和技术</b>；一种<b>企业商务战略</b>。</li>
+<li><b>解决三个问题：</b><span class="kw">完善客户服务、提高客户满意度、挖掘关键客户</span>。</li>
+</ul>
+<div class="pit"><b>坑：</b>「降低员工工资」不是 CRM 解决的问题（凑数项）；「广告投放手段」不在三个层面里。</div>
+
+<h3>二、客户数据和客户细分</h3>
+<p><b>客户数据三类型（按形式和来源）：</b><span class="kw">描述性数据、交易性数据、市场促销性数据</span>。</p>
+<p><b>客户细分（按贡献大小，四类）：</b></p>
+<div class="tbl-wrap">
+<table>
+<tr><th>类别</th><th>说明</th></tr>
+<tr><td><b>VIP 客户</b></td><td>最重要的一档</td></tr>
+<tr><td><b>大客户</b></td><td><b>仅占约 4%</b>，重要程度<b>仅次于 VIP</b></td></tr>
+<tr><td><b>普通客户</b></td><td>人数多、贡献一般</td></tr>
+<tr><td><b>小客户</b></td><td>贡献最少</td></tr>
+</table>
+</div>
+<div class="pit"><b>坑：</b>「约 4%、仅次于 VIP」说的是<b>大客户</b>，不是 VIP 客户自己。填空题最常挖「小客户」「4%」。</div>
+
+<h3>三、客户满意与客户忠诚</h3>
+<p><b>客户满意</b>（<b>菲利普·科特勒</b>给的定义）：客户把产品或服务的<b>可感知效果</b>与<b>期望值</b>比较后，所形成的愉悦感觉状态。实际效果达到或超过预期就满意，达不到就不满意。</p>
+<p><b>客户忠诚</b>：在长期互惠的基础上，客户长期合作、对品牌形成信任和情感依赖。</p>
+<p>关系一句话：<b>满意是忠诚的前提</b>，满意累积起来才可能变成忠诚。</p>
+
+<h3>四、客户服务管理：售前 / 售中 / 售后</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>阶段</th><th>做什么</th></tr>
+<tr><td><b>售前</b></td><td>提供商品的搜索和比较服务；建立客户档案、为老客户提供消费引导</td></tr>
+<tr><td><b>售中</b></td><td>提供定制商品服务；提供物流服务方式、配送时间和增值服务</td></tr>
+<tr><td><b>售后</b></td><td>提供持续的支持服务；良好的退货服务</td></tr>
+</table>
+</div>
+<p>工具：千牛工作台、千牛接待中心、千牛智能客服<b>阿里店小蜜</b>（智能客服机器人）。</p>
+
+<div class="ppt"><b>PPT 补充：三种营销。</b>
+<ul>
+<li><b>数据库营销</b>：以和客户建立<b>一对一</b>的互动沟通关系为目标，依赖庞大的客户信息库开展长期促销活动。</li>
+<li><b>关系营销</b>：把营销活动看成企业与消费者、供应商、分销商、竞争者、政府机构等产生<b>互动行为</b>的过程，核心是建立和发展与这些客户的好关系。</li>
+<li><b>一对一营销</b>：先客户分类，再针对每个客户做个性化沟通。</li>
+</ul>
+CRM 系统的主要应用行业：零售业、物流业、<b>电子商务</b>。</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">CRM 是<b>以客户为中心</b>、靠信息技术提高满意度与忠诚度的管理理念，三个层面（理念 / 系统和技术 / 商务战略）、解决三个问题（完善客户服务、提高客户满意度、挖掘关键客户）；客户数据三类（描述、交易、市场促销）；客户细分四类（VIP、大客户约 4%、普通、小客户）；客户满意 = 可感知效果比期望值（科特勒）；服务分<b>售前、售中、售后</b>。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 10 章习题去 <a href="ecom-quiz.html?ch=10">题库 · 第 10 章</a>。</p>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 1：根据客户对企业贡献大小，仅占约 4%、重要程度仅次于 VIP 客户的是</div>
+<button class="opt" data-i="0">A. VIP 客户</button>
+<button class="opt" data-i="1">B. 普通客户</button>
+<button class="opt" data-i="2">C. 大客户</button>
+<button class="opt" data-i="3">D. 小客户</button>
+<div class="fb"><b>答案：C。</b>四类从高到低：VIP、大客户（约 4%）、普通、小客户。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 2：客户关系管理解决的三个问题不包括</div>
+<button class="opt" data-i="0">A. 完善客户服务</button>
+<button class="opt" data-i="1">B. 降低员工工资</button>
+<button class="opt" data-i="2">C. 提高客户满意度</button>
+<button class="opt" data-i="3">D. 挖掘关键客户</button>
+<div class="fb"><b>答案：B。</b>三个问题是完善客户服务、提高客户满意度、挖掘关键客户。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">例题 3：客户数据按形式和来源可分为</div>
+<button class="opt" data-i="0">A. 描述性数据、交易性数据、市场促销性数据</button>
+<button class="opt" data-i="1">B. 基础数据、内容数据、互动数据</button>
+<button class="opt" data-i="2">C. 静态数据、动态数据、实时数据</button>
+<button class="opt" data-i="3">D. 客户数据、订单数据、库存数据</button>
+<div class="fb"><b>答案：A。</b>三类：描述性、交易性、市场促销性。</div>
+</div>
+</section>
+
+<section class="card hot" id="ch11">
+<h2>第 11 章 农村电商 <span class="lv hot">重点必背</span></h2>
+<p class="where">32 题。老师两处点名：农产品电商的主营业务，以及农村电商对农村社会化发展的作用。分析题也常用「助农」做材料。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>把电商搬到农村去。一边是把村里的农产品卖到城里（<b>上行</b>），一边是把城里的工业品、服务送到村里（<b>下行</b>）。这两件事加起来才叫农村电商。</p>
+<p>最容易错的一个理解是：「农村电商 = 把农产品放到网上卖」——不完整。它还包括农资（种子化肥）、农村服务、乡村旅游，以及往下走的工业品。</p>
+</div>
+
+<h3>一、定义和四个关键词</h3>
+<p><b>定义：</b>利用互联网、计算机、多媒体等现代信息技术，为从事涉农领域的生产经营主体提供在网上完成产品或服务的<b>销售、购买、运输和支付</b>等业务活动的过程。</p>
+<p><b>四个关键词：</b><span class="kw">农产品网上交易、农业信息化、农民网络化消费、农村区域电商</span>。</p>
+<div class="pit"><b>坑：</b>① 「农村电商就是农产品网上销售」——<b>错</b>，还有农资、服务、旅游和工业品下行；② 四个关键词里没有「农村工业化」。</div>
+
+<h3>二、两套分类</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>按什么分</th><th>分成哪几类</th></tr>
+<tr><td><b>按业务特点</b></td><td>农产品电商、农资电商、农村服务电商、「农产品 + 旅游」电商</td></tr>
+<tr><td><b>按区域生态经济模式</b></td><td>产业链生态经济模式、一县一品生态经济模式、集散地生态经济模式</td></tr>
+</table>
+</div>
+<div class="ppt"><b>三种生态经济模式的代表（选择题考过）：</b>产业链 → <b>河北清河</b>（传统专业市场与电商协同）；一县一品 → <b>甘肃成县</b>（帮扶干部 + 电商 + 农户）；集散地 → <b>浙江桐庐</b>（物流之乡，靠集散）。</div>
+
+<h3>三、三个阶段 + 六条趋势</h3>
+<ul>
+<li><b>2003—2016</b>：探索阶段（路径探索）；</li>
+<li><b>2016—2021</b>：规模化、专业化发展阶段；</li>
+<li><b>2021 年以后</b>：「<b>数商兴农</b>」高质量发展新阶段。</li>
+</ul>
+<p>六条趋势：加快数字化转型；标准化促进品牌化；绿色化促进生态化；农产品供应链数字化；与电商新业态新模式加速融合；数字乡村治理水平不断提升。</p>
+<div class="pit"><b>坑：</b>填空最爱挖「2021 年以后进入什么新阶段」→ <b>数商兴农</b>（不是「乡村振兴」）。</div>
+
+<h3>四、平台三类 + 京东 3F</h3>
+<ul>
+<li><b>综合性平台</b>：阿里巴巴（<b>2013 年</b>启动农村淘宝）、京东、拼多多、抖音电商；</li>
+<li><b>垂直性平台</b>：惠农网、<b>美菜网</b>（2014，餐饮食材 <b>B2B</b>）、<b>一亩田</b>（2011，农业互联网综合服务平台、B2B）；</li>
+<li><b>其他</b>：生鲜（叮咚买菜）、农资、服务类（农医生 App 等）。</li>
+</ul>
+<div class="pit"><b>坑：</b>① <b>美菜网是 B2B、不是 B2C</b>；② 「惠农网」属于<b>垂直</b>平台，不是综合性平台（「不属于综合性农村电商平台」的答案就是它）。</div>
+<p><b>京东农村「3F」战略（2014 年提出）：</b><span class="kw">Farm to Table</span>（生鲜电商，田间到餐桌）、<span class="kw">Factory to Country</span>（工业品进农村）、<span class="kw">Finance to Country</span>（农村金融）。</p>
+<div class="pit"><b>坑：</b>「Farm to Travel（农村旅游）」是编的，3F 里没有它。</div>
+
+<h3>五、淘宝村 / 淘宝镇 / 三品一标 / 抖音助农</h3>
+<div class="ppt">
+<b>淘宝村认定（三个条件同时满足）：</b>①经营场所在<b>农村地区</b>，以行政村为单元；②电商年销售额达到 <b>1000 万元</b>及以上；③活跃网店数量达到 <b>100 个</b>及以上，<b>或</b>达到家庭户数的 <b>10%</b> 及以上。<br>
+<b>淘宝镇认定（满足其一）：</b>①一个镇（乡）淘宝村达到或超过 <b>3 个</b>；②淘宝村少于 3 个，但全镇年销售额达 <b>3000 万元</b>及以上且活跃网店 <b>300 个</b>及以上。<br>
+<b>「三品一标」</b>有两种说法：<b>农业生产「三品一标」= 品种培优、品质提升、品牌打造、标准化生产</b>（填空考这个）；农产品「三品一标」= 绿色食品、有机农产品、地理标志农产品、达标合格农产品；传统说法是无公害农产品、绿色食品、有机农产品、地理标志农产品。<br>
+<b>抖音电商：</b>「山货上头条」<b>2021 年 10 月</b>启动；四大助农模式——特色助销、产业融合、品牌打造、人才助力。<br>
+<b>农村三产融合：</b>一产农业（基础）、二产工业（支撑）、三产服务业（增长点）。
+</div>
+
+<h3>六、农村电商对乡村振兴的作用（简答 / 分析套话）</h3>
+<p>答题就按这六条，一条一句话：</p>
+<ol>
+<li><b>拓宽农产品销路</b>，打破地域限制（农产品上行）；</li>
+<li><b>工业品下乡、服务到村</b>（下行），让农民买到质优价廉的东西；</li>
+<li>推动农业<b>标准化、品牌化</b>（分级、认证、地理标志）；</li>
+<li>带动<b>包装、仓储、冷链</b>等产业集群；</li>
+<li>创造<b>就业和返乡创业</b>机会；</li>
+<li>提升<b>数字乡村治理</b>水平。</li>
+</ol>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">四关键词：<b>农产品网上交易、农业信息化、农民网络化消费、农村区域电商</b>；两套分类：按业务（农产品、农资、农村服务、农产品+旅游）和按生态（产业链、一县一品、集散地）；三阶段到 <b>2021 后「数商兴农」</b>；平台分综合 / 垂直 / 其他；京东 3F 是 <b>Farm to Table、Factory to Country、Finance to Country</b>；淘宝村要 <b>1000 万销售额 + 100 个网店（或 10% 户数）</b>。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 11 章习题去 <a href="ecom-quiz.html?ch=11">题库 · 第 11 章</a>。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1：下列不属于农村电商「四个关键词」的是</div>
+<button class="opt" data-i="0">A. 农产品网上交易</button>
+<button class="opt" data-i="1">B. 农村工业化</button>
+<button class="opt" data-i="2">C. 农民网络化消费</button>
+<button class="opt" data-i="3">D. 农村区域电商</button>
+<div class="fb"><b>答案：B。</b>四个关键词是农产品网上交易、农业信息化、农民网络化消费、农村区域电商。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 2：「淘宝村」认定条件之一：电子商务年销售额达到多少及以上？</div>
+<button class="opt" data-i="0">A. 100 万元</button>
+<button class="opt" data-i="1">B. 500 万元</button>
+<button class="opt" data-i="2">C. 1000 万元</button>
+<button class="opt" data-i="3">D. 3000 万元</button>
+<div class="fb"><b>答案：C。</b>淘宝村：年销售额 1000 万元及以上，活跃网店 100 个及以上（或家庭户数 10%）。3000 万元是淘宝镇的另一个条件。</div>
+</div>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 3：判断：美菜网是面向消费者的 B2C 平台。</div>
+<button class="opt" data-i="0">A. 正确</button>
+<button class="opt" data-i="1">B. 错误</button>
+<div class="fb"><b>答案：B（错）。</b>美菜网是餐饮食材行业的 <b>B2B</b> 平台，不做 B2C。</div>
+</div>
+</section>
+
+<section class="card" id="ch12">
+<h2>第 12 章 跨境电商 <span class="lv low">了解</span></h2>
+<p class="where">17 题。跨境物流四模式、通关三单、几个平台的成立时间和定位。</p>
+<div class="lead">
+<p><b>这一章在讲什么：</b>把国内的电商放到「不同国家之间」去做。它和国内电商最大的区别就一句：<b>买卖双方分属不同关境</b>——所以多了海关、多了跨境物流、多了外汇结算。</p>
+<p>这一章基本是记忆题：四个物流模式的名、通关要传哪三单、几个大平台是哪年成立的、主攻哪个方向。</p>
+</div>
+
+<h3>一、定义和两套分类</h3>
+<p><b>定义：</b><b>分属不同关境</b>的交易主体，通过电商平台达成交易、进行支付结算，并通过<b>跨境物流及异地仓储</b>送达商品、完成交易的国际商业活动。</p>
+<ul>
+<li>按<b>交易主体</b>分：<b>B2B、B2C、C2C</b>（没有「O2O 跨境电商」这个词）；</li>
+<li>按<b>进出口方向</b>分：进口跨境电商、出口跨境电商。</li>
+</ul>
+
+<h3>二、跨境物流的四种模式</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>模式</th><th>说明</th></tr>
+<tr><td><b>邮政物流</b></td><td>邮政包裹、EMS；邮政网络覆盖全球（靠万国邮政联盟等），<b>比其他渠道都广</b></td></tr>
+<tr><td><b>商业快递</b></td><td>DHL、TNT、FedEx、UPS，以及顺丰等</td></tr>
+<tr><td><b>专线物流</b></td><td>把货集中运到某一国家/线路</td></tr>
+<tr><td><b>海外仓储</b></td><td>先把货放到国外的仓库，下单后就地发货</td></tr>
+</table>
+</div>
+
+<h3>三、通关「三单」</h3>
+<p><span class="kw">电子订单、电子运单、电子支付信息</span>。</p>
+<div class="pit"><b>坑：</b>「电子发票」不是三单之一。</div>
+
+<h3>四、几个平台，认名字就行</h3>
+<div class="tbl-wrap">
+<table>
+<tr><th>平台</th><th>关键信息</th></tr>
+<tr><td><b>速卖通</b></td><td>2010 年 4 月，我国<b>最大的 B2C 跨境出口</b>平台</td></tr>
+<tr><td><b>亚马逊</b></td><td>1994 年成立，总部美国<b>西雅图</b></td></tr>
+<tr><td><b>eBay</b></td><td>1995 年成立</td></tr>
+<tr><td><b>Wish</b></td><td>2011 年，<b>专注移动端 App</b></td></tr>
+<tr><td><b>敦煌网</b></td><td>2004 年，<b>B2B</b>，境内首个为中小企业提供 B2B 网上交易的网站，采取<b>佣金制</b>（不是会员费制）</td></tr>
+<tr><td><b>Shopee</b></td><td>2015 年，主攻<b>东南亚</b>市场</td></tr>
+</table>
+</div>
+<p><b>B2B 跨境电商平台的两种经营模式：</b>「交易佣金 + 服务费」和「会员制 + 推广服务」。</p>
+<div class="pit"><b>坑：</b>「敦煌网采用会员费制」——<b>错</b>，它采取的是佣金制。</div>
+
+<h3>这一章串成一句话</h3>
+<div class="tip">跨境电商 = <b>分属不同关境</b>的交易主体；按主体分 <b>B2B/B2C/C2C</b>，按方向分进口/出口；物流四模式：<b>邮政物流、商业快递、专线物流、海外仓储</b>；通关三单：<b>电子订单、电子运单、电子支付信息</b>；速卖通是最大 B2C 出口，亚马逊 1994 西雅图，Wish 专注移动端，敦煌网 B2B 佣金制，Shopee 东南亚。</div>
+
+<h3>例题 + 刷题区</h3>
+<p class="where">点选项立刻判分。更多第 12 章习题去 <a href="ecom-quiz.html?ch=12">题库 · 第 12 章</a>。</p>
+
+<div class="qbox" data-answer="1">
+<div class="qq">例题 1：跨境物流的四种主要模式是</div>
+<button class="opt" data-i="0">A. 邮政物流、商业快递、专线物流、同城配送</button>
+<button class="opt" data-i="1">B. 邮政物流、商业快递、专线物流、海外仓储</button>
+<button class="opt" data-i="2">C. 自营物流、第三方物流、专线物流、海外仓储</button>
+<button class="opt" data-i="3">D. 邮政物流、冷链物流、专线物流、海外仓储</button>
+<div class="fb"><b>答案：B。</b>四种：邮政物流、商业快递、专线物流、海外仓储。</div>
+</div>
+
+<div class="qbox" data-answer="2">
+<div class="qq">例题 2：跨境电商通关时需要向海关传输「三单」信息，三单不包括</div>
+<button class="opt" data-i="0">A. 电子订单</button>
+<button class="opt" data-i="1">B. 电子运单</button>
+<button class="opt" data-i="2">C. 电子发票</button>
+<button class="opt" data-i="3">D. 电子支付信息</button>
+<div class="fb"><b>答案：C。</b>三单是电子订单、电子运单、电子支付信息。</div>
+</div>
+
+<div class="qbox" data-answer="0">
+<div class="qq">例题 3：我国最大的 B2C 跨境出口电商交易平台是</div>
+<button class="opt" data-i="0">A. 全球速卖通</button>
+<button class="opt" data-i="1">B. 敦煌网</button>
+<button class="opt" data-i="2">C. 亚马逊</button>
+<button class="opt" data-i="3">D. Shopee</button>
+<div class="fb"><b>答案：A。</b>速卖通（2010 年 4 月）是我国最大的 B2C 跨境出口平台；敦煌网是 B2B。</div>
+</div>
+</section>
+
+</main>
+<footer style="text-align:center;color:#94a3b8;font-size:12px;margin:20px 0 40px">电子商务模式与创新 · 逐章精讲 · 依据《电子商务概论（第 6 版）》官方教案、课程 PPT 与老师最后一节课录音整理</footer>
+<div id="tabbitfade"></div>
+<script>
+(function(){
+ var secs=[].slice.call(document.querySelectorAll('main section.card'));
+ var links=[].slice.call(document.querySelectorAll('.chnav a'));
+ var badge=document.getElementById('tsBadge');
+ var chs=secs.filter(function(s){return /^ch\d+$/.test(s.id);});
+ function onScroll(){
+  var y=window.scrollY+150, cur='';
+  secs.forEach(function(s){ if(s.offsetTop<=y) cur=s.id; });
+  links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+cur); });
+  var i=0; for(var k=0;k<chs.length;k++){ if(chs[k].id===cur) i=k+1; }
+  if(badge) badge.textContent = i ? ('第 '+i+' / '+chs.length+' 章') : ('逐章精讲 · '+chs.length+' 章');
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll);
+ onScroll();
+})();
+(function(){
+ document.querySelectorAll('.qbox').forEach(function(box){
+  var ans=parseInt(box.getAttribute('data-answer'),10);
+  box.querySelectorAll('.opt').forEach(function(btn){
+   btn.addEventListener('click',function(){
+    if(box.getAttribute('data-done')) return;
+    box.setAttribute('data-done','1');
+    var pick=parseInt(btn.getAttribute('data-i'),10);
+    box.querySelectorAll('.opt').forEach(function(b){
+     b.disabled=true;
+     if(parseInt(b.getAttribute('data-i'),10)===ans) b.classList.add('right');
+    });
+    if(pick!==ans) btn.classList.add('wrong');
+    var fb=box.querySelector('.fb'); if(fb) fb.classList.add('show');
+   });
+  });
+ });
+})();
+</script>
+<script>
+(function(){
+ var el=document.getElementById('tabbitfade');
+ if(!el) return;
+ function show(v){ el.style.opacity = v ? '1' : '0'; }
+ window.addEventListener('scroll', function(){
+  var d=document.documentElement, y=window.pageYOffset||d.scrollTop||0;
+  var vh=window.innerHeight||d.clientHeight, sh=Math.max(d.scrollHeight, document.body.scrollHeight);
+  show((y+vh) >= (sh-4));
+ }, {passive:true});
+})();
+</script>
+</body>
+</html>
+

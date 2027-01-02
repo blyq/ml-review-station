@@ -36,6 +36,7 @@ h1{text-align:center;font-size:30px;margin:0 0 8px;color:var(--ec-d)}
 a.card{display:block;background:#fff;border:1px solid var(--ec-b);border-radius:16px;padding:28px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(79,70,229,.08);transition:.18s;border-top:5px solid var(--ec)}
 a.card:nth-child(2){border-top-color:#818cf8}
 a.card:nth-child(3){border-top-color:var(--ec-d)}
+a.card:nth-child(4){border-top-color:#a5b4fc}
 a.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(79,70,229,.18);border-color:#a5b4fc}
 .num{font-size:12px;color:var(--ec);font-weight:700;letter-spacing:2px}
 a.card:nth-child(3) .num{color:var(--ec-d)}
@@ -46,6 +47,7 @@ li{margin:4px 0}
 .go{display:inline-block;margin-top:20px;color:#fff;background:var(--ec);padding:8px 20px;border-radius:8px;font-size:14px;font-weight:700}
 a.card:nth-child(2) .go{background:#818cf8;color:#1e1b4b}
 a.card:nth-child(3) .go{background:var(--ec-d)}
+a.card:nth-child(4) .go{background:#6366f1}
 footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
 </style>
 <style id="sb-glow-anim">
@@ -83,6 +85,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
  <a href="ecom.html" class="on">电子商务主页</a>
  <div class="grp">导航</div>
  <a href="ecom-exam.html">考试情报</a>
+ <a href="ecom-jingjiang.html">逐章精讲</a>
  <a href="ecom-deep.html">背诵手册</a>
  <a href="ecom-quiz.html">题库刷题</a>
  <div class="grp">其他科目</div>
@@ -109,8 +112,19 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   </ul>
   <span class="go">打开考试情报 →</span>
  </a>
- <a class="card" href="ecom-deep.html">
+ <a class="card" href="ecom-jingjiang.html">
   <div class="num">PART 02</div>
+  <h2>逐章精讲</h2>
+  <p>12 章从头讲一遍：每章先讲「这章在解决什么问题」，再用人话讲知识点、配例子和对比表，结尾 3 道随堂例题 + 本章题库直达。</p>
+  <ul>
+   <li>重点 / 次重点 / 了解：三档标注，先看哪章一目了然</li>
+   <li>每章「最容易设坑」红框 = 判断题原题</li>
+   <li>看完一章直接刷对应章节的题</li>
+  </ul>
+  <span class="go">打开逐章精讲 →</span>
+ </a>
+ <a class="card" href="ecom-deep.html">
+  <div class="num">PART 03</div>
   <h2>背诵手册</h2>
   <p>按 12 章整理的全部考点：定义、分类、特征、对比表，以及每章最容易设坑的判断题。已并入老师课程 PPT 里另外讲的补充点。</p>
   <ul>
@@ -122,7 +136,7 @@ body{min-height:100vh;min-height:100lvh;overscroll-behavior-y:none}
   <span class="go">打开背诵手册 →</span>
  </a>
  <a class="card" href="ecom-quiz.html">
-  <div class="num">PART 03</div>
+  <div class="num">PART 04</div>
   <h2>题库刷题</h2>
   <p>293 道：单选 128 / 判断 56 / 填空 60 / 简答 44 / 分析 5。按章、按题型筛选，答错自动进错题本。</p>
   <ul>
